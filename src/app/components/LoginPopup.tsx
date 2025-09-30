@@ -47,7 +47,7 @@ export default function LoginPopup({ isOpen, onClose }: LoginPopupProps) {
   const handleRequestOtp = async() => {
     // Logic to request OTP
     console.log('Requesting OTP for:', mobileNumber);
-    await sendOtp(`+91${mobileNumber}`);
+    await sendOtp(mobileNumber);
     setOtpSent(true);
   };
 
