@@ -1,0 +1,112 @@
+'use client';
+
+import React, { useState } from 'react';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { MapPin, Package } from 'lucide-react';
+import Scoot from '../assests/scoot.svg';
+import Pack from '../assests/packl.svg';
+import ScootSelected from '../assests/scoot-selected.svg';
+import PackSelected from '../assests/pack-selected.svg';
+import { GoogleMapAutoSuggestion } from './GoogleMapAutoSuggestion';
+import { MapLocationDetails } from '../store/useMapLocationStore';
+
+interface MobileHomePageProps {
+  pickUpDetails: MapLocationDetails;
+  dropDetails: MapLocationDetails;
+  setPickUpDetails: (details: Partial<MapLocationDetails>) => void;
+  setDropDetails: (details: Partial<MapLocationDetails>) => void;
+  setIsPickupMapOpen: (isOpen: boolean) => void;
+  setIsDropMapOpen: (isOpen: boolean) => void;
+  apiKey: string;
+}
+
+export const MobileHomePage: React.FC<MobileHomePageProps> = ({
+  pickUpDetails,
+  dropDetails,
+  setPickUpDetails,
+  setDropDetails,
+  setIsPickupMapOpen,
+  setIsDropMapOpen,
+  apiKey,
+}) => {
+  const [activeTab, setActiveTab] = useState('send');
+  const router = useRouter();
+
+  return (
+    <div className="p-4 bg-white flex flex-col h-[85vh]">
+        
+      <div className="text-left mb-8">
+        <p className="text-gray-600 mt-8" style={{fontSize:'18px'}}>Reliable Inter-City</p>
+        <h1 className="text-3xl font-bold text-black" style={{fontSize:'35px', fontWeight:700}}>Door to Door</h1>
+        <h1 className="text-3xl font-bold text-black" style={{fontSize:'35px', fontWeight:700}}>Delivery</h1>
+      </div>
+
+      <div className="flex justify-center gap-4 mb-8">
+        <button
+          className={`flex items-center justify-center gap-2 w-1/2 py-3 rounded-lg transition-all duration-300 ${
+            activeTab === 'send'
+              ? 'bg-black text-white'
+              : 'bg-gray-100 text-gray-800 border border-gray-300'
+          }`}
+          onClick={() => setActiveTab('send')}
+        >
+          <Image src={activeTab === 'send' ? ScootSelected : Scoot} alt="Send Parcel" width={24} height={24} />
+          <span>Send Parcel</span>
+        </button>
+        <button
+          className={`flex items-center justify-center gap-2 w-1/2 py-3 rounded-lg transition-all duration-300 ${
+            activeTab === 'track'
+              ? 'bg-black text-white'
+              : 'bg-gray-100 text-gray-800 border border-gray-300'
+          }`}
+          onClick={() => setActiveTab('track')}
+        >
+          <Image src={activeTab === 'track' ? PackSelected : Pack} alt="Track Parcel" width={24} height={24} />
+          <span>Track Parcel</span>
+        </button>
+      </div>
+
+      {activeTab === 'send' ? (
+        <div className="space-y-4 flex-grow">
+          <div className="relative">
+            <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 w-3 h-3 bg-green-500 rounded-full" />
+            <GoogleMapAutoSuggestion
+              apiKey={apiKey}
+              placeholder="Enter Pickup Location"
+              value={pickUpDetails}
+              onChange={setPickUpDetails}
+              onPinClick={() => setIsPickupMapOpen(true)}
+              isMobile={true}
+            />
+          </div>
+          <div className="relative">
+            <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 w-3 h-3 bg-red-500 rounded-full" />
+            <GoogleMapAutoSuggestion
+              apiKey={apiKey}
+              placeholder="Enter Drop Location"
+              value={dropDetails}
+              onChange={setDropDetails}
+              onPinClick={() => setIsDropMapOpen(true)}
+              isMobile={true}
+            />
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-4 flex-grow">
+          <div className="relative">
+            <Package className="absolute left-3 top-1/2 transform -translate-y-1/2 text-orange-500 w-5 h-5" />
+            <input
+              type="text"
+              placeholder="Enter Tracking ID"
+              className="w-full h-[56px] pl-10 pr-4 py-3 rounded-lg bg-[#F3F3F3] border-none focus:outline-none text-gray-900 placeholder-gray-500"
+            />
+          </div>
+        </div>
+      )}
+
+      <button onClick={() => router.push('/delivery-details')} className="w-full bg-black text-white py-4 rounded-lg mt-auto font-semibold">
+        Next
+      </button>
+    </div>);
+};

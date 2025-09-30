@@ -1,0 +1,64 @@
+.calendar-container {
+    display: flex;
+    gap: 1rem;
+    font-family: sans-serif;
+  }
+  
+  .calendar-day {
+    border: 2px solid #8B8888;
+    border-radius: 20px;
+    width: 133px;
+    height: 133px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background-color: #f8f9fa;
+    color: #868e96;
+
+  }
+  
+  .calendar-day.selected {
+    border-color: #007bff;
+    background-color: #e7f5ff;
+    color: #000;
+  }
+  
+  .calendar-day .header {
+    background-color: #8B8888;
+    padding: 0.5rem;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    font-weight: bold;
+    color: #fff;
+  }
+  
+  .calendar-day.selected .header {
+    background-color: #000;
+    color: #fff;
+  }
+  
+  .calendar-day .date {
+    font-size: 40px;
+    font-weight: 700;
+    padding-top: 0.5rem;
+  }
+  
+  .calendar-day .month {
+    font-size: 13px;
+    padding-bottom: 0.5rem;
+    margin-top: -10px;
+  }
+
+  /* For mobile devices */
+@media (max-width: 767px) {
+  .calendar-day {
+    width: 100px;
+    height: 100px;
+
+}
+.calendar-day .date {
+    padding-top: 0;
+    font-size: 24px;
+    font-weight: 500;
+}
+}

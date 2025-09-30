@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Loader from "./components/Loader";
+import PageTransition from "./components/PageTransition";
+import Navbar from "./components/Navbar";
+import { NavbarProvider } from "./context/NavbarContext";
+import { NotificationAlert } from "./components/NotificationAlert";
+// import './delivery-details/delivery-styles.css'
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +33,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <Loader />
+        <NavbarProvider>
+          <Navbar />
+          <PageTransition>{children}</PageTransition>
+          <NotificationAlert />
+        </NavbarProvider>
       </body>
     </html>
   );

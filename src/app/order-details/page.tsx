@@ -1,0 +1,250 @@
+'use client';
+
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import WrapperComponent from '../components/WrapperComponent';
+import Image from 'next/image';
+import Rider from '../assests/rider.svg';
+import RightArrow from '../assests/right.svg';
+import LeftArrow from '../assests/left.svg';
+import { generatePrydeID } from '../utils/utils';
+import PackageComponent from './components/PackageComponent';
+import PackageTypeComponent from './components/PackageType';
+import PackageDimensionComponent from './components/PackageDimension';
+import PackageContentComponent from './components/PackageContent';
+import PackageValueComponent from './components/packageValue';
+import OtherPackageContent from './components/OtherPackageContent';
+import SchedulePickUpComponent from './components/SchedulePickUp';
+import PaymentOptionComponent from './components/PaymentOption';
+import OrderSuccessComponent from './components/OrderSuccess';
+import { useMobileCheck } from '../hooks/useMobileCheck';
+import { useRouter } from 'next/navigation';
+import { useNavbar } from '../context/NavbarContext';
+import { useEffect } from 'react';
+import { DeliveryOption, useOrderDetailsStore } from '../store/useOrderDetailsStore';
+import { useOrderStore } from '../store/useOrderStore';
+import { saveOrderDeatils, type OrderData } from '../services/orderService'; // Keep OrderData interface
+import { useLocationStore } from '../store/useLocationStore';
+import { useMapLocationStore } from '../store/useMapLocationStore';
+import { useProfileStore } from '../store/useProfileStore';
+
+export default function OrderDetails() {
+  const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState(1); // 1 for next, -1 for back
+  const [proceedToPay, setProceedToPay] = useState(false)
+  const isMobile = useMobileCheck();
+  const router = useRouter();
+  const { setHandleBack } = useNavbar();
+  const { order } = useOrderStore();
+  const { pickUpDetails, dropDetails, setPickUpDetails, setDropDetails } = useLocationStore();
+  const mapData = useMapLocationStore();
+  const { id } = useProfileStore();
+
+  const {
+    packageType,
+    setPackageType,
+    packageContent,
+    setPackageContent,
+    pickupSchedule,
+    setPickupSchedule,
+    selectedDeliveryOption,
+    setSelectedDeliveryOption,
+    selectedOption,
+    setSelectedOption,
+    selectedPackageWeightOption,
+    packageDimensionFT,
+    packageDimensionLWH,
+    measurementUnit,
+    packageValue,
+    paymentMethod,
+    cashPaymentType
+  } = useOrderDetailsStore();
+
+  useEffect(() => {
+    const handleBack = () => {
+      if (step > 0) {
+        setDirection(-1);
+        setStep((s) => s - 1);
+        setProceedToPay(false)
+      } else {
+        router.push('/delivery-details?view=receiver');
+      }
+    };
+    setHandleBack(() => handleBack);
+
+    // Cleanup function to reset the handleBack function when the component unmounts
+    return () => {
+      setHandleBack(null);
+    };
+  }, [step, router, setHandleBack, setProceedToPay]);
+
+
+  const orderPayload : OrderData = {
+    id: generatePrydeID(),
+    pickup_location: mapData.pickUpDetails.locationLink,
+    delivery_location: mapData.dropDetails.locationLink,
+    sender_name: pickUpDetails.name,
+    sender_phone: pickUpDetails.phone,
+    sender_address: pickUpDetails.address,
+    receiver_name: dropDetails.name,
+    receiver_phone: dropDetails.phone,
+    receiver_address: dropDetails.address,
+    package_type: packageType.alt,
+    package_weight_category: selectedPackageWeightOption,
+    package_weight: measurementUnit === 'cm' ? packageDimensionLWH.weight : packageDimensionFT.weight,
+    package_dimension_lwh: {
+      length: packageDimensionLWH.length || 0,
+      width: packageDimensionLWH.width || 0, 
+      height: packageDimensionLWH.height || 0,
+      weight: packageDimensionLWH.weight || 0
+    },
+    package_dimension_ft: {
+      feet: packageDimensionFT.feet || 0,
+      inch: packageDimensionFT.inch || 0,
+      weight: packageDimensionFT.weight || 0
+    },
+    package_measure_unit: measurementUnit === 'cm' ? 'cm' : 'ft',
+    package_contains: packageContent[0]?.text,
+    package_value: packageValue,
+    schedule_pickup_date: new Date(pickupSchedule.date),
+    schedule_pickup_option: selectedDeliveryOption as "Standard" | "Immediate",
+    delivery_option: selectedOption.id as "Standard" | "Express",
+    payment_method: paymentMethod,
+    cash_payment_type: cashPaymentType as "COD" | "COP" | undefined,
+    transaction_id: paymentMethod === 'online' ? order.paymentDetails?.razorpay_payment_id : `${generatePrydeID()}_Cash_${cashPaymentType}`,
+    status: 'yetToPickUp',
+    user_id: id,
+    amount: selectedOption?.price
+  }
+
+  console.log({orderPayload})
+//   const examplePayload ={
+//     id: generatePrydeID(),
+//     "pickup_location": "https://www.google.com/maps/search/?api=1&query=13.013957971116373,80.15502166198416&query_place_id=",
+//     "delivery_location": "https://maps.google.com/?q=Manamadurai,+Tamil+Nadu,+India&ftid=0x3b011d2cdcb71a97:0xd50933a9bc93511c",
+//     "sender_name": "vinesh",
+//     "sender_phone": "9094685630",
+//     "sender_address": "19, Malles AV Garden, Mugalivakkam, Chennai, Tamil Nadu 600125, India",
+//     "receiver_name": "solmon",
+//     "receiver_phone": "9090909090",
+//     "receiver_address": "Manamadurai, Tamil Nadu, India",
+//     "package_type": "Envelope",
+//     "package_weight_category": "S",
+//     "package_weight": 2,
+//     "package_dimension_lwh": {
+//         "length": 1,
+//         "width": 2,
+//         "height": 1,
+//         "weight": 2
+//     },
+//     "package_dimension_ft": {
+//         "feet": 0,
+//         "inch": 0,
+//         "weight": 0
+//     },
+//     "package_measure_unit": "cm",
+//     "package_contains": "Consumables",
+//     "package_value": 1000,
+//     "schedule_pickup_date": "2025-07-25",
+//     "schedule_pickup_option": "Immediate",
+//     "delivery_option": "Express",
+//     "payment_method": "upi",
+//     "transaction_id": "pay_Qx9jNQ8lr25jTi",
+//     "status": "yetToPickUp"
+// }
+
+  // useEffect(() => {
+  //   if (order.paymentDetails && order.paymentDetails.status === 'success') {
+  //     saveOrderDeatils(orderPayload)
+  //   }
+  // }, [order.paymentDetails]);
+
+
+  const handleNext = () => {
+    setDirection(1);
+    setStep((s) => s + 1);
+  };
+  
+  const handleProceedToPay = async() => {
+   const response = await saveOrderDeatils(orderPayload);
+   if(response.success) {
+    setProceedToPay(true)
+    setStep(7)
+   }
+  }
+
+  const steps = [
+    <PackageComponent
+      key="step-0"
+      onNext={handleNext}
+      selectedPackage={{
+        src: packageType?.src || '',
+        alt: packageType?.alt || '',
+        text: packageType?.text || ''
+      }}
+      setSelectedPackage={setPackageType}
+    />,
+    <PackageTypeComponent key="step-1" onNext={handleNext} selectedPackage={packageType} setSelectedPackage={setPackageType} />,
+    <PackageDimensionComponent key="step-2" onNext={handleNext} />,
+    <PackageContentComponent
+      key="step-3"
+      onNext={handleNext}
+      selectedContent={packageContent[0] || { src: '', alt: '', text: '' }}
+      setSelectedContent={(content: { src: string; alt: string; text: string; }) => setPackageContent([content])}
+    />,
+    <PackageValueComponent key="step-4" onNext={handleNext} selectedContent={packageContent} setSelectedContent={setPackageContent} />,
+    <SchedulePickUpComponent key="step-5" onNext={handleNext} selectedDeliveryOption={selectedDeliveryOption}
+      setSelectedDeliveryOption={setSelectedDeliveryOption} selectedDate={new Date(pickupSchedule.date)} setSelectedDate={(date: Date) => setPickupSchedule({ ...pickupSchedule, date: date.toISOString().split('T')[0] })} />,
+    <PaymentOptionComponent key="step-6" onNext={handleProceedToPay} selectedOption={selectedOption}
+      setSelectedOption={setSelectedOption} />,
+  ];
+
+  return (
+    <WrapperComponent>
+      {/* cursor logics */}
+      {/* <button disabled={step === 0} onClick={handleBack} className={`${step === 0 ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'} mb-4 text-gray-600 hover:text-black px-2 py-2`}>
+        <Image src={LeftArrow} alt="Left Arrow" />
+        </button>
+        <button disabled={step === steps.length - 1} onClick={handleNext} className={`${step === steps.length - 1 ? 'opacity-50 cursor-not-allowed' : ''} mb-4 text-gray-600 hover:text-black px-2 py-2`}>
+          <Image src={RightArrow} alt="Right Arrow" />
+        </button> */}
+      {!isMobile && (
+        <>
+          <button onClick={() => {
+            if (step > 0) {
+              setDirection(-1);
+              setStep((s) => s - 1);
+              setProceedToPay(false)
+            } else {
+              router.push('/delivery-details?view=receiver');
+            }
+          }} className={`cursor-pointer mb-4 text-gray-600 hover:text-black px-2 py-2`}>
+            <Image src={LeftArrow} alt="Left Arrow" />
+          </button>
+          {!proceedToPay && <button onClick={handleNext} className={`cursor-pointer mb-4 text-gray-600 hover:text-black px-2 py-2`}>
+            <Image src={RightArrow} alt="Right Arrow" />
+          </button>}
+        </>
+      )}
+      <div className={`grid grid-cols-1 md:grid-cols-5 m-h-[550px] ${!isMobile ? 'overflow-hidden' : ''}`}>
+        <div className="col-span-2 hidden lg:flex md:flex items-center justify-center bg-white">
+          <Image src={Rider} alt="Rider" className="max-h-[80%]" />
+        </div>
+        <div className="col-span-3 relative p-1 overflow-hidden">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={step}
+              initial={{ x: direction > 0 ? 300 : -300, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: direction > 0 ? -300 : 300, opacity: 0 }}
+              transition={{ duration: 0.4 }}
+              className=" relative"
+            >
+              {proceedToPay ? <OrderSuccessComponent /> : steps[step]}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </WrapperComponent>
+  );
+}

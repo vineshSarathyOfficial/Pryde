@@ -1,0 +1,109 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { PackageImageComponent } from '../../components/PackageImageComponent';
+import { useMobileCheck } from '../../hooks/useMobileCheck';
+import { useOrderDetailsStore } from '../../store/useOrderDetailsStore';
+
+interface PackageType {
+  src: string;
+  alt: string;
+  text: string;
+}
+
+interface Props {
+  onNext: () => void;
+  selectedPackage: PackageType;
+  setSelectedPackage: (pkg: PackageType) => void;
+}
+
+const packageTypeContent = {
+  XS: { heading: 'XS', content: 'Upto 0.5 Kg' },
+  S: { heading: 'S', content: '0.5 Kg to 2 Kg' },
+  L: { heading: 'L', content: '2+ kg' },
+  XL: { heading: 'XL', content: '5+ Kg' },
+};
+
+export default function PackageTypeComponent({
+  onNext,
+  selectedPackage,
+  setSelectedPackage,
+}: Props) {
+  const isMobile = useMobileCheck();
+  const { selectedPackageWeightOption, setSelectedPackageWeightOption } = useOrderDetailsStore();
+  const [optionAvailable, setOptionAvailable] = useState<string[]>(['XS', 'S']);
+
+  useEffect(() => {
+    const alt = selectedPackage?.alt;
+    if (alt === 'Envelope') {
+      setOptionAvailable(['XS', 'S']);
+    } else if (alt === 'Baggage') {
+      setOptionAvailable(['XL']);
+    } else {
+      setOptionAvailable(['S', 'L']);
+    }
+  }, [selectedPackage]);
+
+  const renderWeightOptions = () => (
+    <div className="flex flex-wrap gap-4 mb-8">
+      {optionAvailable.map((key) => {
+        const { heading, content } = packageTypeContent[key as keyof typeof packageTypeContent];
+        const isSelected = selectedPackageWeightOption === heading;
+
+        return (
+          <div key={key}>
+            <button
+              onClick={() => {
+                const option = packageTypeContent[key as keyof typeof packageTypeContent];
+                setSelectedPackageWeightOption(option.heading);
+              }}
+              className={`pryde-option-btn rounded shadow-md ${isSelected ? 'selected' : ''}`}
+            >
+              <span className="headers">{heading}</span>
+              <span className={`subheaders ${isSelected ? 'selected' : ''}`}>{content}</span>
+            </button>
+          </div>
+        );
+      })}
+    </div>
+  );
+
+  const renderNextButton = () => (
+    <div className={`${isMobile ? 'mt-auto' : 'flex justify-end mt-auto'} pt-8`}>
+      <button
+        onClick={onNext}
+        disabled={!selectedPackageWeightOption}
+        className={`${
+          isMobile
+            ? 'w-full bg-black text-white py-3 rounded-lg text-lg font-semibold'
+            : `pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${selectedPackageWeightOption ? '' : 'hidden'}`
+        } ${!selectedPackageWeightOption ? 'opacity-50 cursor-not-allowed' : ''}`}
+      >
+        Next
+      </button>
+    </div>
+  );
+
+  return (
+    <div className={`${isMobile ? 'h-[calc(100vh-150px)] p-4' : 'h-full'} flex flex-col`}>
+      <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4`}>
+        {isMobile ? 'Packaging Type' : 'Your Package type'}
+      </h2>
+
+      <div className="flex flex-wrap gap-4">
+        <PackageImageComponent
+          key={selectedPackage?.alt}
+          src={selectedPackage?.src}
+          alt={selectedPackage?.alt}
+          text={selectedPackage?.text}
+          selectedPackage={selectedPackage}
+          onClick={() => setSelectedPackage(selectedPackage)}
+        />
+      </div>
+
+      <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4 mt-8`}>Choose Package Weight</h2>
+      {renderWeightOptions()}
+      {renderNextButton()}
+    </div>
+  );
+}

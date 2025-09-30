@@ -1,0 +1,67 @@
+import React, { useState } from 'react';
+import MobileView from './MobileView';
+import DesktopView from './DesktopView';
+import ShippingLabelPDF from './ShippingLabelPDF';
+
+interface OrderDetailProps {
+  order: {
+    orderId: string;
+    customerName: string;
+    pickupLocation: string;
+    dropoffLocation: string;
+    phone: string;
+    payment: string;
+    paymentColor: string;
+    isFirst?: boolean;
+  };
+  onClose: () => void;
+}
+
+const OrderDetail: React.FC<OrderDetailProps> = ({ order, onClose }) => {
+  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
+
+  const handleGeneratePDF = () => {
+    setIsGeneratingPDF(true);
+    // In a real application, you would use a library like jsPDF or html2canvas here
+    // For now, we'll simulate the PDF generation and then close the modal
+    setTimeout(() => {
+      setIsGeneratingPDF(false);
+      onClose();
+    }, 1000);
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+      <div className="bg-white p-4 rounded-lg max-w-lg w-full max-h-screen overflow-y-auto">
+        <div className="flex justify-between items-center border-b pb-2 mb-4">
+          <h2 className="text-xl font-bold">Order Details</h2>
+          <button onClick={onClose} className="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+        </div>
+        {isGeneratingPDF ? (
+          <div className="flex justify-center items-center h-96">
+            <p>Generating PDF...</p>
+          </div>
+        ) : (
+          <>
+            <div className="md:hidden">
+              <MobileView order={order} />
+            </div>
+            <div className="hidden md:block">
+              <DesktopView order={order} />
+            </div>
+            <div className="mt-4">
+              <button
+                onClick={handleGeneratePDF}
+                className="w-full bg-blue-600 text-white py-3 rounded-lg font-bold text-lg"
+              >
+                Generate Shipping Label PDF
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default OrderDetail;

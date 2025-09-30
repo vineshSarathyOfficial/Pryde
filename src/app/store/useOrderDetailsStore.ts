@@ -1,0 +1,185 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+export interface Dimension {
+  value: number;
+  unit: 'cm' | 'in';
+}
+
+interface PackageDimension {
+  length?: number;
+  width?: number;
+  height?: number;
+  weight: number;
+  feet?: number;
+  inch?: number;
+}
+
+interface PickupSchedule {
+  date: string;
+  time: string;
+}
+
+// Define the type for package details
+interface PackageDetails {
+  src: string;
+  alt: string;
+  text: string;
+}
+
+interface OrderDetailsState {
+  packageType: PackageDetails;
+  packageContent: PackageDetails[];
+  otherPackageContent: string;
+  packageDimensionLWH: PackageDimension;
+  packageValue: number;
+  // paymentOption: string; // Removed from here, will be managed by paymentMethod
+  pickupSchedule: PickupSchedule;
+  packageDimensionFT: PackageDimension;
+  measurementUnit: 'cm' | 'in';
+  setPackageType: (type: PackageDetails) => void; // Changed to accept PackageDetails
+  setPackageContent: (content: PackageDetails[]) => void;
+  setOtherPackageContent: (content: string) => void;
+  setPackageDimensionLWH: (dimension: PackageDimension) => void;
+  setPackageDimensionFT: (dimension: PackageDimension) => void;
+  setPackageValue: (value: number) => void;
+  // setPaymentOption: (option: string) => void; // Removed, replaced by setPaymentMethod
+  setPickupSchedule: (schedule: PickupSchedule) => void;
+  setMeasurementUnit: (unit: string) => void;
+  selectedPackageWeightOption: string;
+  setSelectedPackageWeightOption: (option: string) => void;
+  selectedDeliveryOption: string;
+  setSelectedDeliveryOption: (option: string) => void;
+  selectedOption: DeliveryOption;
+  setSelectedOption: (option: DeliveryOption) => void;
+  deliveryOptions: DeliveryOption[];
+  setDeliveryOptions: (options: DeliveryOption[]) => void;
+
+  // New state for payment method
+  paymentMethod: 'online' | 'cash';
+  cashPaymentType: '' | 'COD' | 'COP';
+  setPaymentMethod: (method: 'online' | 'cash') => void;
+  setCashPaymentType: (type: '' | 'COD' | 'COP') => void;
+
+  resetOrderDetails: () => void;
+}
+
+export interface DeliveryOption {
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+  price: any;
+  pickup: string;
+}
+
+import ExpressTruck from '@/app/assests/expressTruck.svg';
+import StandardTruck from '@/app/assests/standardTruck.svg';
+
+const deliveryOptions: DeliveryOption[] = [
+  {
+    id: 'Express',
+    icon: ExpressTruck.src,
+    title: 'Express Delivery',
+    description: 'Parcel will be delivered within today',
+    price: 280,
+    pickup: 'Pickup in 15 Min',
+  },
+  {
+    id: 'Standard',
+    icon: StandardTruck.src,
+    title: 'Standard Delivery',
+    description: 'Parcel will be delivered within tomorrow',
+    price: 240,
+    pickup: 'Pickup in 1 Hr',
+  },
+];
+
+const initialPackageDimensionLWH: PackageDimension = {
+  length: 0,
+  width: 0,
+  height: 0,
+  weight: 0,
+};
+const initialPackageDimensionFT: PackageDimension = {
+  feet: 0,
+  inch: 0,
+  weight: 0,
+};
+
+const initialPickupSchedule: PickupSchedule = {
+  date: '',
+  time: '',
+};
+
+// Define initial values for new payment states
+const initialPaymentMethod: 'online' | 'cash' | ''= 'online';
+const initialCashPaymentType: '' | 'COD' | 'COP' = '';
+
+// Define initial package type as an empty object matching PackageDetails
+const initialPackageType: PackageDetails = { src: '', alt: '', text: '' };
+
+export const useOrderDetailsStore = create<OrderDetailsState>()(
+  persist(
+    (set) => ({
+      packageType: initialPackageType, // Set initial value to empty object
+      packageContent: [],
+      otherPackageContent: '',
+      packageDimensionLWH: initialPackageDimensionLWH,
+      packageValue: 0,
+      // paymentOption: '', // Removed from here
+      pickupSchedule: initialPickupSchedule,
+      packageDimensionFT: initialPackageDimensionFT,
+      measurementUnit: 'cm',
+      setPackageType: (type) => set({ packageType: type }), // Accepts PackageDetails
+      setPackageContent: (content) => set({ packageContent: content }),
+      setOtherPackageContent: (content) => set({ otherPackageContent: content }),
+      setPackageDimensionLWH: (dimension) => set({ packageDimensionLWH: dimension }),
+      setPackageDimensionFT: (dimension) => set({ packageDimensionFT: dimension }),
+      setPackageValue: (value) => set({ packageValue: value }),
+      // setPaymentOption: (option) => set({ paymentOption: option }), // Removed
+      setPickupSchedule: (schedule) => set({ pickupSchedule: schedule }),
+      selectedPackageWeightOption: '',
+      setSelectedPackageWeightOption: (option) => set({ selectedPackageWeightOption: option }),
+      selectedDeliveryOption: '',
+      setSelectedDeliveryOption: (option) => set({ selectedDeliveryOption: option }),
+      selectedOption: deliveryOptions[0], // Initialize with the first option
+      setSelectedOption: (option) => set({ selectedOption: option }),
+      deliveryOptions: deliveryOptions,
+      setDeliveryOptions: (options) => set({ deliveryOptions: options }),
+      setMeasurementUnit: (unit: string) => {
+        if (unit === 'cm' || unit === 'in') {
+          set({ measurementUnit: unit });
+        }
+      },
+
+      // New payment method states and actions
+      paymentMethod: initialPaymentMethod,
+      cashPaymentType: initialCashPaymentType,
+      setPaymentMethod: (method) => set({ paymentMethod: method }),
+      setCashPaymentType: (type) => set({ cashPaymentType: type }),
+
+      resetOrderDetails: () =>
+        set({
+          packageType: initialPackageType, // Reset to empty object
+          packageContent: [],
+          otherPackageContent: '',
+          packageDimensionLWH: initialPackageDimensionLWH,
+          packageValue: 0,
+          // paymentOption: '', // Removed from here
+          pickupSchedule: initialPickupSchedule,
+          selectedPackageWeightOption: '',
+          selectedDeliveryOption: '',
+          packageDimensionFT: initialPackageDimensionFT,
+          selectedOption: deliveryOptions[0], // Reset to initial option
+          deliveryOptions: deliveryOptions,
+          // Reset new payment states
+          paymentMethod: initialPaymentMethod,
+          cashPaymentType: initialCashPaymentType,
+        }),
+    }),
+    {
+      name: 'order-details-storage', // unique name
+    }
+  )
+);
