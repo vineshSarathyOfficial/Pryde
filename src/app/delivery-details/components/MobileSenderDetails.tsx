@@ -27,7 +27,7 @@ export default function MobileSenderReceiverDetails() {
             return;
         }
         if (pickUpDetails.phone.length === 10) {
-            await sendOtp(`+91${pickUpDetails.phone}`);
+            await sendOtp(pickUpDetails.phone);
         }
 
         setOtpTimer(60); // Start the timer for 60 seconds
