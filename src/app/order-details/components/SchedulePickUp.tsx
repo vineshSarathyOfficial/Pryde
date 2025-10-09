@@ -33,7 +33,7 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
     const isMobile = useMobileCheck();
     if (isMobile) {
         return (
-            <div className="h-[calc(100vh-150px)] flex flex-col p-4">
+            <div className="h-[calc(100vh-200px)] flex flex-col p-4">
                 <h2 className="text-2xl font-bold mb-2">Schedule your Pickup</h2>
                 <div className="flex flex-wrap gap-4 mb-8">
                     <Calendar selectedDate={selectedDate} onDateChange={setSelectedDate} />

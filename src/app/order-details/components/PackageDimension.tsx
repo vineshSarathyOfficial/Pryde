@@ -195,18 +195,16 @@ const renderDimensionInputs = () => {
  
 
   return (
-    <div className={`flex flex-col ${isMobile ? 'h-[calc(100vh-150px)] p-4' : 'h-full'}`}>
+    <div className={`flex flex-col ${isMobile ? 'h-[calc(100vh-200px)] p-4' : 'h-full'}`}>
       <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-1`}>Package Dimensions</h2>
 
       <div className="flex flex-wrap gap-4">{renderDimensionInputs()}</div>
-          {isCm && (errors.length || errors.width || errors.height) && <span className="text-red-500 text-sm">{errors.length || errors.width || errors.height}</span>}
-          {!isCm && errors.ftInch && <span className="text-red-500 text-sm">{errors.ftInch}</span>}
 
-
-
-      <div className="flex my-4">
+      <div className="flex mt-4 my-4">
         <UnitToggleBtn unit={measurementUnit} setUnit={setMeasurementUnit} />
       </div>
+                {isCm && (errors.length || errors.width || errors.height) && <span className="text-red-500 text-sm">{errors.length || errors.width || errors.height}</span>}
+          {!isCm && errors.ftInch && <span className="text-red-500 text-sm">{errors.ftInch}</span>}
 
       <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-1`}>Enter Package Weight</h2>
       {renderWeightInput()}

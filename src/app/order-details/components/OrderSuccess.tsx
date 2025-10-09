@@ -28,7 +28,7 @@ export default function OrderSuccessComponent() {
 
   if (isMobile) {
     return (
-      <div className="h-[calc(100vh-150px)] flex flex-col p-4 text-center">
+      <div className="h-[calc(100vh-200px)] flex flex-col p-4 text-center">
         <Image src={Rider} alt="delivery" width={300} height={200} className='mx-auto' />
         <h2 className="text-2xl font-bold mb-4">Booked Successfully</h2>
         <div className="flex flex-wrap justify-center gap-4 mb-4">

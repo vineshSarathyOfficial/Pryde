@@ -94,7 +94,7 @@ export default function PackageTypeComponent({
   //   return <OtherPackageContent />
   // }
   return (
-    <div className={`${isMobile ? 'h-[calc(100vh-150px)] p-4' : 'h-full'} flex flex-col`}>
+    <div className={`${isMobile ? 'h-[calc(100vh-200px)] p-4' : 'h-full'} flex flex-col`}>
       <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4`}>
         {isMobile ? 'Packaging Type' : 'Your Package type'}
       </h2>

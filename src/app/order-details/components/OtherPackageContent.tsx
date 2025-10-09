@@ -22,7 +22,7 @@ export default function OtherPackageContent({ onNext, selectedContent, setSelect
 
   if (isMobile) {
     return (
-      <div className="h-[calc(100vh-150px)] flex flex-col p-4">
+      <div className="h-[calc(100vh-200px)] flex flex-col p-4">
         <h2 className="text-2xl font-bold mb-6">Choose Package Content</h2>
         <div className="flex flex-wrap gap-4">
           <PackageImageComponent
