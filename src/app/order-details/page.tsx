@@ -27,6 +27,8 @@ import { saveOrderDeatils, type OrderData } from '../services/orderService'; // 
 import { useLocationStore } from '../store/useLocationStore';
 import { useMapLocationStore } from '../store/useMapLocationStore';
 import { useProfileStore } from '../store/useProfileStore';
+import RestrictedItem from './components/RestrictedItem';
+import { orderPlacedMessage } from '../services/messageServices';
 
 export default function OrderDetails() {
   const [step, setStep] = useState(0);
@@ -38,8 +40,7 @@ export default function OrderDetails() {
   const { order } = useOrderStore();
   const { pickUpDetails, dropDetails, setPickUpDetails, setDropDetails } = useLocationStore();
   const mapData = useMapLocationStore();
-  const { id } = useProfileStore();
-
+  const { id, full_name, mobile } = useProfileStore();
   const {
     packageType,
     setPackageType,
@@ -57,7 +58,9 @@ export default function OrderDetails() {
     measurementUnit,
     packageValue,
     paymentMethod,
-    cashPaymentType
+    cashPaymentType,
+    needCover,
+    setNeedCover,
   } = useOrderDetailsStore();
 
   useEffect(() => {
@@ -77,7 +80,6 @@ export default function OrderDetails() {
       setHandleBack(null);
     };
   }, [step, router, setHandleBack, setProceedToPay]);
-
 
   const orderPayload : OrderData = {
     id: generatePrydeID(),
@@ -107,8 +109,8 @@ export default function OrderDetails() {
     package_contains: packageContent[0]?.text,
     package_value: packageValue,
     schedule_pickup_date: new Date(pickupSchedule.date),
-    schedule_pickup_option: selectedDeliveryOption as "Standard" | "Immediate",
-    delivery_option: selectedOption.id as "Standard" | "Express",
+    schedule_pickup_option: "Immediate",
+    delivery_option: "Express",
     payment_method: paymentMethod,
     cash_payment_type: cashPaymentType as "COD" | "COP" | undefined,
     transaction_id: paymentMethod === 'online' ? order.paymentDetails?.razorpay_payment_id : `${generatePrydeID()}_Cash_${cashPaymentType}`,
@@ -116,8 +118,6 @@ export default function OrderDetails() {
     user_id: id,
     amount: selectedOption?.price
   }
-
-  console.log({orderPayload})
 //   const examplePayload ={
 //     id: generatePrydeID(),
 //     "pickup_location": "https://www.google.com/maps/search/?api=1&query=13.013957971116373,80.15502166198416&query_place_id=",
@@ -166,12 +166,27 @@ export default function OrderDetails() {
   };
   
   const handleProceedToPay = async() => {
+    if(!orderPayload.transaction_id) return;
    const response = await saveOrderDeatils(orderPayload);
    if(response.success) {
+    await orderPlacedMessage({
+      name: full_name,
+      orderId: orderPayload.id,
+      phone: mobile,
+      pickupLocation: pickUpDetails.address,
+      estimatedPickupTime: pickupSchedule.date || '',
+      deliveryLocation: dropDetails.address,
+      estimatedDeliveryTime: 'tomorrow between 12pm',
+      pickupOtp: pickUpDetails.otp || ''
+    });
     setProceedToPay(true)
-    setStep(7)
+    const successStep = otherPackage ? 8 : 7;
+    setStep(successStep);
    }
   }
+
+  const restrictedItem = (step === 1 && packageType.alt === 'Restricted')
+  const otherPackage = packageType.alt === 'Others';
 
   const steps = [
     <PackageComponent
@@ -184,21 +199,27 @@ export default function OrderDetails() {
       }}
       setSelectedPackage={setPackageType}
     />,
-    <PackageTypeComponent key="step-1" onNext={handleNext} selectedPackage={packageType} setSelectedPackage={setPackageType} />,
-    <PackageDimensionComponent key="step-2" onNext={handleNext} />,
+    ...(otherPackage ? [<OtherPackageContent
+      key="step-1"
+      onNext={handleNext}
+      selectedContent={packageContent[0] || { src: '', alt: '', text: '' }}
+      setSelectedContent={(content: { src: string; alt: string; text: string; }) => setPackageContent([content])}
+    />] : []),
+    <PackageTypeComponent key={otherPackage ? "step-2" : "step-1"} onNext={handleNext} selectedPackage={packageType} setSelectedPackage={setPackageType} />,
+    <PackageDimensionComponent key={otherPackage ? "step-3" : "step-2"} onNext={handleNext} />,
     <PackageContentComponent
-      key="step-3"
+      key={otherPackage ? "step-4" : "step-3"}
       onNext={handleNext}
       selectedContent={packageContent[0] || { src: '', alt: '', text: '' }}
       setSelectedContent={(content: { src: string; alt: string; text: string; }) => setPackageContent([content])}
     />,
-    <PackageValueComponent key="step-4" onNext={handleNext} selectedContent={packageContent} setSelectedContent={setPackageContent} />,
-    <SchedulePickUpComponent key="step-5" onNext={handleNext} selectedDeliveryOption={selectedDeliveryOption}
-      setSelectedDeliveryOption={setSelectedDeliveryOption} selectedDate={new Date(pickupSchedule.date)} setSelectedDate={(date: Date) => setPickupSchedule({ ...pickupSchedule, date: date.toISOString().split('T')[0] })} />,
-    <PaymentOptionComponent key="step-6" onNext={handleProceedToPay} selectedOption={selectedOption}
+    <PackageValueComponent key={otherPackage ? "step-5" : "step-4"} onNext={handleNext} selectedContent={packageContent} setSelectedContent={setPackageContent} />,
+    <SchedulePickUpComponent key={otherPackage ? "step-6" : "step-5"} onNext={handleNext} needCover={needCover} setNeedCover={setNeedCover}
+      selectedDate={new Date(pickupSchedule.date)} setSelectedDate={(date: Date) => setPickupSchedule({ ...pickupSchedule, date: date.toISOString().split('T')[0] })} />,
+    <PaymentOptionComponent key={otherPackage ? "step-7" : "step-6"} onNext={handleProceedToPay} selectedOption={selectedOption}
       setSelectedOption={setSelectedOption} />,
+    // <RestrictedItem key={otherPackage ? "step-8" : "step-7"} />,
   ];
-
   return (
     <WrapperComponent>
       {/* cursor logics */}
@@ -221,15 +242,15 @@ export default function OrderDetails() {
           }} className={`cursor-pointer mb-4 text-gray-600 hover:text-black px-2 py-2`}>
             <Image src={LeftArrow} alt="Left Arrow" />
           </button>
-          {!proceedToPay && <button onClick={handleNext} className={`cursor-pointer mb-4 text-gray-600 hover:text-black px-2 py-2`}>
+          {!proceedToPay && !restrictedItem && <button onClick={handleNext} className={`cursor-pointer mb-4 text-gray-600 hover:text-black px-2 py-2`}>
             <Image src={RightArrow} alt="Right Arrow" />
           </button>}
         </>
       )}
-      <div className={`grid grid-cols-1 md:grid-cols-5 m-h-[550px] ${!isMobile ? 'overflow-hidden' : ''}`}>
-        <div className="col-span-2 hidden lg:flex md:flex items-center justify-center bg-white">
+      <div className={`${proceedToPay||restrictedItem ? '' : 'grid grid-cols-1 md:grid-cols-5 m-h-[550px]'} ${!isMobile ? 'overflow-hidden' : ''}`}>
+        {proceedToPay || restrictedItem ? null :   <div className="col-span-2 hidden lg:flex md:flex items-center justify-center bg-white">
           <Image src={Rider} alt="Rider" className="max-h-[80%]" />
-        </div>
+        </div>}
         <div className="col-span-3 relative p-1 overflow-hidden">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div

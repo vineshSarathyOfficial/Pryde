@@ -19,8 +19,22 @@ export default function LoginPopup({ isOpen, onClose }: LoginPopupProps) {
   const [mobileNumber, setMobileNumber] = useState<any>('');
   const [otp, setOtp] = useState<string[]>(new Array(6).fill(''));
   const [otpSent, setOtpSent] = useState(false);
+  const [resendTimer, setResendTimer] = useState(60);
+  const [canResend, setCanResend] = useState(false);
   const { setProfile } = useProfileStore();
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+
+  React.useEffect(() => {
+    let timer: NodeJS.Timeout;
+    if (otpSent && resendTimer > 0) {
+      timer = setInterval(() => {
+        setResendTimer((prev) => prev - 1);
+      }, 1000);
+    } else if (resendTimer === 0) {
+      setCanResend(true);
+    }
+    return () => clearInterval(timer);
+  }, [otpSent, resendTimer]);
 
   if (!isOpen) return null;
 
@@ -46,17 +60,30 @@ export default function LoginPopup({ isOpen, onClose }: LoginPopupProps) {
 
   const handleRequestOtp = async() => {
     // Logic to request OTP
-    console.log('Requesting OTP for:', mobileNumber);
+    if(!name) {
+      showNotification({ message: 'Please enter your name', type: 'error' });
+      return;
+    }
+    if(!mobileNumber) {
+      showNotification({ message: 'Please enter your mobile number', type: 'error' });
+      return;
+    }
+    if(!/^[6-9]\d{9}$/.test(mobileNumber)) {
+      showNotification({ message: 'Please enter a valid mobile number', type: 'error' });
+      return;
+    }
     await sendOtp(mobileNumber);
     setOtpSent(true);
+    setResendTimer(60); // Reset timer
+    setCanResend(false); // Disable resend until timer runs out
   };
 
   const handleVerifyOtp = async() => {
     // Logic to verify OTP
     const fullOtp = otp.join('');
-            await verifyOtp(mobileNumber, Number(fullOtp)).then((res) => {
+            await verifyOtp(mobileNumber, Number(fullOtp),name).then((res) => {
             if (res?.success) {
-                showNotification({ message: 'OTP verified successfully!', type: 'success' });
+                showNotification({ message: 'Verification successful!, Please Proceed with the payment', type: 'success' });
             }
             const profile = res?.data.profile;
                 setProfile({...profile,authenticated:true});
@@ -85,9 +112,22 @@ export default function LoginPopup({ isOpen, onClose }: LoginPopupProps) {
           <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center md:text-left">Login to Pryde</h2>
 
           <div className="space-y-4">
-
             <div>
-              <label htmlFor="mobile" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="mobile" className="block font-medium text-gray-700">
+                Name
+              </label>
+              <InputBlock
+                type="text"
+                className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 sm:text-sm"
+                placeholder="Enter your name"
+                value={name}
+                disabled={otpSent}
+                readOnly={otpSent}
+                onChange={(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setName(e.target.value)}
+              />
+            </div>
+            <div>
+              <label htmlFor="mobile" className="block font-medium text-gray-700">
                 Mobile Number
               </label>
               <InputBlock
@@ -96,6 +136,7 @@ export default function LoginPopup({ isOpen, onClose }: LoginPopupProps) {
                 placeholder="Enter your mobile number"
                 value={mobileNumber}
                 disabled={otpSent}
+                readOnly={otpSent}
                 onChange={(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setMobileNumber(e.target.value)}
               />
             </div>
@@ -132,6 +173,18 @@ export default function LoginPopup({ isOpen, onClose }: LoginPopupProps) {
                 >
                   Verify OTP
                 </button>
+                <div className="mt-4 text-center">
+                  {canResend ? (
+                    <button
+                      onClick={handleRequestOtp}
+                      className="text-orange-500 font-semibold hover:underline"
+                    >
+                      Resend OTP
+                    </button>
+                  ) : (
+                    <p className="text-gray-500">Resend OTP in {resendTimer}s</p>
+                  )}
+                </div>
               </div>
             )}
           </div>

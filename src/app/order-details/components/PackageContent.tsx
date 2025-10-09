@@ -57,7 +57,7 @@ export default function PackageContentComponent({ onNext, selectedContent, setSe
         disabled={!selectedContent}
         className={`${
           isMobile
-            ? 'w-full bg-black text-white py-3 rounded-lg text-lg font-semibold'
+            ? `w-full bg-black text-white py-3 rounded-lg text-lg font-semibold ${selectedContent ? '' : 'hidden'}`
             : `pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${selectedContent ? '' : 'hidden'}`
         } ${!selectedContent ? 'opacity-50 cursor-not-allowed' : ''}`}
       >

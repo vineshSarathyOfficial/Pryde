@@ -196,7 +196,7 @@ const renderDimensionInputs = () => {
 
   return (
     <div className={`flex flex-col ${isMobile ? 'h-[calc(100vh-150px)] p-4' : 'h-full'}`}>
-      <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-1`}>{isMobile ? 'Choose Package Weight' : 'Package Dimensions'}</h2>
+      <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-1`}>Package Dimensions</h2>
 
       <div className="flex flex-wrap gap-4">{renderDimensionInputs()}</div>
           {isCm && (errors.length || errors.width || errors.height) && <span className="text-red-500 text-sm">{errors.length || errors.width || errors.height}</span>}

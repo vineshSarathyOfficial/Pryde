@@ -34,7 +34,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
   const router = useRouter();
 
   return (
-    <div className="p-4 bg-white flex flex-col h-[85vh]">
+    <div className="p-4 bg-white flex flex-col h-[80vh]">
         
       <div className="text-left mb-8">
         <p className="text-gray-600 mt-8" style={{fontSize:'18px'}}>Reliable Inter-City</p>
@@ -44,7 +44,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
 
       <div className="flex justify-center gap-4 mb-8">
         <button
-          className={`flex items-center justify-center gap-2 w-1/2 py-3 rounded-lg transition-all duration-300 ${
+          className={`flex items-center font-bold justify-center gap-2 w-1/2 py-3 rounded-lg transition-all duration-300 ${
             activeTab === 'send'
               ? 'bg-black text-white'
               : 'bg-gray-100 text-gray-800 border border-gray-300'
@@ -55,7 +55,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
           <span>Send Parcel</span>
         </button>
         <button
-          className={`flex items-center justify-center gap-2 w-1/2 py-3 rounded-lg transition-all duration-300 ${
+          className={`flex items-center font-bold  justify-center gap-2 w-1/2 py-3 rounded-lg transition-all duration-300 ${
             activeTab === 'track'
               ? 'bg-black text-white'
               : 'bg-gray-100 text-gray-800 border border-gray-300'
@@ -68,32 +68,34 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
       </div>
 
       {activeTab === 'send' ? (
-        <div className="space-y-4 flex-grow">
+        <div className="space-y-3 flex-grow">
           <div className="relative">
-            <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 w-3 h-3 bg-green-500 rounded-full" />
+            {/* <MapPin className="absolute text-green-500 left-3 top-1/2 transform -translate-y-1/2 w-3 h-3 rounded-full" /> */}
             <GoogleMapAutoSuggestion
               apiKey={apiKey}
               placeholder="Enter Pickup Location"
               value={pickUpDetails}
               onChange={setPickUpDetails}
               onPinClick={() => setIsPickupMapOpen(true)}
+              iconColor="text-green-500"
               isMobile={true}
             />
           </div>
           <div className="relative">
-            <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 w-3 h-3 bg-red-500 rounded-full" />
+            {/* <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 w-3 h-3 rounded-full text-red-500" /> */}
             <GoogleMapAutoSuggestion
               apiKey={apiKey}
               placeholder="Enter Drop Location"
               value={dropDetails}
               onChange={setDropDetails}
               onPinClick={() => setIsDropMapOpen(true)}
+              iconColor="text-red-500"
               isMobile={true}
             />
           </div>
         </div>
       ) : (
-        <div className="space-y-4 flex-grow">
+        <div className="space-y-3 flex-grow">
           <div className="relative">
             <Package className="absolute left-3 top-1/2 transform -translate-y-1/2 text-orange-500 w-5 h-5" />
             <input

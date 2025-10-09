@@ -115,13 +115,13 @@ export const sendOtp = async (phone: string) => {
     }
 };
 
-export const verifyOtp = async (phone:number,otp:number) => {
+export const verifyOtp = async (phone:number,otp:number,name:string) => {
   // debugger
     try {
       const res = await fetch("/api/auth/verify-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone, otp }),
+        body: JSON.stringify({ phone, otp, name }),
       });
 
       const data = await res.json();

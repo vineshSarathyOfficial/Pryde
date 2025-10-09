@@ -358,6 +358,7 @@ h3 {
   height: 115px;
   width: 150px;
   cursor: pointer;
+  border-radius: 10px;
 
   &.selected {
     background: #EDF6FC;
@@ -390,6 +391,7 @@ h3 {
   justify-content: flex-start;
   padding-left: 20px;
   gap: 20px;
+  min-width: 160px;
 
   &.selected {
     background: #EDF6FC;
@@ -458,6 +460,17 @@ h3 {
   padding-left: 20px;
   font-weight: 600;
 }
+.pryde-other-input{
+  background-color: #F3F3F3;
+  border-radius: 10px;
+  border: 1px solid #C5C3C3;
+  font-size: 26px;
+  height: 72px;
+      padding-left: 10px;
+    padding-right: 10px;
+  font-weight: 600;
+  width: 80%;
+}
 
 .pryde-weight-btn {
   width: 100;
@@ -483,7 +496,7 @@ h3 {
 }
 
 .pryde-option-btn-varient-beta {
-  width: 298px;
+  width: 100%;
   height: 72px;
   background: #F3F3F3;
   border-radius: 10px;
@@ -492,6 +505,7 @@ h3 {
   align-items: center;
   justify-content: flex-start;
   padding-left: 10px;
+  padding-right: 10px;
   gap: 10px;
 
   &.selected {
@@ -516,7 +530,14 @@ h3 {
 
     .short-note {
       font-size: 16px;
+
     }
+          .cover-label-note{
+        font-size: 20px;
+      }
+      .cover-short-note{
+        font-size: 16px;
+      }
   }
 }
 .order-id{
@@ -545,6 +566,10 @@ h3 {
 
 /* For mobile devices */
 @media (max-width: 767px) {
+  .pryde-product-image {
+  width: 90%;
+  height: 80%;
+}
   .main-text {
     font-size: 40px;
   }
@@ -631,7 +656,7 @@ h3 {
   }
 
   .pryde-option-btn {
-    width: 159px;
+    width: 160px;
     height: 56px;
     gap: 10px;
     padding-left: 10px;
@@ -651,7 +676,7 @@ h3 {
 
   .pryde-dim-input {
     border-radius: 5px;
-    width: 100px;
+    width: 80px;
     height: 56px;
     font-size: 20px;
     font-weight: 500;
@@ -663,16 +688,25 @@ h3 {
   }
  
   .pryde-weight-input {
-    width: 235px;
+    width: 200px;
     height: 56px;
     font-size: 20px;
     font-weight: 500;
   }
+  .pryde-other-input{
+    width: 200px;
+    height: 56px;
+    font-size: 20px;
+    font-weight: 500;
+    padding-left: 5px;
+    padding-right: 5px;
+}
 
   .pryde-weight-btn {
     height: 56px;
     font-size: 20px;
     font-weight: 500;
+    width: 75px;
     /* position: absolute;
   right: 0;
   left: none; */
@@ -695,6 +729,13 @@ h3 {
 
       .short-note {
         font-size: 13px;
+        text-align: left;
+      }
+          .cover-label-note{
+        font-size: 10px;
+      }
+      .cover-short-note{
+        font-size: 10px;
       }
     }
   }

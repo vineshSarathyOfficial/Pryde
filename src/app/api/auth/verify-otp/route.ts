@@ -6,7 +6,7 @@ const JWT_SECRET = process.env.NEXT_PUBLIC_JWT_SECRET!;
 
 export async function POST(req: Request) {
     try {
-        const { phone, otp } = await req.json();
+        const { phone, otp, name } = await req.json();
         const devMode = process.env.NEXT_PUBLIC_DEV_MODE === "true";
 
         if (!phone || !otp) {
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
                     {
                         phone,
                         role: "user",
-                        full_name: "",
+                        full_name: name,
                         avatar_url: "",
                     },
                 ])

@@ -3,13 +3,34 @@
 import { useEffect, useState } from 'react';
 import Immediate from '../../assests/immediate.svg'
 import Standard from '../../assests/standard.svg'
+import Cover from '../../assests/cover.png'
 import Image from 'next/image';
 import Calendar from '../../components/calender/Calendar';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
 
-export default function SchedulePickUpComponent({ onNext, selectedDeliveryOption, setSelectedDeliveryOption, selectedDate, setSelectedDate }: { onNext: () => void; selectedDeliveryOption: string; setSelectedDeliveryOption: (value: string) => void; selectedDate: Date; setSelectedDate: (value: Date) => void; }) {
+export default function SchedulePickUpComponent({ onNext, needCover, setNeedCover, selectedDate, setSelectedDate }: { onNext: () => void; needCover: boolean; setNeedCover: (value: boolean) => void; selectedDate: Date; setSelectedDate: (value: Date) => void; }) {
+    const [coverOptions, setCoverOptions] = useState([
+        {
+            label: 'Office Envelope',
+            subLabel: `4.25" x 9.5"`,
+            selected: true,
+        },
+        {
+            label: 'A4 Envelope',
+            subLabel: `10" x 12"`,
+            selected: false,
+        },
+        {
+            label: 'A5 Envelope',
+            subLabel: `6" x 9"`,
+            selected: false,
+        },
+    ]);
+    useEffect(() => {
+        setNeedCover(false)
+    }, []);
+
     const isMobile = useMobileCheck();
-console.log(selectedDate)
     if (isMobile) {
         return (
             <div className="h-[calc(100vh-150px)] flex flex-col p-4">
@@ -19,35 +40,39 @@ console.log(selectedDate)
                 </div>
                 <h2 className="text-2xl font-bold mb-1 mt-2">Select Pickup Options</h2>
                 <div className='flex flex-wrap gap-4 mb-8 relative'>
-                    <div className='w-full' onClick={() => setSelectedDeliveryOption('Immediate')}>
-                        <button className={`pryde-option-btn-varient-beta rounded shadow-md ${selectedDeliveryOption === 'Immediate' ? 'selected' : ''}`} onClick={() => setSelectedDeliveryOption('Immediate')}>
-                            <Image src={Immediate} alt='immediate' />
-                            <span className={`subheaders ${selectedDeliveryOption === 'Immediate' ? 'selected' : ''}`} >
-                                <span className='label-note'>immediate Pickup</span>
-                                <span className='short-note'>Pickup within 10 - 15 min</span>
-                            </span>
-                        </button>
-                    </div>
-                    <div className='w-full' onClick={() => setSelectedDeliveryOption('Standard')}>
-                        <button className={`pryde-option-btn-varient-beta rounded shadow-md ${selectedDeliveryOption === 'Standard' ? 'selected' : ''}`} onClick={() => setSelectedDeliveryOption('Standard')}>
-                            <Image src={Standard} alt='standard' />
-                            <span className={`subheaders ${selectedDeliveryOption === 'Standard' ? 'selected' : ''}`} >
-                                <span className='label-note'>Standard Pickup</span>
-                                <span className='short-note'>Pickup within 2 - 3 Hrs</span>
+                    <div className='w-full'>
+                        <button className={`pryde-option-btn-varient-beta rounded shadow-md ${needCover ? 'selected' : ''}`} onClick={() => setNeedCover(!needCover)}>
+                            <Image src={Cover} alt='cover' />
+                            <span className={`subheaders ${needCover ? 'selected' : ''}`} >
+                                <span className='label-note'>Add Envelope Cover</span>
+                                <span className='short-note'>Get proctetive envelope cover at just <strong>₹9</strong> only</span>
                             </span>
                         </button>
                     </div>
                 </div>
+                {needCover && <div className='flex gap-4 mb-8'>
+                    {coverOptions.map((item) => (
+                        <button key={item.label} className={`pryde-option-btn-varient-beta rounded ${item.selected ? 'selected' : ''}`}
+                            onClick={() => {
+                                setCoverOptions(coverOptions.map((i) => ({ ...i, selected: i.label === item.label })));
+                            }}>
+                            <span className={`subheaders ${item.selected ? 'selected' : ''}`} >
+                                <span className='cover-label-note'>{item.label}</span>
+                                <span className='cover-short-note'>{item.subLabel}</span>
+                            </span>
+                        </button>
+                    ))}
+                </div>}
 
                 <div className="mt-auto pt-8">
                     <button
                         onClick={() => {
-                            if (selectedDeliveryOption && selectedDate) {
+                            if (selectedDate) {
                                 onNext();
                             }
                         }}
-                        className={`w-full bg-black text-white py-3 rounded-lg text-lg font-semibold ${selectedDeliveryOption ? '' : 'opacity-50 cursor-not-allowed'}`}
-                        disabled={!selectedDeliveryOption}
+                        className={`w-full bg-black text-white py-3 rounded-lg text-lg font-semibold ${selectedDate instanceof Date && !isNaN(selectedDate.getTime()) ? '' : 'opacity-50 cursor-not-allowed'}`}
+                        disabled={!selectedDate}
                     >
                         Next
                     </button>
@@ -63,33 +88,37 @@ console.log(selectedDate)
             <div className="flex flex-wrap gap-4 mb-8">
                 <Calendar selectedDate={selectedDate} onDateChange={setSelectedDate} />
             </div>
-            <h2 className="text-xl font-semibold mb-4 mt-8">Select Pickup Options</h2>
-            <div className='flex flex-wrap gap-4 mb-8 relative'>
-                <div onClick={() => setSelectedDeliveryOption('Immediate')}>
-                    <button className={`pryde-option-btn-varient-beta rounded shadow-md ${selectedDeliveryOption === 'Immediate' ? 'selected' : ''}`} onClick={() => setSelectedDeliveryOption('Immediate')}>
-                        <Image src={Immediate} alt='immediate' />
-                        <span className={`subheaders ${selectedDeliveryOption === 'Immediate' ? 'selected' : ''}`} >
-                            <span className='label-note'>immediate Pickup</span>
-                            <span className='short-note'>Pickup within 10 - 15 min</span>
-                        </span>
-                    </button>
-                </div>
-                <div onClick={() => setSelectedDeliveryOption('Standard')}>
-                    <button className={`pryde-option-btn-varient-beta rounded shadow-md ${selectedDeliveryOption === 'Standard' ? 'selected' : ''}`} onClick={() => setSelectedDeliveryOption('Standard')}>
-                        <Image src={Standard} alt='standard' />
-                        <span className={`subheaders ${selectedDeliveryOption === 'Standard' ? 'selected' : ''}`} >
-                            <span className='label-note'>Standard Pickup</span>
-                        <span className='short-note'>Pickup within 2 - 3 Hrs</span>
+            <h2 className="text-xl font-semibold mb-4 mt-8">Additional Choice</h2>
+            <div className='flex gap-4 mb-8 relative'>
+                <div>
+                    <button className={`pryde-option-btn-varient-beta rounded ${needCover ? 'selected' : ''}`} onClick={() => setNeedCover(!needCover)}>
+                        <Image src={Cover} alt='immediate' />
+                        <span className={`subheaders ${needCover ? 'selected' : ''}`} >
+                            <span className='label-note'>Add Envelope Cover</span>
+                            <span className='short-note'>Get proctetive envelope cover at just <strong>₹9</strong> only</span>
                         </span>
                     </button>
                 </div>
             </div>
+            {needCover && <div className='flex gap-4 mb-8'>
+                {coverOptions.map((item) => (
+                    <button key={item.label} className={`pryde-option-btn-varient-beta rounded ${item.selected ? 'selected' : ''}`}
+                        onClick={() => {
+                            setCoverOptions(coverOptions.map((i) => ({ ...i, selected: i.label === item.label })));
+                        }}>
+                        <span className={`subheaders ${item.selected ? 'selected' : ''}`} >
+                            <span className='cover-label-note'>{item.label}</span>
+                            <span className='cover-short-note'>{item.subLabel}</span>
+                        </span>
+                    </button>
+                ))}
+            </div>}
 
 
             <div className="flex justify-end mt-auto pt-8 ">
                 <button
                     onClick={onNext}
-                    className={`pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${selectedDeliveryOption ? '' : 'hidden'}`}
+                    className={`pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${selectedDate instanceof Date && !isNaN(selectedDate.getTime())  ? '' : 'hidden'}`}
                 >
                     Next
                 </button>

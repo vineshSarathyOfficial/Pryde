@@ -14,7 +14,7 @@
     "@react-pdf/renderer": "^4.3.0",
     "@supabase/supabase-js": "^2.50.5",
     "@types/bcryptjs": "^3.0.0",
-    "axios": "^1.11.0",
+    "axios": "^1.12.2",
     "bcryptjs": "^3.0.2",
     "framer-motion": "^12.23.5",
     "jose": "^6.1.0",

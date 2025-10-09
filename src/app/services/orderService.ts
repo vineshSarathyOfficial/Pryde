@@ -88,6 +88,7 @@ export interface OrderData {
 // }
 export const saveOrderDeatils = async (orderData: OrderData) => {
     const token = localStorage.getItem('token'); // Get token from local storage
+    alert(token)
     if (!token) {
       console.error('No authentication token found.');
       return { success: false, error: { message: 'Unauthorized' } };

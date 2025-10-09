@@ -12,9 +12,11 @@ interface MapPopupProps {
   onLocationSelect: (address: string, lat: number, lng: number) => void;
   apiKey: string;
   polygons?: google.maps.LatLngLiteral[][]; // Added prop for polygons
+  lat?: number;
+  lng?: number;
 }
 
-const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, apiKey, polygons }) => {
+const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, apiKey, polygons,lat,lng }) => {
   const mapRef = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<google.maps.Map | null>(null);
   const [marker, setMarker] = useState<google.maps.marker.AdvancedMarkerElement | null>(null);
@@ -38,10 +40,14 @@ const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, 
           'marker',
         )) as google.maps.MarkerLibrary;
 
-        const defaultLocation = { lat: 13.0827, lng: 80.2707 }; // Chennai
+        const defaultLocation = { lat: lat || 13.0827, lng: lng || 80.2707 }; // Chennai default
+        let zoomLevel = 12;
+        if (lat && lng) {
+          zoomLevel = 18;
+        }
         const mapInstance = new Map(mapRef.current, {
           center: defaultLocation,
-          zoom: 12,
+          zoom: zoomLevel,
           mapId: 'DEMO_MAP_ID',
         });
 
@@ -144,6 +150,8 @@ const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, 
         onClose={onClose}
         onLocationSelect={onLocationSelect}
         apiKey={apiKey}
+        lat={lat}
+        lng={lng}
       />
     );
   }

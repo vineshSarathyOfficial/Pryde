@@ -130,9 +130,10 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
                 value: desc,
                 pincode: postalCode, // Add pincode to the location details
               });
+              onPinClick(); // Call onPinClick after updating location details
             } else {
               console.error('Missing place details:', { latitude, longitude, address, locationLink });
-              onChange({ label: desc, value: desc, address: '', latitude: 0, longitude: 0, locationLink: '', pincode: postalCode }); // Fallback
+              onChange({ label: desc, value: desc, address: '', latitude: 0, longitude: 0, locationLink: '', pincode: postalCode || '' }); // Fallback
             }
           } else {
             console.error('PlacesService failed due to: ' + status);

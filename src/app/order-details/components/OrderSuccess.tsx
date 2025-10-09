@@ -4,9 +4,27 @@ import Success from '../../assests/success.svg'
 import Image from 'next/image';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
 import Rider from '@/app/assests/rider.svg';
+import { useResetStores } from '@/app/hooks/useResetStores';
+import { useEffect } from 'react';
+import { showNotification } from '@/app/components/NotificationAlert';
+import { useRouter } from 'next/navigation';
 
 export default function OrderSuccessComponent() {
   const isMobile = useMobileCheck();
+  const resetAllStores = useResetStores();
+   const router = useRouter();
+
+  useEffect(() => {
+    showNotification({
+      message: 'you will be redirect to home page in 5 seconds',
+      type: 'success',
+    });
+    const interval = setInterval(() => {
+      resetAllStores();
+      router.push('/');
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   if (isMobile) {
     return (

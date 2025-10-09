@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { PackageImageComponent } from '../../components/PackageImageComponent';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
 import { useOrderDetailsStore } from '../../store/useOrderDetailsStore';
+import RestrictedItem from './RestrictedItem';
+import OtherPackageContent from './OtherPackageContent';
 
 interface PackageType {
   src: string;
@@ -30,8 +32,9 @@ export default function PackageTypeComponent({
   setSelectedPackage,
 }: Props) {
   const isMobile = useMobileCheck();
-  const { selectedPackageWeightOption, setSelectedPackageWeightOption } = useOrderDetailsStore();
+  const { selectedPackageWeightOption, setSelectedPackageWeightOption, packageType } = useOrderDetailsStore();
   const [optionAvailable, setOptionAvailable] = useState<string[]>(['XS', 'S']);
+  // const otherPackage = packageType.alt === 'Others';
 
   useEffect(() => {
     const alt = selectedPackage?.alt;
@@ -68,6 +71,7 @@ export default function PackageTypeComponent({
     </div>
   );
 
+
   const renderNextButton = () => (
     <div className={`${isMobile ? 'mt-auto' : 'flex justify-end mt-auto'} pt-8`}>
       <button
@@ -83,7 +87,12 @@ export default function PackageTypeComponent({
       </button>
     </div>
   );
-
+  if(packageType.alt === 'Restricted') {
+    return <RestrictedItem />
+  }
+  // if(otherPackage) {
+  //   return <OtherPackageContent />
+  // }
   return (
     <div className={`${isMobile ? 'h-[calc(100vh-150px)] p-4' : 'h-full'} flex flex-col`}>
       <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4`}>

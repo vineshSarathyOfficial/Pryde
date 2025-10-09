@@ -10,9 +10,11 @@ interface MobileMapComponentProps {
   onClose: () => void;
   onLocationSelect: (address: string, lat: number, lng: number) => void;
   apiKey: string;
+  lat?: number;
+  lng?: number;
 }
 
-const MobileMapComponent: React.FC<MobileMapComponentProps> = ({ isOpen, onClose, onLocationSelect, apiKey }) => {
+const MobileMapComponent: React.FC<MobileMapComponentProps> = ({ isOpen, onClose, onLocationSelect, apiKey, lat, lng }) => {
   const mapRef = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<google.maps.Map | null>(null);
   const [marker, setMarker] = useState<google.maps.marker.AdvancedMarkerElement | null>(null);
@@ -37,15 +39,15 @@ const MobileMapComponent: React.FC<MobileMapComponentProps> = ({ isOpen, onClose
 
         const defaultLocation = { lat: 13.0827, lng: 80.2707 }; // Chennai
         const mapInstance = new Map(mapRef.current, {
-          center: defaultLocation,
-          zoom: 12,
+          center: { lat: lat || 13.0827, lng: lng || 80.2707 },
+          zoom: lat && lng ? 18 : 12,
           mapId: 'DEMO_MAP_ID',
           disableDefaultUI: true, // Hide default UI controls
         });
 
         const markerInstance = new AdvancedMarkerElement({
           map: mapInstance,
-          position: defaultLocation,
+          position: { lat: lat || 13.0827, lng: lng || 80.2707 },
           gmpDraggable: true,
         });
 

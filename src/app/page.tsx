@@ -59,7 +59,7 @@ export default function Home() {
     // fetchUserData();
   }, []);
 
-
+// console.log(pickUpDetails)
 
   const isMobile = useMobileCheck();
   const router = useRouter();
@@ -242,6 +242,8 @@ export default function Home() {
           onClose={() => setIsPickupMapOpen(false)}
           onLocationSelect={(address, lat, lng) => handleMapLocationSelect(address, lat, lng, setPickUpDetails)}
           apiKey={GOOGLE_MAPS_API_KEY}
+          lat={pickUpDetails.latitude}
+          lng={pickUpDetails.longitude}
           polygons={[chennaiCoords]} // Pass Chennai coordinates for pickup
         />
         <MapPopup
@@ -250,6 +252,8 @@ export default function Home() {
           onLocationSelect={(address, lat, lng) => handleMapLocationSelect(address, lat, lng, setDropDetails)}
           apiKey={GOOGLE_MAPS_API_KEY}
           // polygons={[trichyCoords]} // Pass Trichy coordinates for drop
+          lat={dropDetails.latitude}
+          lng={dropDetails.longitude}
         />
       </>
     )}

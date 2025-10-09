@@ -48,12 +48,14 @@ interface OrderDetailsState {
   setMeasurementUnit: (unit: string) => void;
   selectedPackageWeightOption: string;
   setSelectedPackageWeightOption: (option: string) => void;
-  selectedDeliveryOption: string;
-  setSelectedDeliveryOption: (option: string) => void;
+  selectedDeliveryOption: 'Immediate' | 'Standard';
+  setSelectedDeliveryOption: (option: 'Immediate' | 'Standard') => void;
   selectedOption: DeliveryOption;
   setSelectedOption: (option: DeliveryOption) => void;
   deliveryOptions: DeliveryOption[];
   setDeliveryOptions: (options: DeliveryOption[]) => void;
+  needCover: boolean;
+  setNeedCover: (needCover: boolean) => void;
 
   // New state for payment method
   paymentMethod: 'online' | 'cash';
@@ -81,18 +83,10 @@ const deliveryOptions: DeliveryOption[] = [
     id: 'Express',
     icon: ExpressTruck.src,
     title: 'Express Delivery',
-    description: 'Parcel will be delivered within today',
+    description: 'Delivery within tomorrow between 4pm to 10pm.',
     price: 280,
     pickup: 'Pickup in 15 Min',
-  },
-  {
-    id: 'Standard',
-    icon: StandardTruck.src,
-    title: 'Standard Delivery',
-    description: 'Parcel will be delivered within tomorrow',
-    price: 240,
-    pickup: 'Pickup in 1 Hr',
-  },
+  }
 ];
 
 const initialPackageDimensionLWH: PackageDimension = {
@@ -113,8 +107,9 @@ const initialPickupSchedule: PickupSchedule = {
 };
 
 // Define initial values for new payment states
-const initialPaymentMethod: 'online' | 'cash' | ''= 'online';
+const initialPaymentMethod: 'online' | 'cash' | '' = 'online';
 const initialCashPaymentType: '' | 'COD' | 'COP' = '';
+const initialSelectedDeliveryOption: 'Immediate' | 'Standard' = 'Standard'; // Add initial value for selectedDeliveryOption
 
 // Define initial package type as an empty object matching PackageDetails
 const initialPackageType: PackageDetails = { src: '', alt: '', text: '' };
@@ -141,7 +136,7 @@ export const useOrderDetailsStore = create<OrderDetailsState>()(
       setPickupSchedule: (schedule) => set({ pickupSchedule: schedule }),
       selectedPackageWeightOption: '',
       setSelectedPackageWeightOption: (option) => set({ selectedPackageWeightOption: option }),
-      selectedDeliveryOption: '',
+      selectedDeliveryOption: initialSelectedDeliveryOption, // Set initial value
       setSelectedDeliveryOption: (option) => set({ selectedDeliveryOption: option }),
       selectedOption: deliveryOptions[0], // Initialize with the first option
       setSelectedOption: (option) => set({ selectedOption: option }),
@@ -158,6 +153,8 @@ export const useOrderDetailsStore = create<OrderDetailsState>()(
       cashPaymentType: initialCashPaymentType,
       setPaymentMethod: (method) => set({ paymentMethod: method }),
       setCashPaymentType: (type) => set({ cashPaymentType: type }),
+      needCover: false,
+      setNeedCover: (needCover) => set({ needCover }),
 
       resetOrderDetails: () =>
         set({
@@ -169,13 +166,14 @@ export const useOrderDetailsStore = create<OrderDetailsState>()(
           // paymentOption: '', // Removed from here
           pickupSchedule: initialPickupSchedule,
           selectedPackageWeightOption: '',
-          selectedDeliveryOption: '',
+          selectedDeliveryOption: initialSelectedDeliveryOption, // Reset to initial value
           packageDimensionFT: initialPackageDimensionFT,
           selectedOption: deliveryOptions[0], // Reset to initial option
           deliveryOptions: deliveryOptions,
           // Reset new payment states
           paymentMethod: initialPaymentMethod,
           cashPaymentType: initialCashPaymentType,
+          needCover: false,
         }),
     }),
     {
