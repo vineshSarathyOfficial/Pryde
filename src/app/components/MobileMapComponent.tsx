@@ -60,7 +60,7 @@ const MobileMapComponent: React.FC<MobileMapComponentProps> = ({ isOpen, onClose
 
         setMap(mapInstance);
         setMarker(markerInstance);
-        setSelectedPosition(new google.maps.LatLng(defaultLocation.lat, defaultLocation.lng));
+        setSelectedPosition(new google.maps.LatLng(lat || defaultLocation.lat, lng || defaultLocation.lng));
       } catch (error) {
         console.error('Failed to load Google Maps', error);
       }
