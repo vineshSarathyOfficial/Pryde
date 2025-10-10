@@ -34,7 +34,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
   const router = useRouter();
 
   return (
-    <div className="p-4 bg-white flex flex-col h-[calc(100vh-140px)]">
+    <div className="p-4 bg-white flex flex-col h-[calc(100vh-180px)]">
       <div className='overflow-y-auto flex-grow'>
         
       <div className="text-left mb-8">

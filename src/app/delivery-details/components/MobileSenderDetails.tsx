@@ -152,7 +152,7 @@ export default function MobileSenderReceiverDetails() {
                         exit="exit"
                         variants={slideVariants}
                         transition={{ duration: 0.3 }}
-                        className="p-4 bg-white flex flex-col h-[calc(100vh-140px)]"
+                        className="p-4 bg-white flex flex-col h-[calc(100vh-180px)]"
                     >
                         <div className='overflow-y-auto'>
                         <h2 className="text-2xl font-bold mb-2 mt-4">{`Enter Sender's Details`}</h2>
@@ -261,7 +261,7 @@ export default function MobileSenderReceiverDetails() {
                         exit="exit"
                         variants={slideVariants}
                         transition={{ duration: 0.3 }}
-                        className="p-4 bg-white flex flex-col h-[calc(100vh-140px)]"
+                        className="p-4 bg-white flex flex-col h-[calc(100vh-180px)]"
                     >
                         <div className='overflow-y-auto'>
                         <h2 className="text-2xl font-bold  mb-2 mt-4">{`Enter Receiver's Details`}</h2>
