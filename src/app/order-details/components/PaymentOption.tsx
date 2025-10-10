@@ -90,7 +90,7 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
 
   if (isMobile) {
     return (
-      <div className="flex flex-col h-[calc(100vh-80px)] bg-white"> {/* Main mobile container, full height */}
+      <div className="flex flex-col h-[calc(100vh-180px)] bg-white"> {/* Main mobile container, full height */}
         <div className="flex-grow overflow-y-auto p-4"> {/* Scrollable content area */}
           {/* <Image src={Rider} alt="delivery" width={300} height={200} className='mx-auto' /> */}
           <h2 className="text-2xl font-bold mb-4">Select Delivery Option</h2>

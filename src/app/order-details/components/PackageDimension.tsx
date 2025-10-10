@@ -157,7 +157,7 @@ const renderDimensionInputs = () => {
  
 
   return (
-    <div className={`flex flex-col ${isMobile ? 'h-[calc(100vh-80px)] p-4' : 'h-full'}`}>
+    <div className={`flex flex-col ${isMobile ? 'h-[calc(100vh-180px)] p-4' : 'h-full'}`}>
       <div className='overflow-y-auto'>
       <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-1`}>Package Dimensions</h2>
 
