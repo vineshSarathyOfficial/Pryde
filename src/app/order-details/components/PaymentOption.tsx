@@ -36,7 +36,7 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
 
   useEffect(() => {
     if (measurementUnit && (packageDimensionLWH || packageDimensionFT)) {
-      let weight = packageDimensionLWH?.weight;
+      const weight = packageDimensionLWH?.weight;
       // if ( packageDimensionLWH?.weight) {
       //   weight = packageDimensionLWH.weight;
       // } else if (measurementUnit === 'in' ) {
