@@ -152,8 +152,9 @@ export default function MobileSenderReceiverDetails() {
                         exit="exit"
                         variants={slideVariants}
                         transition={{ duration: 0.3 }}
-                        className="p-4 bg-white flex flex-col h-[80vh]"
+                        className="p-4 bg-white flex flex-col h-[calc(100vh-80px)]"
                     >
+                        <div className='overflow-y-auto'>
                         <h2 className="text-2xl font-bold mb-2 mt-4">{`Enter Sender's Details`}</h2>
                         <div className="space-y-4">
                             <InputBlock
@@ -247,7 +248,7 @@ export default function MobileSenderReceiverDetails() {
                                 onChange={(e) => setPickUpDetails({ instruction: e.target.value })}
                             />
                         </div>
-
+                        </div>                    
                         <button onClick={handleNextPage} className="w-full mt-auto bg-black text-white py-4 rounded-lg text-lg font-semibold">
                             Next
                         </button>
@@ -260,8 +261,9 @@ export default function MobileSenderReceiverDetails() {
                         exit="exit"
                         variants={slideVariants}
                         transition={{ duration: 0.3 }}
-                        className="p-4 bg-white flex flex-col h-[80vh]"
+                        className="p-4 bg-white flex flex-col h-[calc(100vh-80px)]"
                     >
+                        <div className='overflow-y-auto'>
                         <h2 className="text-2xl font-bold  mb-2 mt-4">{`Enter Receiver's Details`}</h2>
                         <div className="space-y-4">
                             <InputBlock
@@ -331,7 +333,7 @@ export default function MobileSenderReceiverDetails() {
                                 onChange={(e) => setDropDetails({ instruction: e.target.value })}
                             />
                         </div>
-
+                        </div>
                         <button onClick={handleNextRoute} className="w-full mt-auto bg-black text-white py-4 rounded-lg text-lg font-semibold">
                             Select Package
                         </button>

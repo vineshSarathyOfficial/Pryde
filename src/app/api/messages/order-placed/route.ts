@@ -9,11 +9,12 @@ export async function POST(req: Request) {
   console.log(message, phone);
 
   try {
-    await fetch(
+    const data =await fetch(
       `http://pay4sms.in/sendsms/?token=${process.env.NEXT_PUBLIC_PAY4SMS_API_KEY}&credit=2&sender=F2LLOG&message=${encodeURIComponent(
         message
       )}&number=${phone}&templateid=1707175880397525925`
-    );
+    ).then(res => console.log(res));
+
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error(err);

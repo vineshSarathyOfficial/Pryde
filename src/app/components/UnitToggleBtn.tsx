@@ -17,7 +17,7 @@ export default function UnitToggleBtn({ unit = 'cm', setUnit }: { unit?: 'cm' | 
         animate={{ x: unit === 'cm' ? 0 : '100%' }}
         transition={{ type: 'spring', stiffness: 300, damping: 25 }}
       />
-      <div className={`flex w-full justify-between z-10 px-4 font-semibold ${isMobile ? 'text-[16px]' : ''}`}>
+      <div className={`flex w-full justify-between z-10 px-3 font-semibold ${isMobile ? 'text-[16px]' : ''}`}>
         <span className={`${unit === 'cm'? 'text-white' : 'selected'} pryde-units`}>cm</span>
         <span className={`${unit === 'in'? 'text-white' : 'selected'} pryde-units`}>in</span>
       </div>

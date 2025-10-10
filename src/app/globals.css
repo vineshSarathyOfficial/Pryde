@@ -721,6 +721,7 @@ h3 {
 
   .pryde-option-btn-varient-beta {
     width: 100%;
+    height: 80px;
 
     .subheaders {
       .label-note {
@@ -739,6 +740,11 @@ h3 {
       }
     }
   }
+  .pryde-option-btn-varient-beta.small{
+    height: 56px;
+  }
+
+
 
   .get-otp-btn {
     height: 38px;

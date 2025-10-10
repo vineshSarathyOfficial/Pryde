@@ -36,12 +36,12 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
 
   useEffect(() => {
     if (measurementUnit && (packageDimensionLWH || packageDimensionFT)) {
-      let weight = 0;
-      if (measurementUnit === 'cm' && packageDimensionLWH?.weight) {
-        weight = packageDimensionLWH.weight;
-      } else if (measurementUnit === 'in' && packageDimensionFT?.weight) {
-        weight = packageDimensionFT.weight;
-      }
+      let weight = packageDimensionLWH?.weight;
+      // if ( packageDimensionLWH?.weight) {
+      //   weight = packageDimensionLWH.weight;
+      // } else if (measurementUnit === 'in' ) {
+      //   weight = packageDimensionLWH.weight;
+      // }
 
       let price = getPrice(weight)
       if (isSecured) {
@@ -92,7 +92,7 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
     return (
       <div className="flex flex-col h-[calc(100vh-80px)] bg-white"> {/* Main mobile container, full height */}
         <div className="flex-grow overflow-y-auto p-4"> {/* Scrollable content area */}
-          <Image src={Rider} alt="delivery" width={300} height={200} className='mx-auto' />
+          {/* <Image src={Rider} alt="delivery" width={300} height={200} className='mx-auto' /> */}
           <h2 className="text-2xl font-bold mb-4">Select Delivery Option</h2>
 
           <div className="space-y-4">
@@ -209,7 +209,12 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
               )}
             </div>
             {/* End New Payment Method Selection UI */}
-            <div className="mb-4 cursor-pointer" >
+
+          </div>
+        </div>
+        {/* Sticky payment footer */}
+                    {(paymentMethod === 'online') && (
+              <div className="mb-4 p-4 cursor-pointer" >
               <label className="flex items-center justify-between">
                 <div className="flex items-center">
                   <input
@@ -226,10 +231,7 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
                 </div>
               </label>
               <p className="text-sm text-gray-500 mt-1 ml-9" style={{ fontWeight: 500, fontSize: '13px', color: '#8B8888' }}>Claim upto ₹499 in case of loss or damage</p>
-            </div>
-          </div>
-        </div>
-        {/* Sticky payment footer */}
+            </div>)}
         <div className="p-4 bg-gray-50 rounded-lg shadow-xl" style={{ border: '1px solid #D4D1D8', position: 'sticky', bottom: 0 }}>
           <div className="flex justify-between items-center">
             <h3 className="font-bold">Total</h3>

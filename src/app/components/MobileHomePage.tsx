@@ -34,7 +34,8 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
   const router = useRouter();
 
   return (
-    <div className="p-4 bg-white flex flex-col h-[80vh]">
+    <div className="p-4 bg-white flex flex-col h-[calc(100vh-80px)]">
+      <div className='overflow-y-auto flex-grow'>
         
       <div className="text-left mb-8">
         <p className="text-gray-600 mt-8" style={{fontSize:'18px'}}>Reliable Inter-City</p>
@@ -106,7 +107,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
           </div>
         </div>
       )}
-
+      </div>
       <button onClick={() => router.push('/delivery-details')} className="w-full bg-black text-white py-4 rounded-lg mt-auto font-semibold">
         Next
       </button>

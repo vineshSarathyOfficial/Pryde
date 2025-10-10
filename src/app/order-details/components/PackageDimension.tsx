@@ -18,8 +18,8 @@ export default function PackageDimensionComponent({ onNext }: { onNext: () => vo
   } = useOrderDetailsStore();
 
   const isCm = measurementUnit === 'cm';
-  const dimensions = isCm ? packageDimensionLWH : packageDimensionFT;
-  const setDimensions = isCm ? setPackageDimensionLWH : setPackageDimensionFT;
+  const dimensions = packageDimensionLWH
+  const setDimensions = setPackageDimensionLWH;
 
   const [kg, setKg] = useState(dimensions.weight ? String(dimensions.weight) : '');
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
@@ -43,7 +43,9 @@ export default function PackageDimensionComponent({ onNext }: { onNext: () => vo
 
     const areFtInchDimensionsFilled =
       !isCm &&
-      ((dimensions.feet ?? 0) > 0 || (dimensions.inch ?? 0) > 0);
+      (dimensions.length ?? 0) > 0 &&
+      (dimensions.width ?? 0) > 0 &&
+      (dimensions.height ?? 0) > 0;
 
     const isWeightFilled = (dimensions.weight ?? 0) > 0;
 
@@ -58,88 +60,48 @@ export default function PackageDimensionComponent({ onNext }: { onNext: () => vo
 const handleChange = (field: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
   const value = Number(e.target.value);
   const name = field;
-
+  const newDims = { ...dimensions, [field]: value };
+  // console.log(newDims)
   if (isCm) {
-    // cm validation
     if (value < 10 || value > 40) {
       setErrors((prev) => ({ ...prev, [name]: "Value must be between 10 and 40 cm" }));
     } else {
       setErrors((prev) => ({ ...prev, [name]: "" }));
     }
-    setDimensions({ ...dimensions, [field]: value });
   } else {
-    // ft/in validation → convert back to cm for check
-    const newDims = { ...dimensions, [field]: value };
-    const cmValue = (newDims.feet || 0) * 30.48 + (newDims.inch || 0) * 2.54;
-
-    if (cmValue < 10 || cmValue > 40) {
-      setErrors((prev) => ({ ...prev, ftInch: "Value must be between 0ft 4in and 1ft 4in" }));
+    const cmValue = value * 2.54;
+    if (cmValue < 10 || cmValue > 41) { // 4 inches = 10.16 cm, 17 inches = 40.18 cm
+      setErrors((prev) => ({ ...prev, ftInch: "Value must be between 4 inches and 16 inches" }));
     } else {
       setErrors((prev) => ({ ...prev, ftInch: "" }));
     }
-    setDimensions(newDims);
   }
+  setDimensions(newDims);
 };
 
 const renderDimensionInputs = () => {
-  if (isCm) {
-    return (
-      <>
-        <div className="flex flex-col">
-          <input
-            type="number"
-            placeholder="L"
-            className={`pryde-dim-input ${errors.length ? 'border-red-500' : ''}`}
-            value={dimensions.length || ''}
-            onChange={handleChange('length')}
-          />
-          
-        </div>
+  type DimensionField = keyof typeof dimensions;
+  const inputFields: { field: DimensionField; placeholder: string }[] = [
+    { field: 'length', placeholder: isCm ? 'L' : 'L' },
+    { field: 'width', placeholder: isCm ? 'B' : 'B' },
+    { field: 'height', placeholder: isCm ? 'H' : 'H' },
+  ];
 
-        <div className="flex flex-col">
+  return (
+    <>
+      {inputFields.map((input, index) => (
+        <div className="flex flex-col" key={index}>
           <input
             type="number"
-            placeholder="B"
-            className={`pryde-dim-input ${errors.width ? 'border-red-500' : ''}`}
-            value={dimensions.width || ''}
-            onChange={handleChange('width')}
+            placeholder={input.placeholder}
+            className={`pryde-dim-input ${errors[input.field] || errors.ftInch ? 'border-red-500' : ''}`}
+            value={dimensions[input.field] || ''}
+            onChange={handleChange(input.field)}
           />
         </div>
-
-        <div className="flex flex-col">
-          <input
-            type="number"
-            placeholder="H"
-            className={`pryde-dim-input ${errors.height ? 'border-red-500' : ''}`}
-            value={dimensions.height || ''}
-            onChange={handleChange('height')}
-          />
-        </div>
-      </>
-    );
-  } else {
-    return (
-      <div className="flex flex-col">
-        <div className="flex gap-2">
-          <input
-            type="number"
-            placeholder="Ft"
-            className={`pryde-dim-input ${errors.ftInch ? 'border-red-500' : ''}`}
-            value={dimensions.feet || ''}
-            onChange={handleChange('feet')}
-          />
-          <input
-            type="number"
-            placeholder="In"
-            className={`pryde-dim-input ${errors.ftInch ? 'border-red-500' : ''}`}
-            value={dimensions.inch || ''}
-            onChange={handleChange('inch')}
-          />
-        </div>
-        
-      </div>
-    );
-  }
+      ))}
+    </>
+  );
 };
 
   const handleWeightChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -195,7 +157,8 @@ const renderDimensionInputs = () => {
  
 
   return (
-    <div className={`flex flex-col ${isMobile ? 'h-[calc(100vh-200px)] p-4' : 'h-full'}`}>
+    <div className={`flex flex-col ${isMobile ? 'h-[calc(100vh-80px)] p-4' : 'h-full'}`}>
+      <div className='overflow-y-auto'>
       <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-1`}>Package Dimensions</h2>
 
       <div className="flex flex-wrap gap-4">{renderDimensionInputs()}</div>
@@ -203,14 +166,14 @@ const renderDimensionInputs = () => {
       <div className="flex mt-4 my-4">
         <UnitToggleBtn unit={measurementUnit} setUnit={setMeasurementUnit} />
       </div>
-                {isCm && (errors.length || errors.width || errors.height) && <span className="text-red-500 text-sm">{errors.length || errors.width || errors.height}</span>}
+          {isCm && (errors.length || errors.width || errors.height) && <span className="text-red-500 text-sm">{errors.length || errors.width || errors.height}</span>}
           {!isCm && errors.ftInch && <span className="text-red-500 text-sm">{errors.ftInch}</span>}
 
       <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-1`}>Enter Package Weight</h2>
       {renderWeightInput()}
       {renderInfoNote(isMobile ? '12px' : '16px')}
       {errors.weight && <span className="text-red-500 text-sm">{errors.weight}</span>}
-
+</div>
       <div className={`${isMobile ? 'mt-auto pt-1' : 'flex justify-end mt-auto pt-1'}`}>
         <button
           onClick={() => {

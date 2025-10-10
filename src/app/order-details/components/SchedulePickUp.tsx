@@ -33,12 +33,13 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
     const isMobile = useMobileCheck();
     if (isMobile) {
         return (
-            <div className="h-[calc(100vh-200px)] flex flex-col p-4">
+            <div className="h-[calc(100vh-80px)] flex flex-col p-4">
+                <div className='overflow-y-auto'>
                 <h2 className="text-2xl font-bold mb-2">Schedule your Pickup</h2>
                 <div className="flex flex-wrap gap-4 mb-8">
                     <Calendar selectedDate={selectedDate} onDateChange={setSelectedDate} />
                 </div>
-                <h2 className="text-2xl font-bold mb-1 mt-2">Select Pickup Options</h2>
+                <h2 className="text-2xl font-bold mb-1 mt-2">Additional option</h2>
                 <div className='flex flex-wrap gap-4 mb-8 relative'>
                     <div className='w-full'>
                         <button className={`pryde-option-btn-varient-beta rounded shadow-md ${needCover ? 'selected' : ''}`} onClick={() => setNeedCover(!needCover)}>
@@ -52,7 +53,7 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
                 </div>
                 {needCover && <div className='flex gap-4 mb-8'>
                     {coverOptions.map((item) => (
-                        <button key={item.label} className={`pryde-option-btn-varient-beta rounded ${item.selected ? 'selected' : ''}`}
+                        <button key={item.label} className={`pryde-option-btn-varient-beta small rounded ${item.selected ? 'selected' : ''}`}
                             onClick={() => {
                                 setCoverOptions(coverOptions.map((i) => ({ ...i, selected: i.label === item.label })));
                             }}>
@@ -63,6 +64,7 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
                         </button>
                     ))}
                 </div>}
+                </div>
 
                 <div className="mt-auto pt-8">
                     <button
@@ -88,7 +90,7 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
             <div className="flex flex-wrap gap-4 mb-8">
                 <Calendar selectedDate={selectedDate} onDateChange={setSelectedDate} />
             </div>
-            <h2 className="text-xl font-semibold mb-4 mt-8">Additional Choice</h2>
+            <h2 className="text-xl font-semibold mb-4 mt-8">Additional option</h2>
             <div className='flex gap-4 mb-8 relative'>
                 <div>
                     <button className={`pryde-option-btn-varient-beta rounded ${needCover ? 'selected' : ''}`} onClick={() => setNeedCover(!needCover)}>

@@ -93,7 +93,7 @@ export default function OrderDetails() {
     receiver_address: dropDetails.address,
     package_type: packageType.alt,
     package_weight_category: selectedPackageWeightOption,
-    package_weight: measurementUnit === 'cm' ? packageDimensionLWH.weight : packageDimensionFT.weight,
+    package_weight: packageDimensionLWH.weight || 0,
     package_dimension_lwh: {
       length: packageDimensionLWH.length || 0,
       width: packageDimensionLWH.width || 0, 
@@ -166,19 +166,19 @@ export default function OrderDetails() {
   };
   
   const handleProceedToPay = async() => {
-    if(!orderPayload.transaction_id) return;
+  if(!orderPayload.transaction_id) return;
    const response = await saveOrderDeatils(orderPayload);
    if(response.success) {
-    await orderPlacedMessage({
-      name: full_name,
-      orderId: orderPayload.id,
-      phone: mobile,
-      pickupLocation: pickUpDetails.address,
-      estimatedPickupTime: pickupSchedule.date || '',
-      deliveryLocation: dropDetails.address,
-      estimatedDeliveryTime: 'tomorrow between 12pm',
-      pickupOtp: pickUpDetails.otp || ''
-    });
+    // await orderPlacedMessage({
+    //   name: full_name,
+    //   orderId: orderPayload.id,
+    //   phone: mobile,
+    //   pickupLocation: pickUpDetails.address,
+    //   estimatedPickupTime: pickupSchedule.date || '',
+    //   deliveryLocation: dropDetails.address,
+    //   estimatedDeliveryTime: 'tomorrow between 12pm',
+    //   pickupOtp: pickUpDetails.otp || ''
+    // });
     setProceedToPay(true)
     const successStep = otherPackage ? 8 : 7;
     setStep(successStep);
@@ -187,6 +187,7 @@ export default function OrderDetails() {
 
   const restrictedItem = (step === 1 && packageType.alt === 'Restricted')
   const otherPackage = packageType.alt === 'Others';
+  const isEnvelope = packageType.alt === 'Envelope';
 
   const steps = [
     <PackageComponent
@@ -206,19 +207,19 @@ export default function OrderDetails() {
       setSelectedContent={(content: { src: string; alt: string; text: string; }) => setPackageContent([content])}
     />] : []),
     <PackageTypeComponent key={otherPackage ? "step-2" : "step-1"} onNext={handleNext} selectedPackage={packageType} setSelectedPackage={setPackageType} />,
-    <PackageDimensionComponent key={otherPackage ? "step-3" : "step-2"} onNext={handleNext} />,
+    ...(!isEnvelope ? [<PackageDimensionComponent key={otherPackage ? "step-3" : "step-2"} onNext={handleNext} />] : []),
     <PackageContentComponent
-      key={otherPackage ? "step-4" : "step-3"}
+      key={otherPackage ? (isEnvelope ? "step-3" : "step-4") : (isEnvelope ? "step-2" : "step-3")}
       onNext={handleNext}
       selectedContent={packageContent[0] || { src: '', alt: '', text: '' }}
       setSelectedContent={(content: { src: string; alt: string; text: string; }) => setPackageContent([content])}
     />,
-    <PackageValueComponent key={otherPackage ? "step-5" : "step-4"} onNext={handleNext} selectedContent={packageContent} setSelectedContent={setPackageContent} />,
-    <SchedulePickUpComponent key={otherPackage ? "step-6" : "step-5"} onNext={handleNext} needCover={needCover} setNeedCover={setNeedCover}
+    <PackageValueComponent key={otherPackage ? (isEnvelope ? "step-4" : "step-5") : (isEnvelope ? "step-3" : "step-4")} onNext={handleNext} selectedContent={packageContent} setSelectedContent={setPackageContent} />,
+    <SchedulePickUpComponent key={otherPackage ? (isEnvelope ? "step-5" : "step-6") : (isEnvelope ? "step-4" : "step-5")} onNext={handleNext} needCover={needCover} setNeedCover={setNeedCover}
       selectedDate={new Date(pickupSchedule.date)} setSelectedDate={(date: Date) => setPickupSchedule({ ...pickupSchedule, date: date.toISOString().split('T')[0] })} />,
-    <PaymentOptionComponent key={otherPackage ? "step-7" : "step-6"} onNext={handleProceedToPay} selectedOption={selectedOption}
+    <PaymentOptionComponent key={otherPackage ? (isEnvelope ? "step-6" : "step-7") : (isEnvelope ? "step-5" : "step-6")} onNext={handleProceedToPay} selectedOption={selectedOption}
       setSelectedOption={setSelectedOption} />,
-    // <RestrictedItem key={otherPackage ? "step-8" : "step-7"} />,
+    // <RestrictedItem key={otherPackage ? (isEnvelope ? "step-7" : "step-8") : (isEnvelope ? "step-6" : "step-7")} />,
   ];
   return (
     <WrapperComponent>

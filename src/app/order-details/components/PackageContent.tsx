@@ -67,11 +67,14 @@ export default function PackageContentComponent({ onNext, selectedContent, setSe
   );
 
   return (
-    <div className={`${isMobile ? 'h-[calc(100vh-200px)] p-4' : 'h-full'} flex flex-col`}>
+    <div className={`${isMobile ? 'h-[calc(100vh-80px)] p-4' : 'h-full'} flex flex-col`}>
+      <div className='overflow-y-auto'>
       <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-6`}>
         Select Package Content
       </h2>
       {renderContentGrid()}
+      
+      </div>
       {renderNextButton()}
     </div>
   );

@@ -12,7 +12,8 @@ export default function PackageValueComponent({ onNext, selectedContent, setSele
 
   if (isMobile) {
     return (
-      <div className="h-[calc(100vh-200px)] flex flex-col p-4">
+      <div className="h-[calc(100vh-80px)] flex flex-col p-4">
+        <div className='overflow-y-auto'>
         <h2 className="text-2xl font-bold mb-6">Your Package Content</h2>
         <div className="flex flex-wrap gap-4">
           <PackageImageComponent
@@ -29,7 +30,7 @@ export default function PackageValueComponent({ onNext, selectedContent, setSele
           {/* <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">₹</span> */}
           <input type="number" onChange={(e) => setPackageValue(parseFloat(e.target.value) || 0)} value={packageValue || ''} placeholder='₹ 1000' className='pryde-value-input' />
         </div>
-
+        </div>
         <div className="mt-auto pt-8">
           <button
             onClick={onNext}

@@ -94,7 +94,8 @@ export default function PackageTypeComponent({
   //   return <OtherPackageContent />
   // }
   return (
-    <div className={`${isMobile ? 'h-[calc(100vh-200px)] p-4' : 'h-full'} flex flex-col`}>
+    <div className={`${isMobile ? 'h-[calc(100vh-80px)] p-4' : 'h-full'} flex flex-col`}>
+      <div className='overflow-y-auto'>
       <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4`}>
         {isMobile ? 'Packaging Type' : 'Your Package type'}
       </h2>
@@ -112,6 +113,8 @@ export default function PackageTypeComponent({
 
       <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4 mt-8`}>Choose Package Weight</h2>
       {renderWeightOptions()}
+      
+      </div>
       {renderNextButton()}
     </div>
   );
