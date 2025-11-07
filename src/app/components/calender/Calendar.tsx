@@ -8,7 +8,7 @@ interface CalendarProps {
 }
 
 const Calendar: React.FC<CalendarProps> = ({ selectedDate, onDateChange }) => {
-  const dates = Array.from({ length: 4 }, (_, i) => {
+  const dates = Array.from({ length: 3 }, (_, i) => {
     const date = new Date();
     date.setDate(date.getDate() + i);
     return date;

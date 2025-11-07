@@ -38,7 +38,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
       <div className='overflow-y-auto flex-grow'>
         
       <div className="text-left mb-8">
-        <p className="text-gray-600 mt-8" style={{fontSize:'18px'}}>Reliable Inter-City</p>
+        <p className="text-gray-600 mt-8" style={{fontSize:'18px'}}>Reliable Intra-City</p>
         <h1 className="text-3xl font-bold text-black" style={{fontSize:'35px', fontWeight:700}}>Door to Door</h1>
         <h1 className="text-3xl font-bold text-black" style={{fontSize:'35px', fontWeight:700}}>Delivery</h1>
       </div>
@@ -48,7 +48,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
           className={`flex items-center font-bold justify-center gap-2 w-1/2 py-3 rounded-lg transition-all duration-300 ${
             activeTab === 'send'
               ? 'bg-black text-white'
-              : 'bg-gray-100 text-gray-800 border border-gray-300'
+              : 'bg-white text-black border border-black'
           }`}
           onClick={() => setActiveTab('send')}
         >
@@ -59,7 +59,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
           className={`flex items-center font-bold  justify-center gap-2 w-1/2 py-3 rounded-lg transition-all duration-300 ${
             activeTab === 'track'
               ? 'bg-black text-white'
-              : 'bg-gray-100 text-gray-800 border border-gray-300'
+              : 'bg-white text-black border border-black'
           }`}
           onClick={() => setActiveTab('track')}
         >

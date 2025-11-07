@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { PackageImageComponent } from '../../components/PackageImageComponent';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
 import { useOrderDetailsStore } from '../../store/useOrderDetailsStore';
 import RestrictedItem from './RestrictedItem';
 import OtherPackageContent from './OtherPackageContent';
+import PackageDimesion from '../../assests/package-type/dimension.svg';
 
 interface PackageType {
   src: string;
@@ -20,10 +22,10 @@ interface Props {
 }
 
 const packageTypeContent = {
-  XS: { heading: 'XS', content: 'Upto 0.5 Kg' },
-  S: { heading: 'S', content: '0.5 Kg to 2 Kg' },
-  L: { heading: 'L', content: '2+ kg' },
-  XL: { heading: 'XL', content: '5+ Kg' },
+  XS: { heading: 'XS', content: '0 - 0.5 Kg' },
+  S: { heading: 'S', content: '0.5 - 2 Kg' },
+  L: { heading: 'L', content: '0 - 5 Kg' },
+  XL: { heading: 'XL', content: '5 - 10 Kg' },
 };
 
 export default function PackageTypeComponent({
@@ -35,15 +37,13 @@ export default function PackageTypeComponent({
   const { selectedPackageWeightOption, setSelectedPackageWeightOption, packageType } = useOrderDetailsStore();
   const [optionAvailable, setOptionAvailable] = useState<string[]>(['XS', 'S']);
   // const otherPackage = packageType.alt === 'Others';
-
+// console.log(selectedPackageWeightOption,selectedPackage)
   useEffect(() => {
     const alt = selectedPackage?.alt;
     if (alt === 'Envelope') {
       setOptionAvailable(['XS', 'S']);
-    } else if (alt === 'Baggage') {
-      setOptionAvailable(['XL']);
     } else {
-      setOptionAvailable(['S', 'L']);
+      setOptionAvailable(['L', 'XL']);
     }
   }, [selectedPackage]);
 
@@ -77,43 +77,44 @@ export default function PackageTypeComponent({
       <button
         onClick={onNext}
         disabled={!selectedPackageWeightOption}
-        className={`${
-          isMobile
+        className={`${isMobile
             ? 'w-full bg-black text-white py-3 rounded-lg text-lg font-semibold'
             : `pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${selectedPackageWeightOption ? '' : 'hidden'}`
-        } ${!selectedPackageWeightOption ? 'opacity-50 cursor-not-allowed' : ''}`}
+          } ${!selectedPackageWeightOption ? 'opacity-50 cursor-not-allowed' : ''}`}
       >
         Next
       </button>
     </div>
   );
-  if(packageType.alt === 'Restricted') {
+  if (packageType.alt === 'Restricted') {
     return <RestrictedItem />
   }
   // if(otherPackage) {
   //   return <OtherPackageContent />
   // }
   return (
-    <div className={`${isMobile ? 'h-[calc(100vh-180px)] p-4' : 'h-full'} flex flex-col`}>
+    <div className={`${isMobile ? 'h-[calc(100vh-100px)] p-4' : 'h-full'} flex flex-col`}>
       <div className='overflow-y-auto'>
-      <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4`}>
-        {isMobile ? 'Packaging Type' : 'Your Package type'}
-      </h2>
+        <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4`}>
+          {isMobile ? 'Packaging Type' : 'Your Package type'}
+        </h2>
 
-      <div className="flex flex-wrap gap-4">
-        <PackageImageComponent
-          key={selectedPackage?.alt}
-          src={selectedPackage?.src}
-          alt={selectedPackage?.alt}
-          text={selectedPackage?.text}
-          selectedPackage={selectedPackage}
-          onClick={() => setSelectedPackage(selectedPackage)}
-        />
-      </div>
+        <div className="flex flex-wrap gap-4">
+          <PackageImageComponent
+            key={selectedPackage?.alt}
+            src={selectedPackage?.src}
+            alt={selectedPackage?.alt}
+            text={selectedPackage?.text}
+            selectedPackage={selectedPackage}
+            onClick={() => setSelectedPackage(selectedPackage)}
+          />
+        </div>
 
-      <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4 mt-8`}>Choose Package Weight</h2>
-      {renderWeightOptions()}
-      
+        <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4 mt-8`}>Choose Package Weight</h2>
+        {renderWeightOptions()}
+        <div className="flex justify-center">
+         {selectedPackageWeightOption && <Image src={PackageDimesion} alt={'dimenstion'} /> } 
+        </div>
       </div>
       {renderNextButton()}
     </div>

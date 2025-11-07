@@ -8,6 +8,13 @@ import Electronics from '../../assests/package-contnet/electronics.svg';
 import HouseHolds from '../../assests/package-contnet/house-hold.svg';
 import Sports from '../../assests/package-contnet/sports.svg';
 import Others from '../../assests/package-type/others.svg';
+import Gift from '../../assests/package-contnet/GiftsToys.svg';
+import Plastic from '../../assests/package-contnet/PlasticProducts.svg';
+import Medicines from '../../assests/package-contnet/Medicines.svg';
+import Electrical from '../../assests/package-contnet/ElectricalItems.svg';
+import Paints from '../../assests/package-contnet/PaintsNonHazardous.svg';
+import Hardwares from '../../assests/package-contnet/HardwaresMachines.svg';
+import FMCG from '../../assests/package-contnet/FMCGProducts.svg';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
 
 interface PackageContentItem {
@@ -27,11 +34,18 @@ export default function PackageContentComponent({ onNext, selectedContent, setSe
 
   const packageContent: PackageContentItem[] = [
     { src: Books, alt: 'Books', text: 'Books & Documents' },
+    { src: Gift, alt: 'gift', text: 'Gifts & Toys' },
     { src: Clothes, alt: 'Clothes', text: 'Clothes & Personal Items' },
     { src: HouseHolds, alt: 'HouseHolds', text: 'Household Items' },
     { src: Sports, alt: 'Sports', text: 'Sports Equipment' },
     { src: Consumables, alt: 'Consumables', text: 'Consumables' },
     { src: Electronics, alt: 'Electronics', text: 'Electronics' },
+    { src: Electrical, alt: 'Electrical', text: 'Electrical Items' },
+    { src: Paints, alt: 'Paints', text: 'Paints & Non Hazardous' },
+    { src: Hardwares, alt: 'Hardwares', text: 'Hardwares & Machines' },
+    { src: FMCG, alt: 'FMCG', text: 'FMCG Products' },
+    { src: Medicines, alt: 'Medicines', text: 'Medicines' },
+    { src: Plastic, alt: 'Plastic', text: 'Plastic Products' },
     { src: Others, alt: 'Others', text: 'Others' },
   ];
 

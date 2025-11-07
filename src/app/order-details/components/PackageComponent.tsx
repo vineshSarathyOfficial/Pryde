@@ -3,8 +3,9 @@
 import { useMobileCheck } from '../../hooks/useMobileCheck';
 import Envelope from '../../assests/package-type/envelope.svg';
 import Box from '../../assests/package-type/box.svg';
-import Baggage from '../../assests/package-type/baggage.svg';
-import Backpack from '../../assests/package-type/backpack.svg';
+// import Baggage from '../../assests/package-type/baggage.svg';
+// import Backpack from '../../assests/package-type/backpack.svg';
+import PaperBag from '../../assests/package-type/paperBag.svg'
 import Others from '../../assests/package-type/others.svg';
 import Restricted from '../../assests/package-type/restricted.svg';
 import { PackageImageComponent } from '../../components/PackageImageComponent';
@@ -27,8 +28,8 @@ export default function PackageComponent({ onNext, selectedPackage, setSelectedP
   const packageType: PackageItem[] = [
     { src: Envelope, alt: 'Envelope', text: 'Envelope / Pouch' },
     { src: Box, alt: 'Box', text: 'Box / Carton' },
-    { src: Baggage, alt: 'Baggage', text: 'Suitcase / Luggage' },
-    { src: Backpack, alt: 'Backpack', text: 'Backpack / Hand Bag' },
+    { src: PaperBag, alt: 'Baggage', text: 'Paper Bag / Shopping Bag' },
+    // { src: Backpack, alt: 'Backpack', text: 'Backpack / Hand Bag' },
     { src: Others, alt: 'Others', text: 'Others' },
     { src: Restricted, alt: 'Restricted', text: 'Restricted Items' },
   ];

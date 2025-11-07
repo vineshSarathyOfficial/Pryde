@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Info from '@/app/assests/info-icon.svg';
 import Rider from '@/app/assests/rider.svg';
 import Tick from '@/app/assests/tick.svg';
+import InfoIcon from '@/app/assests/infoIcon.svg';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
 import { makePayment } from '../../services/razorpayService';
 import { useOrderStore } from '../../store/useOrderStore';
@@ -14,14 +15,17 @@ import { useProfileStore } from '@/app/store/useProfileStore';
 import { getPrice } from '@/app/utils/utils'; // Import getPrice
 import { showNotification } from '@/app/components/NotificationAlert';
 import LoginPopup from '@/app/components/LoginPopup';
+import Secure from '@/app/assests/selectedSecure.svg';
+import { ChevronRight } from 'lucide-react';
+import UnSelectedSecure from '@/app/assests/unSelectedSecure.svg';
 
 export default function PaymentOptionComponent({ onNext, selectedOption, setSelectedOption }: { onNext: () => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; }) {
   const isMobile = useMobileCheck();
   const { order } = useOrderStore();
   const { pickUpDetails } = useLocationStore();
-  const { needCover,deliveryOptions, measurementUnit, packageDimensionLWH, packageDimensionFT, setDeliveryOptions, paymentMethod, setPaymentMethod, setCashPaymentType, cashPaymentType } = useOrderDetailsStore();
+  const { needCover, deliveryOptions, measurementUnit, packageDimensionLWH, packageDimensionFT, setDeliveryOptions, paymentMethod, setPaymentMethod, setCashPaymentType, cashPaymentType } = useOrderDetailsStore();
   const [isSecured, setIsSecured] = useState(false);
-  const {authenticated} = useProfileStore();
+  const { authenticated } = useProfileStore();
   const [isLoginPopupOpen, setIsLoginPopupOpen] = useState(false);
 
   // State for payment method selection
@@ -47,7 +51,7 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
       if (isSecured) {
         price += 99;
       }
-      if(needCover){
+      if (needCover) {
         price += 9;
       }
       const updatedDeliveryOption = [...deliveryOptions]
@@ -90,23 +94,22 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
 
   if (isMobile) {
     return (
-      <div className="flex flex-col h-[calc(100vh-180px)] bg-white"> {/* Main mobile container, full height */}
+      <div className="flex flex-col h-[calc(100vh-100px)] bg-white"> {/* Main mobile container, full height */}
         <div className="flex-grow overflow-y-auto p-4"> {/* Scrollable content area */}
-          {/* <Image src={Rider} alt="delivery" width={300} height={200} className='mx-auto' /> */}
-          <h2 className="text-2xl font-bold mb-4">Select Delivery Option</h2>
-
-          <div className="space-y-4">
+          <Image src={Rider} alt="delivery" width={300} height={200} className='mx-auto' />
+          <div className="space-y-4 mt-4">
             {deliveryOptions.map((option: { id: string; icon: string; title: string; description: string; price: number; pickup: string }) => (
               <div
                 key={option.id}
-                className={`flex items-center p-1 border rounded-lg cursor-pointer ${selectedOption && selectedOption.id === option.id ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
+                className={`flex items-center p-1 border rounded-xl cursor-pointer ${selectedOption && selectedOption.id === option.id ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
                   }`}
                 onClick={() => setSelectedOption(option)}
               >
                 <Image src={option.icon} alt={option.title} width={50} height={50} />
                 <div className="ml-4 flex-grow">
-                  <h3 className="font-bold" style={{ fontWeight: 500, fontSize: '20px' }}>{option.title}</h3>
-                  <p className="text-sm text-gray-500" style={{ fontWeight: 500, fontSize: '13px', color: '#7B7777' }}>{option.description}</p>
+                  {/* <h3 className="font-bold" style={{ fontWeight: 500, fontSize: '20px' }}>{option.title}</h3> */}
+                  <h2 className="text-xl font-bold">{option.title}</h2>
+                  <p className="text-sm" style={{ fontWeight: 500, fontSize: '13px' }}>{option.description}</p>
                 </div>
                 <div className="text-right">
                   <p style={{ fontWeight: 500, fontSize: '20px', width: '55px' }}>₹ {option.price}</p>
@@ -114,135 +117,58 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
               </div>
             ))}
           </div>
+          <div className="flex items-center justify-center gap-1 mt-2">
 
-          <div className="pt-4"> {/* This div now only contains payment methods and secure package */}
-            {/* New Payment Method Selection UI */}
-            <div className="mb-4">
-              <h3 className="font-bold mb-2 text-lg">Payment Method</h3>
-              <div className="grid grid-cols-2 gap-4">
-                {/* Online Payment Option */}
-                <label
-                  className={`flex items-center p-2 border rounded-lg cursor-pointer transition-all duration-300 ${paymentMethod === 'online' ? 'border-[#0d75eb80] bg-blue-50' : 'border-gray-300 hover:border-gray-400'}`}
-                >
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="online"
-                    checked={paymentMethod === 'online'}
-                    onChange={(e) => { setPaymentMethod('online'); setCashPaymentType(''); }}
-                    className="hidden" // Hide default radio button
-                  />
-                  <div className="flex items-center flex-grow ">
-                    {/* <div className={`w-5 h-5 rounded-full border-2 mr-3 flex items-center justify-center transition-all duration-300 ${paymentMethod === 'online' ? 'border-[#0d75eb80] bg-black-600' : 'border-gray-400'}`}>
-                      {paymentMethod === 'online' && <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>}
-                    </div> */}
-                    <span style={{ fontWeight: 500, fontSize: '16px' }} className={` ${paymentMethod === 'online' ? 'text-black-700' : 'text-gray-700'}`}>Online Payment</span>
-                  </div>
-                </label>
+            <Image src={InfoIcon} alt="info" width={13} height={13} className="inline-block" />
+            <p className="text-sm text-gray-500" style={{ fontWeight: 500, fontSize: '13px', color: '#7B7777' }}>Book before 12pm for same day pickup and delivery.</p>
+          </div>
 
-                {/* Cash Payment Option */}
-                <label
-                  className={`flex items-center p-2 border rounded-lg cursor-pointer transition-all duration-300 ${paymentMethod === 'cash' ? 'border-[#0d75eb80] bg-blue-50 ' : 'border-gray-300 hover:border-gray-400'}`}
-                >
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="cash"
-                    checked={paymentMethod === 'cash'}
-                    onChange={(e) => { setPaymentMethod('cash'); setCashPaymentType(''); }}
-                    className="hidden" // Hide default radio button
-                  />
-                  <div className="flex items-center flex-grow">
-                    {/* <div className={`w-5 h-5 rounded-full border-2 mr-3 flex items-center justify-center transition-all duration-300 ${paymentMethod === 'cash' ? 'border-[#0d75eb80] bg-black-600' : 'border-gray-400'}`}>
-                      {paymentMethod === 'cash' && <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>}
-                    </div> */}
-                    <span style={{ fontWeight: 500, fontSize: '16px' }} className={`${paymentMethod === 'cash' ? 'text-black-700' : 'text-gray-700'}`}>Cash on Delivery/Pickup</span>
-                  </div>
-                </label>
-              </div>
+        </div>
 
-              {paymentMethod === 'cash' && (
-                <div className="mt-4 p-4 border rounded-lg bg-gray-50 border-gray-200">
-                  <h4 className="font-semibold mb-2 text-md">Payment Type:</h4>
-                  <div className="grid grid-cols-2 gap-4">
-                    {/* COD Option */}
-                    <label
-                      className={`flex items-center p-2 border rounded-lg cursor-pointer transition-all duration-300 ${cashPaymentType === 'COD' ? 'border-[#0d75eb80] bg-blue-50' : 'border-gray-300 hover:border-gray-400'}`}
-                    >
-                      <input
-                        type="radio"
-                        name="cashPaymentType"
-                        value="COD"
-                        checked={cashPaymentType === 'COD'}
-                        onChange={(e) => setCashPaymentType('COD')}
-                        className="hidden"
-                      />
-                      <div className="flex items-center flex-grow">
-                        {/* <div className={`w-5 h-5 rounded-full border-2 mr-3 flex items-center justify-center transition-all duration-300 ${cashPaymentType === 'COD' ? 'border-[#0d75eb80] bg-black-600' : 'border-gray-400'}`}>
-                          {cashPaymentType === 'COD' && <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>}
-                        </div> */}
-                        <span style={{ fontWeight: 500, fontSize: '16px' }} className={`${cashPaymentType === 'COD' ? 'text-black-700' : 'text-gray-700'}`}>COD</span>
-                      </div>
-                    </label>
-
-                    {/* COP Option */}
-                    <label
-                      className={`flex items-center p-2 border rounded-lg cursor-pointer transition-all duration-300 ${cashPaymentType === 'COP' ? 'border-[#0d75eb80] bg-blue-50' : 'border-gray-300 hover:border-gray-400'}`}
-                    >
-                      <input
-                        type="radio"
-                        name="cashPaymentType"
-                        value="COP"
-                        checked={cashPaymentType === 'COP'}
-                        onChange={(e) => setCashPaymentType('COP')}
-                        className="hidden"
-                      />
-                      <div className="flex items-center flex-grow">
-                        {/* <div className={`w-5 h-5 rounded-full border-2 mr-3 flex items-center justify-center transition-all duration-300 ${cashPaymentType === 'COP' ? 'border-[#0d75eb80] bg-black-600' : 'border-gray-400'}`}>
-                          {cashPaymentType === 'COP' && <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>}
-                        </div> */}
-                        <span style={{ fontWeight: 500, fontSize: '16px' }} className={`${cashPaymentType === 'COP' ? 'text-black-700' : 'text-gray-700'}`}>COP</span>
-                      </div>
-                    </label>
-                  </div>
-                </div>
-              )}
-            </div>
-            {/* End New Payment Method Selection UI */}
-
+        {/* Sticky payment footer */}
+        <div className="flex items-start gap-3 p-4">
+          <div className="w-6 h-6 border-2 border-gray-800 rounded flex items-center justify-center flex-shrink-0 mt-1">
+            <Image src={isSecured ? Secure : UnSelectedSecure} alt="secure" width={24} height={24} onClick={() => setIsSecured(!isSecured)} />
+          </div>
+          <div className="flex-1">
+            <h3 className="font-bold text-lg mb-1">
+              Secure your package for just ₹49
+            </h3>
+            <p className="text-gray-500 text-sm">
+              Claim upto ₹299 in case of loss or damage
+            </p>
           </div>
         </div>
-        {/* Sticky payment footer */}
-                    {(paymentMethod === 'online') && (
-              <div className="mb-4 p-4 cursor-pointer" >
-              <label className="flex items-center justify-between">
-                <div className="flex items-center">
-                  <input
-                    type="checkbox"
-                    className="hidden"
-                    checked={isSecured}
-                    onChange={() => setIsSecured(!isSecured)}
-                  />
-                  <div className={`w-6 h-6 rounded-md border-2 flex items-center justify-center transition-all duration-300 ${isSecured ? 'border-blue' : 'border-gray-400'}`}>
-                    {isSecured && <Image src={Tick} alt="checked" width={16} height={16} />}
-                  </div>
-                  <span style={{ fontWeight: 500, fontSize: '16px' }} className="ml-3 text-lg font-bold">Secure your package for just ₹99</span>
-                  <Image src={Info} alt="info" width={20} height={20} className="ml-2" />
-                </div>
-              </label>
-              <p className="text-sm text-gray-500 mt-1 ml-9" style={{ fontWeight: 500, fontSize: '13px', color: '#8B8888' }}>Claim upto ₹499 in case of loss or damage</p>
-            </div>)}
-        <div className="p-4 bg-gray-50 rounded-lg shadow-xl" style={{ border: '1px solid #D4D1D8', position: 'sticky', bottom: 0 }}>
-          <div className="flex justify-between items-center">
-            <h3 className="font-bold">Total</h3>
-            <p className="text-lg font-bold">₹ {selectedOption ? selectedOption.price : 0}</p>
+        <div className="p-4 shadow-[0_-4px_6px_rgba(0,0,0,0.1)]" style={{ position: 'sticky', bottom: 0 }}>
+          {/* Total */}
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <h2 className="text-2xl font-bold">Total</h2>
+              {/* <Info className="w-5 h-5 text-blue-500" /> */}
+            </div>
+            <div className="text-2xl font-bold">₹149</div>
           </div>
-          <div className="flex justify-between items-center mt-2">
-            <button
-              onClick={handlePayment}
-              className="bg-black text-white px-8 py-3 rounded-lg hover:bg-gray-800 font-semibold"
-            >
-              Confirm
+
+          {/* Apply Coupon */}
+          <button className="flex items-center gap-2 mb-6 text-purple-600 font-semibold">
+            <div className="w-6 h-6 rounded-full border-2 border-purple-600 flex items-center justify-center">
+              <div className="w-3 h-3 rounded-full bg-purple-600"></div>
+            </div>
+            <span>Apply Coupon Code</span>
+            <ChevronRight className="w-5 h-5 ml-auto" />
+          </button>
+
+          {/* Payment Buttons */}
+          <div className="grid grid-cols-2 gap-4">
+            <button className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
+              <span className="text-gray-400 text-lg">UPI</span>
+              <span className="text-xl">UPI</span>
+            </button>
+            <button className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
+              <div className="w-8 h-6 bg-green-500 rounded flex items-center justify-center">
+                <span className="text-white text-xs">₹</span>
+              </div>
+              <span className="text-xl">Cash</span>
             </button>
           </div>
         </div>
@@ -375,24 +301,24 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
           )}
         </div>
         {/* End New Payment Method Selection UI */}
-                <div className="mb-4 cursor-pointer" >
-        <label className="flex items-center justify-between">
-          <div className="flex items-center">
-            <input
-              type="checkbox"
-              className="hidden"
-              checked={isSecured}
-              onChange={() => setIsSecured(!isSecured)}
-            />
-            <div className={`w-6 h-6 rounded-md border-2 flex items-center justify-center transition-all duration-300 ${isSecured ? 'border-blue' : 'border-gray-400'}`}>
-              {isSecured && <Image src={Tick} alt="checked" width={16} height={16} />}
+        <div className="mb-4 cursor-pointer" >
+          <label className="flex items-center justify-between">
+            <div className="flex items-center">
+              <input
+                type="checkbox"
+                className="hidden"
+                checked={isSecured}
+                onChange={() => setIsSecured(!isSecured)}
+              />
+              <div className={`w-6 h-6 rounded-md border-2 flex items-center justify-center transition-all duration-300 ${isSecured ? 'border-blue' : 'border-gray-400'}`}>
+                {isSecured && <Image src={Tick} alt="checked" width={16} height={16} />}
+              </div>
+              <span className="ml-3 text-lg font-bold">Secure your package for just ₹99</span>
+              <Image src={Info} alt="info" width={20} height={20} className="ml-2" />
             </div>
-            <span className="ml-3 text-lg font-bold">Secure your package for just ₹99</span>
-            <Image src={Info} alt="info" width={20} height={20} className="ml-2" />
-          </div>
-        </label>
-        <p className="text-sm text-gray-500 mt-1 ml-9" style={{ fontWeight: 500, fontSize: '16px', color: '#8B8888' }}>Claim upto ₹499 in case of loss or damage</p>
-      </div>
+          </label>
+          <p className="text-sm text-gray-500 mt-1 ml-9" style={{ fontWeight: 500, fontSize: '16px', color: '#8B8888' }}>Claim upto ₹499 in case of loss or damage</p>
+        </div>
         <div className="p-4 bg-gray-50 rounded-lg shadow-xl" style={{ border: '1px solid #D4D1D8' }}>
           <div className="flex justify-between items-center">
             <h3 className="font-bold">Total</h3>

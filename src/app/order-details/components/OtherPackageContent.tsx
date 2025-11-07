@@ -19,7 +19,12 @@ export default function OtherPackageContent({ onNext, selectedContent, setSelect
 }) {
   const [otherPackage, setOtherPackage] = useState('');
   const isMobile = useMobileCheck();
-
+// console.log(selectedContent)
+const handleNext = () =>{
+  setSelectedContent({...selectedContent,text:otherPackage})
+  // console.log(selectedContent)
+  onNext()
+}
   if (isMobile) {
     return (
       <div className="h-[calc(100vh-200px)] flex flex-col p-4">
@@ -42,7 +47,7 @@ export default function OtherPackageContent({ onNext, selectedContent, setSelect
 
         <div className="mt-auto pt-8">
           <button
-            onClick={onNext}
+            onClick={handleNext}
             className={`w-full bg-black text-white py-3 rounded-lg text-lg font-semibold ${otherPackage ? '' : 'opacity-50 cursor-not-allowed'}`}
             disabled={!otherPackage}
           >
@@ -75,7 +80,7 @@ export default function OtherPackageContent({ onNext, selectedContent, setSelect
 
       <div className="flex justify-end mt-auto pt-8 ">
         <button
-          onClick={onNext}
+          onClick={handleNext}
           className={`pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${otherPackage ? '' : 'hidden'}`}
         >
           Next

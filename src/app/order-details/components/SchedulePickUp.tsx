@@ -3,7 +3,10 @@
 import { useEffect, useState } from 'react';
 import Immediate from '../../assests/immediate.svg'
 import Standard from '../../assests/standard.svg'
-import Cover from '../../assests/cover.png'
+import A4Envelope from '../../assests/A4Envelope.svg'
+import A5Envelope from '../../assests/A5Envelope.svg'
+import OfficeEnvelope from '../../assests/OfficeEnvelope.svg'
+import Cover from '../../assests/addCover.svg'
 import Image from 'next/image';
 import Calendar from '../../components/calender/Calendar';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
@@ -33,7 +36,7 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
     const isMobile = useMobileCheck();
     if (isMobile) {
         return (
-            <div className="h-[calc(100vh-180px)] flex flex-col p-4">
+            <div className="h-[calc(100vh-100px)] flex flex-col p-4">
                 <div className='overflow-y-auto'>
                 <h2 className="text-2xl font-bold mb-2">Schedule your Pickup</h2>
                 <div className="flex flex-wrap gap-4 mb-8">
@@ -62,6 +65,11 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
                                 <span className='cover-short-note'>{item.subLabel}</span>
                             </span>
                         </button>
+                    ))}
+                </div>}
+                {needCover && <div className='flex justify-center gap-4 mb-8'>
+                    {coverOptions.map((item) => (
+                        item.selected && <Image key={item.label} src={item.label === 'Office Envelope' ? OfficeEnvelope : item.label === 'A4 Envelope' ? A4Envelope : A5Envelope} alt={item.label} />
                     ))}
                 </div>}
                 </div>

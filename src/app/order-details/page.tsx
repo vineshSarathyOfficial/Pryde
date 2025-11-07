@@ -203,11 +203,11 @@ export default function OrderDetails() {
     ...(otherPackage ? [<OtherPackageContent
       key="step-1"
       onNext={handleNext}
-      selectedContent={packageContent[0] || { src: '', alt: '', text: '' }}
-      setSelectedContent={(content: { src: string; alt: string; text: string; }) => setPackageContent([content])}
+      selectedContent={{src:packageType.src,alt:packageType.alt,text:packageType.text}}
+      setSelectedContent={setPackageType}
     />] : []),
     <PackageTypeComponent key={otherPackage ? "step-2" : "step-1"} onNext={handleNext} selectedPackage={packageType} setSelectedPackage={setPackageType} />,
-    ...(!isEnvelope ? [<PackageDimensionComponent key={otherPackage ? "step-3" : "step-2"} onNext={handleNext} />] : []),
+    // ...(!isEnvelope ? [<PackageDimensionComponent key={otherPackage ? "step-3" : "step-2"} onNext={handleNext} />] : []),
     <PackageContentComponent
       key={otherPackage ? (isEnvelope ? "step-3" : "step-4") : (isEnvelope ? "step-2" : "step-3")}
       onNext={handleNext}
