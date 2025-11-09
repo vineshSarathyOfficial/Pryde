@@ -118,7 +118,7 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
 
   if (isMobile) {
     return (
-      <div className="flex flex-col h-[calc(100vh-100px)] bg-white"> {/* Main mobile container, full height */}
+      <div className="flex flex-col h-[calc(100vh-180px)] bg-white"> {/* Main mobile container, full height */}
         <div className="flex-grow overflow-y-auto p-4"> {/* Scrollable content area */}
           <Image src={Rider} alt="delivery" width={300} height={200} className='mx-auto' />
           <div className="space-y-4 mt-4">

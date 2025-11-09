@@ -66,7 +66,7 @@ export default function PackageComponent({ onNext, selectedPackage, setSelectedP
   );
 
   return (
-    <div className={`${isMobile ? 'h-[calc(100vh-100px)] p-4' : 'h-full'} flex flex-col`}>
+    <div className={`${isMobile ? 'h-[calc(100vh-180px)] p-4' : 'h-full'} flex flex-col`}>
       <div className='overflow-y-auto'>
       <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4`}>Select Packaging Type</h2>
       {renderPackageGrid()}
