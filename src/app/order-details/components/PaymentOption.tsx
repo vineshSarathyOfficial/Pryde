@@ -209,7 +209,7 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
               style={{ transform: "translateY(0)", transition: "transform 0.5s ease-out", maxHeight: "99vh" }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="overflow-y-auto p-4">
+              <div className="overflow-y-auto p-4 mt-8">
                 <Image src={PackageDimesion} alt={'dimenstion'} />
                 <RestrictedItem />
               </div>
