@@ -11,6 +11,7 @@ import { generatePrydeID } from '../utils/utils';
 import PackageComponent from './components/PackageComponent';
 import PackageTypeComponent from './components/PackageType';
 import PackageDimensionComponent from './components/PackageDimension';
+import PromoCodeComponent from './components/promoCode';
 import PackageContentComponent from './components/PackageContent';
 import PackageValueComponent from './components/packageValue';
 import OtherPackageContent from './components/OtherPackageContent';
@@ -27,7 +28,6 @@ import { saveOrderDeatils, type OrderData } from '../services/orderService'; // 
 import { useLocationStore } from '../store/useLocationStore';
 import { useMapLocationStore } from '../store/useMapLocationStore';
 import { useProfileStore } from '../store/useProfileStore';
-import RestrictedItem from './components/RestrictedItem';
 import { orderPlacedMessage } from '../services/messageServices';
 
 export default function OrderDetails() {
@@ -164,6 +164,13 @@ export default function OrderDetails() {
     setDirection(1);
     setStep((s) => s + 1);
   };
+
+  const handleBack =() =>{
+     setDirection(-1);
+    setStep((s) => s - 1);
+  }
+
+  const [promoCode, setPromoCode] = useState('');
   
   const handleProceedToPay = async() => {
   if(!orderPayload.transaction_id) return;
@@ -217,10 +224,12 @@ export default function OrderDetails() {
     <PackageValueComponent key={otherPackage ? (isEnvelope ? "step-4" : "step-5") : (isEnvelope ? "step-3" : "step-4")} onNext={handleNext} selectedContent={packageContent} setSelectedContent={setPackageContent} />,
     <SchedulePickUpComponent key={otherPackage ? (isEnvelope ? "step-5" : "step-6") : (isEnvelope ? "step-4" : "step-5")} onNext={handleNext} needCover={needCover} setNeedCover={setNeedCover}
       selectedDate={new Date(pickupSchedule.date)} setSelectedDate={(date: Date) => setPickupSchedule({ ...pickupSchedule, date: date.toISOString().split('T')[0] })} />,
-    <PaymentOptionComponent key={otherPackage ? (isEnvelope ? "step-6" : "step-7") : (isEnvelope ? "step-5" : "step-6")} onNext={handleProceedToPay} selectedOption={selectedOption}
-      setSelectedOption={setSelectedOption} />,
+    <PaymentOptionComponent key={otherPackage ? (isEnvelope ? "step-6" : "step-7") : (isEnvelope ? "step-5" : "step-6")} gotoPromo={handleNext} onNext={handleProceedToPay} selectedOption={selectedOption}
+      setSelectedOption={setSelectedOption} promoCode={promoCode} />,
+      <PromoCodeComponent key={'step-10'} onNext={handleBack} promoCode={promoCode} setPromoCode={setPromoCode} />,
     // <RestrictedItem key={otherPackage ? (isEnvelope ? "step-7" : "step-8") : (isEnvelope ? "step-6" : "step-7")} />,
   ];
+
   return (
     <WrapperComponent>
       {/* cursor logics */}

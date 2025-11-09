@@ -18,14 +18,23 @@ import LoginPopup from '@/app/components/LoginPopup';
 import Secure from '@/app/assests/selectedSecure.svg';
 import { ChevronRight } from 'lucide-react';
 import UnSelectedSecure from '@/app/assests/unSelectedSecure.svg';
+import CouponIcon from '@/app/assests/coupon.svg';
+import SmallInfo from '@/app/assests/smallinfo.svg';
+import UPI from '@/app/assests/upi.svg';
+import Cash from '@/app/assests/cash.svg';
+import RestrictedItem from './RestrictedItem';
+import PackageDimesion from '../../assests/package-type/dimension.svg';
 
-export default function PaymentOptionComponent({ onNext, selectedOption, setSelectedOption }: { onNext: () => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; }) {
+
+export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOption, setSelectedOption, promoCode }: { gotoPromo: () => void; onNext: () => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; }) {
   const isMobile = useMobileCheck();
-  const { order } = useOrderStore();
+  const { packageType,selectedPackageWeightOption } = useOrderDetailsStore();
+  const [clickedInfo, setClickedInfo] = useState(false);
   const { pickUpDetails } = useLocationStore();
   const { needCover, deliveryOptions, measurementUnit, packageDimensionLWH, packageDimensionFT, setDeliveryOptions, paymentMethod, setPaymentMethod, setCashPaymentType, cashPaymentType } = useOrderDetailsStore();
   const [isSecured, setIsSecured] = useState(false);
   const { authenticated } = useProfileStore();
+  const [promoPrice, setPromoPrice] = useState(0);
   const [isLoginPopupOpen, setIsLoginPopupOpen] = useState(false);
 
   // State for payment method selection
@@ -38,28 +47,34 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
     }
   }, [deliveryOptions, setSelectedOption]);
 
-  useEffect(() => {
-    if (measurementUnit && (packageDimensionLWH || packageDimensionFT)) {
-      const weight = packageDimensionLWH?.weight;
-      // if ( packageDimensionLWH?.weight) {
-      //   weight = packageDimensionLWH.weight;
-      // } else if (measurementUnit === 'in' ) {
-      //   weight = packageDimensionLWH.weight;
-      // }
+  const priceOptions = {
+    'Envelope': {'XS': 60, 'S': 80},
+    'Others': {'L': 80, 'XL': 120},
+  }
 
-      let price = getPrice(weight)
+  useEffect(() => {
+      let price = 0
+      if (packageType.alt === 'Envelope') {
+        price = (priceOptions['Envelope'] as Record<string, number>)[selectedPackageWeightOption] || 0
+      } else {
+        price = (priceOptions['Others'] as Record<string, number>)[selectedPackageWeightOption] || 0
+      }
       if (isSecured) {
-        price += 99;
+        price += 49;
       }
       if (needCover) {
         price += 9;
       }
+      if(promoCode === 'pryde25') {
+        setPromoPrice(Math.round(price * 0.75));
+      }else if (promoCode === 'Diwali15') {
+        setPromoPrice(Math.round(price * 0.85));
+      }
+
       const updatedDeliveryOption = [...deliveryOptions]
       setDeliveryOptions(updatedDeliveryOption.map((i) => ({ ...i, price: price })))
 
-    }
   }, [isSecured]);
-
   const handlePayment = async () => {
     if (!authenticated) {
       showNotification({ message: 'Please login to proceed with payment.', type: 'error' });
@@ -91,6 +106,15 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
     }
   };
 
+  // if(clickedInfo) {
+  //   return (
+  //     <div className="flex items-end gap-1">
+  //       {promoPrice > 0 && <div className={`text-2xl font-bold text-green-600`}>₹ {promoPrice}</div>}
+  //       <div className={`text-2xl font-bold ${promoCode ? 'line-through text-gray-500' : ''}`}>₹ {selectedOption?.price || 0}</div>
+  //       <RestrictedItem inPayamentPage={true} />
+  //     </div>
+  //   )
+  // }
 
   if (isMobile) {
     return (
@@ -108,7 +132,7 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
                 <Image src={option.icon} alt={option.title} width={50} height={50} />
                 <div className="ml-4 flex-grow">
                   {/* <h3 className="font-bold" style={{ fontWeight: 500, fontSize: '20px' }}>{option.title}</h3> */}
-                  <h2 className="text-xl font-bold">{option.title}</h2>
+                  <h2 className="text-xl font-bold" onClick={() => setClickedInfo(!clickedInfo)}>{option.title} <Image src={SmallInfo} alt="info" width={13} height={13} className="inline-block" /></h2>
                   <p className="text-sm" style={{ fontWeight: 500, fontSize: '13px' }}>{option.description}</p>
                 </div>
                 <div className="text-right">
@@ -144,37 +168,64 @@ export default function PaymentOptionComponent({ onNext, selectedOption, setSele
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <h2 className="text-2xl font-bold">Total</h2>
+              <Image src={SmallInfo} alt="info" width={13} height={13} className="inline-block" />
               {/* <Info className="w-5 h-5 text-blue-500" /> */}
             </div>
-            <div className="text-2xl font-bold">₹149</div>
+            <div className="flex items-end gap-1">
+            {promoPrice > 0 && <div className={`text-2xl font-bold text-green-600`}>₹ {promoPrice}</div>}
+            <div className={`text-2xl font-bold ${promoCode ? 'line-through text-gray-500' : ''}`}>₹ {selectedOption?.price || 0}</div>
+            </div>
+
+
           </div>
 
           {/* Apply Coupon */}
-          <button className="flex items-center gap-2 mb-6 text-purple-600 font-semibold">
-            <div className="w-6 h-6 rounded-full border-2 border-purple-600 flex items-center justify-center">
-              <div className="w-3 h-3 rounded-full bg-purple-600"></div>
-            </div>
-            <span>Apply Coupon Code</span>
+          <button className="flex items-center gap-2 mb-6 text-purple-600 font-semibold" onClick={()=>gotoPromo()}>
+            <Image src={CouponIcon} alt="info" />
+            <span>{promoCode ? 'Coupon Code Applied' : 'Apply Coupon Code'}</span>
             <ChevronRight className="w-5 h-5 ml-auto" />
           </button>
 
           {/* Payment Buttons */}
           <div className="grid grid-cols-2 gap-4">
             <button className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
-              <span className="text-gray-400 text-lg">UPI</span>
+              <Image src={UPI} alt="upi" />
               <span className="text-xl">UPI</span>
             </button>
             <button className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
-              <div className="w-8 h-6 bg-green-500 rounded flex items-center justify-center">
-                <span className="text-white text-xs">₹</span>
-              </div>
+              <Image src={Cash} alt="cash" />
               <span className="text-xl">Cash</span>
             </button>
           </div>
         </div>
         <LoginPopup isOpen={isLoginPopupOpen} onClose={() => setIsLoginPopupOpen(false)} />
+        {clickedInfo && (
+          <div
+            className="fixed inset-0 bg-black bg-opacity-50 z-50"
+            onClick={() => setClickedInfo(false)}
+          >
+            <div
+              className="absolute bottom-0 left-0 right-0 bg-white rounded-t-lg shadow-lg flex flex-col"
+              style={{ transform: "translateY(0)", transition: "transform 0.5s ease-out", maxHeight: "99vh" }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="overflow-y-auto p-4">
+                <Image src={PackageDimesion} alt={'dimenstion'} />
+                <RestrictedItem />
+              </div>
+              <div className="p-4">
+                <button
+                  onClick={() => setClickedInfo(false)}
+                  className="w-full bg-black text-white py-3 rounded-lg text-lg font-semibold"
+                >
+                  Okay
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
-    )
+    );
   }
 
   return (

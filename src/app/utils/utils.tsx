@@ -32,8 +32,8 @@ export function checkPincode(pincode: string | any) {
   return !alloedPincodes.includes(pincode);
 }
 const priceList = [
-  { minWeight: 0, maxWeight: 0.5, price: 109 },
-  { minWeight: 0.5, maxWeight: 2, price: 179 },
+  { minWeight: 0, maxWeight: 0.5, price: 60 },
+  { minWeight: 0.5, maxWeight: 2, price: 80 },
   { minWeight: 2, maxWeight: 3, price: 229 },
   { minWeight: 3, maxWeight: 4, price: 279 },
   { minWeight: 4, maxWeight: 5, price: 319 },

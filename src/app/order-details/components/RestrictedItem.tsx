@@ -25,7 +25,7 @@ const RESTRICTED_ITEMS_TEXT = [
 ];
 
 
-const RestrictedItem = () => {
+const RestrictedItem = ({inPayamentPage = false}: {inPayamentPage?: boolean}) => {
     const isMobile = useMobileCheck();
   return (
     <div className={`${isMobile ? 'h-full p-4' : 'h-full'} flex flex-col`}>
