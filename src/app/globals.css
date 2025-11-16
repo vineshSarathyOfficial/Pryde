@@ -1,7 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 
-svg, img {
+svg,
+img {
   image-rendering: -webkit-optimize-contrast;
   image-rendering: crisp-edges;
   transform: translateZ(0);
@@ -11,6 +12,7 @@ svg, img {
   from {
     transform: translateY(-100%);
   }
+
   to {
     transform: translateY(0);
   }
@@ -24,6 +26,7 @@ svg, img {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -36,35 +39,45 @@ svg, img {
 /* Custom styles for the tracking page timeline */
 .timeline-line {
   position: absolute;
-  left: 11px; /* Adjust to align with the center of the circles */
+  left: 11px;
+  /* Adjust to align with the center of the circles */
   top: 0;
   bottom: 0;
   width: 2px;
-  background-color: #d1d5db; /* gray-300 */
+  background-color: #d1d5db;
+  /* gray-300 */
 }
 
 .timeline-line-green {
   position: absolute;
-  left: 11px; /* Adjust to align with the center of the circles */
+  left: 11px;
+  /* Adjust to align with the center of the circles */
   top: 0;
   width: 2px;
-  background-color: #22c55e; /* green-500 */
-  transition: height 0.5s ease-in-out; /* Smooth transition for height change */
+  background-color: #22c55e;
+  /* green-500 */
+  transition: height 0.5s ease-in-out;
+  /* Smooth transition for height change */
 }
 
 .timeline-step {
   position: relative;
-  margin-bottom: 20px; /* Adjust as needed for spacing between steps */
-  padding-left: 2rem; /* Space for the circle and line */
+  margin-bottom: 20px;
+  /* Adjust as needed for spacing between steps */
+  padding-left: 2rem;
+  /* Space for the circle and line */
 }
 
 .timeline-circle {
   position: absolute;
   left: 0;
   top: 0;
-  width: 24px; /* w-6 */
-  height: 24px; /* h-6 */
-  border-radius: 9999px; /* rounded-full */
+  width: 24px;
+  /* w-6 */
+  height: 24px;
+  /* h-6 */
+  border-radius: 9999px;
+  /* rounded-full */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -72,18 +85,24 @@ svg, img {
 }
 
 .timeline-circle.completed {
-  background-color: #22c55e; /* bg-green-500 */
+  background-color: #22c55e;
+  /* bg-green-500 */
 }
 
 .timeline-circle.pending {
-  background-color: #d1d5db; /* bg-gray-300 */
+  background-color: #d1d5db;
+  /* bg-gray-300 */
 }
 
 .timeline-inner-circle {
-  width: 12px; /* w-3 */
-  height: 12px; /* h-3 */
-  border-radius: 9999px; /* rounded-full */
-  background-color: #ffffff; /* bg-white */
+  width: 12px;
+  /* w-3 */
+  height: 12px;
+  /* h-3 */
+  border-radius: 9999px;
+  /* rounded-full */
+  background-color: #ffffff;
+  /* bg-white */
 }
 
 :root {
@@ -466,14 +485,15 @@ h3 {
   padding-left: 20px;
   font-weight: 600;
 }
-.pryde-other-input{
+
+.pryde-other-input {
   background-color: #F3F3F3;
   border-radius: 10px;
   border: 1px solid #C5C3C3;
   font-size: 26px;
   height: 72px;
-      padding-left: 10px;
-    padding-right: 10px;
+  padding-left: 10px;
+  padding-right: 10px;
   font-weight: 600;
   width: 80%;
 }
@@ -481,7 +501,8 @@ h3 {
 .pryde-other-input:focus,
 .pryde-other-input:active {
   border: 2px solid #0D75EB80;
-  outline: none; /* Remove default outline */
+  outline: none;
+  /* Remove default outline */
 }
 
 
@@ -545,44 +566,57 @@ h3 {
       font-size: 16px;
 
     }
-          .cover-label-note{
-        font-size: 20px;
-      }
-      .cover-short-note{
-        font-size: 16px;
-      }
+  }
+  .options-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+
+  .cover-label-note {
+    font-size: 20px;
+  }
+
+  .cover-short-note {
+    font-size: 16px;
   }
 }
-.order-id{
-  font-size: 26px;
-   font-weight: 500;
 }
-.tracking-order-heading{
+
+
+.order-id {
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.tracking-order-heading {
   font-weight: 500;
   font-size: 24px;
 }
 
-.tracking-order-sub-heading{
-    font-weight: 500;
-    font-size: 15px;
-    color: #8B8888;
+.tracking-order-sub-heading {
+  font-weight: 500;
+  font-size: 15px;
+  color: #8B8888;
 }
-  .get-otp-btn {
-    height: 38px;
-    right: 30px;
-    margin-bottom: 10px;
-    background: black;
-    color: white;
-    padding: 5px;
-    border-radius: 5px;
-  }
+
+.get-otp-btn {
+  height: 38px;
+  right: 30px;
+  margin-bottom: 10px;
+  background: black;
+  color: white;
+  padding: 5px;
+  border-radius: 5px;
+}
 
 /* For mobile devices */
 @media (max-width: 767px) {
   .pryde-product-image {
-  width: 90%;
-  height: 80%;
-}
+    width: 90%;
+    height: 80%;
+  }
+
   .main-text {
     font-size: 40px;
   }
@@ -669,7 +703,7 @@ h3 {
   }
 
   .pryde-option-btn {
-    width: 130px;
+    width: 155px;
     max-width: 160px;
     min-width: 130px;
     height: 56px;
@@ -689,6 +723,7 @@ h3 {
   }
 
 
+
   .pryde-dim-input {
     border-radius: 5px;
     width: 80px;
@@ -701,22 +736,23 @@ h3 {
     font-size: 16px;
     font-weight: 500;
   }
- 
+
   .pryde-weight-input {
     width: 200px;
     height: 56px;
     font-size: 20px;
     font-weight: 500;
   }
-  .pryde-other-input{
+
+  .pryde-other-input {
     width: 100%;
     height: 56px;
     font-size: 20px;
     font-weight: 500;
     padding-left: 5px;
     padding-right: 5px;
-    
-}
+
+  }
 
   .pryde-weight-btn {
     height: 56px;
@@ -748,15 +784,26 @@ h3 {
         font-size: 13px;
         text-align: left;
       }
-          .cover-label-note{
-        font-size: 10px;
-      }
-      .cover-short-note{
-        font-size: 10px;
-      }
+    }
+    .options-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+
+    .cover-label-note {
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .cover-short-note {
+      font-size: 10px;
+      font-weight: 600;
     }
   }
-  .pryde-option-btn-varient-beta.small{
+  }
+
+  .pryde-option-btn-varient-beta.small {
     height: 56px;
   }
 
@@ -772,7 +819,7 @@ h3 {
     border-radius: 5px;
   }
 
-  .get-otp-verify-btn{
+  .get-otp-verify-btn {
     height: 38px;
     right: 7px;
     top: 7px;
@@ -818,6 +865,7 @@ h3 {
   0% {
     transform: translateX(-100%);
   }
+
   100% {
     transform: translateX(100%);
   }
@@ -826,15 +874,18 @@ h3 {
 .truck-loader {
   animation: slide-truck 2s linear infinite;
 }
-  .send-arrow{
-        /* background: black; */
-    color: green;
-    top: 26%;
-    left: 39%;
-    cursor: pointer;
-  }
-.resend-btn {
-    position: absolute;
-    top: 54%;
-    left: 31%;
+
+.send-arrow {
+  /* background: black; */
+  color: green;
+  top: 26%;
+  left: 39%;
+  cursor: pointer;
 }
+
+.resend-btn {
+  position: absolute;
+  top: 54%;
+  left: 31%;
+}
+

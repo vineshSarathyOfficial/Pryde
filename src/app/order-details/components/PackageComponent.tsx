@@ -1,7 +1,7 @@
 'use client';
 
 import { useMobileCheck } from '../../hooks/useMobileCheck';
-import Envelope from '../../assests/package-type/envelope.png';
+import Envelope from '../../assests/package-type/envelope.svg';
 import Box from '../../assests/package-type/box.svg';
 // import Baggage from '../../assests/package-type/baggage.svg';
 // import Backpack from '../../assests/package-type/backpack.svg';

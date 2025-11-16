@@ -167,12 +167,12 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
           {/* Total */}
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <h2 className="text-2xl font-bold">Total</h2>
+              <div className="text-2xl font-bold">Total</div>
               <Image src={SmallInfo} alt="info" width={13} height={13} className="inline-block" />
               {/* <Info className="w-5 h-5 text-blue-500" /> */}
             </div>
             <div className="flex items-end gap-1">
-            {promoPrice > 0 && <div className={`text-2xl font-bold text-green-600`}>₹ {promoPrice}</div>}
+            {promoPrice > 0 && <div className={`text-2xl font-bold text-black-600`}>₹ {promoPrice}</div>}
             <div className={`text-2xl font-bold ${promoCode ? 'line-through text-gray-500' : ''}`}>₹ {selectedOption?.price || 0}</div>
             </div>
 
@@ -180,7 +180,7 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
           </div>
 
           {/* Apply Coupon */}
-          <button className="flex items-center gap-2 mb-6 text-purple-600 font-semibold" onClick={()=>gotoPromo()}>
+          <button className="flex items-center gap-2 mb-6 text-black-600 font-semibold" onClick={()=>gotoPromo()}>
             <Image src={CouponIcon} alt="info" />
             <span>{promoCode ? 'Coupon Code Applied' : 'Apply Coupon Code'}</span>
             <ChevronRight className="w-5 h-5 ml-auto" />
@@ -209,7 +209,7 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
               style={{ transform: "translateY(0)", transition: "transform 0.5s ease-out", maxHeight: "99vh" }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="overflow-y-auto p-4 mt-8">
+              <div className="overflow-y-auto p-4 mt-16">
                 <Image src={PackageDimesion} alt={'dimenstion'} />
                 <RestrictedItem />
               </div>

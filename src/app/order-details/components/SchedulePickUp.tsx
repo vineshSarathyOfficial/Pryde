@@ -60,7 +60,7 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
                             onClick={() => {
                                 setCoverOptions(coverOptions.map((i) => ({ ...i, selected: i.label === item.label })));
                             }}>
-                            <span className={`subheaders ${item.selected ? 'selected' : ''}`} >
+                            <span className={`subheaders options-center ${item.selected ? 'selected' : ''}`} >
                                 <span className='cover-label-note'>{item.label}</span>
                                 <span className='cover-short-note'>{item.subLabel}</span>
                             </span>
@@ -116,7 +116,7 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
                         onClick={() => {
                             setCoverOptions(coverOptions.map((i) => ({ ...i, selected: i.label === item.label })));
                         }}>
-                        <span className={`subheaders ${item.selected ? 'selected' : ''}`} >
+                        <span className={`subheaders options-center ${item.selected ? 'selected' : ''}`} >
                             <span className='cover-label-note'>{item.label}</span>
                             <span className='cover-short-note'>{item.subLabel}</span>
                         </span>
