@@ -20,7 +20,7 @@ export const PackageImageComponent = ({
         ${alt === selectedPackage?.alt ? 'selected' : 'not-selected'}`}
         onClick={onClick}
       >
-        <Image className="pryde-product-image" src={src} alt={alt} unoptimized quality={100} />
+        <Image className="pryde-product-image" src={src} alt={alt} unoptimized />
       </div>
       <p className="package-title-text text-center mt-2">{text}</p>
     </div>
