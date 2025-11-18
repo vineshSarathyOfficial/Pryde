@@ -30,6 +30,7 @@
     border-top-right-radius: 18px;
     font-weight: bold;
     color: #fff;
+    font-size: 12px;
   }
   
   .calendar-day.selected .header {
@@ -47,6 +48,10 @@
     font-size: 13px;
     padding-bottom: 0.5rem;
     margin-top: -10px;
+  }
+
+  .tomorrow-header {
+    font-size: 12px;
   }
 
   /* For mobile devices */

@@ -1,20 +1,20 @@
 'use client';
 
 import { PackageImageComponent } from '../../components/PackageImageComponent';
-import Books from '../../assests/package-contnet/books.svg';
-import Clothes from '../../assests/package-contnet/clothes.svg';
-import Consumables from '../../assests/package-contnet/consumables.svg';
-import Electronics from '../../assests/package-contnet/electronics.svg';
-import HouseHolds from '../../assests/package-contnet/house-hold.svg';
-import Sports from '../../assests/package-contnet/sports.svg';
+import Books from '../../assests/package-contnet/books.png';
+import Clothes from '../../assests/package-contnet/clothes.png';
+import Consumables from '../../assests/package-contnet/consumaables.png';
+import Electronics from '../../assests/package-contnet/electronics.png';
+import HouseHolds from '../../assests/package-contnet/house-hold.png';
+import Sports from '../../assests/package-contnet/sports.png';
 import Others from '../../assests/package-type/others.svg';
-import Gift from '../../assests/package-contnet/GiftsToys.svg';
-import Plastic from '../../assests/package-contnet/PlasticProducts.svg';
-import Medicines from '../../assests/package-contnet/Medicines.svg';
-import Electrical from '../../assests/package-contnet/ElectricalItems.svg';
-import Paints from '../../assests/package-contnet/PaintsNonHazardous.svg';
-import Hardwares from '../../assests/package-contnet/HardwaresMachines.svg';
-import FMCG from '../../assests/package-contnet/FMCGProducts.svg';
+import Gift from '../../assests/package-contnet/GiftsToys.png';
+import Plastic from '../../assests/package-contnet/PlasticProducts.png';
+import Medicines from '../../assests/package-contnet/Medicines.png';
+import Electrical from '../../assests/package-contnet/ElectricalItems.png';
+import Paints from '../../assests/package-contnet/PaintsNonHazardous.png';
+import Hardwares from '../../assests/package-contnet/HardwaresMachines.png';
+import FMCG from '../../assests/package-contnet/FMCGProducts.png';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
 
 interface PackageContentItem {

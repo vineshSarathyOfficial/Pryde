@@ -15,17 +15,17 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
     const [coverOptions, setCoverOptions] = useState([
         {
             label: 'Office Envelope',
-            subLabel: `4.25" x 9.5"`,
+            subLabel: `28 x 12.5 cm`,
             selected: true,
         },
         {
-            label: 'A4 Envelope',
-            subLabel: `10" x 12"`,
+            label: 'A3, A4 Envelop',
+            subLabel: `28 x 39 cm`,
             selected: false,
         },
         {
-            label: 'A5 Envelope',
-            subLabel: `6" x 9"`,
+            label: 'Paper Bag',
+            subLabel: `35 x 50 cm`,
             selected: false,
         },
     ]);

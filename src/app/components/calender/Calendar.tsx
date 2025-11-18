@@ -10,13 +10,24 @@ interface CalendarProps {
 const Calendar: React.FC<CalendarProps> = ({ selectedDate, onDateChange }) => {
   const dates = Array.from({ length: 3 }, (_, i) => {
     const date = new Date();
-    date.setDate(date.getDate() + i);
+    const now = new Date();
+    if (now.getHours() >= 15) { // 3 PM
+      date.setDate(now.getDate() + i + 1);
+    } else {
+      date.setDate(now.getDate() + i);
+    }
     return date;
   });
 
   const getDayString = (date: Date) => {
-    if (date.getDate() === new Date().getDate()) {
+    const today = new Date();
+    const tomorrow = new Date();
+    tomorrow.setDate(today.getDate() + 1);
+
+    if (date.getDate() === today.getDate() && date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear()) {
       return 'TODAY';
+    } else if (date.getDate() === tomorrow.getDate() && date.getMonth() === tomorrow.getMonth() && date.getFullYear() === tomorrow.getFullYear()) {
+      return 'TOMORROW';
     }
     return date.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
   };
@@ -29,7 +40,7 @@ const Calendar: React.FC<CalendarProps> = ({ selectedDate, onDateChange }) => {
           className={`calendar-day ${selectedDate.getDate() === date.getDate() ? 'selected' : ''}`}
           onClick={() => onDateChange(date)}
         >
-          <div className="header">{getDayString(date)}</div>
+          <div className={`header ${getDayString(date) === 'TOMORROW' ? 'tomorrow-header' : ''}`}>{getDayString(date)}</div>
           <div className="date">{date.getDate()}</div>
           <div className="month">{date.toLocaleDateString('en-US', { month: 'long' })}</div>
         </div>

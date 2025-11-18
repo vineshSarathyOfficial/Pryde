@@ -83,7 +83,7 @@ const deliveryOptions: DeliveryOption[] = [
     id: 'Express',
     icon: ExpressTruck.src,
     title: 'Express Delivery',
-    description: 'Delivery within today 6pm to 10pm',
+    description: new Date().getHours() >= 15 ? 'Delivery by tomorrow 12pm to 3pm' : 'Delivery within today 6pm to 10pm',
     price: 280,
     pickup: 'Pickup in 15 Min',
   }
