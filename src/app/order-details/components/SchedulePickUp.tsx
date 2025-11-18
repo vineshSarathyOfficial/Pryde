@@ -69,7 +69,7 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
                 </div>}
                 {needCover && <div className='flex justify-center gap-4 mb-8'>
                     {coverOptions.map((item) => (
-                        item.selected && <Image key={item.label} src={item.label === 'Office Envelope' ? OfficeEnvelope : item.label === 'A4 Envelope' ? A4Envelope : A5Envelope} alt={item.label} />
+                        item.selected && <Image key={item.label} src={item.label === 'Office Envelope' ? OfficeEnvelope : item.label === 'A3, A4 Envelop' ? A4Envelope : A5Envelope} alt={item.label} />
                     ))}
                 </div>}
                 </div>

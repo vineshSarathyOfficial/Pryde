@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { Menu, X, User } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import LOGO from '../assests/logo.svg';
+import LOGO from '../assests/newLogo.png';
 import LeftArrow from '../assests/left.svg';
 import LogoMobile from '../assests/logoMobile.svg';
 import DeliveryPartnerLogo from '../assests/join-delivery-partner.svg';
