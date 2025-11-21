@@ -4,10 +4,10 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { MapPin, Package } from 'lucide-react';
-import Scoot from '../assests/scoot.svg';
-import Pack from '../assests/packl.svg';
-import ScootSelected from '../assests/scoot-selected.svg';
-import PackSelected from '../assests/pack-selected.svg';
+import Scoot from '../assests/scoot.png';
+import Pack from '../assests/packl.png';
+import ScootSelected from '../assests/scoot-selected.png';
+import PackSelected from '../assests/pack-selected.png';
 import { GoogleMapAutoSuggestion } from './GoogleMapAutoSuggestion';
 import { MapLocationDetails } from '../store/useMapLocationStore';
 

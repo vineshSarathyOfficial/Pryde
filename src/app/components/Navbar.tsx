@@ -6,7 +6,7 @@ import { Menu, X, User } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import LOGO from '../assests/newLogo.png';
 import LeftArrow from '../assests/left.svg';
-import LogoMobile from '../assests/logoMobile.svg';
+import LogoMobile from '../assests/logoMobile.png';
 import DeliveryPartnerLogo from '../assests/join-delivery-partner.svg';
 import ServiceLogo from '../assests/service-logo.svg';
 import { useMobileCheck } from '../hooks/useMobileCheck';

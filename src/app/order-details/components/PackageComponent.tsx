@@ -1,17 +1,17 @@
 'use client';
 
 import { useMobileCheck } from '../../hooks/useMobileCheck';
-import Envelope from '../../assests/package-type/envelope.svg';
-import Box from '../../assests/package-type/box.svg';
+import Envelope from '../../assests/package-type/envelope.png';
+import Box from '../../assests/package-type/box.png';
 // import Baggage from '../../assests/package-type/baggage.svg';
 // import Backpack from '../../assests/package-type/backpack.svg';
-import PaperBag from '../../assests/package-type/paperBag.svg'
-import Others from '../../assests/package-type/others.svg';
-import Restricted from '../../assests/package-type/restricted.svg';
+import PaperBag from '../../assests/package-type/paperBag.png'
+import Others from '../../assests/package-type/others.png';
+import Restricted from '../../assests/package-type/restricted.png';
 import { PackageImageComponent } from '../../components/PackageImageComponent';
 
 interface PackageItem {
-  src: string;
+  src: any;
   alt: string;
   text: string;
 }

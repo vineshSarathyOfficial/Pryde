@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Info from '@/app/assests/info-icon.svg';
 import Rider from '@/app/assests/rider.svg';
+import NewRider from '@/app/assests/newRider.png';
 import Tick from '@/app/assests/tick.svg';
 import InfoIcon from '@/app/assests/infoIcon.svg';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
@@ -20,8 +21,8 @@ import { ChevronRight } from 'lucide-react';
 import UnSelectedSecure from '@/app/assests/unSelectedSecure.svg';
 import CouponIcon from '@/app/assests/coupon.svg';
 import SmallInfo from '@/app/assests/smallinfo.svg';
-import UPI from '@/app/assests/upi.svg';
-import Cash from '@/app/assests/cash.svg';
+import UPI from '@/app/assests/upi.png';
+import Cash from '@/app/assests/cash.png';
 import RestrictedItem from './RestrictedItem';
 import PackageDimesion from '../../assests/package-type/dimension.svg';
 
@@ -118,9 +119,9 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
 
   if (isMobile) {
     return (
-      <div className="flex flex-col h-[calc(100vh-180px)] bg-white"> {/* Main mobile container, full height */}
+      <div className="flex flex-col h-[calc(100vh-100px)] bg-white"> {/* Main mobile container, full height */}
         <div className="flex-grow overflow-y-auto p-4"> {/* Scrollable content area */}
-          <Image src={Rider} alt="delivery" width={300} height={200} className='mx-auto' />
+          <Image src={NewRider} alt="delivery" width={300} height={200} className='mx-auto' />
           <div className="space-y-4 mt-4">
             {deliveryOptions.map((option: { id: string; icon: string; title: string; description: string; price: number; pickup: string }) => (
               <div
@@ -189,11 +190,11 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
           {/* Payment Buttons */}
           <div className="grid grid-cols-2 gap-4">
             <button className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
-              <Image src={UPI} alt="upi" />
+              <Image src={UPI} alt="upi" width={30} height={24} />
               <span className="text-xl">UPI</span>
             </button>
             <button className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
-              <Image src={Cash} alt="cash" />
+              <Image src={Cash} alt="cash" width={30} height={24} />
               <span className="text-xl">Cash</span>
             </button>
           </div>

@@ -3,10 +3,10 @@
 import { useEffect, useState } from 'react';
 import Immediate from '../../assests/immediate.svg'
 import Standard from '../../assests/standard.svg'
-import A4Envelope from '../../assests/A4Envelope.svg'
-import A5Envelope from '../../assests/A5Envelope.svg'
-import OfficeEnvelope from '../../assests/OfficeEnvelope.svg'
-import Cover from '../../assests/addCover.svg'
+import A4Envelope from '../../assests/A4Envelope.png'
+import A5Envelope from '../../assests/A5Envelope.png'
+import OfficeEnvelope from '../../assests/OfficeEnvelope.png'
+import Cover from '../../assests/addCover.png'
 import Image from 'next/image';
 import Calendar from '../../components/calender/Calendar';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
@@ -38,40 +38,40 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
         return (
             <div className="h-[calc(100vh-180px)] flex flex-col p-4">
                 <div className='overflow-y-auto'>
-                <h2 className="text-2xl font-bold mb-2">Schedule your Pickup</h2>
-                <div className="flex flex-wrap gap-4 mb-8">
-                    <Calendar selectedDate={selectedDate} onDateChange={setSelectedDate} />
-                </div>
-                <h2 className="text-2xl font-bold mb-1 mt-2">Additional option</h2>
-                <div className='flex flex-wrap gap-4 mb-8 relative'>
-                    <div className='w-full'>
-                        <button className={`pryde-option-btn-varient-beta rounded shadow-md ${needCover ? 'selected' : ''}`} onClick={() => setNeedCover(!needCover)}>
-                            <Image src={Cover} alt='cover' />
-                            <span className={`subheaders ${needCover ? 'selected' : ''}`} >
-                                <span className='label-note'>Add Envelope Cover</span>
-                                <span className='short-note'>Get proctetive envelope cover at just <strong>₹9</strong> only</span>
-                            </span>
-                        </button>
+                    <h2 className="text-2xl font-bold mb-2">Schedule your Pickup</h2>
+                    <div className="flex flex-wrap gap-4 mb-8">
+                        <Calendar selectedDate={selectedDate} onDateChange={setSelectedDate} />
                     </div>
-                </div>
-                {needCover && <div className='flex gap-4 mb-8'>
-                    {coverOptions.map((item) => (
-                        <button key={item.label} className={`pryde-option-btn-varient-beta small rounded ${item.selected ? 'selected' : ''}`}
-                            onClick={() => {
-                                setCoverOptions(coverOptions.map((i) => ({ ...i, selected: i.label === item.label })));
-                            }}>
-                            <span className={`subheaders options-center ${item.selected ? 'selected' : ''}`} >
-                                <span className='cover-label-note'>{item.label}</span>
-                                <span className='cover-short-note'>{item.subLabel}</span>
-                            </span>
-                        </button>
-                    ))}
-                </div>}
-                {needCover && <div className='flex justify-center gap-4 mb-8'>
-                    {coverOptions.map((item) => (
-                        item.selected && <Image key={item.label} src={item.label === 'Office Envelope' ? OfficeEnvelope : item.label === 'A3, A4 Envelop' ? A4Envelope : A5Envelope} alt={item.label} />
-                    ))}
-                </div>}
+                    <h2 className="text-2xl font-bold mb-1 mt-2">Additional option</h2>
+                    <div className='flex flex-wrap gap-4 mb-8 relative'>
+                        <div className='w-full'>
+                            <button className={`pryde-option-btn-varient-beta rounded shadow-md ${needCover ? 'selected' : ''}`} onClick={() => setNeedCover(!needCover)}>
+                                <Image src={Cover} alt='cover' className='w-[78px] h-[78px]' />
+                                <span className={`subheaders ${needCover ? 'selected' : ''}`} >
+                                    <span className='label-note'>Add Envelope Cover</span>
+                                    <span className='short-note'>Get proctetive envelope cover at just <strong>₹9</strong> only</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    {needCover && <div className='flex gap-4 mb-8'>
+                        {coverOptions.map((item) => (
+                            <button key={item.label} className={`pryde-option-btn-varient-beta small rounded ${item.selected ? 'selected' : ''}`}
+                                onClick={() => {
+                                    setCoverOptions(coverOptions.map((i) => ({ ...i, selected: i.label === item.label })));
+                                }}>
+                                <span className={`subheaders options-center ${item.selected ? 'selected' : ''}`} >
+                                    <span className='cover-label-note'>{item.label}</span>
+                                    <span className='cover-short-note'>{item.subLabel}</span>
+                                </span>
+                            </button>
+                        ))}
+                    </div>}
+                    {needCover && <div className='flex justify-center gap-4 mb-8'>
+                        {coverOptions.map((item) => (
+                            item.selected && <Image className='w-[100px]' key={item.label} src={item.label === 'Office Envelope' ? OfficeEnvelope : item.label === 'A3, A4 Envelop' ? A4Envelope : A5Envelope} alt={item.label} />
+                        ))}
+                    </div>}
                 </div>
 
                 <div className="mt-auto pt-8">
@@ -128,7 +128,7 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
             <div className="flex justify-end mt-auto pt-8 ">
                 <button
                     onClick={onNext}
-                    className={`pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${selectedDate instanceof Date && !isNaN(selectedDate.getTime())  ? '' : 'hidden'}`}
+                    className={`pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${selectedDate instanceof Date && !isNaN(selectedDate.getTime()) ? '' : 'hidden'}`}
                 >
                     Next
                 </button>

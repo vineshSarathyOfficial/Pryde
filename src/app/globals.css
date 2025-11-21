@@ -613,8 +613,7 @@ h3 {
 /* For mobile devices */
 @media (max-width: 767px) {
   .pryde-product-image {
-    width: 90%;
-    height: 80%;
+    width: 80%;
   }
 
   .main-text {
