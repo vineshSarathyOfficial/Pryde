@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import expressTruck from '../assests/expressTruck.svg';
+import expressTruck from '../assests/expressTruck.png';
 
 const PageLoader = () => {
   return (

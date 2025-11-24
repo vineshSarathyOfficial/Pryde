@@ -138,48 +138,78 @@ export default function Navbar() {
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 bg-black bg-opacity-50 z-50 md:hidden"
-            onClick={() => setIsMenuOpen(false)}
-          >
             <motion.div
-              initial={{ y: '-100%' }}
-              animate={{ y: '0%' }}
-              exit={{ y: '-100%' }}
+              initial={{ x: '100%' }}
+              animate={{ x: '0%' }}
+              exit={{ x: '100%' }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="absolute top-0 left-0 w-full bg-white p-4 space-y-4"
+              className="fixed top-0 right-0 h-full w-3/4 bg-black shadow-lg pt-[80px]"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex justify-end">
+              <div className='bg-black h-[calc(100%-80px)]'>
+              {/* <div className="flex justify-end p-4 bg-black">
                 <button onClick={() => setIsMenuOpen(false)}>
-                  <X className="w-6 h-6 text-gray-700" />
+                  <X className="w-6 h-6 text-white" />
                 </button>
+              </div> */}
+              <div className="flex items-center mb-10  space-x-4 p-4 bg-black">
+                <User className="w-8 h-8 text-white" />
+                {/* <span className="text-lg font-semibold text-white">Account</span> */}
               </div>
-              <button onClick={() => setIsMenuOpen(false)} className="w-full bg-orange-500 text-white px-6 py-3 rounded-full font-medium hover:bg-orange-600 transition-colors duration-200 text-center">
-                DELIVERY PARTNER
-              </button>
+              <Link href="/" onClick={() => setIsMenuOpen(false)}>
+                <button className="w-full text-left text-lg px-4 py-3 text-white bg-[#564F4F] hover:bg-gray-700 mb-10 transition-colors duration-200">
+                  About
+                </button>
+              </Link>
+              <Link href="/" onClick={() => setIsMenuOpen(false)}>
+                <button className="w-full text-left text-lg px-4 py-3 text-white bg-[#564F4F] hover:bg-gray-700 mb-10 transition-colors duration-200">
+                   Your Orders
+                </button>
+              </Link>
+              <Link href="/" onClick={() => setIsMenuOpen(false)}>
+                <button className="w-full text-left text-lg px-4 py-3 text-white bg-[#564F4F] hover:bg-gray-700 mb-10 transition-colors duration-200">
+                   Delivery Partner
+                </button>
+              </Link>
+              <Link href="/" onClick={() => setIsMenuOpen(false)}>
+                <button className="w-full text-left text-lg px-4 py-3 text-white bg-[#564F4F] hover:bg-gray-700 mb-10 transition-colors duration-200">
+                  Business Delivery
+                </button>
+              </Link>
               {authenticated ?
                 <>
                   <Link href="/your-orders" onClick={() => setIsMenuOpen(false)}>
-                    <button className=" mb-[16px] w-full bg-gray-200 text-gray-700 px-6 py-3 rounded-full font-medium hover:bg-gray-300 transition-colors duration-200 text-center">
+                    <button className="w-full text-left px-4 py-3 text-white bg-gray-800 hover:bg-gray-700 transition-colors duration-200">
                       Your Orders
                     </button>
                   </Link>
-                  <button onClick={handleLogout} className="w-full bg-gray-200 text-gray-700 px-6 py-3 rounded-full font-medium hover:bg-gray-300 transition-colors duration-200 text-center">
+                  <Link href="/delivery-partner" onClick={() => setIsMenuOpen(false)}>
+                    <button className="w-full text-left px-4 py-3 text-white bg-gray-800 hover:bg-gray-700 transition-colors duration-200">
+                      Delivery Partner
+                    </button>
+                  </Link>
+                  <Link href="/business-delivery" onClick={() => setIsMenuOpen(false)}>
+                    <button className="w-full text-left px-4 py-3 text-white bg-gray-800 hover:bg-gray-700 transition-colors duration-200">
+                      Business Delivery
+                    </button>
+                  </Link>
+                  <Link href="/support" onClick={() => setIsMenuOpen(false)}>
+                    <button className="w-full text-left px-4 py-3 text-white bg-gray-800 hover:bg-gray-700 transition-colors duration-200">
+                      Support
+                    </button>
+                  </Link>
+                  <button onClick={handleLogout} className="w-full text-left px-4 py-3 text-white bg-gray-800 hover:bg-gray-700 transition-colors duration-200">
                     Logout
                   </button>
                 </>
-                : <button onClick={() => { setIsMenuOpen(false); setIsLoginPopupOpen(true); }} className="w-full bg-gray-200 text-gray-700 px-6 py-3 rounded-full font-medium hover:bg-gray-300 transition-colors duration-200 text-center">
-                  Login
+                : <button onClick={() => { setIsMenuOpen(false); setIsLoginPopupOpen(true); }} className="w-full text-left text-lg px-4 py-3 text-green-500 bg-[#564F4F] hover:bg-gray-700 transition-colors duration-200">
+                  Log-in
                 </button>
               }
+              </div>
 
             </motion.div>
-          </motion.div>
+
         )}
       </AnimatePresence>
 

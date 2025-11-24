@@ -19,12 +19,12 @@ import LoginPopup from '@/app/components/LoginPopup';
 import Secure from '@/app/assests/selectedSecure.svg';
 import { ChevronRight } from 'lucide-react';
 import UnSelectedSecure from '@/app/assests/unSelectedSecure.svg';
-import CouponIcon from '@/app/assests/coupon.svg';
+import CouponIcon from '@/app/assests/coupon.png';
 import SmallInfo from '@/app/assests/smallinfo.svg';
 import UPI from '@/app/assests/upi.png';
 import Cash from '@/app/assests/cash.png';
 import RestrictedItem from './RestrictedItem';
-import PackageDimesion from '../../assests/package-type/dimension.svg';
+import PackageDimesion from '../../assests/package-type/dimension.png';
 
 
 export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOption, setSelectedOption, promoCode }: { gotoPromo: () => void; onNext: () => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; }) {
@@ -182,7 +182,7 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
 
           {/* Apply Coupon */}
           <button className="flex items-center gap-2 mb-6 text-black-600 font-semibold" onClick={()=>gotoPromo()}>
-            <Image src={CouponIcon} alt="info" />
+            <Image src={CouponIcon} alt="info" width={24} height={24} />
             <span>{promoCode ? 'Coupon Code Applied' : 'Apply Coupon Code'}</span>
             <ChevronRight className="w-5 h-5 ml-auto" />
           </button>

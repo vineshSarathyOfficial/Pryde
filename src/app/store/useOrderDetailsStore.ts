@@ -75,7 +75,7 @@ export interface DeliveryOption {
   pickup: string;
 }
 
-import ExpressTruck from '@/app/assests/expressTruck.svg';
+import ExpressTruck from '@/app/assests/expressTruck.png';
 import StandardTruck from '@/app/assests/standardTruck.svg';
 
 const deliveryOptions: DeliveryOption[] = [

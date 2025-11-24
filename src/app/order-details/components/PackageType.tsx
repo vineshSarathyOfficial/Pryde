@@ -7,7 +7,7 @@ import { useMobileCheck } from '../../hooks/useMobileCheck';
 import { useOrderDetailsStore } from '../../store/useOrderDetailsStore';
 import RestrictedItem from './RestrictedItem';
 import OtherPackageContent from './OtherPackageContent';
-import PackageDimesion from '../../assests/package-type/dimension.svg';
+import PackageDimesion from '../../assests/package-type/dimension.png';
 
 interface PackageType {
   src: string;
