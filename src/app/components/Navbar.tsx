@@ -22,7 +22,7 @@ export default function Navbar() {
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false); // State for profile menu
   const [isLoginPopupOpen, setIsLoginPopupOpen] = useState(false); // State for login popup
   const profileMenuRef = useRef<HTMLDivElement>(null); // Ref for profile menu
-  const { authenticated,resetProfile }: any = useProfileStore();
+  const { authenticated,resetProfile,full_name,phone }: any = useProfileStore();
   const isMobile = useMobileCheck();
   const pathname = usePathname();
   const router = useRouter();
@@ -154,55 +154,43 @@ export default function Navbar() {
               </div> */}
               <div className="flex items-center mb-10  space-x-4 p-4 bg-black">
                 <User className="w-8 h-8 text-white" />
-                {/* <span className="text-lg font-semibold text-white">Account</span> */}
+                {authenticated && <div className="flex flex-col">
+                <span className="text-lg font-semibold text-white">{full_name}</span>
+                <span className="text-lg font-semibold text-white">{phone}</span>
+                </div>}
               </div>
               <Link href="/" onClick={() => setIsMenuOpen(false)}>
                 <button className="w-full text-left text-lg px-4 py-3 text-white bg-[#564F4F] hover:bg-gray-700 mb-10 transition-colors duration-200">
                   About
                 </button>
               </Link>
-              <Link href="/" onClick={() => setIsMenuOpen(false)}>
-                <button className="w-full text-left text-lg px-4 py-3 text-white bg-[#564F4F] hover:bg-gray-700 mb-10 transition-colors duration-200">
-                   Your Orders
-                </button>
-              </Link>
-              <Link href="/" onClick={() => setIsMenuOpen(false)}>
-                <button className="w-full text-left text-lg px-4 py-3 text-white bg-[#564F4F] hover:bg-gray-700 mb-10 transition-colors duration-200">
-                   Delivery Partner
-                </button>
-              </Link>
-              <Link href="/" onClick={() => setIsMenuOpen(false)}>
-                <button className="w-full text-left text-lg px-4 py-3 text-white bg-[#564F4F] hover:bg-gray-700 mb-10 transition-colors duration-200">
-                  Business Delivery
-                </button>
-              </Link>
               {authenticated ?
                 <>
                   <Link href="/your-orders" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3 text-white bg-gray-800 hover:bg-gray-700 transition-colors duration-200">
+                    <button className="w-full text-left px-4 py-3  text-white bg-[#564F4F] text-lg mb-10 hover:bg-gray-700 transition-colors duration-200">
                       Your Orders
                     </button>
                   </Link>
-                  <Link href="/delivery-partner" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3 text-white bg-gray-800 hover:bg-gray-700 transition-colors duration-200">
+                  <Link href="/" onClick={() => setIsMenuOpen(false)}>
+                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-10 hover:bg-gray-700 transition-colors duration-200">
                       Delivery Partner
                     </button>
                   </Link>
-                  <Link href="/business-delivery" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3 text-white bg-gray-800 hover:bg-gray-700 transition-colors duration-200">
+                  <Link href="/" onClick={() => setIsMenuOpen(false)}>
+                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-10 hover:bg-gray-700 transition-colors duration-200">
                       Business Delivery
                     </button>
                   </Link>
-                  <Link href="/support" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3 text-white bg-gray-800 hover:bg-gray-700 transition-colors duration-200">
+                  <Link href="/" onClick={() => setIsMenuOpen(false)}>
+                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-10 hover:bg-gray-700 transition-colors duration-200">
                       Support
                     </button>
                   </Link>
-                  <button onClick={handleLogout} className="w-full text-left px-4 py-3 text-white bg-gray-800 hover:bg-gray-700 transition-colors duration-200">
+                  <button onClick={handleLogout} className="w-full text-left px-4 py-3 text-red-500 bg-[#564F4F] text-lg hover:bg-gray-700 transition-colors duration-200">
                     Logout
                   </button>
                 </>
-                : <button onClick={() => { setIsMenuOpen(false); setIsLoginPopupOpen(true); }} className="w-full text-left text-lg px-4 py-3 text-green-500 bg-[#564F4F] hover:bg-gray-700 transition-colors duration-200">
+                : <button onClick={() => {router.push('/user-login');setIsMenuOpen(false)}} className="w-full text-left text-lg px-4 py-3 text-green-500 bg-[#564F4F] hover:bg-gray-700 transition-colors duration-200">
                   Log-in
                 </button>
               }

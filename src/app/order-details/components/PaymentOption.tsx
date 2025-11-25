@@ -25,6 +25,7 @@ import UPI from '@/app/assests/upi.png';
 import Cash from '@/app/assests/cash.png';
 import RestrictedItem from './RestrictedItem';
 import PackageDimesion from '../../assests/package-type/dimension.png';
+import { useRouter } from 'next/navigation';
 
 
 export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOption, setSelectedOption, promoCode }: { gotoPromo: () => void; onNext: () => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; }) {
@@ -37,6 +38,7 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
   const { authenticated } = useProfileStore();
   const [promoPrice, setPromoPrice] = useState(0);
   const [isLoginPopupOpen, setIsLoginPopupOpen] = useState(false);
+  const router = useRouter();
 
   // State for payment method selection
   // const [paymentMethod, setPaymentMethod] = useState('online'); // 'online' or 'cash'
@@ -70,19 +72,21 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
         setPromoPrice(Math.round(price * 0.75));
       }else if (promoCode === 'Diwali15') {
         setPromoPrice(Math.round(price * 0.85));
+      }else if (promoCode) {
+        setPromoPrice(Math.round(price * 0.90));
       }
 
       const updatedDeliveryOption = [...deliveryOptions]
       setDeliveryOptions(updatedDeliveryOption.map((i) => ({ ...i, price: price })))
 
   }, [isSecured]);
-  const handlePayment = async () => {
+  const handlePayment = async (method: string) => {
     if (!authenticated) {
       showNotification({ message: 'Please login to proceed with payment.', type: 'error' });
-      setIsLoginPopupOpen(true)
+      router.push('/user-login');
       return;
     }
-    if (paymentMethod === 'online') {
+    if (paymentMethod === 'online' || method === 'online') {
       // Existing online payment logic (commented out for now)
       const paymentSuccess = await makePayment(
         selectedOption.price,
@@ -93,7 +97,7 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
       if (paymentSuccess) {
         onNext();
       }
-    } else if (paymentMethod === 'cash') {
+    } else if (paymentMethod === 'cash' || method === 'cash') {
       if (cashPaymentType === 'COD' || cashPaymentType === 'COP') {
         // For cash payments, just proceed to the next step
         onNext();
@@ -119,7 +123,7 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
 
   if (isMobile) {
     return (
-      <div className="flex flex-col h-[calc(100vh-100px)] bg-white"> {/* Main mobile container, full height */}
+      <div className="flex flex-col h-[calc(100vh-150px)] bg-white"> {/* Main mobile container, full height */}
         <div className="flex-grow overflow-y-auto p-4"> {/* Scrollable content area */}
           <Image src={NewRider} alt="delivery" width={300} height={200} className='mx-auto' />
           <div className="space-y-4 mt-4">
@@ -189,7 +193,7 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
 
           {/* Payment Buttons */}
           <div className="grid grid-cols-2 gap-4">
-            <button className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
+            <button onClick={()=>handlePayment('online')} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
               <Image src={UPI} alt="upi" width={30} height={24} />
               <span className="text-xl">UPI</span>
             </button>
@@ -199,7 +203,7 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
             </button>
           </div>
         </div>
-        <LoginPopup isOpen={isLoginPopupOpen} onClose={() => setIsLoginPopupOpen(false)} />
+        {/* <LoginPopup isOpen={isLoginPopupOpen} onClose={() => setIsLoginPopupOpen(false)} /> */}
         {clickedInfo && (
           <div
             className="fixed inset-0 bg-black bg-opacity-50 z-50"
@@ -379,7 +383,7 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
           <div className="flex justify-between items-center mt-2">
             <a href="#" className="text-black-600 text-sm font-semibold">Apply Coupon Code &#x25BE;</a>
             <button
-              onClick={handlePayment}
+              onClick={() => handlePayment('cash')}
               className="bg-black text-white px-8 py-3 rounded-lg hover:bg-gray-800 font-semibold"
             >
               Proceed to pay

@@ -112,7 +112,7 @@ export default function YourOrdersPage() {
         <div className="flex flex-col sm:flex-row justify-center mb-8">
           <button
             className={`flex-1 px-4 py-2 sm:px-6 sm:py-3 text-base sm:text-lg font-medium rounded-t-lg sm:rounded-l-lg sm:rounded-t-none transition-all duration-300 ${activeTab === 'current'
-                ? 'bg-orange-500 text-white shadow-md'
+                ? 'bg-black text-white shadow-md'
                 : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
               }`}
             onClick={() => setActiveTab('current')}
@@ -121,7 +121,7 @@ export default function YourOrdersPage() {
           </button>
           <button
             className={`flex-1 px-4 py-2 sm:px-6 sm:py-3 text-base sm:text-lg font-medium rounded-b-lg sm:rounded-r-lg sm:rounded-b-none transition-all duration-300 ${activeTab === 'past'
-                ? 'bg-orange-500 text-white shadow-md'
+                ? 'bg-black text-white shadow-md'
                 : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
               }`}
             onClick={() => setActiveTab('past')}
@@ -133,7 +133,7 @@ export default function YourOrdersPage() {
         {filteredOrders.length === 0 ? (
           <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md text-center">
             <p className="text-lg sm:text-xl text-gray-600">No {activeTab} orders found.</p>
-            <Link href="/" className="mt-4 inline-block bg-orange-500 text-white px-5 py-2 sm:px-6 sm:py-3 rounded-full font-medium hover:bg-orange-600 transition-colors duration-200 text-sm sm:text-base">
+            <Link href="/" className="mt-4 inline-block bg-black-500 text-white px-5 py-2 sm:px-6 sm:py-3 rounded-full font-medium hover:bg-black-600 transition-colors duration-200 text-sm sm:text-base">
               Start a New Order
             </Link>
           </div>
@@ -149,36 +149,39 @@ export default function YourOrdersPage() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700 text-sm sm:text-base">
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-orange-500" />
+                    <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-black-500" />
                     <span>Pickup: {order.sender_address}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-orange-500" />
+                    <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-black-500" />
                     <span>Delivery: {order.receiver_address}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-orange-500" />
+                    <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-black-500" />
                     <span>Date: {order.schedule_pickup_date}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-orange-500" />
+                    <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-black-500" />
                     <span>Time: {new Date(order.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Package className="w-4 h-4 sm:w-5 sm:h-5 text-orange-500" />
+                    <Package className="w-4 h-4 sm:w-5 sm:h-5 text-black-500" />
                     <span>Package Type: {order.package_type}</span>
                   </div>
                 </div>
-                <div className="mt-6 flex flex-col sm:flex-row justify-end gap-3">
+                {activeTab === 'current' && (
+                 <div className="mt-6 flex flex-col sm:flex-row justify-end gap-3">
                   <Link href={`/track-order?orderId=${order.id}`} className="w-full sm:w-auto text-center bg-gray-200 text-gray-700 px-5 py-2 rounded-full font-medium hover:bg-gray-300 transition-colors duration-200 text-sm sm:text-base">
                     Track Order
                   </Link>
                   {order.status === 'yetToPickUp' && (
-                    <button className="w-full sm:w-auto bg-red-500 text-white px-5 py-2 rounded-full font-medium hover:bg-red-600 transition-colors duration-200 text-sm sm:text-base">
+                    <button className="w-full sm:w-auto bg-black text-white px-5 py-2 rounded-full font-medium hover:bg-black-600 transition-colors duration-200 text-sm sm:text-base">
                       Cancel Order
                     </button>
                   )}
                 </div>
+                )}
+
               </div>
             ))}
           </div>

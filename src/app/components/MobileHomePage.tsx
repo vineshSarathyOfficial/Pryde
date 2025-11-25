@@ -32,7 +32,6 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState('send');
   const router = useRouter();
-
   return (
     <div className="p-4 bg-white flex flex-col h-[calc(100vh-180px)]">
       <div className='overflow-y-auto flex-grow'>
@@ -108,7 +107,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
         </div>
       )}
       </div>
-      <button onClick={() => router.push('/delivery-details')} className="w-full bg-black text-white py-4 rounded-lg mt-auto font-semibold">
+      <button disabled={!pickUpDetails.value || !dropDetails.value} onClick={() => router.push('/delivery-details')} className={`w-full bg-black text-white py-4 rounded-lg mt-auto font-semibold ${!pickUpDetails.value || !dropDetails.value ? 'opacity-50 cursor-not-allowed' : ''}`}>
         Next
       </button>
     </div>);
