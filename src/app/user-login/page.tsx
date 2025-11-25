@@ -147,7 +147,7 @@ export default function UserLogin() {
                                 <div className="mt-4 text-center">
                                     {canResend ? (
                                         <button
-                                            onClick={() => handleRequestOtp()}
+                                            onClick={handleRequestOtp}
                                             className="text-black font-semibold hover:underline"
                                         >
                                             Resend OTP
@@ -160,8 +160,8 @@ export default function UserLogin() {
 
                         </div>
                     </div>
-                    <button onClick={() => { !otpSent ? handleRequestOtp() : handleVerifyOtp() }} className="w-full mt-auto bg-black text-white py-4 rounded-lg text-lg font-semibold">
-                        {!otpSent ? 'Next' : 'Verify OTP'}
+                    <button onClick={() => !otpSent ? handleRequestOtp() : handleVerifyOtp()} className="w-full mt-auto bg-black text-white py-4 rounded-lg text-lg font-semibold">
+                        {!otpSent ? "Next" : "Verify OTP"}
                     </button>
                 </motion.div>
             </AnimatePresence>
