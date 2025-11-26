@@ -19,9 +19,32 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pryde",
-  description: "Your trusted partner for fast and secure delivery services.",
+  title: "Pryde Delivery",
+  description:
+    "Experience the most affordable, fastest, and safest intra-city parcel delivery — built for both businesses and individuals. From doorstep pickup to secure drop-off. Deliver with pryde!",
+  // icons: {
+  //   icon: "/favicon.ico",          // main tab icon
+  //   shortcut: "/favicon.ico",
+  //   apple: "/apple-touch-icon.png" // optional if you have it
+  // },
+  openGraph: {
+    title: "Pryde Delivery",
+    description:
+      "Experience the most affordable, fastest, and safest intra-city parcel delivery — built for both businesses and individuals.",
+    url: "https://www.pryde.co.in",
+    siteName: "Pryde Delivery",
+    // images: [
+    //   {
+    //     url: "/og-image.png", // your OG preview image
+    //     width: 1200,
+    //     height: 630,
+    //   },
+    // ],
+    type: "website",
+  },
 };
+
+
 
 export default function RootLayout({
   children,
