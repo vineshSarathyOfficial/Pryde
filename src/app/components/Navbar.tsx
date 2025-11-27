@@ -171,12 +171,12 @@ export default function Navbar() {
                       Your Orders
                     </button>
                   </Link>
-                  <Link href="/support" onClick={() => setIsMenuOpen(false)}>
+                  <Link href="/join-delivery-partner" onClick={() => setIsMenuOpen(false)}>
                     <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
                       Delivery Partner
                     </button>
                   </Link>
-                  <Link href="/support" onClick={() => setIsMenuOpen(false)}>
+                  <Link href="/business-delivery" onClick={() => setIsMenuOpen(false)}> 
                     <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
                       Business Delivery
                     </button>
@@ -191,12 +191,12 @@ export default function Navbar() {
                   </button>
                 </>
                 : <>
-                   <Link href="/support" onClick={() => setIsMenuOpen(false)}>
+                   <Link href="/join-delivery-partner" onClick={() => setIsMenuOpen(false)}>
                     <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
                       Delivery Partner
                     </button>
                   </Link>
-                  <Link href="/support" onClick={() => setIsMenuOpen(false)}>
+                  <Link href="/business-delivery" onClick={() => setIsMenuOpen(false)}>
                     <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
                       Business Delivery
                     </button>

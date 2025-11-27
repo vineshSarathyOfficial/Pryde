@@ -22,7 +22,7 @@ export default function Support() {
                     className="p-4 bg-white flex flex-col h-[calc(100vh-180px)]"
                 >
                     <div className='overflow-y-auto mb-6'>
-                        <h2 className="text-2xl font-bold mb-2 mt-4">Join as Delivery Partner</h2>
+                        <h2 className="text-2xl font-bold mb-2 mt-4">Customer care support</h2>
                         <div className="space-y-4">
                             <div className="bg-white rounded-lg shadow-md overflow-hidden">
                                 <div className="bg-black text-white text-center py-3 text-lg font-semibold">
@@ -38,7 +38,7 @@ export default function Support() {
                                     Mail
                                 </div>
                                 <div className="p-4 text-center">
-                                    <a href="mailto:partner@pryde.co.in" className="text-2xl font-bold text-black">partner@pryde.co.in</a>
+                                    <a href="mailto:partner@pryde.co.in" className="text-2xl font-bold text-black">support@pryde.co.in</a>
                                 </div>
                             </div>
                         </div>
