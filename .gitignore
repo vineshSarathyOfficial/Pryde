@@ -42,4 +42,3 @@ next-env.d.ts
 
 /generated
 src/generated
-prisma/src/app/generated
