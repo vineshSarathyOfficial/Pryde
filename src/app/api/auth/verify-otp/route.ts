@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
-import { supabase } from "@/supabase";
+import prisma from "../../../../../lib/prisma"; // Updated import for Prisma
 
 const JWT_SECRET = process.env.NEXT_PUBLIC_JWT_SECRET!;
 
@@ -17,59 +17,53 @@ export async function POST(req: Request) {
         }
 
         if (!devMode) {
-            // ✅ PROD MODE: validate OTP from Supabase
-            const { data: otpRecord, error: otpError } = await supabase
-                .from("otps")
-                .select("*")
-                .eq("phone", phone)
-                .eq("otp", otp)
-                .gt("expires_at", new Date().toISOString()) // filter expired OTPs
-                .order("created_at", { ascending: false })
-                .limit(1)
-                .maybeSingle();
-
-                console.log("OTP Record:", otpRecord,phone);
-
-            if (otpError) {
-                console.error("OTP fetch error:", otpError);
-                return NextResponse.json({ error: "Server error while verifying OTP" }, { status: 500 });
-            }
+            // ✅ PROD MODE: validate OTP from Prisma
+            const otpRecord = await prisma.otps.findFirst({
+                where: {
+                    phone: phone,
+                    otp: String(otp),
+                    expires_at: {
+                        gt: new Date(), // filter expired OTPs
+                    },
+                },
+                orderBy: {
+                    created_at: "desc",
+                },
+            });
 
             if (!otpRecord) {
                 return NextResponse.json({ error: "Invalid or expired OTP" }, { status: 401 });
             }
 
             // ⚡ Delete OTP after successful verification
-            await supabase.from("otps").delete().eq("id", otpRecord.id);
+            await prisma.otps.delete({
+                where: {
+                    id: otpRecord.id,
+                },
+            });
 
         } else {
             console.log("⚡ DEV MODE → Skipping OTP check, auto-creating user");
         }
 
         // 🔹 Fetch or create user profile
-        const { data: existingProfile } = await supabase
-            .from("profiles")
-            .select("*")
-            .eq("phone", phone)
-            .single();
+        const existingProfile = await prisma.profiles.findFirst({
+            where: {
+                phone: phone,
+            },
+        });
 
         let profile = existingProfile;
 
         if (!profile) {
-            const { data: newProfile, error: insertError } = await supabase
-                .from("profiles")
-                .insert([
-                    {
-                        phone,
-                        role: "user",
-                        full_name: name,
-                        avatar_url: "",
-                    },
-                ])
-                .select("*")
-                .single();
-
-            if (insertError) throw insertError;
+            const newProfile = await prisma.profiles.create({
+                data: {
+                    phone: phone,
+                    role: "user",
+                    full_name: name,
+                    avatar_url: "",
+                },
+            });
             profile = newProfile;
         }
 
