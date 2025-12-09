@@ -14,7 +14,7 @@ const LoginPage = () => {
   useEffect(() => {
     if (role === 'admin') {
       router.push('/admin');
-    }else if(role === 'deliveryPartner'){
+    }else if(role === 'delivery_partner'){
       router.push('/delivery-partner');
     }
   }, [role]);
@@ -23,7 +23,7 @@ const LoginPage = () => {
     e.preventDefault();
     try {
       const response = await axios.post('/api/auth/login', { username, password });
-      if(response.data.data.role === 'admin' || response.data.data.role === 'deliveryPartner'){
+      if(response.data.data.role === 'admin' || response.data.data.role === 'delivery_partner'){
         localStorage.setItem('token',response.data.token);
         const profile = response?.data.data;
         setProfile({...profile,authenticated:true});

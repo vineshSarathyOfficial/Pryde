@@ -39,6 +39,7 @@ export interface OrderData {
   deliveryPartnerID?:UUID;
   amount?: number;
   cash_payment_type?: 'COD' | 'COP';
+  otp?: '' | 'pickup' | 'delivery' | 'both';
 }
 
 // export async function getOrderStatus(orderId: string) {
@@ -175,6 +176,32 @@ export const updateOrderSetails =  async (orderStatusDetails:any) => {
       return { success: true, data: result.order };
     } catch (error: any) {
       console.error('Network error saving order:', error);
+      return { success: false, error: { message: error.message } };
+    }
+  };
+
+  export const getOrderTracking = async (orderId: string) => {
+    console.log(orderId)
+
+    try {
+      const response = await fetch('/api/track-order', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ orderId }),
+      });
+  
+      const result = await response.json();
+  
+      if (!response.ok) {
+        console.error('Error fetching order tracking via API:', result.error);
+        return { success: false, error: result.error };
+      }
+  
+      return { success: true, data: result };
+    } catch (error: any) {
+      console.error('Network error fetching order tracking:', error);
       return { success: false, error: { message: error.message } };
     }
   };

@@ -10,6 +10,7 @@ import { useLocationStore } from '@/app/store/useLocationStore';
 import { sendOtp, verifyOtp } from '@/app/services/otpService';
 import { showNotification } from '@/app/components/NotificationAlert';
 import { useProfileStore } from '@/app/store/useProfileStore';
+import { useOrderDetailsStore } from '@/app/store/useOrderDetailsStore';
 
 
 export default function MobileSenderReceiverDetails() {
@@ -24,6 +25,19 @@ export default function MobileSenderReceiverDetails() {
     const { id, setProfile, resetProfile } = useProfileStore();
 
     const { pickUpDetails, dropDetails, setPickUpDetails, setDropDetails } = useLocationStore();
+    const { setOtpNeeded } = useOrderDetailsStore();
+    console.log('otpNeeded', senderEnableOTP, receiverEnableOTP);
+    useEffect(() => {
+        if (senderEnableOTP && receiverEnableOTP) {
+            setOtpNeeded('both');
+        } else if (senderEnableOTP) {
+            setOtpNeeded('pickup');
+        } else if (receiverEnableOTP) {
+            setOtpNeeded('delivery');
+        } else {
+            setOtpNeeded('');
+        }
+    }, [senderEnableOTP, receiverEnableOTP]);
     // const handleSendOtp = async () => {
     //     if (!pickUpDetails.phone) {
     //         return;
@@ -173,15 +187,7 @@ export default function MobileSenderReceiverDetails() {
                                 value={pickUpDetails.address}
                                 onChange={(e) => setPickUpDetails({ address: e.target.value })}
                             />
-                            <div className='relative'>
-                                {/* {isPhoneVerified || Boolean(id) ? <VerifiedIcon className='text-green-500 absolute right-[31px] top-[15px] z-10' size={20} /> : <button
-                                    onClick={handleSendOtp}
-                                    className='get-otp-btn absolute right-0 z-10 disabled:opacity-50'
-                                    disabled={otpTimer > 0 || isPhoneVerified || Boolean(id)} // Disable button when timer is active or phone is verified
-                                >
-                                    {otpTimer > 0 ? `Resend in ${otpTimer}s` : 'Get OTP'}
-                                </button>} */}
-                                <InputBlock
+                            <InputBlock
                                     icon={<Phone size={20} />}
                                     type="number"
                                     placeholder="90000 00000"
@@ -193,14 +199,10 @@ export default function MobileSenderReceiverDetails() {
                                             setPickUpDetails({ phone: value });
                                         }
                                     }}
-                                    // readOnly={isPhoneVerified || Boolean(id)}
-                                    // className={isPhoneVerified || Boolean(id) ? 'opacity-50' : ''}
                                     maxLength={10}
                                     pattern="[0-9]{10}"
                                 />
-
-                            </div>
-                            <div className="grid grid-cols-[3fr_1fr] gap-2">
+                            <div className="flex gap-2 mb-0">
                                 <InputBlock
                                     icon={<Landmark size={20} />}
                                     placeholder="Door No"
@@ -208,19 +210,7 @@ export default function MobileSenderReceiverDetails() {
                                     value={pickUpDetails.doorNumber}
                                     onChange={(e) => setPickUpDetails({ doorNumber: e.target.value })}
                                 />
-                                {/* <div className='relative'>
-                                    {!isPhoneVerified && !Boolean(id) && <button onClick={handleVerifyOtp} className={'get-otp-verify-btn absolute right-0 z-10 disabled:opacity-50'} disabled={isPhoneVerified}>Verify</button>}
-                                    <InputBlock
-                                        icon={<CheckCircle size={20} />}
-                                        placeholder="OTP"
-                                        type="number"
-                                        value={pickUpDetails.otp}
-                                        onChange={(e) => setPickUpDetails({ otp: e.target.value })}
-                                        readOnly={isPhoneVerified || Boolean(id)}
-                                        className={isPhoneVerified || Boolean(id) ? 'opacity-50' : ''}
-                                    />
-                                </div> */}
-                                <div className="input-class-pryde rounded-lg flex items-center justify-center">
+                                <div className="input-class-pryde rounded-lg flex items-center justify-center p-2">
                                     <label htmlFor="otp-toggle" className="relative flex items-center cursor-pointer">
                                         <input
                                             type="checkbox"
@@ -265,7 +255,7 @@ export default function MobileSenderReceiverDetails() {
                     >
                         <div className='overflow-y-auto'>
                         <h2 className="text-2xl font-bold  mb-2 mt-4">{`Enter Receiver's Details`}</h2>
-                        <div className="space-y-4">
+                        <div className="">
                             <InputBlock
                                 icon={<User size={20} />}
                                 placeholder="Enter your name"

@@ -19,7 +19,7 @@ import SchedulePickUpComponent from './components/SchedulePickUp';
 import PaymentOptionComponent from './components/PaymentOption';
 import OrderSuccessComponent from './components/OrderSuccess';
 import { useMobileCheck } from '../hooks/useMobileCheck';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useNavbar } from '../context/NavbarContext';
 import { useEffect } from 'react';
 import { DeliveryOption, useOrderDetailsStore } from '../store/useOrderDetailsStore';
@@ -41,6 +41,14 @@ export default function OrderDetails() {
   const { pickUpDetails, dropDetails, setPickUpDetails, setDropDetails } = useLocationStore();
   const mapData = useMapLocationStore();
   const { id, full_name, mobile } = useProfileStore();
+  const searchParams = useSearchParams();
+  const stepParam = searchParams.get('step');
+
+  useEffect(() => {
+      if (stepParam) {
+        setStep(Number(stepParam));
+      }
+  }, []);
   const {
     packageType,
     setPackageType,
@@ -61,6 +69,11 @@ export default function OrderDetails() {
     cashPaymentType,
     needCover,
     setNeedCover,
+    otpNeeded,
+    deliveryOptions,
+    promoPrice,
+    promoCode,
+    setPromoCode,
   } = useOrderDetailsStore();
 
   useEffect(() => {
@@ -80,6 +93,7 @@ export default function OrderDetails() {
       setHandleBack(null);
     };
   }, [step, router, setHandleBack, setProceedToPay]);
+  console.log('deliveryOptions', deliveryOptions)
 
   const orderPayload : OrderData = {
     id: generatePrydeID(),
@@ -113,11 +127,13 @@ export default function OrderDetails() {
     delivery_option: "Express",
     payment_method: paymentMethod,
     cash_payment_type: cashPaymentType as "COD" | "COP" | undefined,
-    transaction_id: paymentMethod === 'online' ? order.paymentDetails?.razorpay_payment_id : `${generatePrydeID()}_Cash_${cashPaymentType}`,
+    transaction_id: paymentMethod === 'online' ? order.paymentDetails?.razorpay_payment_id : `${generatePrydeID()}_Cash`,
     status: 'yetToPickUp',
     user_id: id,
-    amount: selectedOption?.price
+    amount: promoPrice > 0 ? promoPrice : (selectedOption?.price || 0),
+    otp:otpNeeded,
   }
+  console.log(orderPayload)
 //   const examplePayload ={
 //     id: generatePrydeID(),
 //     "pickup_location": "https://www.google.com/maps/search/?api=1&query=13.013957971116373,80.15502166198416&query_place_id=",
@@ -170,10 +186,11 @@ export default function OrderDetails() {
     setStep((s) => s - 1);
   }
 
-  const [promoCode, setPromoCode] = useState('');
+  // const [promoCode, setPromoCode] = useState('');
   
   const handleProceedToPay = async() => {
-  if(!orderPayload.transaction_id) return;
+  debugger
+  if(!orderPayload.transaction_id && paymentMethod === 'online') return;
    const response = await saveOrderDeatils(orderPayload);
    if(response.success) {
     // await orderPlacedMessage({
@@ -224,7 +241,7 @@ export default function OrderDetails() {
     <PackageValueComponent key={otherPackage ? (isEnvelope ? "step-4" : "step-5") : (isEnvelope ? "step-3" : "step-4")} onNext={handleNext} selectedContent={packageContent} setSelectedContent={setPackageContent} />,
     <SchedulePickUpComponent key={otherPackage ? (isEnvelope ? "step-5" : "step-6") : (isEnvelope ? "step-4" : "step-5")} onNext={handleNext} needCover={needCover} setNeedCover={setNeedCover}
       selectedDate={new Date(pickupSchedule.date)} setSelectedDate={(date: Date) => setPickupSchedule({ ...pickupSchedule, date: date.toISOString().split('T')[0] })} />,
-    <PaymentOptionComponent key={otherPackage ? (isEnvelope ? "step-6" : "step-7") : (isEnvelope ? "step-5" : "step-6")} gotoPromo={handleNext} onNext={handleProceedToPay} selectedOption={selectedOption}
+    <PaymentOptionComponent key={otherPackage ? (isEnvelope ? "step-6" : "step-7") : (isEnvelope ? "step-5" : "step-6")} step={step} gotoPromo={handleNext} onNext={handleProceedToPay} selectedOption={selectedOption}
       setSelectedOption={setSelectedOption} promoCode={promoCode} />,
       <PromoCodeComponent key={'step-10'} onNext={handleBack} promoCode={promoCode} setPromoCode={setPromoCode} />,
     // <RestrictedItem key={otherPackage ? (isEnvelope ? "step-7" : "step-8") : (isEnvelope ? "step-6" : "step-7")} />,

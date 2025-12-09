@@ -15,14 +15,12 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 /**
  * Model orders
- * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
- * This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
- * This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+ * 
  */
 export type orders = $Result.DefaultSelection<Prisma.$ordersPayload>
 /**
  * Model orderstatus
- * This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+ * 
  */
 export type orderstatus = $Result.DefaultSelection<Prisma.$orderstatusPayload>
 /**
@@ -35,6 +33,16 @@ export type otps = $Result.DefaultSelection<Prisma.$otpsPayload>
  * This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
  */
 export type profiles = $Result.DefaultSelection<Prisma.$profilesPayload>
+/**
+ * Model Zone
+ * 
+ */
+export type Zone = $Result.DefaultSelection<Prisma.$ZonePayload>
+/**
+ * Model Pincode
+ * 
+ */
+export type Pincode = $Result.DefaultSelection<Prisma.$PincodePayload>
 
 /**
  * Enums
@@ -210,6 +218,26 @@ export class PrismaClient<
     * ```
     */
   get profiles(): Prisma.profilesDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.zone`: Exposes CRUD operations for the **Zone** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Zones
+    * const zones = await prisma.zone.findMany()
+    * ```
+    */
+  get zone(): Prisma.ZoneDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.pincode`: Exposes CRUD operations for the **Pincode** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Pincodes
+    * const pincodes = await prisma.pincode.findMany()
+    * ```
+    */
+  get pincode(): Prisma.PincodeDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -647,7 +675,9 @@ export namespace Prisma {
     orders: 'orders',
     orderstatus: 'orderstatus',
     otps: 'otps',
-    profiles: 'profiles'
+    profiles: 'profiles',
+    Zone: 'Zone',
+    Pincode: 'Pincode'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -663,7 +693,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "orders" | "orderstatus" | "otps" | "profiles"
+      modelProps: "orders" | "orderstatus" | "otps" | "profiles" | "zone" | "pincode"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -963,6 +993,154 @@ export namespace Prisma {
           }
         }
       }
+      Zone: {
+        payload: Prisma.$ZonePayload<ExtArgs>
+        fields: Prisma.ZoneFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ZoneFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ZonePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ZoneFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ZonePayload>
+          }
+          findFirst: {
+            args: Prisma.ZoneFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ZonePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ZoneFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ZonePayload>
+          }
+          findMany: {
+            args: Prisma.ZoneFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ZonePayload>[]
+          }
+          create: {
+            args: Prisma.ZoneCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ZonePayload>
+          }
+          createMany: {
+            args: Prisma.ZoneCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ZoneCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ZonePayload>[]
+          }
+          delete: {
+            args: Prisma.ZoneDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ZonePayload>
+          }
+          update: {
+            args: Prisma.ZoneUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ZonePayload>
+          }
+          deleteMany: {
+            args: Prisma.ZoneDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ZoneUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ZoneUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ZonePayload>[]
+          }
+          upsert: {
+            args: Prisma.ZoneUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ZonePayload>
+          }
+          aggregate: {
+            args: Prisma.ZoneAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateZone>
+          }
+          groupBy: {
+            args: Prisma.ZoneGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ZoneGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ZoneCountArgs<ExtArgs>
+            result: $Utils.Optional<ZoneCountAggregateOutputType> | number
+          }
+        }
+      }
+      Pincode: {
+        payload: Prisma.$PincodePayload<ExtArgs>
+        fields: Prisma.PincodeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PincodeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PincodePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PincodeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PincodePayload>
+          }
+          findFirst: {
+            args: Prisma.PincodeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PincodePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PincodeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PincodePayload>
+          }
+          findMany: {
+            args: Prisma.PincodeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PincodePayload>[]
+          }
+          create: {
+            args: Prisma.PincodeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PincodePayload>
+          }
+          createMany: {
+            args: Prisma.PincodeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PincodeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PincodePayload>[]
+          }
+          delete: {
+            args: Prisma.PincodeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PincodePayload>
+          }
+          update: {
+            args: Prisma.PincodeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PincodePayload>
+          }
+          deleteMany: {
+            args: Prisma.PincodeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PincodeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PincodeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PincodePayload>[]
+          }
+          upsert: {
+            args: Prisma.PincodeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PincodePayload>
+          }
+          aggregate: {
+            args: Prisma.PincodeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePincode>
+          }
+          groupBy: {
+            args: Prisma.PincodeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PincodeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PincodeCountArgs<ExtArgs>
+            result: $Utils.Optional<PincodeCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1059,6 +1237,8 @@ export namespace Prisma {
     orderstatus?: orderstatusOmit
     otps?: otpsOmit
     profiles?: profilesOmit
+    zone?: ZoneOmit
+    pincode?: PincodeOmit
   }
 
   /* Types for Logging */
@@ -1197,6 +1377,55 @@ export namespace Prisma {
 
 
   /**
+   * Count Type ZoneCountOutputType
+   */
+
+  export type ZoneCountOutputType = {
+    pincodes: number
+    deliveryOrders: number
+    pickupOrders: number
+  }
+
+  export type ZoneCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pincodes?: boolean | ZoneCountOutputTypeCountPincodesArgs
+    deliveryOrders?: boolean | ZoneCountOutputTypeCountDeliveryOrdersArgs
+    pickupOrders?: boolean | ZoneCountOutputTypeCountPickupOrdersArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ZoneCountOutputType without action
+   */
+  export type ZoneCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ZoneCountOutputType
+     */
+    select?: ZoneCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ZoneCountOutputType without action
+   */
+  export type ZoneCountOutputTypeCountPincodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PincodeWhereInput
+  }
+
+  /**
+   * ZoneCountOutputType without action
+   */
+  export type ZoneCountOutputTypeCountDeliveryOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ordersWhereInput
+  }
+
+  /**
+   * ZoneCountOutputType without action
+   */
+  export type ZoneCountOutputTypeCountPickupOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ordersWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -1216,12 +1445,16 @@ export namespace Prisma {
     package_weight: Decimal | null
     package_value: Decimal | null
     amount: Decimal | null
+    pickupZoneId: number | null
+    deliveryZoneId: number | null
   }
 
   export type OrdersSumAggregateOutputType = {
     package_weight: Decimal | null
     package_value: Decimal | null
     amount: Decimal | null
+    pickupZoneId: number | null
+    deliveryZoneId: number | null
   }
 
   export type OrdersMinAggregateOutputType = {
@@ -1254,6 +1487,13 @@ export namespace Prisma {
     deliveryPartnerID: string | null
     amount: Decimal | null
     cash_payment_type: string | null
+    pickup_pincode: string | null
+    delivery_pincode: string | null
+    pickupZoneId: number | null
+    deliveryZoneId: number | null
+    pickupPartner: string | null
+    cash_collected: boolean | null
+    pickupPartnerID: string | null
   }
 
   export type OrdersMaxAggregateOutputType = {
@@ -1286,6 +1526,13 @@ export namespace Prisma {
     deliveryPartnerID: string | null
     amount: Decimal | null
     cash_payment_type: string | null
+    pickup_pincode: string | null
+    delivery_pincode: string | null
+    pickupZoneId: number | null
+    deliveryZoneId: number | null
+    pickupPartner: string | null
+    cash_collected: boolean | null
+    pickupPartnerID: string | null
   }
 
   export type OrdersCountAggregateOutputType = {
@@ -1320,6 +1567,14 @@ export namespace Prisma {
     deliveryPartnerID: number
     amount: number
     cash_payment_type: number
+    otp: number
+    pickup_pincode: number
+    delivery_pincode: number
+    pickupZoneId: number
+    deliveryZoneId: number
+    pickupPartner: number
+    cash_collected: number
+    pickupPartnerID: number
     _all: number
   }
 
@@ -1328,12 +1583,16 @@ export namespace Prisma {
     package_weight?: true
     package_value?: true
     amount?: true
+    pickupZoneId?: true
+    deliveryZoneId?: true
   }
 
   export type OrdersSumAggregateInputType = {
     package_weight?: true
     package_value?: true
     amount?: true
+    pickupZoneId?: true
+    deliveryZoneId?: true
   }
 
   export type OrdersMinAggregateInputType = {
@@ -1366,6 +1625,13 @@ export namespace Prisma {
     deliveryPartnerID?: true
     amount?: true
     cash_payment_type?: true
+    pickup_pincode?: true
+    delivery_pincode?: true
+    pickupZoneId?: true
+    deliveryZoneId?: true
+    pickupPartner?: true
+    cash_collected?: true
+    pickupPartnerID?: true
   }
 
   export type OrdersMaxAggregateInputType = {
@@ -1398,6 +1664,13 @@ export namespace Prisma {
     deliveryPartnerID?: true
     amount?: true
     cash_payment_type?: true
+    pickup_pincode?: true
+    delivery_pincode?: true
+    pickupZoneId?: true
+    deliveryZoneId?: true
+    pickupPartner?: true
+    cash_collected?: true
+    pickupPartnerID?: true
   }
 
   export type OrdersCountAggregateInputType = {
@@ -1432,6 +1705,14 @@ export namespace Prisma {
     deliveryPartnerID?: true
     amount?: true
     cash_payment_type?: true
+    otp?: true
+    pickup_pincode?: true
+    delivery_pincode?: true
+    pickupZoneId?: true
+    deliveryZoneId?: true
+    pickupPartner?: true
+    cash_collected?: true
+    pickupPartnerID?: true
     _all?: true
   }
 
@@ -1553,6 +1834,14 @@ export namespace Prisma {
     deliveryPartnerID: string | null
     amount: Decimal | null
     cash_payment_type: string | null
+    otp: JsonValue | null
+    pickup_pincode: string | null
+    delivery_pincode: string | null
+    pickupZoneId: number | null
+    deliveryZoneId: number | null
+    pickupPartner: string | null
+    cash_collected: boolean | null
+    pickupPartnerID: string | null
     _count: OrdersCountAggregateOutputType | null
     _avg: OrdersAvgAggregateOutputType | null
     _sum: OrdersSumAggregateOutputType | null
@@ -1606,6 +1895,16 @@ export namespace Prisma {
     deliveryPartnerID?: boolean
     amount?: boolean
     cash_payment_type?: boolean
+    otp?: boolean
+    pickup_pincode?: boolean
+    delivery_pincode?: boolean
+    pickupZoneId?: boolean
+    deliveryZoneId?: boolean
+    pickupPartner?: boolean
+    cash_collected?: boolean
+    pickupPartnerID?: boolean
+    deliveryZone?: boolean | orders$deliveryZoneArgs<ExtArgs>
+    pickupZone?: boolean | orders$pickupZoneArgs<ExtArgs>
     profiles?: boolean | profilesDefaultArgs<ExtArgs>
     orderstatus?: boolean | orders$orderstatusArgs<ExtArgs>
     _count?: boolean | OrdersCountOutputTypeDefaultArgs<ExtArgs>
@@ -1643,6 +1942,16 @@ export namespace Prisma {
     deliveryPartnerID?: boolean
     amount?: boolean
     cash_payment_type?: boolean
+    otp?: boolean
+    pickup_pincode?: boolean
+    delivery_pincode?: boolean
+    pickupZoneId?: boolean
+    deliveryZoneId?: boolean
+    pickupPartner?: boolean
+    cash_collected?: boolean
+    pickupPartnerID?: boolean
+    deliveryZone?: boolean | orders$deliveryZoneArgs<ExtArgs>
+    pickupZone?: boolean | orders$pickupZoneArgs<ExtArgs>
     profiles?: boolean | profilesDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["orders"]>
 
@@ -1678,6 +1987,16 @@ export namespace Prisma {
     deliveryPartnerID?: boolean
     amount?: boolean
     cash_payment_type?: boolean
+    otp?: boolean
+    pickup_pincode?: boolean
+    delivery_pincode?: boolean
+    pickupZoneId?: boolean
+    deliveryZoneId?: boolean
+    pickupPartner?: boolean
+    cash_collected?: boolean
+    pickupPartnerID?: boolean
+    deliveryZone?: boolean | orders$deliveryZoneArgs<ExtArgs>
+    pickupZone?: boolean | orders$pickupZoneArgs<ExtArgs>
     profiles?: boolean | profilesDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["orders"]>
 
@@ -1713,24 +2032,40 @@ export namespace Prisma {
     deliveryPartnerID?: boolean
     amount?: boolean
     cash_payment_type?: boolean
+    otp?: boolean
+    pickup_pincode?: boolean
+    delivery_pincode?: boolean
+    pickupZoneId?: boolean
+    deliveryZoneId?: boolean
+    pickupPartner?: boolean
+    cash_collected?: boolean
+    pickupPartnerID?: boolean
   }
 
-  export type ordersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "created_at" | "pickup_location" | "delivery_location" | "sender_name" | "sender_phone" | "sender_email" | "sender_address" | "receiver_name" | "receiver_phone" | "receiver_email" | "package_type" | "package_weight_category" | "package_weight" | "package_dimension_lwh" | "package_dimension_ft" | "package_measure_unit" | "package_contains" | "package_value" | "schedule_pickup_date" | "schedule_pickup_option" | "delivery_option" | "payment_method" | "transaction_id" | "status" | "receiver_address" | "user_id" | "deliveryPartner" | "deliveryPartnerID" | "amount" | "cash_payment_type", ExtArgs["result"]["orders"]>
+  export type ordersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "created_at" | "pickup_location" | "delivery_location" | "sender_name" | "sender_phone" | "sender_email" | "sender_address" | "receiver_name" | "receiver_phone" | "receiver_email" | "package_type" | "package_weight_category" | "package_weight" | "package_dimension_lwh" | "package_dimension_ft" | "package_measure_unit" | "package_contains" | "package_value" | "schedule_pickup_date" | "schedule_pickup_option" | "delivery_option" | "payment_method" | "transaction_id" | "status" | "receiver_address" | "user_id" | "deliveryPartner" | "deliveryPartnerID" | "amount" | "cash_payment_type" | "otp" | "pickup_pincode" | "delivery_pincode" | "pickupZoneId" | "deliveryZoneId" | "pickupPartner" | "cash_collected" | "pickupPartnerID", ExtArgs["result"]["orders"]>
   export type ordersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    deliveryZone?: boolean | orders$deliveryZoneArgs<ExtArgs>
+    pickupZone?: boolean | orders$pickupZoneArgs<ExtArgs>
     profiles?: boolean | profilesDefaultArgs<ExtArgs>
     orderstatus?: boolean | orders$orderstatusArgs<ExtArgs>
     _count?: boolean | OrdersCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ordersIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    deliveryZone?: boolean | orders$deliveryZoneArgs<ExtArgs>
+    pickupZone?: boolean | orders$pickupZoneArgs<ExtArgs>
     profiles?: boolean | profilesDefaultArgs<ExtArgs>
   }
   export type ordersIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    deliveryZone?: boolean | orders$deliveryZoneArgs<ExtArgs>
+    pickupZone?: boolean | orders$pickupZoneArgs<ExtArgs>
     profiles?: boolean | profilesDefaultArgs<ExtArgs>
   }
 
   export type $ordersPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "orders"
     objects: {
+      deliveryZone: Prisma.$ZonePayload<ExtArgs> | null
+      pickupZone: Prisma.$ZonePayload<ExtArgs> | null
       profiles: Prisma.$profilesPayload<ExtArgs>
       orderstatus: Prisma.$orderstatusPayload<ExtArgs>[]
     }
@@ -1766,6 +2101,14 @@ export namespace Prisma {
       deliveryPartnerID: string | null
       amount: Prisma.Decimal | null
       cash_payment_type: string | null
+      otp: Prisma.JsonValue | null
+      pickup_pincode: string | null
+      delivery_pincode: string | null
+      pickupZoneId: number | null
+      deliveryZoneId: number | null
+      pickupPartner: string | null
+      cash_collected: boolean | null
+      pickupPartnerID: string | null
     }, ExtArgs["result"]["orders"]>
     composites: {}
   }
@@ -2160,6 +2503,8 @@ export namespace Prisma {
    */
   export interface Prisma__ordersClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    deliveryZone<T extends orders$deliveryZoneArgs<ExtArgs> = {}>(args?: Subset<T, orders$deliveryZoneArgs<ExtArgs>>): Prisma__ZoneClient<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    pickupZone<T extends orders$pickupZoneArgs<ExtArgs> = {}>(args?: Subset<T, orders$pickupZoneArgs<ExtArgs>>): Prisma__ZoneClient<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     profiles<T extends profilesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, profilesDefaultArgs<ExtArgs>>): Prisma__profilesClient<$Result.GetResult<Prisma.$profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     orderstatus<T extends orders$orderstatusArgs<ExtArgs> = {}>(args?: Subset<T, orders$orderstatusArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$orderstatusPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -2222,6 +2567,14 @@ export namespace Prisma {
     readonly deliveryPartnerID: FieldRef<"orders", 'String'>
     readonly amount: FieldRef<"orders", 'Decimal'>
     readonly cash_payment_type: FieldRef<"orders", 'String'>
+    readonly otp: FieldRef<"orders", 'Json'>
+    readonly pickup_pincode: FieldRef<"orders", 'String'>
+    readonly delivery_pincode: FieldRef<"orders", 'String'>
+    readonly pickupZoneId: FieldRef<"orders", 'Int'>
+    readonly deliveryZoneId: FieldRef<"orders", 'Int'>
+    readonly pickupPartner: FieldRef<"orders", 'String'>
+    readonly cash_collected: FieldRef<"orders", 'Boolean'>
+    readonly pickupPartnerID: FieldRef<"orders", 'String'>
   }
     
 
@@ -2615,6 +2968,44 @@ export namespace Prisma {
      * Limit how many orders to delete.
      */
     limit?: number
+  }
+
+  /**
+   * orders.deliveryZone
+   */
+  export type orders$deliveryZoneArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ZoneInclude<ExtArgs> | null
+    where?: ZoneWhereInput
+  }
+
+  /**
+   * orders.pickupZone
+   */
+  export type orders$pickupZoneArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ZoneInclude<ExtArgs> | null
+    where?: ZoneWhereInput
   }
 
   /**
@@ -4798,18 +5189,8 @@ export namespace Prisma {
 
   export type AggregateProfiles = {
     _count: ProfilesCountAggregateOutputType | null
-    _avg: ProfilesAvgAggregateOutputType | null
-    _sum: ProfilesSumAggregateOutputType | null
     _min: ProfilesMinAggregateOutputType | null
     _max: ProfilesMaxAggregateOutputType | null
-  }
-
-  export type ProfilesAvgAggregateOutputType = {
-    phone: Decimal | null
-  }
-
-  export type ProfilesSumAggregateOutputType = {
-    phone: Decimal | null
   }
 
   export type ProfilesMinAggregateOutputType = {
@@ -4818,7 +5199,7 @@ export namespace Prisma {
     full_name: string | null
     avatar_url: string | null
     role: string | null
-    phone: Decimal | null
+    phone: string | null
     password: string | null
   }
 
@@ -4828,7 +5209,7 @@ export namespace Prisma {
     full_name: string | null
     avatar_url: string | null
     role: string | null
-    phone: Decimal | null
+    phone: string | null
     password: string | null
   }
 
@@ -4843,14 +5224,6 @@ export namespace Prisma {
     _all: number
   }
 
-
-  export type ProfilesAvgAggregateInputType = {
-    phone?: true
-  }
-
-  export type ProfilesSumAggregateInputType = {
-    phone?: true
-  }
 
   export type ProfilesMinAggregateInputType = {
     id?: true
@@ -4921,18 +5294,6 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Select which fields to average
-    **/
-    _avg?: ProfilesAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: ProfilesSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
      * Select which fields to find the minimum value
     **/
     _min?: ProfilesMinAggregateInputType
@@ -4963,8 +5324,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: ProfilesCountAggregateInputType | true
-    _avg?: ProfilesAvgAggregateInputType
-    _sum?: ProfilesSumAggregateInputType
     _min?: ProfilesMinAggregateInputType
     _max?: ProfilesMaxAggregateInputType
   }
@@ -4975,11 +5334,9 @@ export namespace Prisma {
     full_name: string | null
     avatar_url: string | null
     role: string | null
-    phone: Decimal | null
+    phone: string | null
     password: string | null
     _count: ProfilesCountAggregateOutputType | null
-    _avg: ProfilesAvgAggregateOutputType | null
-    _sum: ProfilesSumAggregateOutputType | null
     _min: ProfilesMinAggregateOutputType | null
     _max: ProfilesMaxAggregateOutputType | null
   }
@@ -5059,7 +5416,7 @@ export namespace Prisma {
       full_name: string | null
       avatar_url: string | null
       role: string | null
-      phone: Prisma.Decimal | null
+      phone: string | null
       password: string | null
     }, ExtArgs["result"]["profiles"]>
     composites: {}
@@ -5490,7 +5847,7 @@ export namespace Prisma {
     readonly full_name: FieldRef<"profiles", 'String'>
     readonly avatar_url: FieldRef<"profiles", 'String'>
     readonly role: FieldRef<"profiles", 'String'>
-    readonly phone: FieldRef<"profiles", 'Decimal'>
+    readonly phone: FieldRef<"profiles", 'String'>
     readonly password: FieldRef<"profiles", 'String'>
   }
     
@@ -5923,6 +6280,2210 @@ export namespace Prisma {
 
 
   /**
+   * Model Zone
+   */
+
+  export type AggregateZone = {
+    _count: ZoneCountAggregateOutputType | null
+    _avg: ZoneAvgAggregateOutputType | null
+    _sum: ZoneSumAggregateOutputType | null
+    _min: ZoneMinAggregateOutputType | null
+    _max: ZoneMaxAggregateOutputType | null
+  }
+
+  export type ZoneAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type ZoneSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type ZoneMinAggregateOutputType = {
+    id: number | null
+    name: string | null
+    partner: string | null
+  }
+
+  export type ZoneMaxAggregateOutputType = {
+    id: number | null
+    name: string | null
+    partner: string | null
+  }
+
+  export type ZoneCountAggregateOutputType = {
+    id: number
+    name: number
+    partner: number
+    _all: number
+  }
+
+
+  export type ZoneAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type ZoneSumAggregateInputType = {
+    id?: true
+  }
+
+  export type ZoneMinAggregateInputType = {
+    id?: true
+    name?: true
+    partner?: true
+  }
+
+  export type ZoneMaxAggregateInputType = {
+    id?: true
+    name?: true
+    partner?: true
+  }
+
+  export type ZoneCountAggregateInputType = {
+    id?: true
+    name?: true
+    partner?: true
+    _all?: true
+  }
+
+  export type ZoneAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Zone to aggregate.
+     */
+    where?: ZoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Zones to fetch.
+     */
+    orderBy?: ZoneOrderByWithRelationInput | ZoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ZoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Zones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Zones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Zones
+    **/
+    _count?: true | ZoneCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ZoneAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ZoneSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ZoneMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ZoneMaxAggregateInputType
+  }
+
+  export type GetZoneAggregateType<T extends ZoneAggregateArgs> = {
+        [P in keyof T & keyof AggregateZone]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateZone[P]>
+      : GetScalarType<T[P], AggregateZone[P]>
+  }
+
+
+
+
+  export type ZoneGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ZoneWhereInput
+    orderBy?: ZoneOrderByWithAggregationInput | ZoneOrderByWithAggregationInput[]
+    by: ZoneScalarFieldEnum[] | ZoneScalarFieldEnum
+    having?: ZoneScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ZoneCountAggregateInputType | true
+    _avg?: ZoneAvgAggregateInputType
+    _sum?: ZoneSumAggregateInputType
+    _min?: ZoneMinAggregateInputType
+    _max?: ZoneMaxAggregateInputType
+  }
+
+  export type ZoneGroupByOutputType = {
+    id: number
+    name: string
+    partner: string
+    _count: ZoneCountAggregateOutputType | null
+    _avg: ZoneAvgAggregateOutputType | null
+    _sum: ZoneSumAggregateOutputType | null
+    _min: ZoneMinAggregateOutputType | null
+    _max: ZoneMaxAggregateOutputType | null
+  }
+
+  type GetZoneGroupByPayload<T extends ZoneGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ZoneGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ZoneGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ZoneGroupByOutputType[P]>
+            : GetScalarType<T[P], ZoneGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ZoneSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    partner?: boolean
+    pincodes?: boolean | Zone$pincodesArgs<ExtArgs>
+    deliveryOrders?: boolean | Zone$deliveryOrdersArgs<ExtArgs>
+    pickupOrders?: boolean | Zone$pickupOrdersArgs<ExtArgs>
+    _count?: boolean | ZoneCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["zone"]>
+
+  export type ZoneSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    partner?: boolean
+  }, ExtArgs["result"]["zone"]>
+
+  export type ZoneSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    partner?: boolean
+  }, ExtArgs["result"]["zone"]>
+
+  export type ZoneSelectScalar = {
+    id?: boolean
+    name?: boolean
+    partner?: boolean
+  }
+
+  export type ZoneOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "partner", ExtArgs["result"]["zone"]>
+  export type ZoneInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pincodes?: boolean | Zone$pincodesArgs<ExtArgs>
+    deliveryOrders?: boolean | Zone$deliveryOrdersArgs<ExtArgs>
+    pickupOrders?: boolean | Zone$pickupOrdersArgs<ExtArgs>
+    _count?: boolean | ZoneCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ZoneIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ZoneIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $ZonePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Zone"
+    objects: {
+      pincodes: Prisma.$PincodePayload<ExtArgs>[]
+      deliveryOrders: Prisma.$ordersPayload<ExtArgs>[]
+      pickupOrders: Prisma.$ordersPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      name: string
+      partner: string
+    }, ExtArgs["result"]["zone"]>
+    composites: {}
+  }
+
+  type ZoneGetPayload<S extends boolean | null | undefined | ZoneDefaultArgs> = $Result.GetResult<Prisma.$ZonePayload, S>
+
+  type ZoneCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ZoneFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ZoneCountAggregateInputType | true
+    }
+
+  export interface ZoneDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Zone'], meta: { name: 'Zone' } }
+    /**
+     * Find zero or one Zone that matches the filter.
+     * @param {ZoneFindUniqueArgs} args - Arguments to find a Zone
+     * @example
+     * // Get one Zone
+     * const zone = await prisma.zone.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ZoneFindUniqueArgs>(args: SelectSubset<T, ZoneFindUniqueArgs<ExtArgs>>): Prisma__ZoneClient<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Zone that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ZoneFindUniqueOrThrowArgs} args - Arguments to find a Zone
+     * @example
+     * // Get one Zone
+     * const zone = await prisma.zone.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ZoneFindUniqueOrThrowArgs>(args: SelectSubset<T, ZoneFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ZoneClient<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Zone that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ZoneFindFirstArgs} args - Arguments to find a Zone
+     * @example
+     * // Get one Zone
+     * const zone = await prisma.zone.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ZoneFindFirstArgs>(args?: SelectSubset<T, ZoneFindFirstArgs<ExtArgs>>): Prisma__ZoneClient<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Zone that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ZoneFindFirstOrThrowArgs} args - Arguments to find a Zone
+     * @example
+     * // Get one Zone
+     * const zone = await prisma.zone.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ZoneFindFirstOrThrowArgs>(args?: SelectSubset<T, ZoneFindFirstOrThrowArgs<ExtArgs>>): Prisma__ZoneClient<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Zones that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ZoneFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Zones
+     * const zones = await prisma.zone.findMany()
+     * 
+     * // Get first 10 Zones
+     * const zones = await prisma.zone.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const zoneWithIdOnly = await prisma.zone.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ZoneFindManyArgs>(args?: SelectSubset<T, ZoneFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Zone.
+     * @param {ZoneCreateArgs} args - Arguments to create a Zone.
+     * @example
+     * // Create one Zone
+     * const Zone = await prisma.zone.create({
+     *   data: {
+     *     // ... data to create a Zone
+     *   }
+     * })
+     * 
+     */
+    create<T extends ZoneCreateArgs>(args: SelectSubset<T, ZoneCreateArgs<ExtArgs>>): Prisma__ZoneClient<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Zones.
+     * @param {ZoneCreateManyArgs} args - Arguments to create many Zones.
+     * @example
+     * // Create many Zones
+     * const zone = await prisma.zone.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ZoneCreateManyArgs>(args?: SelectSubset<T, ZoneCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Zones and returns the data saved in the database.
+     * @param {ZoneCreateManyAndReturnArgs} args - Arguments to create many Zones.
+     * @example
+     * // Create many Zones
+     * const zone = await prisma.zone.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Zones and only return the `id`
+     * const zoneWithIdOnly = await prisma.zone.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ZoneCreateManyAndReturnArgs>(args?: SelectSubset<T, ZoneCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Zone.
+     * @param {ZoneDeleteArgs} args - Arguments to delete one Zone.
+     * @example
+     * // Delete one Zone
+     * const Zone = await prisma.zone.delete({
+     *   where: {
+     *     // ... filter to delete one Zone
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ZoneDeleteArgs>(args: SelectSubset<T, ZoneDeleteArgs<ExtArgs>>): Prisma__ZoneClient<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Zone.
+     * @param {ZoneUpdateArgs} args - Arguments to update one Zone.
+     * @example
+     * // Update one Zone
+     * const zone = await prisma.zone.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ZoneUpdateArgs>(args: SelectSubset<T, ZoneUpdateArgs<ExtArgs>>): Prisma__ZoneClient<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Zones.
+     * @param {ZoneDeleteManyArgs} args - Arguments to filter Zones to delete.
+     * @example
+     * // Delete a few Zones
+     * const { count } = await prisma.zone.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ZoneDeleteManyArgs>(args?: SelectSubset<T, ZoneDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Zones.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ZoneUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Zones
+     * const zone = await prisma.zone.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ZoneUpdateManyArgs>(args: SelectSubset<T, ZoneUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Zones and returns the data updated in the database.
+     * @param {ZoneUpdateManyAndReturnArgs} args - Arguments to update many Zones.
+     * @example
+     * // Update many Zones
+     * const zone = await prisma.zone.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Zones and only return the `id`
+     * const zoneWithIdOnly = await prisma.zone.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ZoneUpdateManyAndReturnArgs>(args: SelectSubset<T, ZoneUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Zone.
+     * @param {ZoneUpsertArgs} args - Arguments to update or create a Zone.
+     * @example
+     * // Update or create a Zone
+     * const zone = await prisma.zone.upsert({
+     *   create: {
+     *     // ... data to create a Zone
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Zone we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ZoneUpsertArgs>(args: SelectSubset<T, ZoneUpsertArgs<ExtArgs>>): Prisma__ZoneClient<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Zones.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ZoneCountArgs} args - Arguments to filter Zones to count.
+     * @example
+     * // Count the number of Zones
+     * const count = await prisma.zone.count({
+     *   where: {
+     *     // ... the filter for the Zones we want to count
+     *   }
+     * })
+    **/
+    count<T extends ZoneCountArgs>(
+      args?: Subset<T, ZoneCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ZoneCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Zone.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ZoneAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ZoneAggregateArgs>(args: Subset<T, ZoneAggregateArgs>): Prisma.PrismaPromise<GetZoneAggregateType<T>>
+
+    /**
+     * Group by Zone.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ZoneGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ZoneGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ZoneGroupByArgs['orderBy'] }
+        : { orderBy?: ZoneGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ZoneGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetZoneGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Zone model
+   */
+  readonly fields: ZoneFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Zone.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ZoneClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    pincodes<T extends Zone$pincodesArgs<ExtArgs> = {}>(args?: Subset<T, Zone$pincodesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PincodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    deliveryOrders<T extends Zone$deliveryOrdersArgs<ExtArgs> = {}>(args?: Subset<T, Zone$deliveryOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ordersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    pickupOrders<T extends Zone$pickupOrdersArgs<ExtArgs> = {}>(args?: Subset<T, Zone$pickupOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ordersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Zone model
+   */
+  interface ZoneFieldRefs {
+    readonly id: FieldRef<"Zone", 'Int'>
+    readonly name: FieldRef<"Zone", 'String'>
+    readonly partner: FieldRef<"Zone", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Zone findUnique
+   */
+  export type ZoneFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ZoneInclude<ExtArgs> | null
+    /**
+     * Filter, which Zone to fetch.
+     */
+    where: ZoneWhereUniqueInput
+  }
+
+  /**
+   * Zone findUniqueOrThrow
+   */
+  export type ZoneFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ZoneInclude<ExtArgs> | null
+    /**
+     * Filter, which Zone to fetch.
+     */
+    where: ZoneWhereUniqueInput
+  }
+
+  /**
+   * Zone findFirst
+   */
+  export type ZoneFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ZoneInclude<ExtArgs> | null
+    /**
+     * Filter, which Zone to fetch.
+     */
+    where?: ZoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Zones to fetch.
+     */
+    orderBy?: ZoneOrderByWithRelationInput | ZoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Zones.
+     */
+    cursor?: ZoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Zones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Zones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Zones.
+     */
+    distinct?: ZoneScalarFieldEnum | ZoneScalarFieldEnum[]
+  }
+
+  /**
+   * Zone findFirstOrThrow
+   */
+  export type ZoneFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ZoneInclude<ExtArgs> | null
+    /**
+     * Filter, which Zone to fetch.
+     */
+    where?: ZoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Zones to fetch.
+     */
+    orderBy?: ZoneOrderByWithRelationInput | ZoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Zones.
+     */
+    cursor?: ZoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Zones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Zones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Zones.
+     */
+    distinct?: ZoneScalarFieldEnum | ZoneScalarFieldEnum[]
+  }
+
+  /**
+   * Zone findMany
+   */
+  export type ZoneFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ZoneInclude<ExtArgs> | null
+    /**
+     * Filter, which Zones to fetch.
+     */
+    where?: ZoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Zones to fetch.
+     */
+    orderBy?: ZoneOrderByWithRelationInput | ZoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Zones.
+     */
+    cursor?: ZoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Zones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Zones.
+     */
+    skip?: number
+    distinct?: ZoneScalarFieldEnum | ZoneScalarFieldEnum[]
+  }
+
+  /**
+   * Zone create
+   */
+  export type ZoneCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ZoneInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Zone.
+     */
+    data: XOR<ZoneCreateInput, ZoneUncheckedCreateInput>
+  }
+
+  /**
+   * Zone createMany
+   */
+  export type ZoneCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Zones.
+     */
+    data: ZoneCreateManyInput | ZoneCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Zone createManyAndReturn
+   */
+  export type ZoneCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * The data used to create many Zones.
+     */
+    data: ZoneCreateManyInput | ZoneCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Zone update
+   */
+  export type ZoneUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ZoneInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Zone.
+     */
+    data: XOR<ZoneUpdateInput, ZoneUncheckedUpdateInput>
+    /**
+     * Choose, which Zone to update.
+     */
+    where: ZoneWhereUniqueInput
+  }
+
+  /**
+   * Zone updateMany
+   */
+  export type ZoneUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Zones.
+     */
+    data: XOR<ZoneUpdateManyMutationInput, ZoneUncheckedUpdateManyInput>
+    /**
+     * Filter which Zones to update
+     */
+    where?: ZoneWhereInput
+    /**
+     * Limit how many Zones to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Zone updateManyAndReturn
+   */
+  export type ZoneUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * The data used to update Zones.
+     */
+    data: XOR<ZoneUpdateManyMutationInput, ZoneUncheckedUpdateManyInput>
+    /**
+     * Filter which Zones to update
+     */
+    where?: ZoneWhereInput
+    /**
+     * Limit how many Zones to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Zone upsert
+   */
+  export type ZoneUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ZoneInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Zone to update in case it exists.
+     */
+    where: ZoneWhereUniqueInput
+    /**
+     * In case the Zone found by the `where` argument doesn't exist, create a new Zone with this data.
+     */
+    create: XOR<ZoneCreateInput, ZoneUncheckedCreateInput>
+    /**
+     * In case the Zone was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ZoneUpdateInput, ZoneUncheckedUpdateInput>
+  }
+
+  /**
+   * Zone delete
+   */
+  export type ZoneDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ZoneInclude<ExtArgs> | null
+    /**
+     * Filter which Zone to delete.
+     */
+    where: ZoneWhereUniqueInput
+  }
+
+  /**
+   * Zone deleteMany
+   */
+  export type ZoneDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Zones to delete
+     */
+    where?: ZoneWhereInput
+    /**
+     * Limit how many Zones to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Zone.pincodes
+   */
+  export type Zone$pincodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pincode
+     */
+    select?: PincodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pincode
+     */
+    omit?: PincodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PincodeInclude<ExtArgs> | null
+    where?: PincodeWhereInput
+    orderBy?: PincodeOrderByWithRelationInput | PincodeOrderByWithRelationInput[]
+    cursor?: PincodeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PincodeScalarFieldEnum | PincodeScalarFieldEnum[]
+  }
+
+  /**
+   * Zone.deliveryOrders
+   */
+  export type Zone$deliveryOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the orders
+     */
+    select?: ordersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the orders
+     */
+    omit?: ordersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ordersInclude<ExtArgs> | null
+    where?: ordersWhereInput
+    orderBy?: ordersOrderByWithRelationInput | ordersOrderByWithRelationInput[]
+    cursor?: ordersWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrdersScalarFieldEnum | OrdersScalarFieldEnum[]
+  }
+
+  /**
+   * Zone.pickupOrders
+   */
+  export type Zone$pickupOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the orders
+     */
+    select?: ordersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the orders
+     */
+    omit?: ordersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ordersInclude<ExtArgs> | null
+    where?: ordersWhereInput
+    orderBy?: ordersOrderByWithRelationInput | ordersOrderByWithRelationInput[]
+    cursor?: ordersWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrdersScalarFieldEnum | OrdersScalarFieldEnum[]
+  }
+
+  /**
+   * Zone without action
+   */
+  export type ZoneDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Zone
+     */
+    select?: ZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Zone
+     */
+    omit?: ZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ZoneInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Pincode
+   */
+
+  export type AggregatePincode = {
+    _count: PincodeCountAggregateOutputType | null
+    _avg: PincodeAvgAggregateOutputType | null
+    _sum: PincodeSumAggregateOutputType | null
+    _min: PincodeMinAggregateOutputType | null
+    _max: PincodeMaxAggregateOutputType | null
+  }
+
+  export type PincodeAvgAggregateOutputType = {
+    id: number | null
+    zoneId: number | null
+  }
+
+  export type PincodeSumAggregateOutputType = {
+    id: number | null
+    zoneId: number | null
+  }
+
+  export type PincodeMinAggregateOutputType = {
+    id: number | null
+    code: string | null
+    zoneId: number | null
+  }
+
+  export type PincodeMaxAggregateOutputType = {
+    id: number | null
+    code: string | null
+    zoneId: number | null
+  }
+
+  export type PincodeCountAggregateOutputType = {
+    id: number
+    code: number
+    zoneId: number
+    _all: number
+  }
+
+
+  export type PincodeAvgAggregateInputType = {
+    id?: true
+    zoneId?: true
+  }
+
+  export type PincodeSumAggregateInputType = {
+    id?: true
+    zoneId?: true
+  }
+
+  export type PincodeMinAggregateInputType = {
+    id?: true
+    code?: true
+    zoneId?: true
+  }
+
+  export type PincodeMaxAggregateInputType = {
+    id?: true
+    code?: true
+    zoneId?: true
+  }
+
+  export type PincodeCountAggregateInputType = {
+    id?: true
+    code?: true
+    zoneId?: true
+    _all?: true
+  }
+
+  export type PincodeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Pincode to aggregate.
+     */
+    where?: PincodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pincodes to fetch.
+     */
+    orderBy?: PincodeOrderByWithRelationInput | PincodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PincodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pincodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pincodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Pincodes
+    **/
+    _count?: true | PincodeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PincodeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PincodeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PincodeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PincodeMaxAggregateInputType
+  }
+
+  export type GetPincodeAggregateType<T extends PincodeAggregateArgs> = {
+        [P in keyof T & keyof AggregatePincode]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePincode[P]>
+      : GetScalarType<T[P], AggregatePincode[P]>
+  }
+
+
+
+
+  export type PincodeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PincodeWhereInput
+    orderBy?: PincodeOrderByWithAggregationInput | PincodeOrderByWithAggregationInput[]
+    by: PincodeScalarFieldEnum[] | PincodeScalarFieldEnum
+    having?: PincodeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PincodeCountAggregateInputType | true
+    _avg?: PincodeAvgAggregateInputType
+    _sum?: PincodeSumAggregateInputType
+    _min?: PincodeMinAggregateInputType
+    _max?: PincodeMaxAggregateInputType
+  }
+
+  export type PincodeGroupByOutputType = {
+    id: number
+    code: string
+    zoneId: number
+    _count: PincodeCountAggregateOutputType | null
+    _avg: PincodeAvgAggregateOutputType | null
+    _sum: PincodeSumAggregateOutputType | null
+    _min: PincodeMinAggregateOutputType | null
+    _max: PincodeMaxAggregateOutputType | null
+  }
+
+  type GetPincodeGroupByPayload<T extends PincodeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PincodeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PincodeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PincodeGroupByOutputType[P]>
+            : GetScalarType<T[P], PincodeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PincodeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    zoneId?: boolean
+    zone?: boolean | ZoneDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pincode"]>
+
+  export type PincodeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    zoneId?: boolean
+    zone?: boolean | ZoneDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pincode"]>
+
+  export type PincodeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    zoneId?: boolean
+    zone?: boolean | ZoneDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pincode"]>
+
+  export type PincodeSelectScalar = {
+    id?: boolean
+    code?: boolean
+    zoneId?: boolean
+  }
+
+  export type PincodeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "zoneId", ExtArgs["result"]["pincode"]>
+  export type PincodeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    zone?: boolean | ZoneDefaultArgs<ExtArgs>
+  }
+  export type PincodeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    zone?: boolean | ZoneDefaultArgs<ExtArgs>
+  }
+  export type PincodeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    zone?: boolean | ZoneDefaultArgs<ExtArgs>
+  }
+
+  export type $PincodePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Pincode"
+    objects: {
+      zone: Prisma.$ZonePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      code: string
+      zoneId: number
+    }, ExtArgs["result"]["pincode"]>
+    composites: {}
+  }
+
+  type PincodeGetPayload<S extends boolean | null | undefined | PincodeDefaultArgs> = $Result.GetResult<Prisma.$PincodePayload, S>
+
+  type PincodeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PincodeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PincodeCountAggregateInputType | true
+    }
+
+  export interface PincodeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Pincode'], meta: { name: 'Pincode' } }
+    /**
+     * Find zero or one Pincode that matches the filter.
+     * @param {PincodeFindUniqueArgs} args - Arguments to find a Pincode
+     * @example
+     * // Get one Pincode
+     * const pincode = await prisma.pincode.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PincodeFindUniqueArgs>(args: SelectSubset<T, PincodeFindUniqueArgs<ExtArgs>>): Prisma__PincodeClient<$Result.GetResult<Prisma.$PincodePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Pincode that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PincodeFindUniqueOrThrowArgs} args - Arguments to find a Pincode
+     * @example
+     * // Get one Pincode
+     * const pincode = await prisma.pincode.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PincodeFindUniqueOrThrowArgs>(args: SelectSubset<T, PincodeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PincodeClient<$Result.GetResult<Prisma.$PincodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Pincode that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PincodeFindFirstArgs} args - Arguments to find a Pincode
+     * @example
+     * // Get one Pincode
+     * const pincode = await prisma.pincode.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PincodeFindFirstArgs>(args?: SelectSubset<T, PincodeFindFirstArgs<ExtArgs>>): Prisma__PincodeClient<$Result.GetResult<Prisma.$PincodePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Pincode that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PincodeFindFirstOrThrowArgs} args - Arguments to find a Pincode
+     * @example
+     * // Get one Pincode
+     * const pincode = await prisma.pincode.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PincodeFindFirstOrThrowArgs>(args?: SelectSubset<T, PincodeFindFirstOrThrowArgs<ExtArgs>>): Prisma__PincodeClient<$Result.GetResult<Prisma.$PincodePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Pincodes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PincodeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Pincodes
+     * const pincodes = await prisma.pincode.findMany()
+     * 
+     * // Get first 10 Pincodes
+     * const pincodes = await prisma.pincode.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const pincodeWithIdOnly = await prisma.pincode.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PincodeFindManyArgs>(args?: SelectSubset<T, PincodeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PincodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Pincode.
+     * @param {PincodeCreateArgs} args - Arguments to create a Pincode.
+     * @example
+     * // Create one Pincode
+     * const Pincode = await prisma.pincode.create({
+     *   data: {
+     *     // ... data to create a Pincode
+     *   }
+     * })
+     * 
+     */
+    create<T extends PincodeCreateArgs>(args: SelectSubset<T, PincodeCreateArgs<ExtArgs>>): Prisma__PincodeClient<$Result.GetResult<Prisma.$PincodePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Pincodes.
+     * @param {PincodeCreateManyArgs} args - Arguments to create many Pincodes.
+     * @example
+     * // Create many Pincodes
+     * const pincode = await prisma.pincode.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PincodeCreateManyArgs>(args?: SelectSubset<T, PincodeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Pincodes and returns the data saved in the database.
+     * @param {PincodeCreateManyAndReturnArgs} args - Arguments to create many Pincodes.
+     * @example
+     * // Create many Pincodes
+     * const pincode = await prisma.pincode.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Pincodes and only return the `id`
+     * const pincodeWithIdOnly = await prisma.pincode.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PincodeCreateManyAndReturnArgs>(args?: SelectSubset<T, PincodeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PincodePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Pincode.
+     * @param {PincodeDeleteArgs} args - Arguments to delete one Pincode.
+     * @example
+     * // Delete one Pincode
+     * const Pincode = await prisma.pincode.delete({
+     *   where: {
+     *     // ... filter to delete one Pincode
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PincodeDeleteArgs>(args: SelectSubset<T, PincodeDeleteArgs<ExtArgs>>): Prisma__PincodeClient<$Result.GetResult<Prisma.$PincodePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Pincode.
+     * @param {PincodeUpdateArgs} args - Arguments to update one Pincode.
+     * @example
+     * // Update one Pincode
+     * const pincode = await prisma.pincode.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PincodeUpdateArgs>(args: SelectSubset<T, PincodeUpdateArgs<ExtArgs>>): Prisma__PincodeClient<$Result.GetResult<Prisma.$PincodePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Pincodes.
+     * @param {PincodeDeleteManyArgs} args - Arguments to filter Pincodes to delete.
+     * @example
+     * // Delete a few Pincodes
+     * const { count } = await prisma.pincode.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PincodeDeleteManyArgs>(args?: SelectSubset<T, PincodeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Pincodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PincodeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Pincodes
+     * const pincode = await prisma.pincode.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PincodeUpdateManyArgs>(args: SelectSubset<T, PincodeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Pincodes and returns the data updated in the database.
+     * @param {PincodeUpdateManyAndReturnArgs} args - Arguments to update many Pincodes.
+     * @example
+     * // Update many Pincodes
+     * const pincode = await prisma.pincode.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Pincodes and only return the `id`
+     * const pincodeWithIdOnly = await prisma.pincode.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PincodeUpdateManyAndReturnArgs>(args: SelectSubset<T, PincodeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PincodePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Pincode.
+     * @param {PincodeUpsertArgs} args - Arguments to update or create a Pincode.
+     * @example
+     * // Update or create a Pincode
+     * const pincode = await prisma.pincode.upsert({
+     *   create: {
+     *     // ... data to create a Pincode
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Pincode we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PincodeUpsertArgs>(args: SelectSubset<T, PincodeUpsertArgs<ExtArgs>>): Prisma__PincodeClient<$Result.GetResult<Prisma.$PincodePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Pincodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PincodeCountArgs} args - Arguments to filter Pincodes to count.
+     * @example
+     * // Count the number of Pincodes
+     * const count = await prisma.pincode.count({
+     *   where: {
+     *     // ... the filter for the Pincodes we want to count
+     *   }
+     * })
+    **/
+    count<T extends PincodeCountArgs>(
+      args?: Subset<T, PincodeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PincodeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Pincode.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PincodeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PincodeAggregateArgs>(args: Subset<T, PincodeAggregateArgs>): Prisma.PrismaPromise<GetPincodeAggregateType<T>>
+
+    /**
+     * Group by Pincode.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PincodeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PincodeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PincodeGroupByArgs['orderBy'] }
+        : { orderBy?: PincodeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PincodeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPincodeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Pincode model
+   */
+  readonly fields: PincodeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Pincode.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PincodeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    zone<T extends ZoneDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ZoneDefaultArgs<ExtArgs>>): Prisma__ZoneClient<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Pincode model
+   */
+  interface PincodeFieldRefs {
+    readonly id: FieldRef<"Pincode", 'Int'>
+    readonly code: FieldRef<"Pincode", 'String'>
+    readonly zoneId: FieldRef<"Pincode", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Pincode findUnique
+   */
+  export type PincodeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pincode
+     */
+    select?: PincodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pincode
+     */
+    omit?: PincodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PincodeInclude<ExtArgs> | null
+    /**
+     * Filter, which Pincode to fetch.
+     */
+    where: PincodeWhereUniqueInput
+  }
+
+  /**
+   * Pincode findUniqueOrThrow
+   */
+  export type PincodeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pincode
+     */
+    select?: PincodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pincode
+     */
+    omit?: PincodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PincodeInclude<ExtArgs> | null
+    /**
+     * Filter, which Pincode to fetch.
+     */
+    where: PincodeWhereUniqueInput
+  }
+
+  /**
+   * Pincode findFirst
+   */
+  export type PincodeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pincode
+     */
+    select?: PincodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pincode
+     */
+    omit?: PincodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PincodeInclude<ExtArgs> | null
+    /**
+     * Filter, which Pincode to fetch.
+     */
+    where?: PincodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pincodes to fetch.
+     */
+    orderBy?: PincodeOrderByWithRelationInput | PincodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Pincodes.
+     */
+    cursor?: PincodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pincodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pincodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Pincodes.
+     */
+    distinct?: PincodeScalarFieldEnum | PincodeScalarFieldEnum[]
+  }
+
+  /**
+   * Pincode findFirstOrThrow
+   */
+  export type PincodeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pincode
+     */
+    select?: PincodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pincode
+     */
+    omit?: PincodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PincodeInclude<ExtArgs> | null
+    /**
+     * Filter, which Pincode to fetch.
+     */
+    where?: PincodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pincodes to fetch.
+     */
+    orderBy?: PincodeOrderByWithRelationInput | PincodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Pincodes.
+     */
+    cursor?: PincodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pincodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pincodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Pincodes.
+     */
+    distinct?: PincodeScalarFieldEnum | PincodeScalarFieldEnum[]
+  }
+
+  /**
+   * Pincode findMany
+   */
+  export type PincodeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pincode
+     */
+    select?: PincodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pincode
+     */
+    omit?: PincodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PincodeInclude<ExtArgs> | null
+    /**
+     * Filter, which Pincodes to fetch.
+     */
+    where?: PincodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pincodes to fetch.
+     */
+    orderBy?: PincodeOrderByWithRelationInput | PincodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Pincodes.
+     */
+    cursor?: PincodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pincodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pincodes.
+     */
+    skip?: number
+    distinct?: PincodeScalarFieldEnum | PincodeScalarFieldEnum[]
+  }
+
+  /**
+   * Pincode create
+   */
+  export type PincodeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pincode
+     */
+    select?: PincodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pincode
+     */
+    omit?: PincodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PincodeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Pincode.
+     */
+    data: XOR<PincodeCreateInput, PincodeUncheckedCreateInput>
+  }
+
+  /**
+   * Pincode createMany
+   */
+  export type PincodeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Pincodes.
+     */
+    data: PincodeCreateManyInput | PincodeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Pincode createManyAndReturn
+   */
+  export type PincodeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pincode
+     */
+    select?: PincodeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pincode
+     */
+    omit?: PincodeOmit<ExtArgs> | null
+    /**
+     * The data used to create many Pincodes.
+     */
+    data: PincodeCreateManyInput | PincodeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PincodeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Pincode update
+   */
+  export type PincodeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pincode
+     */
+    select?: PincodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pincode
+     */
+    omit?: PincodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PincodeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Pincode.
+     */
+    data: XOR<PincodeUpdateInput, PincodeUncheckedUpdateInput>
+    /**
+     * Choose, which Pincode to update.
+     */
+    where: PincodeWhereUniqueInput
+  }
+
+  /**
+   * Pincode updateMany
+   */
+  export type PincodeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Pincodes.
+     */
+    data: XOR<PincodeUpdateManyMutationInput, PincodeUncheckedUpdateManyInput>
+    /**
+     * Filter which Pincodes to update
+     */
+    where?: PincodeWhereInput
+    /**
+     * Limit how many Pincodes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Pincode updateManyAndReturn
+   */
+  export type PincodeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pincode
+     */
+    select?: PincodeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pincode
+     */
+    omit?: PincodeOmit<ExtArgs> | null
+    /**
+     * The data used to update Pincodes.
+     */
+    data: XOR<PincodeUpdateManyMutationInput, PincodeUncheckedUpdateManyInput>
+    /**
+     * Filter which Pincodes to update
+     */
+    where?: PincodeWhereInput
+    /**
+     * Limit how many Pincodes to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PincodeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Pincode upsert
+   */
+  export type PincodeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pincode
+     */
+    select?: PincodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pincode
+     */
+    omit?: PincodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PincodeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Pincode to update in case it exists.
+     */
+    where: PincodeWhereUniqueInput
+    /**
+     * In case the Pincode found by the `where` argument doesn't exist, create a new Pincode with this data.
+     */
+    create: XOR<PincodeCreateInput, PincodeUncheckedCreateInput>
+    /**
+     * In case the Pincode was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PincodeUpdateInput, PincodeUncheckedUpdateInput>
+  }
+
+  /**
+   * Pincode delete
+   */
+  export type PincodeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pincode
+     */
+    select?: PincodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pincode
+     */
+    omit?: PincodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PincodeInclude<ExtArgs> | null
+    /**
+     * Filter which Pincode to delete.
+     */
+    where: PincodeWhereUniqueInput
+  }
+
+  /**
+   * Pincode deleteMany
+   */
+  export type PincodeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Pincodes to delete
+     */
+    where?: PincodeWhereInput
+    /**
+     * Limit how many Pincodes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Pincode without action
+   */
+  export type PincodeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pincode
+     */
+    select?: PincodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pincode
+     */
+    omit?: PincodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PincodeInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -5967,7 +8528,15 @@ export namespace Prisma {
     deliveryPartner: 'deliveryPartner',
     deliveryPartnerID: 'deliveryPartnerID',
     amount: 'amount',
-    cash_payment_type: 'cash_payment_type'
+    cash_payment_type: 'cash_payment_type',
+    otp: 'otp',
+    pickup_pincode: 'pickup_pincode',
+    delivery_pincode: 'delivery_pincode',
+    pickupZoneId: 'pickupZoneId',
+    deliveryZoneId: 'deliveryZoneId',
+    pickupPartner: 'pickupPartner',
+    cash_collected: 'cash_collected',
+    pickupPartnerID: 'pickupPartnerID'
   };
 
   export type OrdersScalarFieldEnum = (typeof OrdersScalarFieldEnum)[keyof typeof OrdersScalarFieldEnum]
@@ -6008,6 +8577,24 @@ export namespace Prisma {
   };
 
   export type ProfilesScalarFieldEnum = (typeof ProfilesScalarFieldEnum)[keyof typeof ProfilesScalarFieldEnum]
+
+
+  export const ZoneScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    partner: 'partner'
+  };
+
+  export type ZoneScalarFieldEnum = (typeof ZoneScalarFieldEnum)[keyof typeof ZoneScalarFieldEnum]
+
+
+  export const PincodeScalarFieldEnum: {
+    id: 'id',
+    code: 'code',
+    zoneId: 'zoneId'
+  };
+
+  export type PincodeScalarFieldEnum = (typeof PincodeScalarFieldEnum)[keyof typeof PincodeScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -6113,16 +8700,16 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'BigInt'
+   * Reference to a field of type 'Int'
    */
-  export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
     
 
 
   /**
-   * Reference to a field of type 'BigInt[]'
+   * Reference to a field of type 'Int[]'
    */
-  export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -6134,16 +8721,16 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Int'
+   * Reference to a field of type 'BigInt'
    */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+  export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
     
 
 
   /**
-   * Reference to a field of type 'Int[]'
+   * Reference to a field of type 'BigInt[]'
    */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+  export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
     
 
 
@@ -6199,6 +8786,16 @@ export namespace Prisma {
     deliveryPartnerID?: UuidNullableFilter<"orders"> | string | null
     amount?: DecimalNullableFilter<"orders"> | Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: StringNullableFilter<"orders"> | string | null
+    otp?: JsonNullableFilter<"orders">
+    pickup_pincode?: StringNullableFilter<"orders"> | string | null
+    delivery_pincode?: StringNullableFilter<"orders"> | string | null
+    pickupZoneId?: IntNullableFilter<"orders"> | number | null
+    deliveryZoneId?: IntNullableFilter<"orders"> | number | null
+    pickupPartner?: StringNullableFilter<"orders"> | string | null
+    cash_collected?: BoolNullableFilter<"orders"> | boolean | null
+    pickupPartnerID?: UuidNullableFilter<"orders"> | string | null
+    deliveryZone?: XOR<ZoneNullableScalarRelationFilter, ZoneWhereInput> | null
+    pickupZone?: XOR<ZoneNullableScalarRelationFilter, ZoneWhereInput> | null
     profiles?: XOR<ProfilesScalarRelationFilter, profilesWhereInput>
     orderstatus?: OrderstatusListRelationFilter
   }
@@ -6235,6 +8832,16 @@ export namespace Prisma {
     deliveryPartnerID?: SortOrderInput | SortOrder
     amount?: SortOrderInput | SortOrder
     cash_payment_type?: SortOrderInput | SortOrder
+    otp?: SortOrderInput | SortOrder
+    pickup_pincode?: SortOrderInput | SortOrder
+    delivery_pincode?: SortOrderInput | SortOrder
+    pickupZoneId?: SortOrderInput | SortOrder
+    deliveryZoneId?: SortOrderInput | SortOrder
+    pickupPartner?: SortOrderInput | SortOrder
+    cash_collected?: SortOrderInput | SortOrder
+    pickupPartnerID?: SortOrderInput | SortOrder
+    deliveryZone?: ZoneOrderByWithRelationInput
+    pickupZone?: ZoneOrderByWithRelationInput
     profiles?: profilesOrderByWithRelationInput
     orderstatus?: orderstatusOrderByRelationAggregateInput
   }
@@ -6274,6 +8881,16 @@ export namespace Prisma {
     deliveryPartnerID?: UuidNullableFilter<"orders"> | string | null
     amount?: DecimalNullableFilter<"orders"> | Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: StringNullableFilter<"orders"> | string | null
+    otp?: JsonNullableFilter<"orders">
+    pickup_pincode?: StringNullableFilter<"orders"> | string | null
+    delivery_pincode?: StringNullableFilter<"orders"> | string | null
+    pickupZoneId?: IntNullableFilter<"orders"> | number | null
+    deliveryZoneId?: IntNullableFilter<"orders"> | number | null
+    pickupPartner?: StringNullableFilter<"orders"> | string | null
+    cash_collected?: BoolNullableFilter<"orders"> | boolean | null
+    pickupPartnerID?: UuidNullableFilter<"orders"> | string | null
+    deliveryZone?: XOR<ZoneNullableScalarRelationFilter, ZoneWhereInput> | null
+    pickupZone?: XOR<ZoneNullableScalarRelationFilter, ZoneWhereInput> | null
     profiles?: XOR<ProfilesScalarRelationFilter, profilesWhereInput>
     orderstatus?: OrderstatusListRelationFilter
   }, "id" | "id" | "transaction_id">
@@ -6310,6 +8927,14 @@ export namespace Prisma {
     deliveryPartnerID?: SortOrderInput | SortOrder
     amount?: SortOrderInput | SortOrder
     cash_payment_type?: SortOrderInput | SortOrder
+    otp?: SortOrderInput | SortOrder
+    pickup_pincode?: SortOrderInput | SortOrder
+    delivery_pincode?: SortOrderInput | SortOrder
+    pickupZoneId?: SortOrderInput | SortOrder
+    deliveryZoneId?: SortOrderInput | SortOrder
+    pickupPartner?: SortOrderInput | SortOrder
+    cash_collected?: SortOrderInput | SortOrder
+    pickupPartnerID?: SortOrderInput | SortOrder
     _count?: ordersCountOrderByAggregateInput
     _avg?: ordersAvgOrderByAggregateInput
     _max?: ordersMaxOrderByAggregateInput
@@ -6352,6 +8977,14 @@ export namespace Prisma {
     deliveryPartnerID?: UuidNullableWithAggregatesFilter<"orders"> | string | null
     amount?: DecimalNullableWithAggregatesFilter<"orders"> | Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: StringNullableWithAggregatesFilter<"orders"> | string | null
+    otp?: JsonNullableWithAggregatesFilter<"orders">
+    pickup_pincode?: StringNullableWithAggregatesFilter<"orders"> | string | null
+    delivery_pincode?: StringNullableWithAggregatesFilter<"orders"> | string | null
+    pickupZoneId?: IntNullableWithAggregatesFilter<"orders"> | number | null
+    deliveryZoneId?: IntNullableWithAggregatesFilter<"orders"> | number | null
+    pickupPartner?: StringNullableWithAggregatesFilter<"orders"> | string | null
+    cash_collected?: BoolNullableWithAggregatesFilter<"orders"> | boolean | null
+    pickupPartnerID?: UuidNullableWithAggregatesFilter<"orders"> | string | null
   }
 
   export type orderstatusWhereInput = {
@@ -6482,7 +9115,7 @@ export namespace Prisma {
     full_name?: StringNullableFilter<"profiles"> | string | null
     avatar_url?: StringNullableFilter<"profiles"> | string | null
     role?: StringNullableFilter<"profiles"> | string | null
-    phone?: DecimalNullableFilter<"profiles"> | Decimal | DecimalJsLike | number | string | null
+    phone?: StringNullableFilter<"profiles"> | string | null
     password?: StringNullableFilter<"profiles"> | string | null
     orders?: OrdersListRelationFilter
   }
@@ -6500,6 +9133,7 @@ export namespace Prisma {
 
   export type profilesWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    phone?: string
     AND?: profilesWhereInput | profilesWhereInput[]
     OR?: profilesWhereInput[]
     NOT?: profilesWhereInput | profilesWhereInput[]
@@ -6507,10 +9141,9 @@ export namespace Prisma {
     full_name?: StringNullableFilter<"profiles"> | string | null
     avatar_url?: StringNullableFilter<"profiles"> | string | null
     role?: StringNullableFilter<"profiles"> | string | null
-    phone?: DecimalNullableFilter<"profiles"> | Decimal | DecimalJsLike | number | string | null
     password?: StringNullableFilter<"profiles"> | string | null
     orders?: OrdersListRelationFilter
-  }, "id" | "id">
+  }, "id" | "phone">
 
   export type profilesOrderByWithAggregationInput = {
     id?: SortOrder
@@ -6521,10 +9154,8 @@ export namespace Prisma {
     phone?: SortOrderInput | SortOrder
     password?: SortOrderInput | SortOrder
     _count?: profilesCountOrderByAggregateInput
-    _avg?: profilesAvgOrderByAggregateInput
     _max?: profilesMaxOrderByAggregateInput
     _min?: profilesMinOrderByAggregateInput
-    _sum?: profilesSumOrderByAggregateInput
   }
 
   export type profilesScalarWhereWithAggregatesInput = {
@@ -6536,8 +9167,108 @@ export namespace Prisma {
     full_name?: StringNullableWithAggregatesFilter<"profiles"> | string | null
     avatar_url?: StringNullableWithAggregatesFilter<"profiles"> | string | null
     role?: StringNullableWithAggregatesFilter<"profiles"> | string | null
-    phone?: DecimalNullableWithAggregatesFilter<"profiles"> | Decimal | DecimalJsLike | number | string | null
+    phone?: StringNullableWithAggregatesFilter<"profiles"> | string | null
     password?: StringNullableWithAggregatesFilter<"profiles"> | string | null
+  }
+
+  export type ZoneWhereInput = {
+    AND?: ZoneWhereInput | ZoneWhereInput[]
+    OR?: ZoneWhereInput[]
+    NOT?: ZoneWhereInput | ZoneWhereInput[]
+    id?: IntFilter<"Zone"> | number
+    name?: StringFilter<"Zone"> | string
+    partner?: StringFilter<"Zone"> | string
+    pincodes?: PincodeListRelationFilter
+    deliveryOrders?: OrdersListRelationFilter
+    pickupOrders?: OrdersListRelationFilter
+  }
+
+  export type ZoneOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    partner?: SortOrder
+    pincodes?: PincodeOrderByRelationAggregateInput
+    deliveryOrders?: ordersOrderByRelationAggregateInput
+    pickupOrders?: ordersOrderByRelationAggregateInput
+  }
+
+  export type ZoneWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    name?: string
+    AND?: ZoneWhereInput | ZoneWhereInput[]
+    OR?: ZoneWhereInput[]
+    NOT?: ZoneWhereInput | ZoneWhereInput[]
+    partner?: StringFilter<"Zone"> | string
+    pincodes?: PincodeListRelationFilter
+    deliveryOrders?: OrdersListRelationFilter
+    pickupOrders?: OrdersListRelationFilter
+  }, "id" | "name">
+
+  export type ZoneOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    partner?: SortOrder
+    _count?: ZoneCountOrderByAggregateInput
+    _avg?: ZoneAvgOrderByAggregateInput
+    _max?: ZoneMaxOrderByAggregateInput
+    _min?: ZoneMinOrderByAggregateInput
+    _sum?: ZoneSumOrderByAggregateInput
+  }
+
+  export type ZoneScalarWhereWithAggregatesInput = {
+    AND?: ZoneScalarWhereWithAggregatesInput | ZoneScalarWhereWithAggregatesInput[]
+    OR?: ZoneScalarWhereWithAggregatesInput[]
+    NOT?: ZoneScalarWhereWithAggregatesInput | ZoneScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Zone"> | number
+    name?: StringWithAggregatesFilter<"Zone"> | string
+    partner?: StringWithAggregatesFilter<"Zone"> | string
+  }
+
+  export type PincodeWhereInput = {
+    AND?: PincodeWhereInput | PincodeWhereInput[]
+    OR?: PincodeWhereInput[]
+    NOT?: PincodeWhereInput | PincodeWhereInput[]
+    id?: IntFilter<"Pincode"> | number
+    code?: StringFilter<"Pincode"> | string
+    zoneId?: IntFilter<"Pincode"> | number
+    zone?: XOR<ZoneScalarRelationFilter, ZoneWhereInput>
+  }
+
+  export type PincodeOrderByWithRelationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    zoneId?: SortOrder
+    zone?: ZoneOrderByWithRelationInput
+  }
+
+  export type PincodeWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    code?: string
+    AND?: PincodeWhereInput | PincodeWhereInput[]
+    OR?: PincodeWhereInput[]
+    NOT?: PincodeWhereInput | PincodeWhereInput[]
+    zoneId?: IntFilter<"Pincode"> | number
+    zone?: XOR<ZoneScalarRelationFilter, ZoneWhereInput>
+  }, "id" | "code">
+
+  export type PincodeOrderByWithAggregationInput = {
+    id?: SortOrder
+    code?: SortOrder
+    zoneId?: SortOrder
+    _count?: PincodeCountOrderByAggregateInput
+    _avg?: PincodeAvgOrderByAggregateInput
+    _max?: PincodeMaxOrderByAggregateInput
+    _min?: PincodeMinOrderByAggregateInput
+    _sum?: PincodeSumOrderByAggregateInput
+  }
+
+  export type PincodeScalarWhereWithAggregatesInput = {
+    AND?: PincodeScalarWhereWithAggregatesInput | PincodeScalarWhereWithAggregatesInput[]
+    OR?: PincodeScalarWhereWithAggregatesInput[]
+    NOT?: PincodeScalarWhereWithAggregatesInput | PincodeScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Pincode"> | number
+    code?: StringWithAggregatesFilter<"Pincode"> | string
+    zoneId?: IntWithAggregatesFilter<"Pincode"> | number
   }
 
   export type ordersCreateInput = {
@@ -6571,6 +9302,14 @@ export namespace Prisma {
     deliveryPartnerID?: string | null
     amount?: Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
+    deliveryZone?: ZoneCreateNestedOneWithoutDeliveryOrdersInput
+    pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
     profiles: profilesCreateNestedOneWithoutOrdersInput
     orderstatus?: orderstatusCreateNestedManyWithoutOrdersInput
   }
@@ -6607,6 +9346,14 @@ export namespace Prisma {
     deliveryPartnerID?: string | null
     amount?: Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupZoneId?: number | null
+    deliveryZoneId?: number | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
     orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
   }
 
@@ -6641,6 +9388,14 @@ export namespace Prisma {
     deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryZone?: ZoneUpdateOneWithoutDeliveryOrdersNestedInput
+    pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
     profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
     orderstatus?: orderstatusUpdateManyWithoutOrdersNestedInput
   }
@@ -6677,6 +9432,14 @@ export namespace Prisma {
     deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
@@ -6712,6 +9475,14 @@ export namespace Prisma {
     deliveryPartnerID?: string | null
     amount?: Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupZoneId?: number | null
+    deliveryZoneId?: number | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
   }
 
   export type ordersUpdateManyMutationInput = {
@@ -6745,6 +9516,12 @@ export namespace Prisma {
     deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ordersUncheckedUpdateManyInput = {
@@ -6779,6 +9556,14 @@ export namespace Prisma {
     deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type orderstatusCreateInput = {
@@ -6912,7 +9697,7 @@ export namespace Prisma {
     full_name?: string | null
     avatar_url?: string | null
     role?: string | null
-    phone?: Decimal | DecimalJsLike | number | string | null
+    phone?: string | null
     password?: string | null
     orders?: ordersCreateNestedManyWithoutProfilesInput
   }
@@ -6923,7 +9708,7 @@ export namespace Prisma {
     full_name?: string | null
     avatar_url?: string | null
     role?: string | null
-    phone?: Decimal | DecimalJsLike | number | string | null
+    phone?: string | null
     password?: string | null
     orders?: ordersUncheckedCreateNestedManyWithoutProfilesInput
   }
@@ -6934,7 +9719,7 @@ export namespace Prisma {
     full_name?: NullableStringFieldUpdateOperationsInput | string | null
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: ordersUpdateManyWithoutProfilesNestedInput
   }
@@ -6945,7 +9730,7 @@ export namespace Prisma {
     full_name?: NullableStringFieldUpdateOperationsInput | string | null
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: ordersUncheckedUpdateManyWithoutProfilesNestedInput
   }
@@ -6956,7 +9741,7 @@ export namespace Prisma {
     full_name?: string | null
     avatar_url?: string | null
     role?: string | null
-    phone?: Decimal | DecimalJsLike | number | string | null
+    phone?: string | null
     password?: string | null
   }
 
@@ -6966,7 +9751,7 @@ export namespace Prisma {
     full_name?: NullableStringFieldUpdateOperationsInput | string | null
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
@@ -6976,8 +9761,97 @@ export namespace Prisma {
     full_name?: NullableStringFieldUpdateOperationsInput | string | null
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ZoneCreateInput = {
+    name: string
+    partner: string
+    pincodes?: PincodeCreateNestedManyWithoutZoneInput
+    deliveryOrders?: ordersCreateNestedManyWithoutDeliveryZoneInput
+    pickupOrders?: ordersCreateNestedManyWithoutPickupZoneInput
+  }
+
+  export type ZoneUncheckedCreateInput = {
+    id?: number
+    name: string
+    partner: string
+    pincodes?: PincodeUncheckedCreateNestedManyWithoutZoneInput
+    deliveryOrders?: ordersUncheckedCreateNestedManyWithoutDeliveryZoneInput
+    pickupOrders?: ordersUncheckedCreateNestedManyWithoutPickupZoneInput
+  }
+
+  export type ZoneUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    partner?: StringFieldUpdateOperationsInput | string
+    pincodes?: PincodeUpdateManyWithoutZoneNestedInput
+    deliveryOrders?: ordersUpdateManyWithoutDeliveryZoneNestedInput
+    pickupOrders?: ordersUpdateManyWithoutPickupZoneNestedInput
+  }
+
+  export type ZoneUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    partner?: StringFieldUpdateOperationsInput | string
+    pincodes?: PincodeUncheckedUpdateManyWithoutZoneNestedInput
+    deliveryOrders?: ordersUncheckedUpdateManyWithoutDeliveryZoneNestedInput
+    pickupOrders?: ordersUncheckedUpdateManyWithoutPickupZoneNestedInput
+  }
+
+  export type ZoneCreateManyInput = {
+    id?: number
+    name: string
+    partner: string
+  }
+
+  export type ZoneUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    partner?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ZoneUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    partner?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PincodeCreateInput = {
+    code: string
+    zone: ZoneCreateNestedOneWithoutPincodesInput
+  }
+
+  export type PincodeUncheckedCreateInput = {
+    id?: number
+    code: string
+    zoneId: number
+  }
+
+  export type PincodeUpdateInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    zone?: ZoneUpdateOneRequiredWithoutPincodesNestedInput
+  }
+
+  export type PincodeUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+    zoneId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PincodeCreateManyInput = {
+    id?: number
+    code: string
+    zoneId: number
+  }
+
+  export type PincodeUpdateManyMutationInput = {
+    code?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PincodeUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+    zoneId?: IntFieldUpdateOperationsInput | number
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -7101,6 +9975,27 @@ export namespace Prisma {
     not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
   }
 
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type BoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
+  export type ZoneNullableScalarRelationFilter = {
+    is?: ZoneWhereInput | null
+    isNot?: ZoneWhereInput | null
+  }
+
   export type ProfilesScalarRelationFilter = {
     is?: profilesWhereInput
     isNot?: profilesWhereInput
@@ -7153,12 +10048,22 @@ export namespace Prisma {
     deliveryPartnerID?: SortOrder
     amount?: SortOrder
     cash_payment_type?: SortOrder
+    otp?: SortOrder
+    pickup_pincode?: SortOrder
+    delivery_pincode?: SortOrder
+    pickupZoneId?: SortOrder
+    deliveryZoneId?: SortOrder
+    pickupPartner?: SortOrder
+    cash_collected?: SortOrder
+    pickupPartnerID?: SortOrder
   }
 
   export type ordersAvgOrderByAggregateInput = {
     package_weight?: SortOrder
     package_value?: SortOrder
     amount?: SortOrder
+    pickupZoneId?: SortOrder
+    deliveryZoneId?: SortOrder
   }
 
   export type ordersMaxOrderByAggregateInput = {
@@ -7191,6 +10096,13 @@ export namespace Prisma {
     deliveryPartnerID?: SortOrder
     amount?: SortOrder
     cash_payment_type?: SortOrder
+    pickup_pincode?: SortOrder
+    delivery_pincode?: SortOrder
+    pickupZoneId?: SortOrder
+    deliveryZoneId?: SortOrder
+    pickupPartner?: SortOrder
+    cash_collected?: SortOrder
+    pickupPartnerID?: SortOrder
   }
 
   export type ordersMinOrderByAggregateInput = {
@@ -7223,12 +10135,21 @@ export namespace Prisma {
     deliveryPartnerID?: SortOrder
     amount?: SortOrder
     cash_payment_type?: SortOrder
+    pickup_pincode?: SortOrder
+    delivery_pincode?: SortOrder
+    pickupZoneId?: SortOrder
+    deliveryZoneId?: SortOrder
+    pickupPartner?: SortOrder
+    cash_collected?: SortOrder
+    pickupPartnerID?: SortOrder
   }
 
   export type ordersSumOrderByAggregateInput = {
     package_weight?: SortOrder
     package_value?: SortOrder
     amount?: SortOrder
+    pickupZoneId?: SortOrder
+    deliveryZoneId?: SortOrder
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -7383,6 +10304,30 @@ export namespace Prisma {
     _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
+  }
+
   export type OrdersNullableScalarRelationFilter = {
     is?: ordersWhereInput | null
     isNot?: ordersWhereInput | null
@@ -7424,11 +10369,6 @@ export namespace Prisma {
     gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
     gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
     not?: NestedBigIntFilter<$PrismaModel> | bigint | number
-  }
-
-  export type BoolNullableFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
-    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
   }
 
   export type otpsCountOrderByAggregateInput = {
@@ -7482,14 +10422,6 @@ export namespace Prisma {
     _max?: NestedBigIntFilter<$PrismaModel>
   }
 
-  export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
-    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedBoolNullableFilter<$PrismaModel>
-    _max?: NestedBoolNullableFilter<$PrismaModel>
-  }
-
   export type OrdersListRelationFilter = {
     every?: ordersWhereInput
     some?: ordersWhereInput
@@ -7508,10 +10440,6 @@ export namespace Prisma {
     role?: SortOrder
     phone?: SortOrder
     password?: SortOrder
-  }
-
-  export type profilesAvgOrderByAggregateInput = {
-    phone?: SortOrder
   }
 
   export type profilesMaxOrderByAggregateInput = {
@@ -7534,8 +10462,112 @@ export namespace Prisma {
     password?: SortOrder
   }
 
-  export type profilesSumOrderByAggregateInput = {
-    phone?: SortOrder
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type PincodeListRelationFilter = {
+    every?: PincodeWhereInput
+    some?: PincodeWhereInput
+    none?: PincodeWhereInput
+  }
+
+  export type PincodeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ZoneCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    partner?: SortOrder
+  }
+
+  export type ZoneAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type ZoneMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    partner?: SortOrder
+  }
+
+  export type ZoneMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    partner?: SortOrder
+  }
+
+  export type ZoneSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type ZoneScalarRelationFilter = {
+    is?: ZoneWhereInput
+    isNot?: ZoneWhereInput
+  }
+
+  export type PincodeCountOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    zoneId?: SortOrder
+  }
+
+  export type PincodeAvgOrderByAggregateInput = {
+    id?: SortOrder
+    zoneId?: SortOrder
+  }
+
+  export type PincodeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    zoneId?: SortOrder
+  }
+
+  export type PincodeMinOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    zoneId?: SortOrder
+  }
+
+  export type PincodeSumOrderByAggregateInput = {
+    id?: SortOrder
+    zoneId?: SortOrder
+  }
+
+  export type ZoneCreateNestedOneWithoutDeliveryOrdersInput = {
+    create?: XOR<ZoneCreateWithoutDeliveryOrdersInput, ZoneUncheckedCreateWithoutDeliveryOrdersInput>
+    connectOrCreate?: ZoneCreateOrConnectWithoutDeliveryOrdersInput
+    connect?: ZoneWhereUniqueInput
+  }
+
+  export type ZoneCreateNestedOneWithoutPickupOrdersInput = {
+    create?: XOR<ZoneCreateWithoutPickupOrdersInput, ZoneUncheckedCreateWithoutPickupOrdersInput>
+    connectOrCreate?: ZoneCreateOrConnectWithoutPickupOrdersInput
+    connect?: ZoneWhereUniqueInput
   }
 
   export type profilesCreateNestedOneWithoutOrdersInput = {
@@ -7590,6 +10622,30 @@ export namespace Prisma {
     divide?: Decimal | DecimalJsLike | number | string
   }
 
+  export type NullableBoolFieldUpdateOperationsInput = {
+    set?: boolean | null
+  }
+
+  export type ZoneUpdateOneWithoutDeliveryOrdersNestedInput = {
+    create?: XOR<ZoneCreateWithoutDeliveryOrdersInput, ZoneUncheckedCreateWithoutDeliveryOrdersInput>
+    connectOrCreate?: ZoneCreateOrConnectWithoutDeliveryOrdersInput
+    upsert?: ZoneUpsertWithoutDeliveryOrdersInput
+    disconnect?: ZoneWhereInput | boolean
+    delete?: ZoneWhereInput | boolean
+    connect?: ZoneWhereUniqueInput
+    update?: XOR<XOR<ZoneUpdateToOneWithWhereWithoutDeliveryOrdersInput, ZoneUpdateWithoutDeliveryOrdersInput>, ZoneUncheckedUpdateWithoutDeliveryOrdersInput>
+  }
+
+  export type ZoneUpdateOneWithoutPickupOrdersNestedInput = {
+    create?: XOR<ZoneCreateWithoutPickupOrdersInput, ZoneUncheckedCreateWithoutPickupOrdersInput>
+    connectOrCreate?: ZoneCreateOrConnectWithoutPickupOrdersInput
+    upsert?: ZoneUpsertWithoutPickupOrdersInput
+    disconnect?: ZoneWhereInput | boolean
+    delete?: ZoneWhereInput | boolean
+    connect?: ZoneWhereUniqueInput
+    update?: XOR<XOR<ZoneUpdateToOneWithWhereWithoutPickupOrdersInput, ZoneUpdateWithoutPickupOrdersInput>, ZoneUncheckedUpdateWithoutPickupOrdersInput>
+  }
+
   export type profilesUpdateOneRequiredWithoutOrdersNestedInput = {
     create?: XOR<profilesCreateWithoutOrdersInput, profilesUncheckedCreateWithoutOrdersInput>
     connectOrCreate?: profilesCreateOrConnectWithoutOrdersInput
@@ -7610,6 +10666,14 @@ export namespace Prisma {
     update?: orderstatusUpdateWithWhereUniqueWithoutOrdersInput | orderstatusUpdateWithWhereUniqueWithoutOrdersInput[]
     updateMany?: orderstatusUpdateManyWithWhereWithoutOrdersInput | orderstatusUpdateManyWithWhereWithoutOrdersInput[]
     deleteMany?: orderstatusScalarWhereInput | orderstatusScalarWhereInput[]
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type orderstatusUncheckedUpdateManyWithoutOrdersNestedInput = {
@@ -7648,10 +10712,6 @@ export namespace Prisma {
     decrement?: bigint | number
     multiply?: bigint | number
     divide?: bigint | number
-  }
-
-  export type NullableBoolFieldUpdateOperationsInput = {
-    set?: boolean | null
   }
 
   export type ordersCreateNestedManyWithoutProfilesInput = {
@@ -7694,6 +10754,154 @@ export namespace Prisma {
     update?: ordersUpdateWithWhereUniqueWithoutProfilesInput | ordersUpdateWithWhereUniqueWithoutProfilesInput[]
     updateMany?: ordersUpdateManyWithWhereWithoutProfilesInput | ordersUpdateManyWithWhereWithoutProfilesInput[]
     deleteMany?: ordersScalarWhereInput | ordersScalarWhereInput[]
+  }
+
+  export type PincodeCreateNestedManyWithoutZoneInput = {
+    create?: XOR<PincodeCreateWithoutZoneInput, PincodeUncheckedCreateWithoutZoneInput> | PincodeCreateWithoutZoneInput[] | PincodeUncheckedCreateWithoutZoneInput[]
+    connectOrCreate?: PincodeCreateOrConnectWithoutZoneInput | PincodeCreateOrConnectWithoutZoneInput[]
+    createMany?: PincodeCreateManyZoneInputEnvelope
+    connect?: PincodeWhereUniqueInput | PincodeWhereUniqueInput[]
+  }
+
+  export type ordersCreateNestedManyWithoutDeliveryZoneInput = {
+    create?: XOR<ordersCreateWithoutDeliveryZoneInput, ordersUncheckedCreateWithoutDeliveryZoneInput> | ordersCreateWithoutDeliveryZoneInput[] | ordersUncheckedCreateWithoutDeliveryZoneInput[]
+    connectOrCreate?: ordersCreateOrConnectWithoutDeliveryZoneInput | ordersCreateOrConnectWithoutDeliveryZoneInput[]
+    createMany?: ordersCreateManyDeliveryZoneInputEnvelope
+    connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+  }
+
+  export type ordersCreateNestedManyWithoutPickupZoneInput = {
+    create?: XOR<ordersCreateWithoutPickupZoneInput, ordersUncheckedCreateWithoutPickupZoneInput> | ordersCreateWithoutPickupZoneInput[] | ordersUncheckedCreateWithoutPickupZoneInput[]
+    connectOrCreate?: ordersCreateOrConnectWithoutPickupZoneInput | ordersCreateOrConnectWithoutPickupZoneInput[]
+    createMany?: ordersCreateManyPickupZoneInputEnvelope
+    connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+  }
+
+  export type PincodeUncheckedCreateNestedManyWithoutZoneInput = {
+    create?: XOR<PincodeCreateWithoutZoneInput, PincodeUncheckedCreateWithoutZoneInput> | PincodeCreateWithoutZoneInput[] | PincodeUncheckedCreateWithoutZoneInput[]
+    connectOrCreate?: PincodeCreateOrConnectWithoutZoneInput | PincodeCreateOrConnectWithoutZoneInput[]
+    createMany?: PincodeCreateManyZoneInputEnvelope
+    connect?: PincodeWhereUniqueInput | PincodeWhereUniqueInput[]
+  }
+
+  export type ordersUncheckedCreateNestedManyWithoutDeliveryZoneInput = {
+    create?: XOR<ordersCreateWithoutDeliveryZoneInput, ordersUncheckedCreateWithoutDeliveryZoneInput> | ordersCreateWithoutDeliveryZoneInput[] | ordersUncheckedCreateWithoutDeliveryZoneInput[]
+    connectOrCreate?: ordersCreateOrConnectWithoutDeliveryZoneInput | ordersCreateOrConnectWithoutDeliveryZoneInput[]
+    createMany?: ordersCreateManyDeliveryZoneInputEnvelope
+    connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+  }
+
+  export type ordersUncheckedCreateNestedManyWithoutPickupZoneInput = {
+    create?: XOR<ordersCreateWithoutPickupZoneInput, ordersUncheckedCreateWithoutPickupZoneInput> | ordersCreateWithoutPickupZoneInput[] | ordersUncheckedCreateWithoutPickupZoneInput[]
+    connectOrCreate?: ordersCreateOrConnectWithoutPickupZoneInput | ordersCreateOrConnectWithoutPickupZoneInput[]
+    createMany?: ordersCreateManyPickupZoneInputEnvelope
+    connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+  }
+
+  export type PincodeUpdateManyWithoutZoneNestedInput = {
+    create?: XOR<PincodeCreateWithoutZoneInput, PincodeUncheckedCreateWithoutZoneInput> | PincodeCreateWithoutZoneInput[] | PincodeUncheckedCreateWithoutZoneInput[]
+    connectOrCreate?: PincodeCreateOrConnectWithoutZoneInput | PincodeCreateOrConnectWithoutZoneInput[]
+    upsert?: PincodeUpsertWithWhereUniqueWithoutZoneInput | PincodeUpsertWithWhereUniqueWithoutZoneInput[]
+    createMany?: PincodeCreateManyZoneInputEnvelope
+    set?: PincodeWhereUniqueInput | PincodeWhereUniqueInput[]
+    disconnect?: PincodeWhereUniqueInput | PincodeWhereUniqueInput[]
+    delete?: PincodeWhereUniqueInput | PincodeWhereUniqueInput[]
+    connect?: PincodeWhereUniqueInput | PincodeWhereUniqueInput[]
+    update?: PincodeUpdateWithWhereUniqueWithoutZoneInput | PincodeUpdateWithWhereUniqueWithoutZoneInput[]
+    updateMany?: PincodeUpdateManyWithWhereWithoutZoneInput | PincodeUpdateManyWithWhereWithoutZoneInput[]
+    deleteMany?: PincodeScalarWhereInput | PincodeScalarWhereInput[]
+  }
+
+  export type ordersUpdateManyWithoutDeliveryZoneNestedInput = {
+    create?: XOR<ordersCreateWithoutDeliveryZoneInput, ordersUncheckedCreateWithoutDeliveryZoneInput> | ordersCreateWithoutDeliveryZoneInput[] | ordersUncheckedCreateWithoutDeliveryZoneInput[]
+    connectOrCreate?: ordersCreateOrConnectWithoutDeliveryZoneInput | ordersCreateOrConnectWithoutDeliveryZoneInput[]
+    upsert?: ordersUpsertWithWhereUniqueWithoutDeliveryZoneInput | ordersUpsertWithWhereUniqueWithoutDeliveryZoneInput[]
+    createMany?: ordersCreateManyDeliveryZoneInputEnvelope
+    set?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    disconnect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    delete?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    update?: ordersUpdateWithWhereUniqueWithoutDeliveryZoneInput | ordersUpdateWithWhereUniqueWithoutDeliveryZoneInput[]
+    updateMany?: ordersUpdateManyWithWhereWithoutDeliveryZoneInput | ordersUpdateManyWithWhereWithoutDeliveryZoneInput[]
+    deleteMany?: ordersScalarWhereInput | ordersScalarWhereInput[]
+  }
+
+  export type ordersUpdateManyWithoutPickupZoneNestedInput = {
+    create?: XOR<ordersCreateWithoutPickupZoneInput, ordersUncheckedCreateWithoutPickupZoneInput> | ordersCreateWithoutPickupZoneInput[] | ordersUncheckedCreateWithoutPickupZoneInput[]
+    connectOrCreate?: ordersCreateOrConnectWithoutPickupZoneInput | ordersCreateOrConnectWithoutPickupZoneInput[]
+    upsert?: ordersUpsertWithWhereUniqueWithoutPickupZoneInput | ordersUpsertWithWhereUniqueWithoutPickupZoneInput[]
+    createMany?: ordersCreateManyPickupZoneInputEnvelope
+    set?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    disconnect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    delete?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    update?: ordersUpdateWithWhereUniqueWithoutPickupZoneInput | ordersUpdateWithWhereUniqueWithoutPickupZoneInput[]
+    updateMany?: ordersUpdateManyWithWhereWithoutPickupZoneInput | ordersUpdateManyWithWhereWithoutPickupZoneInput[]
+    deleteMany?: ordersScalarWhereInput | ordersScalarWhereInput[]
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type PincodeUncheckedUpdateManyWithoutZoneNestedInput = {
+    create?: XOR<PincodeCreateWithoutZoneInput, PincodeUncheckedCreateWithoutZoneInput> | PincodeCreateWithoutZoneInput[] | PincodeUncheckedCreateWithoutZoneInput[]
+    connectOrCreate?: PincodeCreateOrConnectWithoutZoneInput | PincodeCreateOrConnectWithoutZoneInput[]
+    upsert?: PincodeUpsertWithWhereUniqueWithoutZoneInput | PincodeUpsertWithWhereUniqueWithoutZoneInput[]
+    createMany?: PincodeCreateManyZoneInputEnvelope
+    set?: PincodeWhereUniqueInput | PincodeWhereUniqueInput[]
+    disconnect?: PincodeWhereUniqueInput | PincodeWhereUniqueInput[]
+    delete?: PincodeWhereUniqueInput | PincodeWhereUniqueInput[]
+    connect?: PincodeWhereUniqueInput | PincodeWhereUniqueInput[]
+    update?: PincodeUpdateWithWhereUniqueWithoutZoneInput | PincodeUpdateWithWhereUniqueWithoutZoneInput[]
+    updateMany?: PincodeUpdateManyWithWhereWithoutZoneInput | PincodeUpdateManyWithWhereWithoutZoneInput[]
+    deleteMany?: PincodeScalarWhereInput | PincodeScalarWhereInput[]
+  }
+
+  export type ordersUncheckedUpdateManyWithoutDeliveryZoneNestedInput = {
+    create?: XOR<ordersCreateWithoutDeliveryZoneInput, ordersUncheckedCreateWithoutDeliveryZoneInput> | ordersCreateWithoutDeliveryZoneInput[] | ordersUncheckedCreateWithoutDeliveryZoneInput[]
+    connectOrCreate?: ordersCreateOrConnectWithoutDeliveryZoneInput | ordersCreateOrConnectWithoutDeliveryZoneInput[]
+    upsert?: ordersUpsertWithWhereUniqueWithoutDeliveryZoneInput | ordersUpsertWithWhereUniqueWithoutDeliveryZoneInput[]
+    createMany?: ordersCreateManyDeliveryZoneInputEnvelope
+    set?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    disconnect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    delete?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    update?: ordersUpdateWithWhereUniqueWithoutDeliveryZoneInput | ordersUpdateWithWhereUniqueWithoutDeliveryZoneInput[]
+    updateMany?: ordersUpdateManyWithWhereWithoutDeliveryZoneInput | ordersUpdateManyWithWhereWithoutDeliveryZoneInput[]
+    deleteMany?: ordersScalarWhereInput | ordersScalarWhereInput[]
+  }
+
+  export type ordersUncheckedUpdateManyWithoutPickupZoneNestedInput = {
+    create?: XOR<ordersCreateWithoutPickupZoneInput, ordersUncheckedCreateWithoutPickupZoneInput> | ordersCreateWithoutPickupZoneInput[] | ordersUncheckedCreateWithoutPickupZoneInput[]
+    connectOrCreate?: ordersCreateOrConnectWithoutPickupZoneInput | ordersCreateOrConnectWithoutPickupZoneInput[]
+    upsert?: ordersUpsertWithWhereUniqueWithoutPickupZoneInput | ordersUpsertWithWhereUniqueWithoutPickupZoneInput[]
+    createMany?: ordersCreateManyPickupZoneInputEnvelope
+    set?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    disconnect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    delete?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+    update?: ordersUpdateWithWhereUniqueWithoutPickupZoneInput | ordersUpdateWithWhereUniqueWithoutPickupZoneInput[]
+    updateMany?: ordersUpdateManyWithWhereWithoutPickupZoneInput | ordersUpdateManyWithWhereWithoutPickupZoneInput[]
+    deleteMany?: ordersScalarWhereInput | ordersScalarWhereInput[]
+  }
+
+  export type ZoneCreateNestedOneWithoutPincodesInput = {
+    create?: XOR<ZoneCreateWithoutPincodesInput, ZoneUncheckedCreateWithoutPincodesInput>
+    connectOrCreate?: ZoneCreateOrConnectWithoutPincodesInput
+    connect?: ZoneWhereUniqueInput
+  }
+
+  export type ZoneUpdateOneRequiredWithoutPincodesNestedInput = {
+    create?: XOR<ZoneCreateWithoutPincodesInput, ZoneUncheckedCreateWithoutPincodesInput>
+    connectOrCreate?: ZoneCreateOrConnectWithoutPincodesInput
+    upsert?: ZoneUpsertWithoutPincodesInput
+    connect?: ZoneWhereUniqueInput
+    update?: XOR<XOR<ZoneUpdateToOneWithWhereWithoutPincodesInput, ZoneUpdateWithoutPincodesInput>, ZoneUncheckedUpdateWithoutPincodesInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -7790,6 +10998,22 @@ export namespace Prisma {
     not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
   }
 
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedBoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -7830,17 +11054,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -7957,6 +11170,41 @@ export namespace Prisma {
     _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
+  }
+
   export type NestedBigIntFilter<$PrismaModel = never> = {
     equals?: bigint | number | BigIntFieldRefInput<$PrismaModel>
     in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
@@ -7966,11 +11214,6 @@ export namespace Prisma {
     gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
     gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
     not?: NestedBigIntFilter<$PrismaModel> | bigint | number
-  }
-
-  export type NestedBoolNullableFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
-    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
   }
 
   export type NestedBigIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -8000,12 +11243,60 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
-  export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
-    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedBoolNullableFilter<$PrismaModel>
-    _max?: NestedBoolNullableFilter<$PrismaModel>
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type ZoneCreateWithoutDeliveryOrdersInput = {
+    name: string
+    partner: string
+    pincodes?: PincodeCreateNestedManyWithoutZoneInput
+    pickupOrders?: ordersCreateNestedManyWithoutPickupZoneInput
+  }
+
+  export type ZoneUncheckedCreateWithoutDeliveryOrdersInput = {
+    id?: number
+    name: string
+    partner: string
+    pincodes?: PincodeUncheckedCreateNestedManyWithoutZoneInput
+    pickupOrders?: ordersUncheckedCreateNestedManyWithoutPickupZoneInput
+  }
+
+  export type ZoneCreateOrConnectWithoutDeliveryOrdersInput = {
+    where: ZoneWhereUniqueInput
+    create: XOR<ZoneCreateWithoutDeliveryOrdersInput, ZoneUncheckedCreateWithoutDeliveryOrdersInput>
+  }
+
+  export type ZoneCreateWithoutPickupOrdersInput = {
+    name: string
+    partner: string
+    pincodes?: PincodeCreateNestedManyWithoutZoneInput
+    deliveryOrders?: ordersCreateNestedManyWithoutDeliveryZoneInput
+  }
+
+  export type ZoneUncheckedCreateWithoutPickupOrdersInput = {
+    id?: number
+    name: string
+    partner: string
+    pincodes?: PincodeUncheckedCreateNestedManyWithoutZoneInput
+    deliveryOrders?: ordersUncheckedCreateNestedManyWithoutDeliveryZoneInput
+  }
+
+  export type ZoneCreateOrConnectWithoutPickupOrdersInput = {
+    where: ZoneWhereUniqueInput
+    create: XOR<ZoneCreateWithoutPickupOrdersInput, ZoneUncheckedCreateWithoutPickupOrdersInput>
   }
 
   export type profilesCreateWithoutOrdersInput = {
@@ -8014,7 +11305,7 @@ export namespace Prisma {
     full_name?: string | null
     avatar_url?: string | null
     role?: string | null
-    phone?: Decimal | DecimalJsLike | number | string | null
+    phone?: string | null
     password?: string | null
   }
 
@@ -8024,7 +11315,7 @@ export namespace Prisma {
     full_name?: string | null
     avatar_url?: string | null
     role?: string | null
-    phone?: Decimal | DecimalJsLike | number | string | null
+    phone?: string | null
     password?: string | null
   }
 
@@ -8059,6 +11350,58 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ZoneUpsertWithoutDeliveryOrdersInput = {
+    update: XOR<ZoneUpdateWithoutDeliveryOrdersInput, ZoneUncheckedUpdateWithoutDeliveryOrdersInput>
+    create: XOR<ZoneCreateWithoutDeliveryOrdersInput, ZoneUncheckedCreateWithoutDeliveryOrdersInput>
+    where?: ZoneWhereInput
+  }
+
+  export type ZoneUpdateToOneWithWhereWithoutDeliveryOrdersInput = {
+    where?: ZoneWhereInput
+    data: XOR<ZoneUpdateWithoutDeliveryOrdersInput, ZoneUncheckedUpdateWithoutDeliveryOrdersInput>
+  }
+
+  export type ZoneUpdateWithoutDeliveryOrdersInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    partner?: StringFieldUpdateOperationsInput | string
+    pincodes?: PincodeUpdateManyWithoutZoneNestedInput
+    pickupOrders?: ordersUpdateManyWithoutPickupZoneNestedInput
+  }
+
+  export type ZoneUncheckedUpdateWithoutDeliveryOrdersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    partner?: StringFieldUpdateOperationsInput | string
+    pincodes?: PincodeUncheckedUpdateManyWithoutZoneNestedInput
+    pickupOrders?: ordersUncheckedUpdateManyWithoutPickupZoneNestedInput
+  }
+
+  export type ZoneUpsertWithoutPickupOrdersInput = {
+    update: XOR<ZoneUpdateWithoutPickupOrdersInput, ZoneUncheckedUpdateWithoutPickupOrdersInput>
+    create: XOR<ZoneCreateWithoutPickupOrdersInput, ZoneUncheckedCreateWithoutPickupOrdersInput>
+    where?: ZoneWhereInput
+  }
+
+  export type ZoneUpdateToOneWithWhereWithoutPickupOrdersInput = {
+    where?: ZoneWhereInput
+    data: XOR<ZoneUpdateWithoutPickupOrdersInput, ZoneUncheckedUpdateWithoutPickupOrdersInput>
+  }
+
+  export type ZoneUpdateWithoutPickupOrdersInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    partner?: StringFieldUpdateOperationsInput | string
+    pincodes?: PincodeUpdateManyWithoutZoneNestedInput
+    deliveryOrders?: ordersUpdateManyWithoutDeliveryZoneNestedInput
+  }
+
+  export type ZoneUncheckedUpdateWithoutPickupOrdersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    partner?: StringFieldUpdateOperationsInput | string
+    pincodes?: PincodeUncheckedUpdateManyWithoutZoneNestedInput
+    deliveryOrders?: ordersUncheckedUpdateManyWithoutDeliveryZoneNestedInput
+  }
+
   export type profilesUpsertWithoutOrdersInput = {
     update: XOR<profilesUpdateWithoutOrdersInput, profilesUncheckedUpdateWithoutOrdersInput>
     create: XOR<profilesCreateWithoutOrdersInput, profilesUncheckedCreateWithoutOrdersInput>
@@ -8076,7 +11419,7 @@ export namespace Prisma {
     full_name?: NullableStringFieldUpdateOperationsInput | string | null
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
@@ -8086,7 +11429,7 @@ export namespace Prisma {
     full_name?: NullableStringFieldUpdateOperationsInput | string | null
     avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
     role?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
@@ -8149,6 +11492,14 @@ export namespace Prisma {
     deliveryPartnerID?: string | null
     amount?: Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
+    deliveryZone?: ZoneCreateNestedOneWithoutDeliveryOrdersInput
+    pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
     profiles: profilesCreateNestedOneWithoutOrdersInput
   }
 
@@ -8184,6 +11535,14 @@ export namespace Prisma {
     deliveryPartnerID?: string | null
     amount?: Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupZoneId?: number | null
+    deliveryZoneId?: number | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
   }
 
   export type ordersCreateOrConnectWithoutOrderstatusInput = {
@@ -8233,6 +11592,14 @@ export namespace Prisma {
     deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryZone?: ZoneUpdateOneWithoutDeliveryOrdersNestedInput
+    pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
     profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
   }
 
@@ -8268,6 +11635,14 @@ export namespace Prisma {
     deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ordersCreateWithoutProfilesInput = {
@@ -8301,6 +11676,14 @@ export namespace Prisma {
     deliveryPartnerID?: string | null
     amount?: Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
+    deliveryZone?: ZoneCreateNestedOneWithoutDeliveryOrdersInput
+    pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
     orderstatus?: orderstatusCreateNestedManyWithoutOrdersInput
   }
 
@@ -8335,6 +11718,14 @@ export namespace Prisma {
     deliveryPartnerID?: string | null
     amount?: Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupZoneId?: number | null
+    deliveryZoneId?: number | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
     orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
   }
 
@@ -8399,6 +11790,324 @@ export namespace Prisma {
     deliveryPartnerID?: UuidNullableFilter<"orders"> | string | null
     amount?: DecimalNullableFilter<"orders"> | Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: StringNullableFilter<"orders"> | string | null
+    otp?: JsonNullableFilter<"orders">
+    pickup_pincode?: StringNullableFilter<"orders"> | string | null
+    delivery_pincode?: StringNullableFilter<"orders"> | string | null
+    pickupZoneId?: IntNullableFilter<"orders"> | number | null
+    deliveryZoneId?: IntNullableFilter<"orders"> | number | null
+    pickupPartner?: StringNullableFilter<"orders"> | string | null
+    cash_collected?: BoolNullableFilter<"orders"> | boolean | null
+    pickupPartnerID?: UuidNullableFilter<"orders"> | string | null
+  }
+
+  export type PincodeCreateWithoutZoneInput = {
+    code: string
+  }
+
+  export type PincodeUncheckedCreateWithoutZoneInput = {
+    id?: number
+    code: string
+  }
+
+  export type PincodeCreateOrConnectWithoutZoneInput = {
+    where: PincodeWhereUniqueInput
+    create: XOR<PincodeCreateWithoutZoneInput, PincodeUncheckedCreateWithoutZoneInput>
+  }
+
+  export type PincodeCreateManyZoneInputEnvelope = {
+    data: PincodeCreateManyZoneInput | PincodeCreateManyZoneInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ordersCreateWithoutDeliveryZoneInput = {
+    id: string
+    created_at?: Date | string | null
+    pickup_location: string
+    delivery_location: string
+    sender_name: string
+    sender_phone: string
+    sender_email?: string | null
+    sender_address: string
+    receiver_name: string
+    receiver_phone: string
+    receiver_email?: string | null
+    package_type: string
+    package_weight_category: string
+    package_weight: Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit: string
+    package_contains?: string | null
+    package_value: Decimal | DecimalJsLike | number | string
+    schedule_pickup_date: Date | string
+    schedule_pickup_option: string
+    delivery_option: string
+    payment_method: string
+    transaction_id: string
+    status: string
+    receiver_address: string
+    deliveryPartner?: string | null
+    deliveryPartnerID?: string | null
+    amount?: Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
+    pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
+    profiles: profilesCreateNestedOneWithoutOrdersInput
+    orderstatus?: orderstatusCreateNestedManyWithoutOrdersInput
+  }
+
+  export type ordersUncheckedCreateWithoutDeliveryZoneInput = {
+    id: string
+    created_at?: Date | string | null
+    pickup_location: string
+    delivery_location: string
+    sender_name: string
+    sender_phone: string
+    sender_email?: string | null
+    sender_address: string
+    receiver_name: string
+    receiver_phone: string
+    receiver_email?: string | null
+    package_type: string
+    package_weight_category: string
+    package_weight: Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit: string
+    package_contains?: string | null
+    package_value: Decimal | DecimalJsLike | number | string
+    schedule_pickup_date: Date | string
+    schedule_pickup_option: string
+    delivery_option: string
+    payment_method: string
+    transaction_id: string
+    status: string
+    receiver_address: string
+    user_id: string
+    deliveryPartner?: string | null
+    deliveryPartnerID?: string | null
+    amount?: Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupZoneId?: number | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
+    orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
+  }
+
+  export type ordersCreateOrConnectWithoutDeliveryZoneInput = {
+    where: ordersWhereUniqueInput
+    create: XOR<ordersCreateWithoutDeliveryZoneInput, ordersUncheckedCreateWithoutDeliveryZoneInput>
+  }
+
+  export type ordersCreateManyDeliveryZoneInputEnvelope = {
+    data: ordersCreateManyDeliveryZoneInput | ordersCreateManyDeliveryZoneInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ordersCreateWithoutPickupZoneInput = {
+    id: string
+    created_at?: Date | string | null
+    pickup_location: string
+    delivery_location: string
+    sender_name: string
+    sender_phone: string
+    sender_email?: string | null
+    sender_address: string
+    receiver_name: string
+    receiver_phone: string
+    receiver_email?: string | null
+    package_type: string
+    package_weight_category: string
+    package_weight: Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit: string
+    package_contains?: string | null
+    package_value: Decimal | DecimalJsLike | number | string
+    schedule_pickup_date: Date | string
+    schedule_pickup_option: string
+    delivery_option: string
+    payment_method: string
+    transaction_id: string
+    status: string
+    receiver_address: string
+    deliveryPartner?: string | null
+    deliveryPartnerID?: string | null
+    amount?: Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
+    deliveryZone?: ZoneCreateNestedOneWithoutDeliveryOrdersInput
+    profiles: profilesCreateNestedOneWithoutOrdersInput
+    orderstatus?: orderstatusCreateNestedManyWithoutOrdersInput
+  }
+
+  export type ordersUncheckedCreateWithoutPickupZoneInput = {
+    id: string
+    created_at?: Date | string | null
+    pickup_location: string
+    delivery_location: string
+    sender_name: string
+    sender_phone: string
+    sender_email?: string | null
+    sender_address: string
+    receiver_name: string
+    receiver_phone: string
+    receiver_email?: string | null
+    package_type: string
+    package_weight_category: string
+    package_weight: Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit: string
+    package_contains?: string | null
+    package_value: Decimal | DecimalJsLike | number | string
+    schedule_pickup_date: Date | string
+    schedule_pickup_option: string
+    delivery_option: string
+    payment_method: string
+    transaction_id: string
+    status: string
+    receiver_address: string
+    user_id: string
+    deliveryPartner?: string | null
+    deliveryPartnerID?: string | null
+    amount?: Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    deliveryZoneId?: number | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
+    orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
+  }
+
+  export type ordersCreateOrConnectWithoutPickupZoneInput = {
+    where: ordersWhereUniqueInput
+    create: XOR<ordersCreateWithoutPickupZoneInput, ordersUncheckedCreateWithoutPickupZoneInput>
+  }
+
+  export type ordersCreateManyPickupZoneInputEnvelope = {
+    data: ordersCreateManyPickupZoneInput | ordersCreateManyPickupZoneInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PincodeUpsertWithWhereUniqueWithoutZoneInput = {
+    where: PincodeWhereUniqueInput
+    update: XOR<PincodeUpdateWithoutZoneInput, PincodeUncheckedUpdateWithoutZoneInput>
+    create: XOR<PincodeCreateWithoutZoneInput, PincodeUncheckedCreateWithoutZoneInput>
+  }
+
+  export type PincodeUpdateWithWhereUniqueWithoutZoneInput = {
+    where: PincodeWhereUniqueInput
+    data: XOR<PincodeUpdateWithoutZoneInput, PincodeUncheckedUpdateWithoutZoneInput>
+  }
+
+  export type PincodeUpdateManyWithWhereWithoutZoneInput = {
+    where: PincodeScalarWhereInput
+    data: XOR<PincodeUpdateManyMutationInput, PincodeUncheckedUpdateManyWithoutZoneInput>
+  }
+
+  export type PincodeScalarWhereInput = {
+    AND?: PincodeScalarWhereInput | PincodeScalarWhereInput[]
+    OR?: PincodeScalarWhereInput[]
+    NOT?: PincodeScalarWhereInput | PincodeScalarWhereInput[]
+    id?: IntFilter<"Pincode"> | number
+    code?: StringFilter<"Pincode"> | string
+    zoneId?: IntFilter<"Pincode"> | number
+  }
+
+  export type ordersUpsertWithWhereUniqueWithoutDeliveryZoneInput = {
+    where: ordersWhereUniqueInput
+    update: XOR<ordersUpdateWithoutDeliveryZoneInput, ordersUncheckedUpdateWithoutDeliveryZoneInput>
+    create: XOR<ordersCreateWithoutDeliveryZoneInput, ordersUncheckedCreateWithoutDeliveryZoneInput>
+  }
+
+  export type ordersUpdateWithWhereUniqueWithoutDeliveryZoneInput = {
+    where: ordersWhereUniqueInput
+    data: XOR<ordersUpdateWithoutDeliveryZoneInput, ordersUncheckedUpdateWithoutDeliveryZoneInput>
+  }
+
+  export type ordersUpdateManyWithWhereWithoutDeliveryZoneInput = {
+    where: ordersScalarWhereInput
+    data: XOR<ordersUpdateManyMutationInput, ordersUncheckedUpdateManyWithoutDeliveryZoneInput>
+  }
+
+  export type ordersUpsertWithWhereUniqueWithoutPickupZoneInput = {
+    where: ordersWhereUniqueInput
+    update: XOR<ordersUpdateWithoutPickupZoneInput, ordersUncheckedUpdateWithoutPickupZoneInput>
+    create: XOR<ordersCreateWithoutPickupZoneInput, ordersUncheckedCreateWithoutPickupZoneInput>
+  }
+
+  export type ordersUpdateWithWhereUniqueWithoutPickupZoneInput = {
+    where: ordersWhereUniqueInput
+    data: XOR<ordersUpdateWithoutPickupZoneInput, ordersUncheckedUpdateWithoutPickupZoneInput>
+  }
+
+  export type ordersUpdateManyWithWhereWithoutPickupZoneInput = {
+    where: ordersScalarWhereInput
+    data: XOR<ordersUpdateManyMutationInput, ordersUncheckedUpdateManyWithoutPickupZoneInput>
+  }
+
+  export type ZoneCreateWithoutPincodesInput = {
+    name: string
+    partner: string
+    deliveryOrders?: ordersCreateNestedManyWithoutDeliveryZoneInput
+    pickupOrders?: ordersCreateNestedManyWithoutPickupZoneInput
+  }
+
+  export type ZoneUncheckedCreateWithoutPincodesInput = {
+    id?: number
+    name: string
+    partner: string
+    deliveryOrders?: ordersUncheckedCreateNestedManyWithoutDeliveryZoneInput
+    pickupOrders?: ordersUncheckedCreateNestedManyWithoutPickupZoneInput
+  }
+
+  export type ZoneCreateOrConnectWithoutPincodesInput = {
+    where: ZoneWhereUniqueInput
+    create: XOR<ZoneCreateWithoutPincodesInput, ZoneUncheckedCreateWithoutPincodesInput>
+  }
+
+  export type ZoneUpsertWithoutPincodesInput = {
+    update: XOR<ZoneUpdateWithoutPincodesInput, ZoneUncheckedUpdateWithoutPincodesInput>
+    create: XOR<ZoneCreateWithoutPincodesInput, ZoneUncheckedCreateWithoutPincodesInput>
+    where?: ZoneWhereInput
+  }
+
+  export type ZoneUpdateToOneWithWhereWithoutPincodesInput = {
+    where?: ZoneWhereInput
+    data: XOR<ZoneUpdateWithoutPincodesInput, ZoneUncheckedUpdateWithoutPincodesInput>
+  }
+
+  export type ZoneUpdateWithoutPincodesInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    partner?: StringFieldUpdateOperationsInput | string
+    deliveryOrders?: ordersUpdateManyWithoutDeliveryZoneNestedInput
+    pickupOrders?: ordersUpdateManyWithoutPickupZoneNestedInput
+  }
+
+  export type ZoneUncheckedUpdateWithoutPincodesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    partner?: StringFieldUpdateOperationsInput | string
+    deliveryOrders?: ordersUncheckedUpdateManyWithoutDeliveryZoneNestedInput
+    pickupOrders?: ordersUncheckedUpdateManyWithoutPickupZoneNestedInput
   }
 
   export type orderstatusCreateManyOrdersInput = {
@@ -8464,6 +12173,14 @@ export namespace Prisma {
     deliveryPartnerID?: string | null
     amount?: Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupZoneId?: number | null
+    deliveryZoneId?: number | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
   }
 
   export type ordersUpdateWithoutProfilesInput = {
@@ -8497,6 +12214,14 @@ export namespace Prisma {
     deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryZone?: ZoneUpdateOneWithoutDeliveryOrdersNestedInput
+    pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
     orderstatus?: orderstatusUpdateManyWithoutOrdersNestedInput
   }
 
@@ -8531,6 +12256,14 @@ export namespace Prisma {
     deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
@@ -8565,6 +12298,365 @@ export namespace Prisma {
     deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PincodeCreateManyZoneInput = {
+    id?: number
+    code: string
+  }
+
+  export type ordersCreateManyDeliveryZoneInput = {
+    id: string
+    created_at?: Date | string | null
+    pickup_location: string
+    delivery_location: string
+    sender_name: string
+    sender_phone: string
+    sender_email?: string | null
+    sender_address: string
+    receiver_name: string
+    receiver_phone: string
+    receiver_email?: string | null
+    package_type: string
+    package_weight_category: string
+    package_weight: Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit: string
+    package_contains?: string | null
+    package_value: Decimal | DecimalJsLike | number | string
+    schedule_pickup_date: Date | string
+    schedule_pickup_option: string
+    delivery_option: string
+    payment_method: string
+    transaction_id: string
+    status: string
+    receiver_address: string
+    user_id: string
+    deliveryPartner?: string | null
+    deliveryPartnerID?: string | null
+    amount?: Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupZoneId?: number | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
+  }
+
+  export type ordersCreateManyPickupZoneInput = {
+    id: string
+    created_at?: Date | string | null
+    pickup_location: string
+    delivery_location: string
+    sender_name: string
+    sender_phone: string
+    sender_email?: string | null
+    sender_address: string
+    receiver_name: string
+    receiver_phone: string
+    receiver_email?: string | null
+    package_type: string
+    package_weight_category: string
+    package_weight: Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit: string
+    package_contains?: string | null
+    package_value: Decimal | DecimalJsLike | number | string
+    schedule_pickup_date: Date | string
+    schedule_pickup_option: string
+    delivery_option: string
+    payment_method: string
+    transaction_id: string
+    status: string
+    receiver_address: string
+    user_id: string
+    deliveryPartner?: string | null
+    deliveryPartnerID?: string | null
+    amount?: Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    deliveryZoneId?: number | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
+  }
+
+  export type PincodeUpdateWithoutZoneInput = {
+    code?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PincodeUncheckedUpdateWithoutZoneInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PincodeUncheckedUpdateManyWithoutZoneInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ordersUpdateWithoutDeliveryZoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickup_location?: StringFieldUpdateOperationsInput | string
+    delivery_location?: StringFieldUpdateOperationsInput | string
+    sender_name?: StringFieldUpdateOperationsInput | string
+    sender_phone?: StringFieldUpdateOperationsInput | string
+    sender_email?: NullableStringFieldUpdateOperationsInput | string | null
+    sender_address?: StringFieldUpdateOperationsInput | string
+    receiver_name?: StringFieldUpdateOperationsInput | string
+    receiver_phone?: StringFieldUpdateOperationsInput | string
+    receiver_email?: NullableStringFieldUpdateOperationsInput | string | null
+    package_type?: StringFieldUpdateOperationsInput | string
+    package_weight_category?: StringFieldUpdateOperationsInput | string
+    package_weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit?: StringFieldUpdateOperationsInput | string
+    package_contains?: NullableStringFieldUpdateOperationsInput | string | null
+    package_value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    schedule_pickup_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    schedule_pickup_option?: StringFieldUpdateOperationsInput | string
+    delivery_option?: StringFieldUpdateOperationsInput | string
+    payment_method?: StringFieldUpdateOperationsInput | string
+    transaction_id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    receiver_address?: StringFieldUpdateOperationsInput | string
+    deliveryPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
+    profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
+    orderstatus?: orderstatusUpdateManyWithoutOrdersNestedInput
+  }
+
+  export type ordersUncheckedUpdateWithoutDeliveryZoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickup_location?: StringFieldUpdateOperationsInput | string
+    delivery_location?: StringFieldUpdateOperationsInput | string
+    sender_name?: StringFieldUpdateOperationsInput | string
+    sender_phone?: StringFieldUpdateOperationsInput | string
+    sender_email?: NullableStringFieldUpdateOperationsInput | string | null
+    sender_address?: StringFieldUpdateOperationsInput | string
+    receiver_name?: StringFieldUpdateOperationsInput | string
+    receiver_phone?: StringFieldUpdateOperationsInput | string
+    receiver_email?: NullableStringFieldUpdateOperationsInput | string | null
+    package_type?: StringFieldUpdateOperationsInput | string
+    package_weight_category?: StringFieldUpdateOperationsInput | string
+    package_weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit?: StringFieldUpdateOperationsInput | string
+    package_contains?: NullableStringFieldUpdateOperationsInput | string | null
+    package_value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    schedule_pickup_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    schedule_pickup_option?: StringFieldUpdateOperationsInput | string
+    delivery_option?: StringFieldUpdateOperationsInput | string
+    payment_method?: StringFieldUpdateOperationsInput | string
+    transaction_id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    receiver_address?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    deliveryPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
+  }
+
+  export type ordersUncheckedUpdateManyWithoutDeliveryZoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickup_location?: StringFieldUpdateOperationsInput | string
+    delivery_location?: StringFieldUpdateOperationsInput | string
+    sender_name?: StringFieldUpdateOperationsInput | string
+    sender_phone?: StringFieldUpdateOperationsInput | string
+    sender_email?: NullableStringFieldUpdateOperationsInput | string | null
+    sender_address?: StringFieldUpdateOperationsInput | string
+    receiver_name?: StringFieldUpdateOperationsInput | string
+    receiver_phone?: StringFieldUpdateOperationsInput | string
+    receiver_email?: NullableStringFieldUpdateOperationsInput | string | null
+    package_type?: StringFieldUpdateOperationsInput | string
+    package_weight_category?: StringFieldUpdateOperationsInput | string
+    package_weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit?: StringFieldUpdateOperationsInput | string
+    package_contains?: NullableStringFieldUpdateOperationsInput | string | null
+    package_value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    schedule_pickup_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    schedule_pickup_option?: StringFieldUpdateOperationsInput | string
+    delivery_option?: StringFieldUpdateOperationsInput | string
+    payment_method?: StringFieldUpdateOperationsInput | string
+    transaction_id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    receiver_address?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    deliveryPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ordersUpdateWithoutPickupZoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickup_location?: StringFieldUpdateOperationsInput | string
+    delivery_location?: StringFieldUpdateOperationsInput | string
+    sender_name?: StringFieldUpdateOperationsInput | string
+    sender_phone?: StringFieldUpdateOperationsInput | string
+    sender_email?: NullableStringFieldUpdateOperationsInput | string | null
+    sender_address?: StringFieldUpdateOperationsInput | string
+    receiver_name?: StringFieldUpdateOperationsInput | string
+    receiver_phone?: StringFieldUpdateOperationsInput | string
+    receiver_email?: NullableStringFieldUpdateOperationsInput | string | null
+    package_type?: StringFieldUpdateOperationsInput | string
+    package_weight_category?: StringFieldUpdateOperationsInput | string
+    package_weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit?: StringFieldUpdateOperationsInput | string
+    package_contains?: NullableStringFieldUpdateOperationsInput | string | null
+    package_value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    schedule_pickup_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    schedule_pickup_option?: StringFieldUpdateOperationsInput | string
+    delivery_option?: StringFieldUpdateOperationsInput | string
+    payment_method?: StringFieldUpdateOperationsInput | string
+    transaction_id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    receiver_address?: StringFieldUpdateOperationsInput | string
+    deliveryPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryZone?: ZoneUpdateOneWithoutDeliveryOrdersNestedInput
+    profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
+    orderstatus?: orderstatusUpdateManyWithoutOrdersNestedInput
+  }
+
+  export type ordersUncheckedUpdateWithoutPickupZoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickup_location?: StringFieldUpdateOperationsInput | string
+    delivery_location?: StringFieldUpdateOperationsInput | string
+    sender_name?: StringFieldUpdateOperationsInput | string
+    sender_phone?: StringFieldUpdateOperationsInput | string
+    sender_email?: NullableStringFieldUpdateOperationsInput | string | null
+    sender_address?: StringFieldUpdateOperationsInput | string
+    receiver_name?: StringFieldUpdateOperationsInput | string
+    receiver_phone?: StringFieldUpdateOperationsInput | string
+    receiver_email?: NullableStringFieldUpdateOperationsInput | string | null
+    package_type?: StringFieldUpdateOperationsInput | string
+    package_weight_category?: StringFieldUpdateOperationsInput | string
+    package_weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit?: StringFieldUpdateOperationsInput | string
+    package_contains?: NullableStringFieldUpdateOperationsInput | string | null
+    package_value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    schedule_pickup_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    schedule_pickup_option?: StringFieldUpdateOperationsInput | string
+    delivery_option?: StringFieldUpdateOperationsInput | string
+    payment_method?: StringFieldUpdateOperationsInput | string
+    transaction_id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    receiver_address?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    deliveryPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
+  }
+
+  export type ordersUncheckedUpdateManyWithoutPickupZoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickup_location?: StringFieldUpdateOperationsInput | string
+    delivery_location?: StringFieldUpdateOperationsInput | string
+    sender_name?: StringFieldUpdateOperationsInput | string
+    sender_phone?: StringFieldUpdateOperationsInput | string
+    sender_email?: NullableStringFieldUpdateOperationsInput | string | null
+    sender_address?: StringFieldUpdateOperationsInput | string
+    receiver_name?: StringFieldUpdateOperationsInput | string
+    receiver_phone?: StringFieldUpdateOperationsInput | string
+    receiver_email?: NullableStringFieldUpdateOperationsInput | string | null
+    package_type?: StringFieldUpdateOperationsInput | string
+    package_weight_category?: StringFieldUpdateOperationsInput | string
+    package_weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit?: StringFieldUpdateOperationsInput | string
+    package_contains?: NullableStringFieldUpdateOperationsInput | string | null
+    package_value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    schedule_pickup_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    schedule_pickup_option?: StringFieldUpdateOperationsInput | string
+    delivery_option?: StringFieldUpdateOperationsInput | string
+    payment_method?: StringFieldUpdateOperationsInput | string
+    transaction_id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    receiver_address?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    deliveryPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
 

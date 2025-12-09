@@ -3,14 +3,10 @@ generator client {
   output   = "src/app/generated/prisma"
 }
 
-
 datasource db {
   provider = "postgresql"
 }
 
-/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
-/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model orders {
   id                      String        @id @unique
   created_at              DateTime?     @default(now()) @db.Timestamptz(6)
@@ -43,11 +39,20 @@ model orders {
   deliveryPartnerID       String?       @db.Uuid
   amount                  Decimal?      @db.Decimal
   cash_payment_type       String?
+  otp                     Json?
+  pickup_pincode          String?
+  delivery_pincode        String?
+  pickupZoneId            Int?
+  deliveryZoneId          Int?
+  pickupPartner           String?
+  cash_collected          Boolean?
+  pickupPartnerID         String?       @db.Uuid
+  deliveryZone            Zone?         @relation("DeliveryZoneOrders", fields: [deliveryZoneId], references: [id])
+  pickupZone              Zone?         @relation("PickupZoneOrders", fields: [pickupZoneId], references: [id])
   profiles                profiles      @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
   orderstatus             orderstatus[]
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model orderstatus {
   id          String    @id @default(dbgenerated("extensions.uuid_generate_v4()")) @db.Uuid
   order_id    String?
@@ -72,14 +77,30 @@ model otps {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model profiles {
-  id         String    @id @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id         String    @id @default(uuid()) @db.Uuid
   created_at DateTime? @default(now()) @db.Timestamptz(6)
   full_name  String?
   avatar_url String?
   role       String?
-  phone      String?
+  phone      String?   @unique
   password   String?
   orders     orders[]
+}
+
+model Zone {
+  id             Int       @id @default(autoincrement())
+  name           String    @unique
+  partner        String
+  pincodes       Pincode[]
+  deliveryOrders orders[]  @relation("DeliveryZoneOrders")
+  pickupOrders   orders[]  @relation("PickupZoneOrders")
+}
+
+model Pincode {
+  id     Int    @id @default(autoincrement())
+  code   String @unique
+  zoneId Int
+  zone   Zone   @relation(fields: [zoneId], references: [id])
 }
 
 /// This enum is commented in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments

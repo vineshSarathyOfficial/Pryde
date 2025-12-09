@@ -77,3 +77,12 @@ export function extractPostcodeFromString(address: string): string | null {
 
   return match ? match[0] : null;
 }
+
+export function getZone(pincode: string) {
+  for (const [zone, list] of Object.entries(zones)) {
+    if (list.includes(pincode)) {
+      return zone;
+    }
+  }
+  return null; // not found
+}

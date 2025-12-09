@@ -12,7 +12,7 @@ export async function POST(req: Request) {
     );
   }
 console.log(phone,'asdasdasd')
-  const otp = Math.floor(100000 + Math.random() * 900000).toString();
+  const otp = Array.from({ length: 6 }, () => Math.floor(Math.random() * 9) + 1).join('');
 
   // DEV MODE
   if (process.env.NEXT_PUBLIC_DEV_MODE === "true") {

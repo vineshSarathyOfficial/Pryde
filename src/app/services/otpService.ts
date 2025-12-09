@@ -108,27 +108,28 @@ export const sendOtp = async (phone: string) => {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to send OTP");
 
-      alert(process.env.NEXT_PUBLIC_DEV_MODE ? "DEV MODE → Use OTP: 1234" : "OTP sent to your phone!");
+      // alert(process.env.NEXT_PUBLIC_DEV_MODE ? "DEV MODE → Use OTP: 1234" : "OTP sent to your phone!");
       
     } catch (err: any) {
       alert(err.message);
     }
 };
 
-export const verifyOtp = async (phone:number,otp:number,name:string) => {
+export const verifyOtp = async (phone:number,otp:number,name:string,normalVerification:boolean = false) => {
   // debugger
     try {
       const res = await fetch("/api/auth/verify-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone, otp, name }),
+        body: JSON.stringify({ phone:phone.toString(), otp, name, normalVerification }),
       });
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to verify OTP");
 
-
-      localStorage.setItem("token", data.token);
+      if(!normalVerification){
+        localStorage.setItem("token", data.token);
+      }
       return {success:true,data};
     } catch (err: any) {
       alert(err.message);

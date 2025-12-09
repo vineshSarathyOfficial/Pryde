@@ -32,6 +32,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState('send');
   const router = useRouter();
+  const [orderId, setOrderId] = useState('');
   return (
     <div className="p-4 bg-white flex flex-col h-[calc(100vh-180px)]">
       <div className='overflow-y-auto flex-grow'>
@@ -100,15 +101,23 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
             <Package className="absolute left-3 top-1/2 transform -translate-y-1/2 text-orange-500 w-5 h-5" />
             <input
               type="text"
-              placeholder="Enter Tracking ID"
+              placeholder="Enter Tracking ID(Last 7 alphanumeric)"
               className="w-full h-[56px] pl-10 pr-4 py-3 rounded-lg bg-[#F3F3F3] border-none focus:outline-none text-gray-900 placeholder-gray-500"
+              onChange={(e) => setOrderId(e.target.value)}
+              value={orderId}
             />
           </div>
         </div>
       )}
       </div>
-      <button disabled={!pickUpDetails.value || !dropDetails.value} onClick={() => router.push('/delivery-details')} className={`w-full bg-black text-white py-4 rounded-lg mt-auto font-semibold ${!pickUpDetails.value || !dropDetails.value ? 'opacity-50 cursor-not-allowed' : ''}`}>
-        Next
-      </button>
+      {activeTab === 'send' ? (
+        <button  disabled={!pickUpDetails.value || !dropDetails.value} onClick={() => router.push('/delivery-details')} className={`w-full bg-black text-white py-4 rounded-lg mt-auto font-semibold ${!pickUpDetails.value || !dropDetails.value ? 'opacity-50 cursor-not-allowed' : ''}`}>
+          Next
+        </button>
+      ) : (
+        <button  disabled={orderId.length !== 7} onClick={() => router.push('/track-order?orderid=Pryde-' + orderId)} className={`w-full bg-black text-white py-4 rounded-lg mt-auto font-semibold ${orderId.length !== 7 ? 'opacity-50 cursor-not-allowed' : ''}`}>
+          Track Order
+        </button>
+      )}
     </div>);
 };

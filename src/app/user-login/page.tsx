@@ -7,19 +7,22 @@ import React, { useState, useRef, ChangeEvent } from 'react';
 import { sendOtp, verifyOtp } from '../services/otpService';
 import { showNotification } from '../components/NotificationAlert';
 import { useProfileStore } from '../store/useProfileStore';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 export default function UserLogin() {
     const [name, setName] = useState('');
     const [mobileNumber, setMobileNumber] = useState<any>('');
-    const [otp, setOtp] = useState<string[]>(new Array(6).fill(''));
+    const [otp, setOtp] = useState<number[]>(new Array(6).fill(''));
     const [otpSent, setOtpSent] = useState(false);
     const [resendTimer, setResendTimer] = useState(60);
     const [canResend, setCanResend] = useState(false);
     const { setProfile } = useProfileStore();
     const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
     const router = useRouter();
-
+    // fetch query param step
+    const searchParams = useSearchParams();
+    const step = searchParams.get('step');
+   
     React.useEffect(() => {
         let timer: NodeJS.Timeout;
         if (otpSent && resendTimer > 0) {
@@ -36,7 +39,7 @@ export default function UserLogin() {
         const { value } = e.target;
         if (/[0-9]/.test(value) || value === '') {
             const newOtp = [...otp];
-            newOtp[index] = value;
+            newOtp[index] = value === '' ? 0 : Number(value);
             setOtp(newOtp);
 
             if (value !== '' && index < 5) {
@@ -46,7 +49,7 @@ export default function UserLogin() {
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, index: number) => {
-        if (e.key === 'Backspace' && otp[index] === '' && index > 0) {
+        if (e.key === 'Backspace' && otp[index] === 0 && index > 0) {
             inputRefs.current[index - 1]?.focus();
         }
     };
@@ -77,7 +80,12 @@ export default function UserLogin() {
                 showNotification({ message: 'Verification successful!, Please Proceed', type: 'success' });
                 const profile = res?.data.profile;
                 setProfile({ ...profile, authenticated: true });
-                router.push('/');
+              
+                if (step) {
+                    router.push(`/order-details?step=${step}`);
+                } else {
+                    router.back()
+                }
             }
         });
     };
@@ -134,7 +142,7 @@ export default function UserLogin() {
                                     {otp.map((digit, index) => (
                                         <input
                                             key={index}
-                                            type="text"
+                                            type="number"
                                             maxLength={1}
                                             className="w-1/6 px-4 py-2 border border-gray-300 rounded-md shadow-sm text-center text-lg font-semibold focus:ring-black focus:border-black sm:text-sm"
                                             value={digit}

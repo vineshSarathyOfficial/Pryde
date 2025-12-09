@@ -151,7 +151,15 @@ exports.Prisma.OrdersScalarFieldEnum = {
   deliveryPartner: 'deliveryPartner',
   deliveryPartnerID: 'deliveryPartnerID',
   amount: 'amount',
-  cash_payment_type: 'cash_payment_type'
+  cash_payment_type: 'cash_payment_type',
+  otp: 'otp',
+  pickup_pincode: 'pickup_pincode',
+  delivery_pincode: 'delivery_pincode',
+  pickupZoneId: 'pickupZoneId',
+  deliveryZoneId: 'deliveryZoneId',
+  pickupPartner: 'pickupPartner',
+  cash_collected: 'cash_collected',
+  pickupPartnerID: 'pickupPartnerID'
 };
 
 exports.Prisma.OrderstatusScalarFieldEnum = {
@@ -180,6 +188,18 @@ exports.Prisma.ProfilesScalarFieldEnum = {
   role: 'role',
   phone: 'phone',
   password: 'password'
+};
+
+exports.Prisma.ZoneScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  partner: 'partner'
+};
+
+exports.Prisma.PincodeScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  zoneId: 'zoneId'
 };
 
 exports.Prisma.SortOrder = {
@@ -213,7 +233,9 @@ exports.Prisma.ModelName = {
   orders: 'orders',
   orderstatus: 'orderstatus',
   otps: 'otps',
-  profiles: 'profiles'
+  profiles: 'profiles',
+  Zone: 'Zone',
+  Pincode: 'Pincode'
 };
 
 /**

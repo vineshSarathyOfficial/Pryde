@@ -28,15 +28,15 @@ import PackageDimesion from '../../assests/package-type/dimension.png';
 import { useRouter } from 'next/navigation';
 
 
-export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOption, setSelectedOption, promoCode }: { gotoPromo: () => void; onNext: () => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; }) {
+export default function PaymentOptionComponent({ step, gotoPromo, onNext, selectedOption, setSelectedOption }: { step: number; gotoPromo: () => void; onNext: () => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; }) {
   const isMobile = useMobileCheck();
   const { packageType,selectedPackageWeightOption } = useOrderDetailsStore();
   const [clickedInfo, setClickedInfo] = useState(false);
   const { pickUpDetails } = useLocationStore();
-  const { needCover, deliveryOptions, measurementUnit, packageDimensionLWH, packageDimensionFT, setDeliveryOptions, paymentMethod, setPaymentMethod, setCashPaymentType, cashPaymentType } = useOrderDetailsStore();
+  const { needCover, deliveryOptions, promoPrice, setPromoPrice, setDeliveryOptions, paymentMethod, setPaymentMethod, setCashPaymentType, cashPaymentType,promoCode } = useOrderDetailsStore();
   const [isSecured, setIsSecured] = useState(false);
   const { authenticated } = useProfileStore();
-  const [promoPrice, setPromoPrice] = useState(0);
+  // const [promoPrice, setPromoPrice] = useState(0);
   const [isLoginPopupOpen, setIsLoginPopupOpen] = useState(false);
   const router = useRouter();
 
@@ -80,13 +80,16 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
       setDeliveryOptions(updatedDeliveryOption.map((i) => ({ ...i, price: price })))
 
   }, [isSecured]);
-  const handlePayment = async (method: string) => {
+  const handlePayment = async (method: 'online' | 'cash') => {
+    // debugger
     if (!authenticated) {
       showNotification({ message: 'Please login to proceed with payment.', type: 'error' });
-      router.push('/user-login');
+
+      router.push(`/user-login?step=${step}`);
       return;
     }
-    if (paymentMethod === 'online' || method === 'online') {
+    setPaymentMethod(method);
+    if (method === 'online') {
       // Existing online payment logic (commented out for now)
       const paymentSuccess = await makePayment(
         selectedOption.price,
@@ -97,13 +100,14 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
       if (paymentSuccess) {
         onNext();
       }
-    } else if (paymentMethod === 'cash' || method === 'cash') {
-      if (cashPaymentType === 'COD' || cashPaymentType === 'COP') {
+    } else if (method === 'cash') {
+      // if (cashPaymentType === 'COD' || cashPaymentType === 'COP') {
         // For cash payments, just proceed to the next step
         onNext();
-      } else {
-        showNotification({ message: 'Please select a cash payment type (COD or COP).', type: 'error' });
-      }
+      // }
+      //  else {
+      //   showNotification({ message: 'Please select a cash payment type (COD or COP).', type: 'error' });
+      // }
     } else {
       // Handle case where no payment method is selected
       alert('Please select a payment method.');
@@ -197,7 +201,7 @@ export default function PaymentOptionComponent({ gotoPromo, onNext, selectedOpti
               <Image src={UPI} alt="upi" width={30} height={24} />
               <span className="text-xl">UPI</span>
             </button>
-            <button className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
+            <button onClick={()=>handlePayment('cash')} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
               <Image src={Cash} alt="cash" width={30} height={24} />
               <span className="text-xl">Cash</span>
             </button>

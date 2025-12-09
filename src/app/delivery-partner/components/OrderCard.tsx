@@ -1,39 +1,65 @@
 import React from 'react';
+import { startDelivery, startPickup } from '../services';
+import { showNotification } from '@/app/components/NotificationAlert';
 
 interface OrderCardProps {
   order: {
     orderId: string;
-    customerName: string;
-    pickupLocation: string;
-    dropoffLocation: string;
+    sender_name: string;
+    sender_address: string;
+    receiver_address: string;
     phone: string;
     payment: string;
     paymentColor: string;
     isFirst?: boolean;
+    pickup_location?: string;
+    status?: string;
+    delivery_location: string;
   };
   index: number;
   onClick: () => void;
 }
 
-const OrderCard: React.FC<OrderCardProps> = ({
+const OrderCard: React.FC<OrderCardProps & { type: 'pickup' | 'delivery' } & { id: string }> = ({
   order,
   index,
   onClick,
+  type,
+  id,
 }) => {
   const {
     orderId,
-    customerName,
-    pickupLocation,
-    dropoffLocation,
+    sender_name,
+    sender_address,
+    receiver_address,
     phone,
     payment,
     paymentColor,
     isFirst = false,
   } = order;
-
-  const handleStartDelivery = () => {
-    const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(pickupLocation)}&destination=${encodeURIComponent(dropoffLocation)}`;
-    window.open(url, '_blank');
+  const handleStartDelivery = async () => {
+    debugger
+    if(type === 'delivery') {
+      if(order.status == 'outForDelivery') {
+        window.open(order.delivery_location, '_blank');
+        return;
+      }
+      const res = await startDelivery(orderId, id);
+      if (res.success) {
+        showNotification({ message: 'Delivery started!', type: 'success' });
+        window.open(order.delivery_location, '_blank');
+      }
+    }else{
+    if(order.status == 'pickingUp') {
+       window.open(order.pickup_location, '_blank');
+      return;
+    }
+    const res = await startPickup(orderId, id);
+    if (res.success) {
+      showNotification({ message: 'Pickup started!', type: 'success' });
+      window.open(order.pickup_location, '_blank');
+    }
+    }
   };
 
   return (
@@ -47,14 +73,14 @@ const OrderCard: React.FC<OrderCardProps> = ({
           <div className="w-px h-full bg-gray-300"></div>
         </div>
         <div className="flex-grow">
-          <h2 className="text-xl font-bold">{customerName}</h2>
+          <h2 className="text-xl font-bold">{sender_name}</h2>
           <div className="flex items-center my-2">
             <span className="text-green-500 mr-2">●</span>
-            <p>{pickupLocation}</p>
+            <p>{sender_address}</p>
           </div>
           <div className="flex items-center mb-2">
             <span className="text-red-500 mr-2">●</span>
-            <p>{dropoffLocation}</p>
+            <p>{receiver_address}</p>
           </div>
           <div className="flex justify-between items-center mb-4">
             <p className="text-blue-500 font-bold text-lg">{phone}</p>
@@ -67,7 +93,7 @@ const OrderCard: React.FC<OrderCardProps> = ({
             }}
             className="w-full bg-red-600 text-white py-3 rounded-lg font-bold text-lg"
           >
-            Start Delivery
+            {type === 'pickup' ? 'Start Pickup' : 'Start Delivery'}
           </button>
         </div>
       </div>

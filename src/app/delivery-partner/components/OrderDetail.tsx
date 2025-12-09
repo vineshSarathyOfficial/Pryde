@@ -1,24 +1,24 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import MobileView from './MobileView';
 import DesktopView from './DesktopView';
 import ShippingLabelPDF from './ShippingLabelPDF';
+import { order } from '../page';
 
 interface OrderDetailProps {
-  order: {
-    orderId: string;
-    customerName: string;
-    pickupLocation: string;
-    dropoffLocation: string;
-    phone: string;
-    payment: string;
-    paymentColor: string;
-    isFirst?: boolean;
-  };
+  order: order;
+  refetch: () => void;
   onClose: () => void;
+  type: 'pickup' | 'delivery';
 }
 
-const OrderDetail: React.FC<OrderDetailProps> = ({ order, onClose }) => {
+const OrderDetail: React.FC<OrderDetailProps> = ({ order, refetch, onClose, type }) => {
   const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
+  const [currentOrder, setCurrentOrder] = useState(order);
+  console.log(currentOrder,'small parent')
+
+  useEffect(() => {
+    setCurrentOrder(order);
+  }, [order]);
 
   const handleGeneratePDF = () => {
     setIsGeneratingPDF(true);
@@ -29,6 +29,7 @@ const OrderDetail: React.FC<OrderDetailProps> = ({ order, onClose }) => {
       onClose();
     }, 1000);
   };
+  // console.log(order)
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
@@ -44,10 +45,18 @@ const OrderDetail: React.FC<OrderDetailProps> = ({ order, onClose }) => {
         ) : (
           <>
             <div className="md:hidden">
-              <MobileView order={order} />
+              <MobileView order={currentOrder} onClose={onClose} refetch={refetch} type={type} />
             </div>
             <div className="hidden md:block">
-              <DesktopView order={order} />
+              {/* <DesktopView order={{
+                id: order.id,
+                customerName: order.sender_name,
+                phone: order.sender_phone,
+                payment: order.payment,
+                sender_address: order.sender_address,
+                receiver_address: order.receiver_address,
+                receiver_phone: order.receiver_phone,
+              }} /> */}
             </div>
             <div className="mt-4">
               <button

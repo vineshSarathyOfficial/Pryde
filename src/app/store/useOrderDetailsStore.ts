@@ -62,6 +62,12 @@ interface OrderDetailsState {
   cashPaymentType: '' | 'COD' | 'COP';
   setPaymentMethod: (method: 'online' | 'cash') => void;
   setCashPaymentType: (type: '' | 'COD' | 'COP') => void;
+  otpNeeded: '' | 'pickup' | 'delivery' | 'both';
+  setOtpNeeded: (otpNeeded: '' | 'pickup' | 'delivery' | 'both') => void;
+  promoPrice: number;
+  setPromoPrice: (price: number) => void;
+  promoCode: string;
+  setPromoCode: (code: string) => void;
 
   resetOrderDetails: () => void;
 }
@@ -155,7 +161,12 @@ export const useOrderDetailsStore = create<OrderDetailsState>()(
       setCashPaymentType: (type) => set({ cashPaymentType: type }),
       needCover: false,
       setNeedCover: (needCover) => set({ needCover }),
-
+      otpNeeded:'',
+      setOtpNeeded:(otpNeeded) => set({ otpNeeded }),
+      promoPrice: 0,
+      setPromoPrice: (price) => set({ promoPrice: price }),
+      promoCode: '',
+      setPromoCode: (code) => set({ promoCode: code }),
       resetOrderDetails: () =>
         set({
           packageType: initialPackageType, // Reset to empty object
@@ -174,6 +185,12 @@ export const useOrderDetailsStore = create<OrderDetailsState>()(
           paymentMethod: initialPaymentMethod,
           cashPaymentType: initialCashPaymentType,
           needCover: false,
+          otpNeeded:'',
+          setOtpNeeded:(otpNeeded) => set({ otpNeeded }),
+          promoPrice: 0,
+          setPromoPrice: (price) => set({ promoPrice: price }),
+          promoCode: '',
+          setPromoCode: (code) => set({ promoCode: code }),
         }),
     }),
     {

@@ -1,15 +1,58 @@
-import React from 'react';
+import React, { useState } from 'react';
+import OTPInput from './OTPInput';
+import { order } from '../page';
+import { updateOrderStatus,completePickup, completeDelivery } from '../services';
+import { sendOtp, verifyOtp } from '@/app/services/otpService';
+import { showNotification } from '@/app/components/NotificationAlert';
+import router from 'next/router';
 
-interface MobileViewProps {
-  order: {
-    orderId: string;
-    customerName: string;
-    phone: string;
-    payment: string;
+
+const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: () => void; refetch: () => void; type: 'pickup' | 'delivery' }) => {
+  const [showOtpInput, setShowOtpInput] = useState(false);
+
+  const handleStatusChange = async () => {
+    await updateOrderStatus({...order,cash_collected:!order.cash_collected})
+     refetch();
   };
-}
-
-const MobileView: React.FC<MobileViewProps> = ({ order }) => {
+  const handleOtpSubmit = async (otp: string) => {
+    if (type === 'pickup') {
+      await verifyOtp(Number(order.sender_phone), Number(otp), order.sender_name,true).then(async (res) => {
+        if (res?.success) {
+          showNotification({ message: 'Verification successful!', type: 'success' });
+         const updateRes = await updateOrderStatus({...order,otp:{...order.otp,pickup:false}})
+        //  refetch();
+         if(updateRes?.success){
+          setShowOtpInput(false);
+         }
+        }
+      });
+    } else if (type === 'delivery') {
+      await verifyOtp(Number(order.receiver_phone), Number(otp), order.receiver_name,true).then(async (res) => {
+        if (res?.success) {
+          showNotification({ message: 'Verification successful!', type: 'success' });
+          const updateRes =await updateOrderStatus({...order,otp:{...order.otp,delivery:false}})
+          // refetch();
+          if(updateRes?.success){
+            setShowOtpInput(false);
+          }
+        }
+      });
+    }
+  };
+  const handleCollectOrder = async () => {
+   const res = await completePickup(order.id, order.pickupPartnerID)
+    if(res?.success){
+      showNotification({ message: 'Order Collected!', type: 'success' });
+      onClose();
+    }
+  }
+  const handleCompleteDelivery = async () => {
+    const res = await completeDelivery(order.id, order.deliveryPartnerID)
+    if(res?.success){
+      showNotification({ message: 'Order Delivered!', type: 'success' });
+      onClose();
+    }
+  } 
   return (
     <div className="md:hidden">
       <div className="border p-4 rounded-lg">
@@ -25,44 +68,42 @@ const MobileView: React.FC<MobileViewProps> = ({ order }) => {
           <img src="/logoPng.png" alt="Pryde Logo" className="w-24" />
         </div>
         <div className="text-center border-y py-2 my-4">
-          <p className="font-bold text-lg">Order Id: {order.orderId}</p>
+          <p className="font-bold text-lg">Order Id: {order.id}</p>
         </div>
         <div className="flex justify-between mb-4">
           <div>
             <p className="font-bold">Sender Details:</p>
-            <p>{order.customerName}</p>
-            <p>45/3, 4th cross st., sasthiri colony</p>
-            <p>chromepet, chennai - 600 044.</p>
-            <p>Phone No: {order.phone}</p>
+            <p>{order.sender_name}</p>
+            <p className="text-sm w-[200px]">{order.sender_address}</p>
+            <p className="text-sm">Phone No: {order.sender_phone}</p>
           </div>
           <div className="w-24 h-24 bg-gray-200 flex items-center justify-center">
-            QR Code
+            Zone {order.pickupZoneId}
           </div>
         </div>
         <div className="flex justify-between">
           <div className="w-24 h-24 bg-gray-200 flex items-center justify-center">
-            QR Code
+            Zone {order.deliveryZoneId}
           </div>
           <div>
             <p className="font-bold">Receiver Details:</p>
-            <p>MOHAN KUMAR</p>
-            <p>131/5, 7th cross st., wireless road</p>
-            <p>Tiruchirappalli - 620 007.</p>
-            <p>Phone No: 7904451578</p>
+            <p>{order.receiver_name}</p>
+            <p className="text-sm w-[200px]">{order.receiver_address}</p>
+            <p className="text-sm">Phone No: {order.receiver_phone}</p>
           </div>
         </div>
         <div className="grid grid-cols-3 border-y mt-4">
           <div className="p-2 border-r">
             <p className="font-bold">Package Type</p>
-            <p>Envelop/Pouch</p>
+            <p className="text-sm">{order.package_type}</p>
           </div>
           <div className="p-2 border-r">
             <p className="font-bold">Package Content</p>
-            <p>Document</p>
+            <p className="text-sm">{order.package_contains}</p>
           </div>
           <div className="p-2">
             <p className="font-bold">Order Value</p>
-            <p>500</p>
+            <p className="text-sm">{order.package_value}</p>
           </div>
           <div className="p-2 border-r border-t">
             <p className="font-bold">Dimensions</p>
@@ -70,21 +111,46 @@ const MobileView: React.FC<MobileViewProps> = ({ order }) => {
           </div>
           <div className="p-2 border-r border-t">
             <p className="font-bold">Weight</p>
-            <p>2 Kg</p>
+            <p className="text-sm">{order.package_weight_category}</p>
           </div>
           <div className="p-2 border-t">
             <p className="font-bold">Amount</p>
-            <p>{order.payment}</p>
+            <p className="text-sm">₹ {order.amount}</p>
           </div>
         </div>
       </div>
       <div className="mt-4 space-y-2">
-        <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg">
-          ₹ 110 Received
-        </button>
-        <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg">
-          Enter OTP
-        </button>
+        {Boolean(order.cash_collected) ? <button className="w-full bg-green-600 text-white py-3 rounded-lg font-bold text-lg">
+          Paid 
+        </button>:
+        <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg" onClick={handleStatusChange}>
+          {`Pay ₹ ${order.amount}`}
+        </button>}
+
+        {showOtpInput ? (
+          <OTPInput
+            onVerify={async (otp) => {
+              await handleOtpSubmit(otp);
+            }}
+          />
+        ) : (
+          ((type === 'pickup' && order.otp?.pickup) || (type === 'delivery' && order.otp?.delivery))  && <button
+            className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg"
+            onClick={() => {
+              setShowOtpInput(true)
+              sendOtp( type === 'pickup' ? order.sender_phone : order.receiver_phone)}}
+          >
+            Enter OTP
+          </button>
+        )}
+        
+        {type === 'pickup' && <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg" onClick={handleCollectOrder}>
+          Collect order
+        </button>}
+        {type === 'delivery' && <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg" onClick={handleCompleteDelivery}>
+          Deliver order
+        </button>}
+  
         <button className="w-full bg-red-600 text-white py-3 rounded-lg font-bold text-lg">
           Cancel Order
         </button>
