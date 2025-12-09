@@ -155,7 +155,7 @@ export async function POST(req: NextRequest) {
     // -------------------------------------
     // 4. DETERMINE PARTNER NAMES
     // -------------------------------------
-    let pickupPartner = pickupPin.zone.partner;    
+    const pickupPartner = pickupPin.zone.partner;    
     let deliveryPartner = deliveryPin.zone.partner; 
 
     if (pickupPartner === deliveryPartner) {

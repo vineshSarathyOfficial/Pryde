@@ -11,7 +11,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "orderId is required" }, { status: 400 });
     }
 
-    let order = await prisma.orders.findUnique({
+    const order = await prisma.orders.findUnique({
       where: { id: orderId },
       include: {
         orderstatus: { orderBy: { created_at: "asc" } },

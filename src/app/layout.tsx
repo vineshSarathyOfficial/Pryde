@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from 'react'
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Loader from "./components/Loader";
@@ -56,12 +57,14 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+<Suspense fallback={<>...</>}>
         <Loader />
         <NavbarProvider>
           <Navbar />
           <PageTransition>{children}</PageTransition>
           <NotificationAlert />
         </NavbarProvider>
+        </Suspense>
       </body>
     </html>
   );
