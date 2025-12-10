@@ -1,5 +1,5 @@
 import React from 'react';
-import { startDelivery, startPickup } from '../services';
+import { startDelivery, startPickup, handoff } from '../services';
 import { showNotification } from '@/app/components/NotificationAlert';
 
 interface OrderCardProps {
@@ -20,12 +20,13 @@ interface OrderCardProps {
   onClick: () => void;
 }
 
-const OrderCard: React.FC<OrderCardProps & { type: 'pickup' | 'delivery' } & { id: string }> = ({
+const OrderCard: React.FC<OrderCardProps & { type: 'pickup' | 'delivery' } & { id: string } & { refetch: () => void }> = ({
   order,
   index,
   onClick,
   type,
   id,
+  refetch,
 }) => {
   const {
     orderId,
@@ -46,6 +47,7 @@ const OrderCard: React.FC<OrderCardProps & { type: 'pickup' | 'delivery' } & { i
       }
       const res = await startDelivery(orderId, id);
       if (res.success) {
+        refetch();
         showNotification({ message: 'Delivery started!', type: 'success' });
         window.open(order.delivery_location, '_blank');
       }
@@ -56,12 +58,19 @@ const OrderCard: React.FC<OrderCardProps & { type: 'pickup' | 'delivery' } & { i
     }
     const res = await startPickup(orderId, id);
     if (res.success) {
+      refetch();
       showNotification({ message: 'Pickup started!', type: 'success' });
       window.open(order.pickup_location, '_blank');
     }
     }
   };
-
+const handleCollectOrder = async () => {
+  const res = await handoff(orderId, id);
+  if (res.success) {
+    refetch();
+    showNotification({ message: res.message, type: 'success' });
+  }
+}
   return (
     <div className="mb-4 cursor-pointer" onClick={onClick}>
       <p className="text-gray-500 mb-1">Order Id: {orderId}</p>
@@ -86,15 +95,20 @@ const OrderCard: React.FC<OrderCardProps & { type: 'pickup' | 'delivery' } & { i
             <p className="text-blue-500 font-bold text-lg">{phone}</p>
             <p className={`${paymentColor} font-bold`}>{payment}</p>
           </div>
-          <button
+          {order.status === 'delivered' ? <button className="w-full bg-green-600 text-white py-3 rounded-lg font-bold text-lg">Delivered</button> : 
+            <button
             onClick={(e) => {
-              e.stopPropagation();
+               e.stopPropagation();
+              if(order.status === 'pickedUp' && type === 'delivery') {
+                    handleCollectOrder()
+                return;
+              }
               handleStartDelivery();
             }}
             className="w-full bg-red-600 text-white py-3 rounded-lg font-bold text-lg"
           >
-            {type === 'pickup' ? 'Start Pickup' : 'Start Delivery'}
-          </button>
+            {type === 'pickup' ? 'Start Pickup' : order.status === 'pickedUp' ? 'Collect order' : 'Start Delivery'}
+          </button>}
         </div>
       </div>
     </div>

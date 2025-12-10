@@ -29,12 +29,12 @@ export async function POST(req: Request) {
     // ---------------------------------------------------
     // 2. VALIDATE: Only pickup partner can handoff
     // ---------------------------------------------------
-    if (order.pickupPartnerID !== partnerId) {
-      return NextResponse.json(
-        { error: "You are not assigned as the pickup partner" },
-        { status: 403 }
-      );
-    }
+    // if (order.pickupPartnerID !== partnerId) {
+    //   return NextResponse.json(
+    //     { error: "You are not assigned as the pickup partner" },
+    //     { status: 403 }
+    //   );
+    // }
 
     // ---------------------------------------------------
     // 3. VALIDATE ORDER STATUS
@@ -49,16 +49,16 @@ export async function POST(req: Request) {
     // ---------------------------------------------------
     // 4. FIND DELIVERY PARTNER PROFILE
     // ---------------------------------------------------
-    const deliveryPartner = await prisma.profiles.findUnique({
-      where: { id: order.deliveryPartnerID ?? undefined },
-    });
+    // const deliveryPartner = await prisma.profiles.findUnique({
+    //   where: { id: order.deliveryPartnerID ?? undefined },
+    // });
 
-    if (!deliveryPartner) {
-      return NextResponse.json(
-        { error: "Delivery partner not found" },
-        { status: 404 }
-      );
-    }
+    // if (!deliveryPartner) {
+    //   return NextResponse.json(
+    //     { error: "Delivery partner not found" },
+    //     { status: 404 }
+    //   );
+    // }
 
     // ---------------------------------------------------
     // 5. UPDATE ORDER STATUS → handoffCompleted
@@ -66,7 +66,7 @@ export async function POST(req: Request) {
     const updatedOrder = await prisma.orders.update({
       where: { id: orderId },
       data: {
-        status: "handoffCompleted",
+        status: "inTransit",
       },
     });
 
@@ -76,14 +76,14 @@ export async function POST(req: Request) {
     await prisma.orderstatus.create({
       data: {
         order_id: orderId,
-        status: "handoffCompleted",
-        description: `Package handed off to delivery partner (${deliveryPartner.full_name}).`,
+        status: "inTransit",
+        description: `Package handed off to delivery partner :(${order.deliveryPartner}).`,
       },
     });
 
     return NextResponse.json({
       success: true,
-      message: "Handoff completed successfully",
+      message: `Handoff completed successfully from ${order.pickupPartner}`,
       order: updatedOrder,
     });
 

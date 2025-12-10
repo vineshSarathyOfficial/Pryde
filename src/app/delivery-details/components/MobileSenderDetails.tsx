@@ -26,16 +26,16 @@ export default function MobileSenderReceiverDetails() {
 
     const { pickUpDetails, dropDetails, setPickUpDetails, setDropDetails } = useLocationStore();
     const { setOtpNeeded } = useOrderDetailsStore();
-    console.log('otpNeeded', senderEnableOTP, receiverEnableOTP);
+    // console.log('otpNeeded', senderEnableOTP, receiverEnableOTP);
     useEffect(() => {
         if (senderEnableOTP && receiverEnableOTP) {
-            setOtpNeeded('both');
+            setOtpNeeded({"pickup":true,"delivery":true});
         } else if (senderEnableOTP) {
-            setOtpNeeded('pickup');
+            setOtpNeeded({"pickup":true,"delivery":false});
         } else if (receiverEnableOTP) {
-            setOtpNeeded('delivery');
+            setOtpNeeded({"pickup":false,"delivery":true});
         } else {
-            setOtpNeeded('');
+            setOtpNeeded({"pickup":false,"delivery":false});
         }
     }, [senderEnableOTP, receiverEnableOTP]);
     // const handleSendOtp = async () => {

@@ -39,7 +39,7 @@ export interface OrderData {
   deliveryPartnerID?:UUID;
   amount?: number;
   cash_payment_type?: 'COD' | 'COP';
-  otp?: '' | 'pickup' | 'delivery' | 'both';
+  otp?: Record<'pickup' | 'delivery', boolean>;
 }
 
 // export async function getOrderStatus(orderId: string) {
@@ -88,19 +88,19 @@ export interface OrderData {
 //   return data;
 // }
 export const saveOrderDeatils = async (orderData: OrderData) => {
-    const token = localStorage.getItem('token'); // Get token from local storage
-    alert(token)
-    if (!token) {
-      console.error('No authentication token found.');
-      return { success: false, error: { message: 'Unauthorized' } };
-    }
+    // const token = localStorage.getItem('token'); // Get token from local storage
+    // alert(token)
+    // if (!token) {
+    //   console.error('No authentication token found.');
+    //   return { success: false, error: { message: 'Unauthorized' } };
+    // }
 
     try {
       const response = await fetch('/api/orders', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
+          // 'Authorization': `Bearer ${token}`,
         },
         body: JSON.stringify(orderData),
       });

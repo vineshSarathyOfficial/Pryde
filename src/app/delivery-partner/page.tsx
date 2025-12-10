@@ -57,7 +57,7 @@ const DeliveryPartnerPage = () => {
   }, [id]);
 
   const ordersToDisplay = pickUpTab ? pickupOrders : deliveryOrders;
-  console.log(pickupOrders)
+  // console.log(pickupOrders)
 
   // Update selectedOrder when orders change
   useEffect(() => {
@@ -112,6 +112,7 @@ const DeliveryPartnerPage = () => {
               onClick={() => setSelectedOrder(order)}
               type={pickUpTab ? 'pickup' : 'delivery'}
               id={id || ''}
+              refetch={fetchOrders}
             />
           ))}
         </div>

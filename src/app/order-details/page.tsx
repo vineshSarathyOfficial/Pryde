@@ -134,6 +134,8 @@ export default function OrderDetails() {
     otp:otpNeeded,
   }
   console.log(orderPayload)
+  console.log(order.paymentDetails?.razorpay_payment_id)
+  console.log(orderPayload.transaction_id)
 //   const examplePayload ={
 //     id: generatePrydeID(),
 //     "pickup_location": "https://www.google.com/maps/search/?api=1&query=13.013957971116373,80.15502166198416&query_place_id=",

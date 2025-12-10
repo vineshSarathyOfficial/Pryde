@@ -20,7 +20,7 @@ const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: 
         if (res?.success) {
           showNotification({ message: 'Verification successful!', type: 'success' });
          const updateRes = await updateOrderStatus({...order,otp:{...order.otp,pickup:false}})
-        //  refetch();
+         refetch();
          if(updateRes?.success){
           setShowOtpInput(false);
          }
@@ -31,7 +31,7 @@ const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: 
         if (res?.success) {
           showNotification({ message: 'Verification successful!', type: 'success' });
           const updateRes =await updateOrderStatus({...order,otp:{...order.otp,delivery:false}})
-          // refetch();
+          refetch();
           if(updateRes?.success){
             setShowOtpInput(false);
           }
@@ -42,6 +42,7 @@ const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: 
   const handleCollectOrder = async () => {
    const res = await completePickup(order.id, order.pickupPartnerID)
     if(res?.success){
+     refetch();
       showNotification({ message: 'Order Collected!', type: 'success' });
       onClose();
     }
@@ -49,6 +50,7 @@ const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: 
   const handleCompleteDelivery = async () => {
     const res = await completeDelivery(order.id, order.deliveryPartnerID)
     if(res?.success){
+     refetch();
       showNotification({ message: 'Order Delivered!', type: 'success' });
       onClose();
     }

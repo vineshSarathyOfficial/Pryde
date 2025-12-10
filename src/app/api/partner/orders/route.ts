@@ -52,7 +52,8 @@ export async function POST(req: Request) {
             "handoffCompleted",  // received parcel
             "inTransit",         // delivery started
             "delivering",        // going to receiver
-            "delivered",         // completed (optional)
+            // "delivered",         // completed (optional)
+            "outForDelivery",    // delivery partner has left
           ],
         },
       },

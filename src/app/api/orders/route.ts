@@ -105,17 +105,17 @@ export async function POST(req: NextRequest) {
     // -----------------------------
     // 1. AUTH CHECK
     // -----------------------------
-    const authHeader = req.headers.get("authorization");
-    if (!authHeader?.startsWith("Bearer ")) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    // const authHeader = req.headers.get("authorization");
+    // if (!authHeader?.startsWith("Bearer ")) {
+    //   return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    // }
 
-    const token = authHeader.split(" ")[1];
-    const decoded: any = jwt.verify(token, process.env.NEXT_PUBLIC_JWT_SECRET!);
+    // const token = authHeader.split(" ")[1];
+    // const decoded: any = jwt.verify(token, process.env.NEXT_PUBLIC_JWT_SECRET!);
 
-    if (!decoded?.uuid) {
-      return NextResponse.json({ error: "Invalid token: uuid missing" }, { status: 400 });
-    }
+    // if (!decoded?.uuid) {
+    //   return NextResponse.json({ error: "Invalid token: uuid missing" }, { status: 400 });
+    // }
 
     const body = await req.json();
 
@@ -186,7 +186,7 @@ export async function POST(req: NextRequest) {
     // -------------------------------------
     const orderPayload = {
       ...body,
-      user_id: decoded.uuid,
+      user_id: body.user_id,
 
       pickup_pincode,
       delivery_pincode,
