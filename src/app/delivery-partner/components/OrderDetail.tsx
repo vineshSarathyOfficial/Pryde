@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import LOGO_PATH from '../../assests/newLogo.png';
 import MobileView from './MobileView';
 import DesktopView from './DesktopView';
 import ShippingLabelPDF from './ShippingLabelPDF';
 import { order } from '../page';
-import { useHtmlToPdf } from '@/app/hooks/useHtmlToPdf';
+import { useLabelPdf } from '@/app/hooks/useHtmlToPdf';
 
 interface OrderDetailProps {
   order: order;
@@ -15,7 +16,7 @@ interface OrderDetailProps {
 const OrderDetail: React.FC<OrderDetailProps> = ({ order, refetch, onClose, type }) => {
   const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
   const [currentOrder, setCurrentOrder] = useState(order);
-  const { generatePdf } = useHtmlToPdf();
+  const { generatePdf } = useLabelPdf();
   console.log(currentOrder,'small parent')
 
   useEffect(() => {
@@ -24,7 +25,11 @@ const OrderDetail: React.FC<OrderDetailProps> = ({ order, refetch, onClose, type
 
   const handleGeneratePDF = () => {
     setIsGeneratingPDF(true);
-    generatePdf('pdf-content', `${currentOrder.id}-shipping-label.pdf`);
+    generatePdf({
+      orderId: currentOrder.id,
+      zoneMain: `Zone - ${currentOrder.pickupZoneId}`,
+      zoneSub: `Zone - ${currentOrder.deliveryZoneId}`,
+    });
     // In a real application, you would use a library like jsPDF or html2canvas here
     // For now, we'll simulate the PDF generation and then close the modal
     setTimeout(() => {

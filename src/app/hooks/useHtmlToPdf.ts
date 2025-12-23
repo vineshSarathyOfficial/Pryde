@@ -3,181 +3,92 @@
 import { useCallback } from "react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
+import LOGO_PATH from '../assests/newLogo.png';
 
-/**
- * Utility: Detect whether a computed style contains an unsupported color function
- */
-function hasUnsupportedColor(value: string | null) {
-  if (!value) return false;
-  // extend this list if needed
-  return /oklch|oklab|lab\(|hwb\(|color\(/i.test(value);
-}
+export function useLabelPdf() {
+  const generatePdf = useCallback(async (data: any) => {
+    const tempContainer = document.createElement("div");
+    tempContainer.style.position = "fixed";
+    tempContainer.style.left = "-10000px";
+    tempContainer.style.top = "0";
 
-/**
- * Create an offscreen clone of `sourceEl`, replace unsupported colors with fallbacks,
- * append to document, and return the clone + a cleanup function.
- */
-function createCloneWithSafeColors(sourceEl: HTMLElement) {
-  // deep clone
-  const clone = sourceEl.cloneNode(true) as HTMLElement;
+    const logoUrl = typeof LOGO_PATH === 'string' ? LOGO_PATH : (LOGO_PATH as any).src;
 
-  // wrapping container to avoid layout shifts and to let html2canvas render accurately
-  const wrap = document.createElement("div");
-  wrap.style.position = "fixed";
-  wrap.style.left = "-9999px";
-  wrap.style.top = "0";
-  wrap.style.zIndex = "99999";
-  // keep width same as original to maintain layout ratio
-  const rect = sourceEl.getBoundingClientRect();
-  wrap.style.width = `${Math.ceil(rect.width)}px`;
+    // EXACT LAYOUT LOGIC
+    tempContainer.innerHTML = `
+      <div id="label-to-print" style="
+        width: 432px; 
+        height: 240px; 
+        background-color: white; 
+        display: flex; 
+        flex-direction: column; 
+        padding: 15px; 
+        box-sizing: border-box; 
+        font-family: Arial, sans-serif;
+        color: black;
+      ">
+        <div style="display: flex; flex-direction: column; align-items: center; border-bottom: 2px solid black; padding-bottom: 5px;">
+          <img src="${logoUrl}" style="height: 50px; width: auto;" />
+        </div>
 
-  // append clone to wrapper then to body
-  wrap.appendChild(clone);
-  document.body.appendChild(wrap);
+      <div style="display: flex; align-items: center; justify-content: center; padding-bottom: 30px;">
+        <div style="
+          margin: 0; 
+          padding: 0; 
+          line-height: 1; 
+          font-size: 38px; 
+          font-weight: 800;
+        ">
+          ${data.orderId}
+        </div>
+      </div>
 
-  // iterate original nodes and mirrored cloned nodes to copy safe colors
-  const originals = sourceEl.querySelectorAll<HTMLElement>("*");
-  const clones = clone.querySelectorAll<HTMLElement>("*");
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px solid black;">
+          <div style=" padding: 0px 12px;">
+            <span style="font-size: 18px; font-weight: 900;">${data.zoneMain}</span>
+          </div>
+          <div style="padding: 0px 12px;">
+            <span style="font-size: 18px; font-weight: 900;">${data.zoneSub}</span>
+          </div>
+        </div>
+      </div>
+    `;
 
-  // Also handle root element
-  const origRoot = sourceEl as HTMLElement;
-  const cloneRoot = clone as HTMLElement;
+    document.body.appendChild(tempContainer);
 
-  const pairs: Array<{ orig: HTMLElement; copy: HTMLElement }> = [];
-  pairs.push({ orig: origRoot, copy: cloneRoot });
-  for (let i = 0; i < originals.length; i++) {
-    if (clones[i]) pairs.push({ orig: originals[i] as HTMLElement, copy: clones[i] as HTMLElement });
-  }
-
-  // For each pair, compute styles and apply safe inline styles on the clone
-  pairs.forEach(({ orig, copy }) => {
     try {
-      const cs = window.getComputedStyle(orig);
-      // color
-      let color = cs.color;
-      if (hasUnsupportedColor(color)) color = "rgb(0,0,0)"; // fallback for unsupported color functions
-      // background
-      let bg = cs.backgroundColor;
-      // If backgroundColor is 'transparent' and there's a background-image, try to use computed background-color of parent
-      if (hasUnsupportedColor(bg)) bg = "rgb(255,255,255)"; // fallback white
+      const element = document.getElementById("label-to-print")!;
 
-      // border colors, box-shadow color might also use modern color functions — strip risky ones by forcing existing computed values
-      let borderTopColor = cs.borderTopColor;
-      if (hasUnsupportedColor(borderTopColor)) borderTopColor = "transparent";
-
-      // Apply only the minimal styles required to avoid layout drift but ensure html2canvas can parse them.
-      // We prefer to *preserve* fonts, sizes, paddings, margins so canvas looks same — but only override colors that are unsafe.
-      const safeStyle: Partial<CSSStyleDeclaration> = {
-        color,
-        backgroundColor: bg,
-        borderTopColor,
-        borderRightColor: hasUnsupportedColor(cs.borderRightColor) ? "transparent" : cs.borderRightColor,
-        borderBottomColor: hasUnsupportedColor(cs.borderBottomColor) ? "transparent" : cs.borderBottomColor,
-        borderLeftColor: hasUnsupportedColor(cs.borderLeftColor) ? "transparent" : cs.borderLeftColor,
-      };
-
-      // Apply inline styles to copy — use !important to override CSS variables and theme tokens
-      let styleText = copy.getAttribute("style") || "";
-      if (safeStyle.color) styleText += `; color: ${safeStyle.color} !important;`;
-      if (safeStyle.backgroundColor) styleText += `; background-color: ${safeStyle.backgroundColor} !important;`;
-      if (safeStyle.borderTopColor) styleText += `; border-top-color: ${safeStyle.borderTopColor} !important;`;
-      if (safeStyle.borderRightColor) styleText += `; border-right-color: ${safeStyle.borderRightColor} !important;`;
-      if (safeStyle.borderBottomColor) styleText += `; border-bottom-color: ${safeStyle.borderBottomColor} !important;`;
-      if (safeStyle.borderLeftColor) styleText += `; border-left-color: ${safeStyle.borderLeftColor} !important;`;
-
-      // If element has background images that might use CSS variables with oklch, html2canvas may still have trouble — we can force background-image none
-      if (cs.backgroundImage && cs.backgroundImage !== "none") {
-        // keep background-image removed for safety; you can remove this line if you prefer
-        styleText += `; background-image: none !important;`;
-      }
-
-      copy.setAttribute("style", styleText);
-    } catch (e) {
-      // ignore nodes that throw on getComputedStyle
-    }
-  });
-
-  // Return wrapper (with clone inside) and cleanup function
-  return {
-    wrapper: wrap,
-    cleanup: () => {
-      if (wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap);
-    },
-  };
-}
-
-/**
- * Hook export
- */
-export function useHtmlToPdf() {
-  const generatePdf = useCallback(
-    async (elementId: string, filename = "document.pdf") => {
-      const sourceEl = document.getElementById(elementId);
-      if (!sourceEl) {
-        console.error("useHtmlToPdf: element not found", elementId);
-        return;
-      }
-
-      // Clone + fix colors
-      const { wrapper, cleanup } = createCloneWithSafeColors(sourceEl);
-
-      // The clone is inside wrapper.firstChild
-      const cloneEl = wrapper.firstElementChild as HTMLElement;
-      if (!cloneEl) {
-        cleanup();
-        return;
-      }
-
-      try {
-        // Give the browser a tick to apply styles
-        await new Promise((r) => setTimeout(r, 50));
-
-        // Render to canvas with html2canvas
-        const canvas = await html2canvas(cloneEl, {
-          scale: 2, // high DPI rendering
-          useCORS: true,
-          allowTaint: false,
-          logging: false,
-          windowWidth: document.documentElement.scrollWidth,
-          windowHeight: document.documentElement.scrollHeight,
+      // Ensure image is ready
+      const img = element.querySelector("img") as HTMLImageElement;
+      if (img) {
+        await new Promise((resolve) => {
+          if (img.complete) resolve(true);
+          img.onload = () => resolve(true);
+          img.onerror = () => resolve(false);
         });
-
-        const imgData = canvas.toDataURL("image/png");
-
-        // A4 dimensions in mm and conversion
-        const pdf = new jsPDF("p", "mm", "a4");
-        const pageWidth = pdf.internal.pageSize.getWidth();
-        const pageHeight = pdf.internal.pageSize.getHeight();
-
-        // Determine image width/height in px from canvas
-        const imgProps = pdf.getImageProperties(imgData);
-        const imgW = imgProps.width;
-        const imgH = imgProps.height;
-        const imgRatio = imgW / imgH;
-
-        // Fit image inside A4 while preserving aspect ratio
-        let renderW = pageWidth;
-        let renderH = renderW / imgRatio;
-
-        if (renderH > pageHeight) {
-          renderH = pageHeight;
-          renderW = renderH * imgRatio;
-        }
-
-        const x = (pageWidth - renderW) / 2;
-        const y = (pageHeight - renderH) / 2; // center vertically (or use top padding)
-
-        pdf.addImage(imgData, "PNG", x, y, renderW, renderH);
-        pdf.save(filename);
-      } catch (err) {
-        console.error("useA4PdfWithOklch error:", err);
-        throw err;
-      } finally {
-        cleanup();
       }
-    },
-    []
-  );
+
+      const canvas = await html2canvas(element, {
+        scale: 2, // Keeps file size small (~200kb instead of 4MB)
+        useCORS: true,
+        backgroundColor: "#ffffff",
+      });
+
+      const imgData = canvas.toDataURL("image/jpeg", 0.9); // JPEG is much smaller than PNG
+      const pdf = new jsPDF({
+        orientation: "landscape",
+        unit: "in",
+        format: [4.5, 2.5],
+      });
+
+      pdf.addImage(imgData, "JPEG", 0, 0, 4.5, 2.5);
+      pdf.save(`label_${data.orderId}.pdf`);
+
+    } finally {
+      document.body.removeChild(tempContainer);
+    }
+  }, []);
 
   return { generatePdf };
 }
