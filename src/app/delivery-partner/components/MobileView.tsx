@@ -40,6 +40,14 @@ const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: 
     }
   };
   const handleCollectOrder = async () => {
+    if(order.otp?.pickup){
+      showNotification({ message: 'Please verify OTP first!', type: 'error' });
+      return;
+    }
+    if(!order.cash_collected){
+      showNotification({ message: 'Please collect cash first!', type: 'error' });
+      return;
+    }
    const res = await completePickup(order.id, order.pickupPartnerID)
     if(res?.success){
      refetch();
@@ -48,6 +56,10 @@ const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: 
     }
   }
   const handleCompleteDelivery = async () => {
+    if(order.otp?.delivery){
+      showNotification({ message: 'Please verify OTP first!', type: 'error' });
+      return;
+    }
     const res = await completeDelivery(order.id, order.deliveryPartnerID)
     if(res?.success){
      refetch();
@@ -57,7 +69,7 @@ const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: 
   } 
   return (
     <div className="md:hidden">
-      <div className="border p-4 rounded-lg">
+      <div className="border p-4 rounded-lg" id="pdf-content">
         <div className="flex justify-between items-start mb-4">
           <div>
             <p className="font-bold">Delivered By:</p>
