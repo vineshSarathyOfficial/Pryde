@@ -21,7 +21,7 @@ interface Props {
   setSelectedPackage: (pkg: PackageType) => void;
 }
 
-const packageTypeContent = {
+export const packageTypeContent = {
   XS: { heading: 'XS', content: '0 - 0.5 Kg' },
   S: { heading: 'S', content: '0.5 - 2 Kg' },
   L: { heading: 'L', content: '0 - 5 Kg' },

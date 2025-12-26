@@ -30,20 +30,24 @@ import { useRouter } from 'next/navigation';
 
 export default function PaymentOptionComponent({ step, gotoPromo, onNext, selectedOption, setSelectedOption }: { step: number; gotoPromo: () => void; onNext: () => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; }) {
   const isMobile = useMobileCheck();
-  const { packageType,selectedPackageWeightOption } = useOrderDetailsStore();
+  const { packageType, selectedPackageWeightOption } = useOrderDetailsStore();
   const [clickedInfo, setClickedInfo] = useState(false);
+  const [showTotalInfo, setShowTotalInfo] = useState(false);
+  const [totalPopupTransform, setTotalPopupTransform] = useState('translateY(100%)');
   const { pickUpDetails } = useLocationStore();
-  const { needCover, deliveryOptions, promoPrice, setPromoPrice, setDeliveryOptions, paymentMethod, setPaymentMethod, setCashPaymentType, cashPaymentType,promoCode } = useOrderDetailsStore();
-  const [isSecured, setIsSecured] = useState(false);
+  const [ogPrice, setOgPrice] = useState(0);
+  const { needCover, deliveryOptions, promoPrice, setPromoPrice, setDeliveryOptions, paymentMethod, setPaymentMethod, setCashPaymentType, cashPaymentType, promoCode, isSecured, setIsSecured } = useOrderDetailsStore();
   const { authenticated } = useProfileStore();
   // const [promoPrice, setPromoPrice] = useState(0);
   const [isLoginPopupOpen, setIsLoginPopupOpen] = useState(false);
+  const [unDiscountedPrice, setUnDiscountedPrice] = useState(0);
+  const [showCashOptions, setShowCashOptions] = useState(false);
   const router = useRouter();
 
   // State for payment method selection
   // const [paymentMethod, setPaymentMethod] = useState('online'); // 'online' or 'cash'
   // const [cashPaymentType, setCashPaymentType] = useState(''); // 'COD' or 'COP'
-
+// console.log(promoCode)
   useEffect(() => {
     if (deliveryOptions && deliveryOptions.length > 0) {
       setSelectedOption(deliveryOptions[0]);
@@ -51,37 +55,65 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
   }, [deliveryOptions, setSelectedOption]);
 
   const priceOptions = {
-    'Envelope': {'XS': 60, 'S': 80},
-    'Others': {'L': 80, 'XL': 120},
+    'Envelope': { 'XS': 60, 'S': 80 },
+    'Others': { 'L': 80, 'XL': 120 },
   }
 
   useEffect(() => {
-      let price = 0
-      if (packageType.alt === 'Envelope') {
-        price = (priceOptions['Envelope'] as Record<string, number>)[selectedPackageWeightOption] || 0
-      } else {
-        price = (priceOptions['Others'] as Record<string, number>)[selectedPackageWeightOption] || 0
-      }
-      if (isSecured) {
-        price += 49;
-      }
-      if (needCover) {
-        price += 9;
-      }
-      if(promoCode === 'pryde25') {
-        setPromoPrice(Math.round(price * 0.75));
-      }else if (promoCode === 'Diwali15') {
-        setPromoPrice(Math.round(price * 0.85));
-      }else if (promoCode) {
-        setPromoPrice(Math.round(price * 0.90));
-      }
-
+    // Calculate base price
+    let basePrice = 0;
+    if (packageType.alt === 'Envelope') {
+      basePrice = (priceOptions['Envelope'] as Record<string, number>)[selectedPackageWeightOption] || 0;
+    } else {
+      basePrice = (priceOptions['Others'] as Record<string, number>)[selectedPackageWeightOption] || 0;
+    }
       const updatedDeliveryOption = [...deliveryOptions]
-      setDeliveryOptions(updatedDeliveryOption.map((i) => ({ ...i, price: price })))
+      setDeliveryOptions(updatedDeliveryOption.map((i) => ({ ...i, price: basePrice })))
 
-  }, [isSecured]);
+    setOgPrice(basePrice);
+    // Calculate final price (base + add-ons)
+    let finalPrice = basePrice;
+    if (isSecured) {
+      finalPrice += 49;
+    }
+    if (needCover) {
+      finalPrice += 9;
+    }
+    setUnDiscountedPrice(finalPrice);
+    // Apply promo to final price
+    let displayPrice = finalPrice;
+    if (promoCode === 'pryde25') {
+      displayPrice = Math.round(finalPrice * 0.75);
+    } else if (promoCode === 'Diwali15') {
+      displayPrice = Math.round(finalPrice * 0.85);
+    } else if (promoCode) {
+      displayPrice = Math.round(finalPrice * 0.90);
+    }
+
+    setPromoPrice(displayPrice);
+
+
+  }, [packageType, selectedPackageWeightOption, isSecured, needCover, promoCode]);
+
+  // useEffect(() => {
+  //   if (clickedInfo) {
+  //     setShowPopup(true);
+  //     setTimeout(() => setPopupTransform('translateY(50%)'), 10);
+  //   } else {
+  //     setPopupTransform('translateY(100%)');
+  //     setTimeout(() => setShowPopup(false), 500);
+  //   }
+  // }, [clickedInfo]);
+
+  useEffect(() => {
+    if (showTotalInfo) {
+      setTotalPopupTransform('translateY(0%)');
+    } else {
+      setTotalPopupTransform('translateY(100%)');
+    }
+  }, [showTotalInfo]);
   const handlePayment = async (method: 'online' | 'cash') => {
-    // debugger
+    debugger
     if (!authenticated) {
       showNotification({ message: 'Please login to proceed with payment.', type: 'error' });
 
@@ -89,21 +121,26 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
       return;
     }
     setPaymentMethod(method);
+
     if (method === 'online') {
       // Existing online payment logic (commented out for now)
-      const paymentSuccess = await makePayment(
-        selectedOption.price,
+      await makePayment(
+        promoPrice,
         pickUpDetails.name || 'Guest',
         `${pickUpDetails.name}@example.com`,
         pickUpDetails.phone || '9999999999'
-      );
-      if (paymentSuccess) {
-        onNext();
-      }
+      ).then((res) => {
+        if (res) {
+          setCashPaymentType('');
+          onNext();
+        }else{
+          showNotification({ message: 'Payment failed. Please try again.', type: 'error' });
+        }
+      });
     } else if (method === 'cash') {
       // if (cashPaymentType === 'COD' || cashPaymentType === 'COP') {
-        // For cash payments, just proceed to the next step
-        onNext();
+      // For cash payments, just proceed to the next step
+      onNext();
       // }
       //  else {
       //   showNotification({ message: 'Please select a cash payment type (COD or COP).', type: 'error' });
@@ -124,7 +161,6 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
   //     </div>
   //   )
   // }
-
   if (isMobile) {
     return (
       <div className="flex flex-col h-[calc(100vh-150px)] bg-white"> {/* Main mobile container, full height */}
@@ -177,35 +213,44 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <div className="text-2xl font-bold">Total</div>
-              <Image src={SmallInfo} alt="info" width={13} height={13} className="inline-block" />
+              <Image src={SmallInfo} alt="info" width={13} height={13} className="inline-block cursor-pointer" onClick={() => setShowTotalInfo(true)} />
               {/* <Info className="w-5 h-5 text-blue-500" /> */}
             </div>
             <div className="flex items-end gap-1">
-            {promoPrice > 0 && <div className={`text-2xl font-bold text-black-600`}>₹ {promoPrice}</div>}
-            <div className={`text-2xl font-bold ${promoCode ? 'line-through text-gray-500' : ''}`}>₹ {selectedOption?.price || 0}</div>
+              {promoCode && promoPrice > 0 && <div className={`text-2xl font-bold text-black-600`}>₹ {promoPrice}</div>}
+              <div className={`text-2xl font-bold ${promoCode ? 'line-through text-gray-500' : ''}`}>₹ {unDiscountedPrice}</div>
             </div>
 
 
           </div>
 
           {/* Apply Coupon */}
-          <button className="flex items-center gap-2 mb-6 text-black-600 font-semibold" onClick={()=>gotoPromo()}>
+          <button className="flex items-center gap-2 mb-6 text-black-600 font-semibold" onClick={() => gotoPromo()}>
             <Image src={CouponIcon} alt="info" width={24} height={24} />
             <span>{promoCode ? 'Coupon Code Applied' : 'Apply Coupon Code'}</span>
             <ChevronRight className="w-5 h-5 ml-auto" />
           </button>
 
           {/* Payment Buttons */}
-          <div className="grid grid-cols-2 gap-4">
-            <button onClick={()=>handlePayment('online')} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
+          {showCashOptions ? (<div className="grid grid-cols-2 gap-4">
+            <button onClick={() => {setCashPaymentType('COP');handlePayment('cash');}} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
+              {/* <Image src={UPI} alt="upi" width={30} height={24} /> */}
+              <span className="text-xl">Pickup</span>
+            </button>
+            <button onClick={() =>{setCashPaymentType('COD');handlePayment('cash');}} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
+              {/* <Image src={Cash} alt="cash" width={30} height={24} /> */}
+              <span className="text-xl">Delivery</span>
+            </button>
+          </div>):<div className="grid grid-cols-2 gap-4">
+            <button onClick={() => handlePayment('online')} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
               <Image src={UPI} alt="upi" width={30} height={24} />
               <span className="text-xl">UPI</span>
             </button>
-            <button onClick={()=>handlePayment('cash')} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
+            <button onClick={() => setShowCashOptions(true)} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
               <Image src={Cash} alt="cash" width={30} height={24} />
               <span className="text-xl">Cash</span>
             </button>
-          </div>
+          </div>}
         </div>
         {/* <LoginPopup isOpen={isLoginPopupOpen} onClose={() => setIsLoginPopupOpen(false)} /> */}
         {clickedInfo && (
@@ -225,6 +270,69 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
               <div className="p-4">
                 <button
                   onClick={() => setClickedInfo(false)}
+                  className="w-full bg-black text-white py-3 rounded-lg text-lg font-semibold"
+                >
+                  Okay
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+        {showTotalInfo && (
+          <div
+            className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-end"
+            onClick={() => setShowTotalInfo(false)}
+          >
+            <div
+              className="absolute bottom-0 left-0 right-0 bg-white rounded-t-[2rem] shadow-lg flex flex-col"
+              style={{
+                transform: totalPopupTransform,
+                transition: "transform 0.5s ease-out",
+                maxHeight: "99vh"
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Content Section */}
+              <div className="overflow-y-auto p-8 pt-10">
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center text-lg font-medium text-gray-900">
+                    <span>Delivery Amount</span>
+                    <span>₹{ogPrice}</span>
+                  </div>
+
+                  <div className="flex justify-between items-center text-lg font-medium text-gray-900">
+                    <span>GST Inc</span>
+                    <span>₹0</span>
+                  </div>
+                  {needCover && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
+                    <span>Added cover</span>
+                    <span className="text-gray-900"> ₹9</span>
+                  </div>}
+                  {isSecured && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
+                    <span>Package Insurance</span>
+                    <span>+ ₹49</span>
+                  </div>}
+
+                 {promoCode && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
+                    <span>Coupon Applied</span>
+                    <span className="text-gray-900">- ₹{unDiscountedPrice - promoPrice}</span>
+                  </div>}
+                </div>
+
+                {/* Divider */}
+                <hr className="my-6 border-gray-200" />
+
+                {/* Total Section */}
+                <div className="flex justify-between items-center mb-8">
+                  <h2 className="text-2xl font-bold">Total</h2>
+                  <span className="text-2xl font-bold">₹{promoPrice}</span>
+                </div>
+              </div>
+ 
+              {/* Button Section */}
+              <div className="p-8 pt-0">
+                <button
+                  onClick={() => setShowTotalInfo(false)}
                   className="w-full bg-black text-white py-3 rounded-lg text-lg font-semibold"
                 >
                   Okay

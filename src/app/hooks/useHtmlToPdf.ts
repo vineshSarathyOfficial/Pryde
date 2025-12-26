@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import LOGO_PATH from '../assests/newLogo.png';
+import { ArrowRight } from "lucide-react";
 
 export function useLabelPdf() {
   const generatePdf = useCallback(async (data: any) => {
@@ -46,6 +47,11 @@ export function useLabelPdf() {
         <div style="display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px solid black;">
           <div style=" padding: 0px 12px;">
             <span style="font-size: 18px; font-weight: 900;">${data.zoneMain}</span>
+          </div>
+          <div style=" padding: 0px 12px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
           <div style="padding: 0px 12px;">
             <span style="font-size: 18px; font-weight: 900;">${data.zoneSub}</span>

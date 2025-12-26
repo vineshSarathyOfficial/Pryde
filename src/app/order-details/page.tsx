@@ -10,7 +10,7 @@ import LeftArrow from '../assests/left.svg';
 import { generatePrydeID } from '../utils/utils';
 import PackageComponent from './components/PackageComponent';
 import PackageTypeComponent from './components/PackageType';
-import PackageDimensionComponent from './components/PackageDimension';
+import { packageTypeContent } from './components/PackageType';
 import PromoCodeComponent from './components/promoCode';
 import PackageContentComponent from './components/PackageContent';
 import PackageValueComponent from './components/packageValue';
@@ -77,6 +77,7 @@ export default function OrderDetails() {
   } = useOrderDetailsStore();
 
   useEffect(() => {
+    // testOrderPlacedMessage()
     const handleBack = () => {
       if (step > 0) {
         setDirection(-1);
@@ -93,83 +94,28 @@ export default function OrderDetails() {
       setHandleBack(null);
     };
   }, [step, router, setHandleBack, setProceedToPay]);
-  console.log('deliveryOptions', deliveryOptions)
 
-  const orderPayload : OrderData = {
-    id: generatePrydeID(),
-    pickup_location: mapData.pickUpDetails.locationLink,
-    delivery_location: mapData.dropDetails.locationLink,
-    sender_name: pickUpDetails.name,
-    sender_phone: pickUpDetails.phone,
-    sender_address: pickUpDetails.address,
-    receiver_name: dropDetails.name,
-    receiver_phone: dropDetails.phone,
-    receiver_address: dropDetails.address,
-    package_type: packageType.alt,
-    package_weight_category: selectedPackageWeightOption,
-    package_weight: packageDimensionLWH.weight || 0,
-    package_dimension_lwh: {
-      length: packageDimensionLWH.length || 0,
-      width: packageDimensionLWH.width || 0, 
-      height: packageDimensionLWH.height || 0,
-      weight: packageDimensionLWH.weight || 0
-    },
-    package_dimension_ft: {
-      feet: packageDimensionFT.feet || 0,
-      inch: packageDimensionFT.inch || 0,
-      weight: packageDimensionFT.weight || 0
-    },
-    package_measure_unit: measurementUnit === 'cm' ? 'cm' : 'ft',
-    package_contains: packageContent[0]?.text,
-    package_value: packageValue,
-    schedule_pickup_date: new Date(pickupSchedule.date),
-    schedule_pickup_option: "Immediate",
-    delivery_option: "Express",
-    payment_method: paymentMethod,
-    cash_payment_type: cashPaymentType as "COD" | "COP" | undefined,
-    transaction_id: paymentMethod === 'online' ? order.paymentDetails?.razorpay_payment_id : `${generatePrydeID()}_Cash`,
-    status: 'yetToPickUp',
-    user_id: id,
-    amount: promoPrice > 0 ? promoPrice : (selectedOption?.price || 0),
-    otp:otpNeeded,
-  }
-  console.log(orderPayload)
-  console.log(order.paymentDetails?.razorpay_payment_id)
-  console.log(orderPayload.transaction_id)
-//   const examplePayload ={
-//     id: generatePrydeID(),
-//     "pickup_location": "https://www.google.com/maps/search/?api=1&query=13.013957971116373,80.15502166198416&query_place_id=",
-//     "delivery_location": "https://maps.google.com/?q=Manamadurai,+Tamil+Nadu,+India&ftid=0x3b011d2cdcb71a97:0xd50933a9bc93511c",
-//     "sender_name": "vinesh",
-//     "sender_phone": "9094685630",
-//     "sender_address": "19, Malles AV Garden, Mugalivakkam, Chennai, Tamil Nadu 600125, India",
-//     "receiver_name": "solmon",
-//     "receiver_phone": "9090909090",
-//     "receiver_address": "Manamadurai, Tamil Nadu, India",
-//     "package_type": "Envelope",
-//     "package_weight_category": "S",
-//     "package_weight": 2,
-//     "package_dimension_lwh": {
-//         "length": 1,
-//         "width": 2,
-//         "height": 1,
-//         "weight": 2
-//     },
-//     "package_dimension_ft": {
-//         "feet": 0,
-//         "inch": 0,
-//         "weight": 0
-//     },
-//     "package_measure_unit": "cm",
-//     "package_contains": "Consumables",
-//     "package_value": 1000,
-//     "schedule_pickup_date": "2025-07-25",
-//     "schedule_pickup_option": "Immediate",
-//     "delivery_option": "Express",
-//     "payment_method": "upi",
-//     "transaction_id": "pay_Qx9jNQ8lr25jTi",
-//     "status": "yetToPickUp"
-// }
+
+  // Test function for orderPlacedMessage
+  // const testOrderPlacedMessage = async () => {
+  //   try {
+  //     const result = await orderPlacedMessage({
+  //       name: full_name || "Test User",
+  //       orderId: generatePrydeID(),
+  //       phone: mobile || "9094685630",
+  //       pickupLocation: pickUpDetails.address || "Test Pickup Location",
+  //       estimatedPickupTime: pickupSchedule.date || '2025-12-27',
+  //       deliveryLocation: dropDetails.address || "Test Delivery Location",
+  //       estimatedDeliveryTime: 'tomorrow between 12pm',
+  //       pickupOtp: pickUpDetails.otp || '123456'
+  //     });
+  //     console.log('Test result:', result);
+  //     alert('Test message sent successfully! Check console for details.');
+  //   } catch (error) {
+  //     console.error('Test failed:', error);
+  //     alert('Test failed! Check console for error details.');
+  //   }
+  // }
 
   // useEffect(() => {
   //   if (order.paymentDetails && order.paymentDetails.status === 'success') {
@@ -190,21 +136,67 @@ export default function OrderDetails() {
 
   // const [promoCode, setPromoCode] = useState('');
   
+  const getEstimatedDeliveryTime = () => {
+    const now = new Date();
+    const currentHour = now.getHours();
+    return currentHour < 14 ? 'by today' : 'tomorrow between 12pm';
+  };
+ console.log(order)
   const handleProceedToPay = async() => {
-  debugger
-  if(!orderPayload.transaction_id && paymentMethod === 'online') return;
+   
+   const orderID = generatePrydeID();
+   const orderPayload : OrderData = {
+    id: orderID,
+    pickup_location: mapData.pickUpDetails.locationLink,
+    delivery_location: mapData.dropDetails.locationLink,
+    sender_name: pickUpDetails.name,
+    sender_phone: pickUpDetails.phone,
+    sender_address: pickUpDetails.doorNumber + ', ' + pickUpDetails.address + ', ' + pickUpDetails.instruction,
+    receiver_name: dropDetails.name,
+    receiver_phone: dropDetails.phone,
+    receiver_address: dropDetails.doorNumber + ', ' + dropDetails.address + ', ' + dropDetails.instruction,
+    package_type: packageType.alt,
+    package_weight_category: packageTypeContent[selectedPackageWeightOption as keyof typeof packageTypeContent]?.content,
+    package_weight: packageDimensionLWH.weight || 0,
+    package_dimension_lwh: {
+      length: packageDimensionLWH.length || 0,
+      width: packageDimensionLWH.width || 0,
+      height: packageDimensionLWH.height || 0,
+      weight: packageDimensionLWH.weight || 0
+    },
+    package_dimension_ft: {
+      feet: packageDimensionFT.feet || 0,
+      inch: packageDimensionFT.inch || 0,
+      weight: packageDimensionFT.weight || 0
+    },
+    package_measure_unit: measurementUnit === 'cm' ? 'cm' : 'ft',
+    package_contains: packageContent[0]?.text,
+    package_value: packageValue,
+    schedule_pickup_date: new Date(pickupSchedule.date),
+    schedule_pickup_option: "Immediate",
+    delivery_option: "Express",
+    payment_method: paymentMethod,
+    cash_payment_type: cashPaymentType as "COD" | "COP" | undefined,
+    transaction_id: paymentMethod === 'online' ? order.paymentDetails?.razorpay_payment_id : `${orderID}_Cash`,
+    status: 'yetToPickUp',
+    user_id: id,
+    amount: promoPrice > 0 ? promoPrice : (selectedOption?.price || 0),
+    otp:otpNeeded,
+  }
+  // console.log(orderPayload)
+  // if(!orderPayload.transaction_id && paymentMethod === 'online') return;
    const response = await saveOrderDeatils(orderPayload);
    if(response.success) {
-    // await orderPlacedMessage({
-    //   name: full_name,
-    //   orderId: orderPayload.id,
-    //   phone: mobile,
-    //   pickupLocation: pickUpDetails.address,
-    //   estimatedPickupTime: pickupSchedule.date || '',
-    //   deliveryLocation: dropDetails.address,
-    //   estimatedDeliveryTime: 'tomorrow between 12pm',
-    //   pickupOtp: pickUpDetails.otp || ''
-    // });
+    await orderPlacedMessage({
+      name: pickUpDetails.name,
+      orderId: orderID,
+      phone: pickUpDetails.phone,
+      pickupLocation: pickUpDetails.address,
+      estimatedPickupTime: pickupSchedule.date,
+      deliveryLocation: dropDetails.address,
+      estimatedDeliveryTime: getEstimatedDeliveryTime(),
+      pickupOtp: 'will receive shortly'
+    });
     setProceedToPay(true)
     const successStep = otherPackage ? 8 : 7;
     setStep(successStep);

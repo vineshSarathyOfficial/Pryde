@@ -68,6 +68,10 @@ interface OrderDetailsState {
   setPromoPrice: (price: number) => void;
   promoCode: string;
   setPromoCode: (code: string) => void;
+  isSecured: boolean;
+  setIsSecured: (secured: boolean) => void;
+  coverOptions: { label: string; subLabel: string; selected: boolean }[];
+  setCoverOptions: (options: { label: string; subLabel: string; selected: boolean }[]) => void;
 
   resetOrderDetails: () => void;
 }
@@ -120,6 +124,24 @@ const initialSelectedDeliveryOption: 'Immediate' | 'Standard' = 'Standard'; // A
 // Define initial package type as an empty object matching PackageDetails
 const initialPackageType: PackageDetails = { src: '', alt: '', text: '' };
 
+const initialCoverOptions = [
+  {
+    label: 'Office Envelope',
+    subLabel: `28 x 12.5 cm`,
+    selected: true,
+  },
+  {
+    label: 'A3, A4 Envelop',
+    subLabel: `28 x 39 cm`,
+    selected: false,
+  },
+  {
+    label: 'Paper Bag',
+    subLabel: `35 x 50 cm`,
+    selected: false,
+  },
+];
+
 export const useOrderDetailsStore = create<OrderDetailsState>()(
   persist(
     (set) => ({
@@ -167,6 +189,10 @@ export const useOrderDetailsStore = create<OrderDetailsState>()(
       setPromoPrice: (price) => set({ promoPrice: price }),
       promoCode: '',
       setPromoCode: (code) => set({ promoCode: code }),
+      isSecured: false,
+      setIsSecured: (secured) => set({ isSecured: secured }),
+      coverOptions: initialCoverOptions,
+      setCoverOptions: (options) => set({ coverOptions: options }),
       resetOrderDetails: () =>
         set({
           packageType: initialPackageType, // Reset to empty object
@@ -191,6 +217,8 @@ export const useOrderDetailsStore = create<OrderDetailsState>()(
           setPromoPrice: (price) => set({ promoPrice: price }),
           promoCode: '',
           setPromoCode: (code) => set({ promoCode: code }),
+          isSecured: false,
+          coverOptions: initialCoverOptions,
         }),
     }),
     {

@@ -23,7 +23,6 @@ export default function MobileSenderReceiverDetails() {
     const searchParams = useSearchParams();
     const { setHandleBack } = useNavbar();
     const { id, setProfile, resetProfile } = useProfileStore();
-
     const { pickUpDetails, dropDetails, setPickUpDetails, setDropDetails } = useLocationStore();
     const { setOtpNeeded } = useOrderDetailsStore();
     // console.log('otpNeeded', senderEnableOTP, receiverEnableOTP);

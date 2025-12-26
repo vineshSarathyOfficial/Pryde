@@ -10,28 +10,13 @@ import Cover from '../../assests/addCover.png'
 import Image from 'next/image';
 import Calendar from '../../components/calender/Calendar';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
+import { useOrderDetailsStore } from '../../store/useOrderDetailsStore';
 
 export default function SchedulePickUpComponent({ onNext, needCover, setNeedCover, selectedDate, setSelectedDate }: { onNext: () => void; needCover: boolean; setNeedCover: (value: boolean) => void; selectedDate: Date; setSelectedDate: (value: Date) => void; }) {
-    const [coverOptions, setCoverOptions] = useState([
-        {
-            label: 'Office Envelope',
-            subLabel: `28 x 12.5 cm`,
-            selected: true,
-        },
-        {
-            label: 'A3, A4 Envelop',
-            subLabel: `28 x 39 cm`,
-            selected: false,
-        },
-        {
-            label: 'Paper Bag',
-            subLabel: `35 x 50 cm`,
-            selected: false,
-        },
-    ]);
-    useEffect(() => {
-        setNeedCover(false)
-    }, []);
+    const { coverOptions, setCoverOptions } = useOrderDetailsStore();
+    // useEffect(() => {
+    //     setNeedCover(false)
+    // }, []);
 
     const isMobile = useMobileCheck();
     if (isMobile) {

@@ -9,7 +9,7 @@ import router from 'next/router';
 
 const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: () => void; refetch: () => void; type: 'pickup' | 'delivery' }) => {
   const [showOtpInput, setShowOtpInput] = useState(false);
-
+console.log(order)
   const handleStatusChange = async () => {
     await updateOrderStatus({...order,cash_collected:!order.cash_collected})
      refetch();

@@ -69,7 +69,7 @@ export default function TrackOrderPage() {
   useEffect(() => {
     getOrderTracking(orderId).then((res) => {
       if (res.success) {
-        console.log(res.data.data)
+        // console.log(res.data.data)
         setTrackingSteps(res.data.data.steps);
       }
     });

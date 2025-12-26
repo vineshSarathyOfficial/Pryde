@@ -98,7 +98,7 @@ const OrderList: React.FC<OrderListProps> = ({ orders: initialOrders, loading, e
       })
     );
   };
-console.log(orders)
+// console.log(orders)
   const columns = useMemo(
     () => [
       {

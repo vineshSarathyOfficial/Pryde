@@ -15,7 +15,7 @@ export const orderPlacedMessage = async ({ name, orderId, phone, pickupLocation,
 
         const res = await Axios.post("/api/messages/order-placed", {
             headers: { "Content-Type": "application/json" },
-            data: { message, phone },
+            data: { message, phone: Number(phone) },
         });
 
         const data = await res.data;

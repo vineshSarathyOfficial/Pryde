@@ -4,7 +4,7 @@ export function generatePrydeID(): string {
   for (let i = 0; i < 7; i++) {
     suffix += chars.charAt(Math.floor(Math.random() * chars.length));
   }
-  return `Pryde-${suffix}`;
+  return `${suffix}`;
 }
 const alloedPincodes = [
   "600001", "600003", "600002", "600004", "600005",
