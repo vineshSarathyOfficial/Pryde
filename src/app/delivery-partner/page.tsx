@@ -36,6 +36,7 @@ export interface order {
   pickupPartnerID: string;
   delivery_location: string;
   deliveryPartnerID: string;
+  need_cover?: boolean;
 };
 
 const DeliveryPartnerPage = () => {

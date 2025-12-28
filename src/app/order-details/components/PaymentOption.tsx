@@ -43,6 +43,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
   const [unDiscountedPrice, setUnDiscountedPrice] = useState(0);
   const [showCashOptions, setShowCashOptions] = useState(false);
   const router = useRouter();
+   const { setOrder, order } = useOrderStore();
 
   // State for payment method selection
   // const [paymentMethod, setPaymentMethod] = useState('online'); // 'online' or 'cash'
@@ -113,7 +114,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
     }
   }, [showTotalInfo]);
   const handlePayment = async (method: 'online' | 'cash') => {
-    debugger
+    // debugger
     if (!authenticated) {
       showNotification({ message: 'Please login to proceed with payment.', type: 'error' });
 
@@ -132,6 +133,8 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
       ).then((res) => {
         if (res) {
           setCashPaymentType('');
+          // console.log(res)
+          setOrder({ ...order, paymentDetails: res })
           onNext();
         }else{
           showNotification({ message: 'Payment failed. Please try again.', type: 'error' });

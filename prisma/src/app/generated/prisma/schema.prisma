@@ -47,6 +47,7 @@ model orders {
   pickupPartner           String?
   cash_collected          Boolean?
   pickupPartnerID         String?       @db.Uuid
+  need_cover              Boolean?
   deliveryZone            Zone?         @relation("DeliveryZoneOrders", fields: [deliveryZoneId], references: [id])
   pickupZone              Zone?         @relation("PickupZoneOrders", fields: [pickupZoneId], references: [id])
   profiles                profiles      @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)

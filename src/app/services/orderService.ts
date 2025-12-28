@@ -40,6 +40,7 @@ export interface OrderData {
   amount?: number;
   cash_payment_type?: 'COD' | 'COP';
   otp?: Record<'pickup' | 'delivery', boolean>;
+  need_cover?: boolean;
 }
 
 // export async function getOrderStatus(orderId: string) {

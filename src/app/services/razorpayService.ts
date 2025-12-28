@@ -14,9 +14,7 @@ export const initializeRazorpay = () => {
   });
 };
 
-import { useOrderStore } from '../store/useOrderStore';
-
-export const makePayment = async (amount: number, name: string, email: string, contact: string): Promise<boolean> => {
+export const makePayment = async (amount: number, name: string, email: string, contact: string): Promise<any> => {
   const res = await initializeRazorpay();
 
   if (!res) {
@@ -30,7 +28,7 @@ export const makePayment = async (amount: number, name: string, email: string, c
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      amount: amount * 100, 
+      amount: amount * 100,
     }),
   });
 
@@ -46,17 +44,13 @@ export const makePayment = async (amount: number, name: string, email: string, c
       description: 'Thank you for your purchase',
       image: 'https://www.pryde.com/logo.png',
       handler: function (response: any) {
-        const { setOrder } = useOrderStore.getState();
-        setOrder({
-          paymentDetails: {
-            razorpay_payment_id: response.razorpay_payment_id,
-            razorpay_order_id: response.razorpay_order_id,
-            razorpay_signature: response.razorpay_signature,
-            status: 'success',
-          },
+        // alert('Payment Successful!');
+        resolve({
+          razorpay_payment_id: response.razorpay_payment_id,
+          razorpay_order_id: response.razorpay_order_id,
+          razorpay_signature: response.razorpay_signature,
+          status: 'success',
         });
-        alert('Payment Successful!');
-        resolve(true);
       },
       prefill: {
         name,

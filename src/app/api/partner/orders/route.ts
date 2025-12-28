@@ -98,6 +98,57 @@ export async function PUT(req: Request) {
     return NextResponse.json({
       message: "Order updated successfully",
       order: updatedOrder,
+      success: true,
+    });
+  } catch (err: any) {
+    console.log(err);
+    return NextResponse.json(
+      { error: err.message },
+      { status: 500 }
+    );
+  }
+}
+
+// ------------------------------------------
+// CANCEL ORDER
+// ------------------------------------------
+export async function DELETE(req: Request) {
+  try {
+    const { orderId, reason } = await req.json();
+    
+
+    if (!orderId || !reason) {
+      return NextResponse.json(
+        { error: "orderId and reason are required" },
+        { status: 400 }
+      );
+    }
+
+    // ------------------------------------------
+    // UPDATE ORDER STATUS
+    // ------------------------------------------
+    const updatedOrder = await prisma.orders.update({
+      where: { id: orderId },
+      data: {
+        status: "cancelled",
+      },
+    });
+    
+    // ------------------------------------------
+    // CREATE CANCELLED ORDER REASON
+    // ------------------------------------------
+     await prisma.orderstatus.create({
+      data: {
+        order_id: orderId,
+        status: "cancelled",
+        description: reason,
+      },
+    });
+
+    return NextResponse.json({
+      message: "Order cancelled successfully",
+      order: updatedOrder,
+      success: true,
     });
   } catch (err: any) {
     console.log(err);

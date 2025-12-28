@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { startDelivery, startPickup, handoff } from '../services';
 import { showNotification } from '@/app/components/NotificationAlert';
 
@@ -28,6 +28,7 @@ const OrderCard: React.FC<OrderCardProps & { type: 'pickup' | 'delivery' } & { i
   id,
   refetch,
 }) => {
+  const [loading, setLoading] = useState(false);
   const {
     orderId,
     sender_name,
@@ -39,36 +40,46 @@ const OrderCard: React.FC<OrderCardProps & { type: 'pickup' | 'delivery' } & { i
     isFirst = false,
   } = order;
   const handleStartDelivery = async () => {
-    debugger
-    if(type === 'delivery') {
-      if(order.status == 'outForDelivery') {
-        window.open(order.delivery_location, '_blank');
+    setLoading(true);
+    try {
+      // debugger
+      if(type === 'delivery') {
+        if(order.status == 'outForDelivery') {
+          window.open(order.delivery_location, '_blank');
+          return;
+        }
+        const res = await startDelivery(orderId, id);
+        if (res.success) {
+          refetch();
+          showNotification({ message: 'Delivery started!', type: 'success' });
+          window.open(order.delivery_location, '_blank');
+        }
+      }else{
+      if(order.status == 'pickingUp') {
+         window.open(order.pickup_location, '_blank');
         return;
       }
-      const res = await startDelivery(orderId, id);
+      const res = await startPickup(orderId, id);
       if (res.success) {
         refetch();
-        showNotification({ message: 'Delivery started!', type: 'success' });
-        window.open(order.delivery_location, '_blank');
+        showNotification({ message: 'Pickup started!', type: 'success' });
+        window.open(order.pickup_location, '_blank');
       }
-    }else{
-    if(order.status == 'pickingUp') {
-       window.open(order.pickup_location, '_blank');
-      return;
-    }
-    const res = await startPickup(orderId, id);
-    if (res.success) {
-      refetch();
-      showNotification({ message: 'Pickup started!', type: 'success' });
-      window.open(order.pickup_location, '_blank');
-    }
+      }
+    } finally {
+      setLoading(false);
     }
   };
 const handleCollectOrder = async () => {
-  const res = await handoff(orderId, id);
-  if (res.success) {
-    refetch();
-    showNotification({ message: res.message, type: 'success' });
+  setLoading(true);
+  try {
+    const res = await handoff(orderId, id);
+    if (res.success) {
+      refetch();
+      showNotification({ message: res.message, type: 'success' });
+    }
+  } finally {
+    setLoading(false);
   }
 }
   return (
@@ -105,9 +116,10 @@ const handleCollectOrder = async () => {
               }
               handleStartDelivery();
             }}
-            className="w-full bg-red-600 text-white py-3 rounded-lg font-bold text-lg"
+            disabled={loading}
+            className="w-full bg-red-600 text-white py-3 rounded-lg font-bold text-lg disabled:opacity-50"
           >
-            {type === 'pickup' ? 'Start Pickup' : order.status === 'pickedUp' ? 'Collect order' : 'Start Delivery'}
+            {loading ? 'Loading...' : type === 'pickup' ? 'Start Pickup' : order.status === 'pickedUp' ? 'Collect order' : 'Start Delivery'}
           </button>}
         </div>
       </div>

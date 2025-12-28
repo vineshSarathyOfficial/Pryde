@@ -159,7 +159,8 @@ exports.Prisma.OrdersScalarFieldEnum = {
   deliveryZoneId: 'deliveryZoneId',
   pickupPartner: 'pickupPartner',
   cash_collected: 'cash_collected',
-  pickupPartnerID: 'pickupPartnerID'
+  pickupPartnerID: 'pickupPartnerID',
+  need_cover: 'need_cover'
 };
 
 exports.Prisma.OrderstatusScalarFieldEnum = {

@@ -22,12 +22,13 @@ export default function Navbar() {
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false); // State for profile menu
   const [isLoginPopupOpen, setIsLoginPopupOpen] = useState(false); // State for login popup
   const profileMenuRef = useRef<HTMLDivElement>(null); // Ref for profile menu
-  const { authenticated,resetProfile,full_name,phone }: any = useProfileStore();
+  const { authenticated,resetProfile,full_name,phone,role }: any = useProfileStore();
   const isMobile = useMobileCheck();
   const pathname = usePathname();
   const router = useRouter();
   const { handleBack } = useNavbar();
   const resetAllStores = useResetStores();
+  const isDeliveryPartner = role === 'delivery_partner';
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -78,12 +79,12 @@ export default function Navbar() {
         <div className="flex items-center space-x-2">
           {isMobile ? (
             <>
-              {showBackButton() && (
+              {showBackButton() || pathname !== '/delivery-partner' && (
                 <button onClick={onBackClick} className="cursor-pointer text-gray-600 hover:text-black ">
                   <Image src={LeftArrow} alt="Left Arrow" height={30} />
                 </button>
               )}
-              <Link href="/" onClick={resetAllStores}>
+              <Link href={isDeliveryPartner ? '/delivery-partner' : '/'} onClick={() => !isDeliveryPartner && resetAllStores()}>
                 <Image src={LogoMobile} alt="Pryde Logo" width={120} height={45} />
               </Link>
             </>
@@ -166,7 +167,34 @@ export default function Navbar() {
               </Link>
               {authenticated ?
                 <>
-                  <Link href="/your-orders" onClick={() => setIsMenuOpen(false)}>
+                  {isDeliveryPartner ? <>
+                  <Link href="/delivery-partner" onClick={() => setIsMenuOpen(false)}>
+                    <button className="w-full text-left px-4 py-3  text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
+                      Today’s earnings
+                    </button>
+                  </Link>
+                  <Link href="/delivery-partner" onClick={() => setIsMenuOpen(false)}>
+                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
+                     Yesterday’s Orders
+                    </button>
+                  </Link>
+                  <Link href="/delivery-partner" onClick={() => setIsMenuOpen(false)}> 
+                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
+                      This week orders
+                    </button>
+                  </Link>
+                  <Link href="/delivery-partner" onClick={() => setIsMenuOpen(false)}>
+                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
+                      Pending orders
+                    </button>
+                  </Link>
+                  <Link href="/support" onClick={() => setIsMenuOpen(false)}>
+                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
+                      Support
+                    </button>
+                  </Link>
+                  </>: <>
+                   <Link href="/your-orders" onClick={() => setIsMenuOpen(false)}>
                     <button className="w-full text-left px-4 py-3  text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
                       Your Orders
                     </button>
@@ -185,7 +213,7 @@ export default function Navbar() {
                     <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
                       Support
                     </button>
-                  </Link>
+                  </Link> </>}
                   <button onClick={handleLogout} className="w-full text-left px-4 py-3 text-red-500 bg-[#564F4F] text-lg hover:bg-gray-700 transition-colors duration-200">
                     Logout
                   </button>

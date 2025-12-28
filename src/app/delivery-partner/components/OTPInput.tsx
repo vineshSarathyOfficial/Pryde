@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 
 interface OTPInputProps {
   onVerify: (otp: string) => Promise<void>;
+  
 }
 
 const OTPInput: React.FC<OTPInputProps> = ({ onVerify }) => {

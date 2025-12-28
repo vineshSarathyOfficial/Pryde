@@ -34,7 +34,7 @@ const OrderDetail: React.FC<OrderDetailProps> = ({ order, refetch, onClose, type
     // For now, we'll simulate the PDF generation and then close the modal
     setTimeout(() => {
       setIsGeneratingPDF(false);
-      onClose();
+      // onClose();
     }, 1000);
   };
   // console.log(order)

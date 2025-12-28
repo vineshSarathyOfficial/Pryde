@@ -55,3 +55,11 @@ export async function completeDelivery(orderId: string, partnerId: string) {
   });
   return response.json();
 }
+
+export async function cancelOrder(orderId: string, reason: string) {
+  const response = await fetch("/api/partner/orders", {
+    method: "DELETE",
+    body: JSON.stringify({ orderId, reason }),
+  });
+  return response.json();
+}

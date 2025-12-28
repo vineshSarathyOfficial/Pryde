@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import OTPInput from './OTPInput';
 import { order } from '../page';
-import { updateOrderStatus,completePickup, completeDelivery } from '../services';
+import { updateOrderStatus,completePickup, completeDelivery, cancelOrder } from '../services';
 import { sendOtp, verifyOtp } from '@/app/services/otpService';
 import { showNotification } from '@/app/components/NotificationAlert';
 import router from 'next/router';
@@ -9,13 +9,22 @@ import router from 'next/router';
 
 const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: () => void; refetch: () => void; type: 'pickup' | 'delivery' }) => {
   const [showOtpInput, setShowOtpInput] = useState(false);
+  const [loading, setLoading] = useState(false);
+  // const [otpLoading, setOtpLoading] = useState(false);
+  const [orderCollectLoading, setOrderCollectLoading] = useState(false);
+  const [showCancelOptions, setShowCancelOptions] = useState(false);
 console.log(order)
   const handleStatusChange = async () => {
+    setLoading(true);
     await updateOrderStatus({...order,cash_collected:!order.cash_collected})
      refetch();
+     setLoading(false);
   };
+  console.log(showOtpInput)
   const handleOtpSubmit = async (otp: string) => {
-    if (type === 'pickup') {
+    // setOtpLoading(true);
+    try{
+      if (type === 'pickup') {
       await verifyOtp(Number(order.sender_phone), Number(otp), order.sender_name,true).then(async (res) => {
         if (res?.success) {
           showNotification({ message: 'Verification successful!', type: 'success' });
@@ -38,35 +47,57 @@ console.log(order)
         }
       });
     }
+    // setOtpLoading(false);
+  } finally{
+    // setOtpLoading(false);
+  }
   };
   const handleCollectOrder = async () => {
     if(order.otp?.pickup){
       showNotification({ message: 'Please verify OTP first!', type: 'error' });
       return;
     }
-    if(!order.cash_collected){
+    if(order.payment_method === 'cash' && !order.cash_collected){
       showNotification({ message: 'Please collect cash first!', type: 'error' });
       return;
     }
+    setOrderCollectLoading(true);
    const res = await completePickup(order.id, order.pickupPartnerID)
     if(res?.success){
      refetch();
       showNotification({ message: 'Order Collected!', type: 'success' });
+      setOrderCollectLoading(false);
       onClose();
     }
+    setOrderCollectLoading(false);
   }
   const handleCompleteDelivery = async () => {
     if(order.otp?.delivery){
       showNotification({ message: 'Please verify OTP first!', type: 'error' });
       return;
     }
+    setOrderCollectLoading(true);
     const res = await completeDelivery(order.id, order.deliveryPartnerID)
     if(res?.success){
      refetch();
       showNotification({ message: 'Order Delivered!', type: 'success' });
+      setOrderCollectLoading(false);
       onClose();
     }
-  } 
+    setOrderCollectLoading(false);
+  }
+
+  const handleCancelOrder = async (reason: string) => {
+    // For now, just show notification. You can add API call here if needed
+    showNotification({ message: `Order cancelled: ${reason}`, type: 'info' });
+    const res = await cancelOrder(order.id, reason);
+    if(res?.success){
+      refetch();
+       onClose();
+    }
+    setShowCancelOptions(false);
+   
+  }
   return (
     <div className="md:hidden">
       <div className="border p-4 rounded-lg" id="pdf-content">
@@ -120,8 +151,8 @@ console.log(order)
             <p className="text-sm">{order.package_value}</p>
           </div>
           <div className="p-2 border-r border-t">
-            <p className="font-bold">Dimensions</p>
-            <p>--</p>
+            <p className="font-bold">Cover</p>
+            <p>{order.need_cover ? 'Yes' : 'No'}</p>
           </div>
           <div className="p-2 border-r border-t">
             <p className="font-bold">Weight</p>
@@ -134,11 +165,11 @@ console.log(order)
         </div>
       </div>
       <div className="mt-4 space-y-2">
-        {Boolean(order.cash_collected) ? <button className="w-full bg-green-600 text-white py-3 rounded-lg font-bold text-lg">
-          Paid 
+        {Boolean(order.cash_collected) || order.payment_method === 'online' ? <button disabled={true} className="w-full opacity-50 bg-green-600 text-white py-3 rounded-lg font-bold text-lg">
+          Payment Received
         </button>:
-        <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg" onClick={handleStatusChange}>
-          {`Pay ₹ ${order.amount}`}
+        <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg" onClick={handleStatusChange} disabled={loading}>
+          {loading ? 'Loading...' : `Receive ₹ ${order.amount}`}
         </button>}
 
         {showOtpInput ? (
@@ -158,16 +189,54 @@ console.log(order)
           </button>
         )}
         
-        {type === 'pickup' && <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg" onClick={handleCollectOrder}>
-          Collect order
+        {type === 'pickup' && <button disabled={orderCollectLoading} className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg" onClick={handleCollectOrder}>
+          {orderCollectLoading ? 'Loading...' : 'Collect order'}
         </button>}
-        {type === 'delivery' && <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg" onClick={handleCompleteDelivery}>
-          Deliver order
+        {type === 'delivery' && <button disabled={orderCollectLoading} className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg" onClick={handleCompleteDelivery}>
+          {orderCollectLoading ? 'Loading...' : 'Deliver order'}
         </button>}
-  
-        <button className="w-full bg-red-600 text-white py-3 rounded-lg font-bold text-lg">
-          Cancel Order
-        </button>
+
+        {showCancelOptions ? (
+          <div className="space-y-2">
+            <button
+              className="w-full bg-gray-600 text-white py-2 rounded-lg font-bold text-sm"
+              onClick={() => handleCancelOrder('Entered wrong location')}
+            >
+              Entered wrong location
+            </button>
+            <button
+              className="w-full bg-gray-600 text-white py-2 rounded-lg font-bold text-sm"
+              onClick={() => handleCancelOrder('Customer not picking phone')}
+            >
+              Customer not picking phone
+            </button>
+            <button
+              className="w-full bg-gray-600 text-white py-2 rounded-lg font-bold text-sm"
+              onClick={() => handleCancelOrder('Customer not available')}
+            >
+              Customer not available
+            </button>
+            <button
+              className="w-full bg-gray-600 text-white py-2 rounded-lg font-bold text-sm"
+              onClick={() => handleCancelOrder('Customer cancelled order')}
+            >
+              Customer cancelled order
+            </button>
+            <button
+              className="w-full bg-gray-400 text-black py-2 rounded-lg font-bold text-sm"
+              onClick={() => setShowCancelOptions(false)}
+            >
+              Back
+            </button>
+          </div>
+        ) : (
+          <button
+            className="w-full bg-red-600 text-white py-3 rounded-lg font-bold text-lg"
+            onClick={() => setShowCancelOptions(true)}
+          >
+            Cancel Order
+          </button>
+        )}
       </div>
     </div>
   );

@@ -40,7 +40,7 @@ export function useLabelPdf() {
           font-size: 38px; 
           font-weight: 800;
         ">
-          ${data.orderId}
+          Order ID: ${data.orderId}
         </div>
       </div>
 

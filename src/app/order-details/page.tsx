@@ -141,7 +141,7 @@ export default function OrderDetails() {
     const currentHour = now.getHours();
     return currentHour < 14 ? 'by today' : 'tomorrow between 12pm';
   };
- console.log(order)
+//  console.log(order)
   const handleProceedToPay = async() => {
    
    const orderID = generatePrydeID();
@@ -182,6 +182,7 @@ export default function OrderDetails() {
     user_id: id,
     amount: promoPrice > 0 ? promoPrice : (selectedOption?.price || 0),
     otp:otpNeeded,
+    need_cover: needCover,
   }
   // console.log(orderPayload)
   // if(!orderPayload.transaction_id && paymentMethod === 'online') return;
