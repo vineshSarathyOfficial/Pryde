@@ -42,7 +42,7 @@ const OrderDetail: React.FC<OrderDetailProps> = ({ order, refetch, onClose, type
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
       <div className="bg-white p-4 rounded-lg max-w-lg w-full max-h-screen overflow-y-auto">
-        <div className="flex justify-between items-center border-b pb-2 mb-4">
+        <div className="flex justify-between items-center border-b pb-2 pt-8 mb-4">
           <h2 className="text-xl font-bold">Order Details</h2>
           <button onClick={onClose} className="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
         </div>
@@ -66,7 +66,7 @@ const OrderDetail: React.FC<OrderDetailProps> = ({ order, refetch, onClose, type
                 receiver_phone: order.receiver_phone,
               }} /> */}
             </div>
-            <div className="mt-4">
+            <div className="mt-4 mb-8">
               <button
                 onClick={handleGeneratePDF}
                 className="w-full bg-blue-600 text-white py-3 rounded-lg font-bold text-lg"

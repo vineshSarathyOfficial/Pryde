@@ -28,7 +28,7 @@ import PackageDimesion from '../../assests/package-type/dimension.png';
 import { useRouter } from 'next/navigation';
 
 
-export default function PaymentOptionComponent({ step, gotoPromo, onNext, selectedOption, setSelectedOption }: { step: number; gotoPromo: () => void; onNext: () => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; }) {
+export default function PaymentOptionComponent({ step, gotoPromo, onNext, selectedOption, setSelectedOption }: { step: number; gotoPromo: () => void; onNext: (transactionID:string) => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; }) {
   const isMobile = useMobileCheck();
   const { packageType, selectedPackageWeightOption } = useOrderDetailsStore();
   const [clickedInfo, setClickedInfo] = useState(false);
@@ -36,7 +36,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
   const [totalPopupTransform, setTotalPopupTransform] = useState('translateY(100%)');
   const { pickUpDetails } = useLocationStore();
   const [ogPrice, setOgPrice] = useState(0);
-  const { needCover, deliveryOptions, promoPrice, setPromoPrice, setDeliveryOptions, paymentMethod, setPaymentMethod, setCashPaymentType, cashPaymentType, promoCode, isSecured, setIsSecured } = useOrderDetailsStore();
+  const { needCover, deliveryOptions, promoPrice, setPromoPrice, setDeliveryOptions, paymentMethod, setPaymentMethod, setCashPaymentType, cashPaymentType, promoCode, isSecured, setIsSecured, pickupSchedule } = useOrderDetailsStore();
   const { authenticated } = useProfileStore();
   // const [promoPrice, setPromoPrice] = useState(0);
   const [isLoginPopupOpen, setIsLoginPopupOpen] = useState(false);
@@ -59,6 +59,16 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
     'Envelope': { 'XS': 60, 'S': 80 },
     'Others': { 'L': 80, 'XL': 120 },
   }
+const today = new Date().toDateString();
+const tomorrow = new Date(Date.now() + 86400000).toDateString();
+const pickup = new Date(pickupSchedule.date);
+
+const deliveryText =
+  pickup.toDateString() === today
+    ? "Delivery by today 6pm to 10pm"
+    : pickup.toDateString() === tomorrow
+    ? "Delivery by tomorrow 6pm to 10pm"
+    : `Delivery on ${pickup.toLocaleDateString("en-GB")} 6pm to 10pm`;
 
   useEffect(() => {
     // Calculate base price
@@ -69,7 +79,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
       basePrice = (priceOptions['Others'] as Record<string, number>)[selectedPackageWeightOption] || 0;
     }
       const updatedDeliveryOption = [...deliveryOptions]
-      setDeliveryOptions(updatedDeliveryOption.map((i) => ({ ...i, price: basePrice })))
+     setDeliveryOptions(updatedDeliveryOption.map((i) => ({ ...i, description:deliveryText })))
 
     setOgPrice(basePrice);
     // Calculate final price (base + add-ons)
@@ -135,7 +145,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
           setCashPaymentType('');
           // console.log(res)
           setOrder({ ...order, paymentDetails: res })
-          onNext();
+          onNext(res.razorpay_payment_id);
         }else{
           showNotification({ message: 'Payment failed. Please try again.', type: 'error' });
         }
@@ -143,7 +153,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
     } else if (method === 'cash') {
       // if (cashPaymentType === 'COD' || cashPaymentType === 'COP') {
       // For cash payments, just proceed to the next step
-      onNext();
+      onNext('');
       // }
       //  else {
       //   showNotification({ message: 'Please select a cash payment type (COD or COP).', type: 'error' });
@@ -192,7 +202,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
           <div className="flex items-center justify-center gap-1 mt-2">
 
             <Image src={InfoIcon} alt="info" width={13} height={13} className="inline-block" />
-            <p className="text-sm text-gray-500" style={{ fontWeight: 500, fontSize: '13px', color: '#7B7777' }}>Book before 12pm for same day pickup and delivery.</p>
+            <p className="text-sm text-gray-500" style={{ fontWeight: 500, fontSize: '13px', color: '#7B7777' }}>Book before 3pm for same day pickup and delivery.</p>
           </div>
 
         </div>

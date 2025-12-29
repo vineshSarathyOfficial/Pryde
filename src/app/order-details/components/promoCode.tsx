@@ -28,7 +28,7 @@ const couponList = [
   },
   {
     id: 2,
-    name: 'Diwali15',
+    name: 'Newyear15',
     description: 'Get 15% discount on your shipping',
     discount: 15,
   },

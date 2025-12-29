@@ -141,9 +141,9 @@ export default function OrderDetails() {
     const currentHour = now.getHours();
     return currentHour < 14 ? 'by today' : 'tomorrow between 12pm';
   };
-//  console.log(order)
-  const handleProceedToPay = async() => {
-   
+// console.log(order)
+  const handleProceedToPay = async(transactionID:string=order.paymentDetails?.razorpay_payment_id || '') => {
+    console.log(transactionID)
    const orderID = generatePrydeID();
    const orderPayload : OrderData = {
     id: orderID,
@@ -177,7 +177,7 @@ export default function OrderDetails() {
     delivery_option: "Express",
     payment_method: paymentMethod,
     cash_payment_type: cashPaymentType as "COD" | "COP" | undefined,
-    transaction_id: paymentMethod === 'online' ? order.paymentDetails?.razorpay_payment_id : `${orderID}_Cash`,
+    transaction_id: paymentMethod === 'online' ? transactionID : `${orderID}_Cash`,
     status: 'yetToPickUp',
     user_id: id,
     amount: promoPrice > 0 ? promoPrice : (selectedOption?.price || 0),

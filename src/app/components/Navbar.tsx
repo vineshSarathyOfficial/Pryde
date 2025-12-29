@@ -43,6 +43,12 @@ export default function Navbar() {
     };
   }, [profileMenuRef]);
 
+  useEffect(() => {
+    if (isDeliveryPartner && !['/login', '/delivery-partner','/about'].includes(pathname)) {
+      router.push('/delivery-partner');
+    }
+  }, [isDeliveryPartner, pathname, router]);
+
   const onBackClick = () => {
     if (handleBack) {
       handleBack();
@@ -79,7 +85,7 @@ export default function Navbar() {
         <div className="flex items-center space-x-2">
           {isMobile ? (
             <>
-              {showBackButton() || pathname !== '/delivery-partner' && (
+              {!isDeliveryPartner && showBackButton() && (
                 <button onClick={onBackClick} className="cursor-pointer text-gray-600 hover:text-black ">
                   <Image src={LeftArrow} alt="Left Arrow" height={30} />
                 </button>
