@@ -34,6 +34,7 @@ export default function PackageContentComponent({ onNext, selectedContent, setSe
 
   const packageContent: PackageContentItem[] = [
     { src: Books, alt: 'Books', text: 'Books & Documents' },
+    { src: Electronics, alt: 'Gadgets', text: 'Premium Gadgets' },
     { src: Gift, alt: 'gift', text: 'Gifts & Toys' },
     { src: Clothes, alt: 'Clothes', text: 'Clothes & Personal Items' },
     { src: HouseHolds, alt: 'HouseHolds', text: 'Household Items' },

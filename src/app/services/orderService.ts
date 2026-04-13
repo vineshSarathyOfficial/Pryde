@@ -182,7 +182,6 @@ export const updateOrderSetails =  async (orderStatusDetails:any) => {
   };
 
   export const getOrderTracking = async (orderId: string) => {
-    console.log(orderId)
 
     try {
       const response = await fetch('/api/track-order', {

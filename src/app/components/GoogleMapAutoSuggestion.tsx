@@ -161,7 +161,7 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
         value={input}
         onChange={handleInputChange}
         onFocus={() => setShowSuggestions(true)} // Show suggestions on focus
-        className={`h-[56px] pl-10 pr-4 py-3 w-full rounded-lg bg-[#F3F3F3] border-none focus:outline-none text-gray-900 placeholder-gray-500 ${isMobile ? '' : 'new-map-section'}`}
+        className={`h-[56px] pl-10 pr-4 py-3 w-full rounded-lg bg-[#F3F3F3] border-none focus:outline-none text-gray-900 placeholder-black ${isMobile ? '' : 'new-map-section'}`}
       />
       {suggestions.length > 0 && showSuggestions && (
         <ul className="absolute bg-white z-50 mt-1 w-full shadow border rounded-md max-h-60 overflow-y-auto top-full">

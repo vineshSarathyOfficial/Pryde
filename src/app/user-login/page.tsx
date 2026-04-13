@@ -22,6 +22,7 @@ export default function UserLogin() {
     // fetch query param step
     const searchParams = useSearchParams();
     const step = searchParams.get('step');
+    const home = searchParams.get('home');
    
     React.useEffect(() => {
         let timer: NodeJS.Timeout;
@@ -83,6 +84,8 @@ export default function UserLogin() {
               
                 if (step) {
                     router.push(`/order-details?step=${step}`);
+                } else if (home) {
+                    router.push('/delivery-details');
                 } else {
                     router.back()
                 }

@@ -14,29 +14,28 @@ export default function OrderSuccessComponent() {
   const resetAllStores = useResetStores();
    const router = useRouter();
 
-  useEffect(() => {
-    showNotification({
-      message: 'you will be redirect to home page in 5 seconds',
-      type: 'success',
-    });
-    const interval = setInterval(() => {
-      resetAllStores();
-      router.push('/');
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
+  // useEffect(() => {
+  //   showNotification({
+  //     message: 'you will be redirect to home page in 5 seconds',
+  //     type: 'success',
+  //   });
+  //   const interval = setInterval(() => {
+  //     resetAllStores();
+  //     router.push('/');
+  //   }, 5000);
+  //   return () => clearInterval(interval);
+  // }, []);
 
   if (isMobile) {
     return (
       <div className="h-[100vh] flex flex-col p-4 text-center">
         <Image src={Rider} alt="delivery" width={300} height={200} className='mx-auto' />
-        <h2 className="text-2xl font-bold mb-4">Booked Successfully</h2>
         <div className="flex flex-wrap justify-center gap-4 mb-4">
           <Image src={Success} alt="Success" />
         </div>
+        <h2 className="text-2xl font-bold mb-4">Booked Successfully</h2>
         <div className="flex flex-wrap justify-center gap-4">
-          <p style={{ fontWeight: 500, fontSize: '16px', color: '#8B8888' }}>Thanks for choosing pryde, booking details have been sent to your email id &
-            message, our delivery partner will call you for pickup the parcel.</p>
+          <p style={{ fontWeight: 500, fontSize: '16px', color: '#8B8888' }}>Thank you for choosing Pryde. Your booking details have been sent to your registered mobile number. Our delivery partner will contact you shortly to arrange parcel pickup.</p>
         </div>
       </div>
     )
@@ -50,8 +49,7 @@ export default function OrderSuccessComponent() {
         <Image src={Success} alt="Success" />
       </div>
       <div className="flex flex-wrap justify-center gap-4">
-        <p style={{ fontWeight: 500, fontSize: '24px', color: '#8B8888' }}>Thanks for choosing pryde, booking details have been sent to your email id &
-          message, our delivery partner will call you for pickup the parcel.</p>
+        <p style={{ fontWeight: 500, fontSize: '24px', color: '#8B8888' }}>Thank you for choosing Pryde. Your booking details have been sent to your registered mobile number. Our delivery partner will contact you shortly to arrange parcel pickup.</p>
       </div>
     </div>
   );

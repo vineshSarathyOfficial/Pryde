@@ -27,11 +27,11 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
                     <div className="flex flex-wrap gap-4 mb-8">
                         <Calendar selectedDate={selectedDate} onDateChange={setSelectedDate} />
                     </div>
-                    <h2 className="text-2xl font-bold mb-1 mt-2">Additional option</h2>
+                    <h2 className="text-2xl font-bold mb-2 mt-2">Additional option</h2>
                     <div className='flex flex-wrap gap-4 mb-8 relative'>
                         <div className='w-full'>
-                            <button className={`pryde-option-btn-varient-beta rounded shadow-md ${needCover ? 'selected' : ''}`} onClick={() => setNeedCover(!needCover)}>
-                                <Image src={Cover} alt='cover' className='w-[78px] h-[78px]' />
+                            <button className={`pryde-option-btn-varient-beta rounded shadow-md  ${needCover ? 'selected' : ''}`} style={{paddingLeft:'0px', paddingBottom:'2px'}} onClick={() => setNeedCover(!needCover)}>
+                                <Image src={Cover} alt='cover' className='w-[78px] h-[78px] left-10' />
                                 <span className={`subheaders ${needCover ? 'selected' : ''}`} >
                                     <span className='label-note'>Add Envelope Cover</span>
                                     <span className='short-note'>Get proctetive envelope cover at just <strong>₹9</strong> only</span>

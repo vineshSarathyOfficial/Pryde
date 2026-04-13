@@ -79,6 +79,10 @@ export default function OrderDetails() {
   useEffect(() => {
     // testOrderPlacedMessage()
     const handleBack = () => {
+      if(proceedToPay){
+        router.push('/');
+        return;
+      }
       if (step > 0) {
         setDirection(-1);
         setStep((s) => s - 1);
@@ -142,6 +146,9 @@ export default function OrderDetails() {
     return currentHour < 14 ? 'by today' : 'tomorrow between 12pm';
   };
 // console.log(order)
+
+// important note
+//  for now we are not accepting online payment method, so in this below payload im setting default cash methods
   const handleProceedToPay = async(transactionID:string=order.paymentDetails?.razorpay_payment_id || '') => {
     console.log(transactionID)
    const orderID = generatePrydeID();
@@ -175,9 +182,9 @@ export default function OrderDetails() {
     schedule_pickup_date: new Date(pickupSchedule.date),
     schedule_pickup_option: "Immediate",
     delivery_option: "Express",
-    payment_method: paymentMethod,
+    payment_method: "Cash",
     cash_payment_type: cashPaymentType as "COD" | "COP" | undefined,
-    transaction_id: paymentMethod === 'online' ? transactionID : `${orderID}_Cash`,
+    transaction_id: `${orderID}_Cash`,
     status: 'yetToPickUp',
     user_id: id,
     amount: promoPrice > 0 ? promoPrice : (selectedOption?.price || 0),

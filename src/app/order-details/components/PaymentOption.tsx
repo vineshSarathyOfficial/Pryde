@@ -28,7 +28,7 @@ import PackageDimesion from '../../assests/package-type/dimension.png';
 import { useRouter } from 'next/navigation';
 
 
-export default function PaymentOptionComponent({ step, gotoPromo, onNext, selectedOption, setSelectedOption }: { step: number; gotoPromo: () => void; onNext: (transactionID:string) => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; }) {
+export default function PaymentOptionComponent({ step, gotoPromo, onNext, selectedOption, setSelectedOption }: { step: number; gotoPromo: () => void; onNext: (transactionID: string) => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; }) {
   const isMobile = useMobileCheck();
   const { packageType, selectedPackageWeightOption } = useOrderDetailsStore();
   const [clickedInfo, setClickedInfo] = useState(false);
@@ -42,13 +42,14 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
   const [isLoginPopupOpen, setIsLoginPopupOpen] = useState(false);
   const [unDiscountedPrice, setUnDiscountedPrice] = useState(0);
   const [showCashOptions, setShowCashOptions] = useState(false);
+  const [isPaymentProcessing, setIsPaymentProcessing] = useState(false);
   const router = useRouter();
-   const { setOrder, order } = useOrderStore();
+  const { setOrder, order } = useOrderStore();
 
   // State for payment method selection
   // const [paymentMethod, setPaymentMethod] = useState('online'); // 'online' or 'cash'
   // const [cashPaymentType, setCashPaymentType] = useState(''); // 'COD' or 'COP'
-// console.log(promoCode)
+  // console.log(promoCode)
   useEffect(() => {
     if (deliveryOptions && deliveryOptions.length > 0) {
       setSelectedOption(deliveryOptions[0]);
@@ -59,16 +60,16 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
     'Envelope': { 'XS': 60, 'S': 80 },
     'Others': { 'L': 80, 'XL': 120 },
   }
-const today = new Date().toDateString();
-const tomorrow = new Date(Date.now() + 86400000).toDateString();
-const pickup = new Date(pickupSchedule.date);
+  const today = new Date().toDateString();
+  const tomorrow = new Date(Date.now() + 86400000).toDateString();
+  const pickup = new Date(pickupSchedule.date);
 
-const deliveryText =
-  pickup.toDateString() === today
-    ? "Delivery by today 6pm to 10pm"
-    : pickup.toDateString() === tomorrow
-    ? "Delivery by tomorrow 6pm to 10pm"
-    : `Delivery on ${pickup.toLocaleDateString("en-GB")} 6pm to 10pm`;
+  const deliveryText =
+    pickup.toDateString() === today
+      ? "Delivery by today 6pm to 10pm"
+      : pickup.toDateString() === tomorrow
+        ? "Expected Delivery by tomorrow"
+        : `Delivery on ${pickup.toLocaleDateString("en-GB")} 6pm to 10pm`;
 
   useEffect(() => {
     // Calculate base price
@@ -78,8 +79,8 @@ const deliveryText =
     } else {
       basePrice = (priceOptions['Others'] as Record<string, number>)[selectedPackageWeightOption] || 0;
     }
-      const updatedDeliveryOption = [...deliveryOptions]
-     setDeliveryOptions(updatedDeliveryOption.map((i) => ({ ...i, description:deliveryText })))
+    const updatedDeliveryOption = [...deliveryOptions]
+    setDeliveryOptions(updatedDeliveryOption.map((i) => ({ ...i, description: deliveryText, price: basePrice })))
 
     setOgPrice(basePrice);
     // Calculate final price (base + add-ons)
@@ -124,46 +125,51 @@ const deliveryText =
     }
   }, [showTotalInfo]);
   const handlePayment = async (method: 'online' | 'cash') => {
-    // debugger
+    if (isPaymentProcessing) return;
     if (!authenticated) {
       showNotification({ message: 'Please login to proceed with payment.', type: 'error' });
-
       router.push(`/user-login?step=${step}`);
       return;
     }
-    setPaymentMethod(method);
 
-    if (method === 'online') {
-      // Existing online payment logic (commented out for now)
-      await makePayment(
-        promoPrice,
-        pickUpDetails.name || 'Guest',
-        `${pickUpDetails.name}@example.com`,
-        pickUpDetails.phone || '9999999999'
-      ).then((res) => {
+    setPaymentMethod(method);
+    setIsPaymentProcessing(true);
+
+    try {
+      if (method === 'online') {
+        const res = await makePayment(
+          promoPrice,
+          pickUpDetails.name || 'Guest',
+          `${pickUpDetails.name}@example.com`,
+          pickUpDetails.phone || '9999999999'
+        );
+
         if (res) {
           setCashPaymentType('');
-          // console.log(res)
-          setOrder({ ...order, paymentDetails: res })
+          setOrder({ ...order, paymentDetails: res });
           onNext(res.razorpay_payment_id);
-        }else{
+        } else {
           showNotification({ message: 'Payment failed. Please try again.', type: 'error' });
         }
-      });
-    } else if (method === 'cash') {
-      // if (cashPaymentType === 'COD' || cashPaymentType === 'COP') {
-      // For cash payments, just proceed to the next step
-      onNext('');
-      // }
-      //  else {
-      //   showNotification({ message: 'Please select a cash payment type (COD or COP).', type: 'error' });
-      // }
-    } else {
-      // Handle case where no payment method is selected
-      alert('Please select a payment method.');
-      showNotification({ message: 'Please select a payment method.', type: 'error' });
+      } else if (method === 'cash') {
+        onNext('');
+      } else {
+        alert('Please select a payment method.');
+        showNotification({ message: 'Please select a payment method.', type: 'error' });
+      }
+    } catch (error) {
+      showNotification({ message: 'Payment failed. Please try again.', type: 'error' });
+    } finally {
+      setIsPaymentProcessing(false);
     }
   };
+
+  const renderCashIcon = () =>
+    isPaymentProcessing ? (
+      <span className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
+    ) : (
+      <Image src={Cash} alt="info" width={24} height={24} />
+    );
 
   // if(clickedInfo) {
   //   return (
@@ -204,23 +210,24 @@ const deliveryText =
             <Image src={InfoIcon} alt="info" width={13} height={13} className="inline-block" />
             <p className="text-sm text-gray-500" style={{ fontWeight: 500, fontSize: '13px', color: '#7B7777' }}>Book before 3pm for same day pickup and delivery.</p>
           </div>
+          <div className="flex items-start gap-3 p-2 mt-2">
+            <div className="w-6 h-6 border-2 border-gray-800 rounded flex items-center justify-center flex-shrink-0 mt-1">
+              <Image src={isSecured ? Secure : UnSelectedSecure} alt="secure" width={24} height={24} onClick={() => setIsSecured(!isSecured)} />
+            </div>
+            <div className="flex-1">
+              <h3 className="font-bold text-lg mb-1">
+                Secure your package for just ₹49
+              </h3>
+              <p className="text-gray-500 text-sm">
+                Claim upto ₹299 in case of loss or damage
+              </p>
+            </div>
+          </div>
 
         </div>
+
 
         {/* Sticky payment footer */}
-        <div className="flex items-start gap-3 p-4">
-          <div className="w-6 h-6 border-2 border-gray-800 rounded flex items-center justify-center flex-shrink-0 mt-1">
-            <Image src={isSecured ? Secure : UnSelectedSecure} alt="secure" width={24} height={24} onClick={() => setIsSecured(!isSecured)} />
-          </div>
-          <div className="flex-1">
-            <h3 className="font-bold text-lg mb-1">
-              Secure your package for just ₹49
-            </h3>
-            <p className="text-gray-500 text-sm">
-              Claim upto ₹299 in case of loss or damage
-            </p>
-          </div>
-        </div>
         <div className="p-4 shadow-[0_-4px_6px_rgba(0,0,0,0.1)]" style={{ position: 'sticky', bottom: 0 }}>
           {/* Total */}
           <div className="flex items-center justify-between mb-4">
@@ -244,17 +251,35 @@ const deliveryText =
             <ChevronRight className="w-5 h-5 ml-auto" />
           </button>
 
+          <div className="flex items-center gap-2 mb-6 text-black-600 font-semibold" onClick={() => gotoPromo()}>
+            <Image src={Cash} alt="info" width={24} height={24} />
+            <span>Pay at your convenient</span>
+          </div> 
+
           {/* Payment Buttons */}
-          {showCashOptions ? (<div className="grid grid-cols-2 gap-4">
-            <button onClick={() => {setCashPaymentType('COP');handlePayment('cash');}} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
-              {/* <Image src={UPI} alt="upi" width={30} height={24} /> */}
+            <div className="grid grid-cols-2 gap-4">
+            <button onClick={() => { setCashPaymentType('COP'); handlePayment('cash'); }} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
+              <Image src={Cash} alt="info" width={24} height={24} />
               <span className="text-xl">Pickup</span>
             </button>
-            <button onClick={() =>{setCashPaymentType('COD');handlePayment('cash');}} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
-              {/* <Image src={Cash} alt="cash" width={30} height={24} /> */}
+
+            <button onClick={() => { setCashPaymentType('COD'); handlePayment('cash'); }} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
+              <Image src={Cash} alt="info" width={24} height={24} />
               <span className="text-xl">Delivery</span>
             </button>
-          </div>):<div className="grid grid-cols-2 gap-4">
+          </div> 
+          {/* {for now i'm hinding the online payments} */}
+          {/* {showCashOptions ? 
+            <div className="grid grid-cols-2 gap-4">
+            <button onClick={() => { setCashPaymentType('COP'); handlePayment('cash'); }} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
+              <span className="text-xl">Pickup</span>
+            </button>
+
+            <button onClick={() => { setCashPaymentType('COD'); handlePayment('cash'); }} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
+              <span className="text-xl">Delivery</span>
+            </button>
+          </div> 
+          : <div className="grid grid-cols-2 gap-4">
             <button onClick={() => handlePayment('online')} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
               <Image src={UPI} alt="upi" width={30} height={24} />
               <span className="text-xl">UPI</span>
@@ -263,7 +288,8 @@ const deliveryText =
               <Image src={Cash} alt="cash" width={30} height={24} />
               <span className="text-xl">Cash</span>
             </button>
-          </div>}
+          </div>
+          } */}
         </div>
         {/* <LoginPopup isOpen={isLoginPopupOpen} onClose={() => setIsLoginPopupOpen(false)} /> */}
         {clickedInfo && (
@@ -326,7 +352,7 @@ const deliveryText =
                     <span>+ ₹49</span>
                   </div>}
 
-                 {promoCode && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
+                  {promoCode && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
                     <span>Coupon Applied</span>
                     <span className="text-gray-900">- ₹{unDiscountedPrice - promoPrice}</span>
                   </div>}
@@ -341,7 +367,7 @@ const deliveryText =
                   <span className="text-2xl font-bold">₹{promoPrice}</span>
                 </div>
               </div>
- 
+
               {/* Button Section */}
               <div className="p-8 pt-0">
                 <button

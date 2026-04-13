@@ -4,6 +4,7 @@ import { persist } from 'zustand/middleware';
 interface ProfileState {
   id: string | null;
   created_at: string | null;
+  phone: string | null;
   full_name: string | null;
   avatar_url: string | null;
   role: string | null;
@@ -18,6 +19,7 @@ export const useProfileStore = create<ProfileState>()(
     (set) => ({
       id: null,
       created_at: null,
+      phone: null,
       full_name: null,
       avatar_url: null,
       role: null,

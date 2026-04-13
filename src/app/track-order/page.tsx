@@ -56,16 +56,16 @@ import Pack from '../assests/packl.png';
 //   );
 // };
 export default function TrackOrderPage() {
-    const router = useRouter();
-    const slideVariants = {
-        hidden: { x: '100%', opacity: 0 },
-        visible: { x: 0, opacity: 1 },
-        exit: { x: '-100%', opacity: 0 },
-    };
-     const searchParams = useSearchParams();
-  const orderId = searchParams.get("orderid") as string;
+  const router = useRouter();
+  const slideVariants = {
+    hidden: { x: '100%', opacity: 0 },
+    visible: { x: 0, opacity: 1 },
+    exit: { x: '-100%', opacity: 0 },
+  };
+  const searchParams = useSearchParams();
+  const orderId = searchParams.get("orderId") as string;
   const [trackingSteps, setTrackingSteps] = useState<any[]>([]);
-
+  console.log(orderId)
   useEffect(() => {
     getOrderTracking(orderId).then((res) => {
       if (res.success) {
@@ -81,35 +81,35 @@ export default function TrackOrderPage() {
   if (lastCompletedStepIndex !== -1) {
     greenLineHeight = ((lastCompletedStepIndex + 1) * 56) + 33;
   }
-    return (
-        <div>
-            <AnimatePresence mode="wait">
-                <motion.div
-                    key="sender"
-                    initial="hidden"
-                    animate="visible"
-                    exit="exit"
-                    variants={slideVariants}
-                    transition={{ duration: 0.3 }}
-                    className="p-4 bg-white flex flex-col h-[calc(100vh-180px)]"
-                >
-                    <div className='overflow-y-auto mb-6'>
-                        <h2 className="text-2xl font-bold mb-2 mt-4">Track Your Parcel</h2>
-                        <button  className="w-full flex items-center justify-center mt-auto bg-[#E9E9E9] text-[#222222] py-4 rounded-lg text-lg font-semibold">
-                         <Image src={Pack} alt="Order ID" width={24} height={24} className="mr-2" />
-                         {orderId}
-                    </button>
-                        <div className="space-y-4 ">
-                          <Stepper trackingSteps={trackingSteps} />
-                        </div>
-                    </div>
-                    <button onClick={()=>{router.push('/')}} className="w-full mt-auto bg-black text-white py-4 rounded-lg text-lg font-semibold">
-                        okay
-                    </button>
-                </motion.div>
-            </AnimatePresence>
-        </div>
-    );
+  return (
+    <div>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key="sender"
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          variants={slideVariants}
+          transition={{ duration: 0.3 }}
+          className="p-4 bg-white flex flex-col h-[calc(100vh-180px)]"
+        >
+          <div className='overflow-y-auto mb-6'>
+            <h2 className="text-2xl font-bold mb-2 mt-4">Track Your Parcel</h2>
+            <button className="w-full flex items-center justify-center mt-auto bg-[#E9E9E9] text-[#222222] py-4 rounded-lg text-lg font-semibold">
+              <Image src={Pack} alt="Order ID" width={24} height={24} className="mr-2" />
+              {orderId}
+            </button>
+            <div className="space-y-4 ">
+              <Stepper trackingSteps={trackingSteps} />
+            </div>
+          </div>
+          <button onClick={() => { router.push('/') }} className="w-full mt-auto bg-black text-white py-4 rounded-lg text-lg font-semibold">
+            okay
+          </button>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
 }
 
 

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Package, Clock, MapPin, Calendar, Truck, CheckCircle, XCircle } from 'lucide-react';
 import { useProfileStore } from '../store/useProfileStore';
 import { getOrderList } from '../services/orderService';
+import { cancelOrder } from '../delivery-partner/services';
 
 interface Order {
   id: string;
@@ -40,7 +41,7 @@ interface Order {
   delivery_option: string;
   payment_method: string;
   transaction_id: string;
-  status: 'yetToPickUp' | 'pickedUp' | 'inTransit' | 'delivered' | 'cancelled';
+  status: 'yetToPickUp' | 'pickedUp' | 'inTransit' | 'outForDelivery' | 'delivered' | 'cancelled';
   receiver_address: string;
   user_id: string;
 }
@@ -64,9 +65,9 @@ export default function YourOrdersPage() {
     today.setHours(0, 0, 0, 0); // Normalize today's date to compare only date part
 
     if (activeTab === 'current') {
-      return order.status !== 'delivered' && order.status !== 'cancelled' && orderDate >= today;
+      return orderDate >= today;
     } else {
-      return order.status === 'delivered' || order.status === 'cancelled' || orderDate < today;
+      return orderDate < today;
     }
   });
 
@@ -78,6 +79,8 @@ export default function YourOrdersPage() {
         return 'text-purple-600 bg-purple-100';
       case 'inTransit':
         return 'text-blue-600 bg-blue-100';
+      case 'outForDelivery':
+        return 'text-orange-600 bg-orange-100';
       case 'delivered':
         return 'text-green-600 bg-green-100';
       case 'cancelled':
@@ -95,6 +98,8 @@ export default function YourOrdersPage() {
         return <CheckCircle className="w-4 h-4" />;
       case 'inTransit':
         return <Truck className="w-4 h-4" />;
+      case 'outForDelivery':
+        return <MapPin className="w-4 h-4" />;
       case 'delivered':
         return <CheckCircle className="w-4 h-4" />;
       case 'cancelled':
@@ -102,6 +107,9 @@ export default function YourOrdersPage() {
       default:
         return null;
     }
+  };
+  const handleCancelOrder = async (orderId: string) => {
+    await cancelOrder(orderId, 'User cancelled order').then(() => fetchOrders());
   };
 
   return (
@@ -117,7 +125,7 @@ export default function YourOrdersPage() {
               }`}
             onClick={() => setActiveTab('current')}
           >
-            Current Orders
+            Today Orders
           </button>
           <button
             className={`flex-1 px-4 py-2 sm:px-6 sm:py-3 text-base sm:text-lg font-medium rounded-b-lg sm:rounded-r-lg sm:rounded-b-none transition-all duration-300 ${activeTab === 'past'
@@ -175,7 +183,7 @@ export default function YourOrdersPage() {
                     Track Order
                   </Link>
                   {order.status === 'yetToPickUp' && (
-                    <button className="w-full sm:w-auto bg-black text-white px-5 py-2 rounded-full font-medium hover:bg-black-600 transition-colors duration-200 text-sm sm:text-base">
+                    <button onClick={() => handleCancelOrder(order.id)} className="w-full sm:w-auto bg-black text-white px-5 py-2 rounded-full font-medium hover:bg-black-600 transition-colors duration-200 text-sm sm:text-base">
                       Cancel Order
                     </button>
                   )}

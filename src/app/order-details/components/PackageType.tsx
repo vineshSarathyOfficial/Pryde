@@ -24,8 +24,8 @@ interface Props {
 export const packageTypeContent = {
   XS: { heading: 'XS', content: '0 - 0.5 Kg' },
   S: { heading: 'S', content: '0.5 - 2 Kg' },
-  L: { heading: 'L', content: '0 - 5 Kg' },
-  XL: { heading: 'XL', content: '5 - 10 Kg' },
+  L: { heading: 'L', content: '0 - 3 Kg' },
+  XL: { heading: 'XL', content: '3 - 5 Kg' },
 };
 
 export default function PackageTypeComponent({
@@ -60,7 +60,7 @@ export default function PackageTypeComponent({
                 const option = packageTypeContent[key as keyof typeof packageTypeContent];
                 setSelectedPackageWeightOption(option.heading);
               }}
-              className={`pryde-option-btn rounded shadow-md ${isSelected ? 'selected' : ''}`}
+              className={`pryde-option-btn rounded ${isSelected ? 'selected' : ''}`}
             >
               <span className="headers">{heading}</span>
               <span className={`subheaders ${isSelected ? 'selected' : ''}`}>{content}</span>

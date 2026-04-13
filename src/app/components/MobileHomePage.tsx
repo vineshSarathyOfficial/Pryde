@@ -10,6 +10,7 @@ import ScootSelected from '../assests/scoot-selected.png';
 import PackSelected from '../assests/pack-selected.png';
 import { GoogleMapAutoSuggestion } from './GoogleMapAutoSuggestion';
 import { MapLocationDetails } from '../store/useMapLocationStore';
+import { useProfileStore } from '../store/useProfileStore';
 
 interface MobileHomePageProps {
   pickUpDetails: MapLocationDetails;
@@ -33,14 +34,26 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
   const [activeTab, setActiveTab] = useState('send');
   const router = useRouter();
   const [orderId, setOrderId] = useState('');
+  const { authenticated } = useProfileStore();
+  
+  const handleNextClick = () => {
+    if (!pickUpDetails.value || !dropDetails.value) {
+      return;
+    }
+    if (!authenticated) {
+      router.push('/user-login?home=true');
+      return;
+    }
+    router.push('/delivery-details');
+  };
   return (
     <div className="p-4 bg-white flex flex-col h-[calc(100vh-180px)]">
       <div className='overflow-y-auto flex-grow'>
         
       <div className="text-left mb-8">
-        <p className="text-gray-600 mt-8" style={{fontSize:'18px'}}>Reliable Intra-City</p>
+        <p className="text-gray-600 mt-8" style={{fontSize:'18px'}}>Same-Day Intra-City</p>
         <h1 className="text-3xl font-bold text-black" style={{fontSize:'35px', fontWeight:700}}>Door to Door</h1>
-        <h1 className="text-3xl font-bold text-black" style={{fontSize:'35px', fontWeight:700}}>Delivery</h1>
+        <h1 className="text-3xl font-bold text-black" style={{fontSize:'35px', fontWeight:700}}>Courier Delivery</h1>
       </div>
 
       <div className="flex justify-center gap-4 mb-8">
@@ -86,7 +99,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
             {/* <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 w-3 h-3 rounded-full text-red-500" /> */}
             <GoogleMapAutoSuggestion
               apiKey={apiKey}
-              placeholder="Enter Drop Location"
+              placeholder="Enter Delivery Location"
               value={dropDetails}
               onChange={setDropDetails}
               onPinClick={() => setIsDropMapOpen(true)}
@@ -111,11 +124,11 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
       )}
       </div>
       {activeTab === 'send' ? (
-        <button  disabled={!pickUpDetails.value || !dropDetails.value} onClick={() => router.push('/delivery-details')} className={`w-full bg-black text-white py-4 rounded-lg mt-auto font-semibold ${!pickUpDetails.value || !dropDetails.value ? 'opacity-50 cursor-not-allowed' : ''}`}>
+        <button  disabled={!pickUpDetails.value || !dropDetails.value} onClick={() => handleNextClick()} className={`w-full bg-black text-white py-4 rounded-lg mt-auto font-semibold ${!pickUpDetails.value || !dropDetails.value ? 'cursor-not-allowed' : ''}`}>
           Next
         </button>
       ) : (
-        <button  disabled={orderId.length !== 7} onClick={() => router.push('/track-order?orderid=Pryde-' + orderId)} className={`w-full bg-black text-white py-4 rounded-lg mt-auto font-semibold ${orderId.length !== 7 ? 'opacity-50 cursor-not-allowed' : ''}`}>
+        <button  disabled={orderId.length !== 7} onClick={() => router.push('/track-order?orderid=Pryde-' + orderId)} className={`w-full bg-black text-white py-4 rounded-lg mt-auto font-semibold ${orderId.length !== 7 ? 'cursor-not-allowed' : ''}`}>
           Track Order
         </button>
       )}
