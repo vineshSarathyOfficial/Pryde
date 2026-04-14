@@ -29,6 +29,7 @@ import { useLocationStore } from '../store/useLocationStore';
 import { useMapLocationStore } from '../store/useMapLocationStore';
 import { useProfileStore } from '../store/useProfileStore';
 import { orderPlacedMessage } from '../services/messageServices';
+import { useResetStores } from '../hooks/useResetStores';
 
 export default function OrderDetails() {
   const [step, setStep] = useState(0);
@@ -43,6 +44,8 @@ export default function OrderDetails() {
   const { id, full_name, mobile } = useProfileStore();
   const searchParams = useSearchParams();
   const stepParam = searchParams.get('step');
+  const [paymentProgress, setPaymentProgress] = useState(false);
+  const resetAllStores = useResetStores();
 
   useEffect(() => {
       if (stepParam) {
@@ -150,8 +153,9 @@ export default function OrderDetails() {
 // important note
 //  for now we are not accepting online payment method, so in this below payload im setting default cash methods
   const handleProceedToPay = async(transactionID:string=order.paymentDetails?.razorpay_payment_id || '') => {
-    console.log(transactionID)
-   const orderID = generatePrydeID();
+    // console.log(transactionID)
+    setPaymentProgress(true);
+   const orderID = generatePrydeID().toString();
    const orderPayload : OrderData = {
     id: orderID,
     pickup_location: mapData.pickUpDetails.locationLink,
@@ -195,6 +199,7 @@ export default function OrderDetails() {
   // if(!orderPayload.transaction_id && paymentMethod === 'online') return;
    const response = await saveOrderDeatils(orderPayload);
    if(response.success) {
+  
     await orderPlacedMessage({
       name: pickUpDetails.name,
       orderId: orderID,
@@ -205,7 +210,9 @@ export default function OrderDetails() {
       estimatedDeliveryTime: getEstimatedDeliveryTime(),
       pickupOtp: 'will receive shortly'
     });
+    setPaymentProgress(false);
     setProceedToPay(true)
+    resetAllStores();
     const successStep = otherPackage ? 8 : 7;
     setStep(successStep);
    }
@@ -244,7 +251,7 @@ export default function OrderDetails() {
     <SchedulePickUpComponent key={otherPackage ? (isEnvelope ? "step-5" : "step-6") : (isEnvelope ? "step-4" : "step-5")} onNext={handleNext} needCover={needCover} setNeedCover={setNeedCover}
       selectedDate={new Date(pickupSchedule.date)} setSelectedDate={(date: Date) => setPickupSchedule({ ...pickupSchedule, date: date.toISOString().split('T')[0] })} />,
     <PaymentOptionComponent key={otherPackage ? (isEnvelope ? "step-6" : "step-7") : (isEnvelope ? "step-5" : "step-6")} step={step} gotoPromo={handleNext} onNext={handleProceedToPay} selectedOption={selectedOption}
-      setSelectedOption={setSelectedOption} promoCode={promoCode} />,
+      setSelectedOption={setSelectedOption} promoCode={promoCode} setPaymentProgress={setPaymentProgress} paymentProgress={paymentProgress} />,
       <PromoCodeComponent key={'step-10'} onNext={handleBack} promoCode={promoCode} setPromoCode={setPromoCode} />,
     // <RestrictedItem key={otherPackage ? (isEnvelope ? "step-7" : "step-8") : (isEnvelope ? "step-6" : "step-7")} />,
   ];

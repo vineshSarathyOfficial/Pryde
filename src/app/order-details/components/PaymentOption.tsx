@@ -28,7 +28,7 @@ import PackageDimesion from '../../assests/package-type/dimension.png';
 import { useRouter } from 'next/navigation';
 
 
-export default function PaymentOptionComponent({ step, gotoPromo, onNext, selectedOption, setSelectedOption }: { step: number; gotoPromo: () => void; onNext: (transactionID: string) => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; }) {
+export default function PaymentOptionComponent({ step, gotoPromo, onNext, selectedOption, setSelectedOption, setPaymentProgress, paymentProgress }: { step: number; gotoPromo: () => void; onNext: (transactionID: string) => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; setPaymentProgress: (progress: boolean) => void; paymentProgress: boolean; }) {
   const isMobile = useMobileCheck();
   const { packageType, selectedPackageWeightOption } = useOrderDetailsStore();
   const [clickedInfo, setClickedInfo] = useState(false);
@@ -125,7 +125,6 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
     }
   }, [showTotalInfo]);
   const handlePayment = async (method: 'online' | 'cash') => {
-    if (isPaymentProcessing) return;
     if (!authenticated) {
       showNotification({ message: 'Please login to proceed with payment.', type: 'error' });
       router.push(`/user-login?step=${step}`);
@@ -152,6 +151,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
           showNotification({ message: 'Payment failed. Please try again.', type: 'error' });
         }
       } else if (method === 'cash') {
+        setPaymentProgress(true);
         onNext('');
       } else {
         alert('Please select a payment method.');
@@ -254,20 +254,34 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
           <div className="flex items-center gap-2 mb-6 text-black-600 font-semibold" onClick={() => gotoPromo()}>
             <Image src={Cash} alt="info" width={24} height={24} />
             <span>Pay at your convenient</span>
-          </div> 
+          </div>
 
           {/* Payment Buttons */}
-            <div className="grid grid-cols-2 gap-4">
-            <button onClick={() => { setCashPaymentType('COP'); handlePayment('cash'); }} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
-              <Image src={Cash} alt="info" width={24} height={24} />
+          <div className="grid grid-cols-2 gap-4">
+            <button
+              onClick={() => {
+                setCashPaymentType('COP');
+                handlePayment('cash');
+              }}
+              disabled={paymentProgress}
+              className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 transition-colors hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {renderCashIcon()}
               <span className="text-xl">Pickup</span>
             </button>
 
-            <button onClick={() => { setCashPaymentType('COD'); handlePayment('cash'); }} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
-              <Image src={Cash} alt="info" width={24} height={24} />
+            <button
+              onClick={() => {
+                setCashPaymentType('COD');
+                handlePayment('cash');
+              }}
+              disabled={paymentProgress}
+              className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 transition-colors hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {renderCashIcon()}
               <span className="text-xl">Delivery</span>
             </button>
-          </div> 
+          </div>
           {/* {for now i'm hinding the online payments} */}
           {/* {showCashOptions ? 
             <div className="grid grid-cols-2 gap-4">

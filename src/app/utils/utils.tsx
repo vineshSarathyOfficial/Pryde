@@ -1,11 +1,16 @@
-export function generatePrydeID(): string {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  let suffix = '';
-  for (let i = 0; i < 7; i++) {
-    suffix += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return `${suffix}`;
+const generatedNumbers: Set<number> = new Set();
+
+export function generatePrydeID(): number {
+  let num: number;
+
+  do {
+    num = Math.floor(1000000 + Math.random() * 9000000);
+  } while (generatedNumbers.has(num));
+
+  generatedNumbers.add(num);
+  return num;
 }
+
 const alloedPincodes = [
   "600001", "600003", "600002", "600004", "600005",
   "600006", "600007", "600008", "600009", "600010",

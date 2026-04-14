@@ -16,6 +16,7 @@ export default function UserLogin() {
     const [otpSent, setOtpSent] = useState(false);
     const [resendTimer, setResendTimer] = useState(60);
     const [canResend, setCanResend] = useState(false);
+    const [disabledOtp, setDisabledOtp] = useState(false);
     const { setProfile } = useProfileStore();
     const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
     const router = useRouter();
@@ -23,7 +24,7 @@ export default function UserLogin() {
     const searchParams = useSearchParams();
     const step = searchParams.get('step');
     const home = searchParams.get('home');
-   
+
     React.useEffect(() => {
         let timer: NodeJS.Timeout;
         if (otpSent && resendTimer > 0) {
@@ -68,20 +69,33 @@ export default function UserLogin() {
             showNotification({ message: 'Please enter a valid mobile number', type: 'error' });
             return;
         }
-        await sendOtp(mobileNumber);
-        setOtpSent(true);
-        setResendTimer(60);
-        setCanResend(false);
+        setDisabledOtp(true);
+        await sendOtp(mobileNumber).then((res) => {
+            if (res?.success) {
+                showNotification({ message: 'OTP sent successfully!, Please verify', type: 'success' });
+                setOtpSent(true);
+                setResendTimer(60);
+                setCanResend(false);
+            }
+        }).finally(() => {
+            setDisabledOtp(false);
+        })
+
     };
 
     const handleVerifyOtp = async () => {
         const fullOtp = otp.join('');
+        if (fullOtp.length !== 6) {
+            showNotification({ message: 'Please enter valid OTP', type: 'error' });
+            return;
+        }
+        setDisabledOtp(true);
         await verifyOtp(mobileNumber, Number(fullOtp), name).then((res) => {
             if (res?.success) {
                 showNotification({ message: 'Verification successful!, Please Proceed', type: 'success' });
                 const profile = res?.data.profile;
                 setProfile({ ...profile, authenticated: true });
-              
+                setDisabledOtp(false);
                 if (step) {
                     router.push(`/order-details?step=${step}`);
                 } else if (home) {
@@ -90,7 +104,9 @@ export default function UserLogin() {
                     router.back()
                 }
             }
-        });
+        }).finally(() => {
+            setDisabledOtp(false);
+        })
     };
 
     const slideVariants = {
@@ -171,7 +187,7 @@ export default function UserLogin() {
 
                         </div>
                     </div>
-                    <button onClick={() => !otpSent ? handleRequestOtp() : handleVerifyOtp()} className="w-full mt-auto bg-black text-white py-4 rounded-lg text-lg font-semibold">
+                    <button onClick={() => !otpSent ? handleRequestOtp() : handleVerifyOtp()} className={`w-full mt-auto bg-black text-white py-4 rounded-lg text-lg font-semibold ${disabledOtp ? 'cursor-not-allowed opacity-50' : ''}`}>
                         {!otpSent ? "Next" : "Verify OTP"}
                     </button>
                 </motion.div>

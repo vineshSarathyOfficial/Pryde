@@ -3,7 +3,7 @@ import prisma from "../../../../../lib/prisma";
 
 export async function POST(req: Request) {
   const { phone } = await req.json();
-  
+
 
   if (!phone) {
     return NextResponse.json(
@@ -11,7 +11,7 @@ export async function POST(req: Request) {
       { status: 400 }
     );
   }
-console.log(phone,'asdasdasd')
+
   const otp = Array.from({ length: 6 }, () => Math.floor(Math.random() * 9) + 1).join('');
 
   // DEV MODE
@@ -53,8 +53,9 @@ console.log(phone,'asdasdasd')
         expires_at: new Date(Date.now() + 10 * 60 * 1000),
       },
     });
-
-    return NextResponse.json({ success: true });
+    const response = NextResponse.json({ success: true })
+    console.log(response, 'asdasasdasda')
+    return response;
   } catch (error) {
     console.error("OTP Error:", error);
     return NextResponse.json(

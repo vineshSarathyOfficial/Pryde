@@ -107,7 +107,8 @@ export const sendOtp = async (phone: string) => {
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to send OTP");
-
+      console.log(data,'asdasasdasda')
+      return data;
       // alert(process.env.NEXT_PUBLIC_DEV_MODE ? "DEV MODE → Use OTP: 1234" : "OTP sent to your phone!");
       
     } catch (err: any) {
