@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { PackageImageComponent } from '../../components/PackageImageComponent';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
 import { useOrderDetailsStore } from '../../store/useOrderDetailsStore';
+import { showNotification } from '@/app/components/NotificationAlert';
 
 export default function PackageValueComponent({ onNext, selectedContent, setSelectedContent }: { onNext: () => void; selectedContent: any; setSelectedContent: (selectedContent: any) => void; }) {
   const { packageValue, setPackageValue } = useOrderDetailsStore();
@@ -33,9 +34,18 @@ export default function PackageValueComponent({ onNext, selectedContent, setSele
         </div>
         <div className="mt-auto pt-8">
           <button
-            onClick={onNext}
-            className={`w-full bg-black text-white py-3 rounded-lg text-lg font-semibold ${packageValue > 0 ? '' : 'opacity-50 cursor-not-allowed'}`}
-            disabled={!(packageValue > 0)}
+            onClick={()=>{
+              if(packageValue > 0) {
+                onNext();
+              }else{
+                    showNotification({
+          message: 'Please enter package value',
+          type: 'error',
+        })
+              }
+            }}
+            className={`w-full bg-black text-white py-3 rounded-lg text-lg font-semibold`}
+            // disabled={!(packageValue > 0)}
           >
             Next
           </button>

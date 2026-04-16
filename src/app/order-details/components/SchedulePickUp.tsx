@@ -11,12 +11,18 @@ import Image from 'next/image';
 import Calendar from '../../components/calender/Calendar';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
 import { useOrderDetailsStore } from '../../store/useOrderDetailsStore';
+import { showNotification } from '@/app/components/NotificationAlert';
 
 export default function SchedulePickUpComponent({ onNext, needCover, setNeedCover, selectedDate, setSelectedDate }: { onNext: () => void; needCover: boolean; setNeedCover: (value: boolean) => void; selectedDate: Date; setSelectedDate: (value: Date) => void; }) {
     const { coverOptions, setCoverOptions } = useOrderDetailsStore();
     // useEffect(() => {
     //     setNeedCover(false)
     // }, []);
+    // console.log(Boolean(selectedDate));
+    const isValidDate = (d: unknown): d is Date =>
+  d instanceof Date && !Number.isNaN(d.getTime());
+
+console.log(isValidDate(selectedDate));
 
     const isMobile = useMobileCheck();
     if (isMobile) {
@@ -62,12 +68,16 @@ export default function SchedulePickUpComponent({ onNext, needCover, setNeedCove
                 <div className="mt-auto pt-8">
                     <button
                         onClick={() => {
-                            if (selectedDate) {
+                            if (isValidDate(selectedDate)) {
                                 onNext();
+                            }else{
+                                showNotification({
+                                    message: 'Please select a date',
+                                    type: 'error',
+                                })
                             }
                         }}
-                        className={`w-full bg-black text-white py-3 rounded-lg text-lg font-semibold ${selectedDate instanceof Date && !isNaN(selectedDate.getTime()) ? '' : 'opacity-50 cursor-not-allowed'}`}
-                        disabled={!selectedDate}
+                        className={`w-full bg-black text-white py-3 rounded-lg text-lg font-semibold ${isValidDate(selectedDate) ? '' : 'cursor-not-allowed'}`}
                     >
                         Next
                     </button>

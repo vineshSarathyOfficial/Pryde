@@ -5,6 +5,7 @@ import Books from '../../assests/package-contnet/books.png';
 import Clothes from '../../assests/package-contnet/clothes.png';
 import Consumables from '../../assests/package-contnet/consumaables.png';
 import Electronics from '../../assests/package-contnet/electronics.png';
+import Premium from '../../assests/package-contnet/premium.png';
 import HouseHolds from '../../assests/package-contnet/house-hold.png';
 import Sports from '../../assests/package-contnet/sports.png';
 import Others from '../../assests/package-type/others.svg';
@@ -34,7 +35,7 @@ export default function PackageContentComponent({ onNext, selectedContent, setSe
 
   const packageContent: PackageContentItem[] = [
     { src: Books, alt: 'Books', text: 'Books & Documents' },
-    { src: Electronics, alt: 'Gadgets', text: 'Premium Gadgets' },
+    { src: Premium, alt: 'Premium', text: 'Premium Package' },
     { src: Gift, alt: 'gift', text: 'Gifts & Toys' },
     { src: Clothes, alt: 'Clothes', text: 'Clothes & Personal Items' },
     { src: HouseHolds, alt: 'HouseHolds', text: 'Household Items' },
@@ -60,6 +61,7 @@ export default function PackageContentComponent({ onNext, selectedContent, setSe
           text={item.text}
           selectedPackage={selectedContent}
           onClick={() => setSelectedContent(item)}
+          infoIcon={item.alt === 'Premium'}
         />
       ))}
     </div>

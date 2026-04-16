@@ -8,6 +8,7 @@ import { useOrderDetailsStore } from '../../store/useOrderDetailsStore';
 import RestrictedItem from './RestrictedItem';
 import OtherPackageContent from './OtherPackageContent';
 import PackageDimesion from '../../assests/package-type/dimension.png';
+import { showNotification } from '@/app/components/NotificationAlert';
 
 interface PackageType {
   src: string;
@@ -75,12 +76,21 @@ export default function PackageTypeComponent({
   const renderNextButton = () => (
     <div className={`${isMobile ? 'mt-auto' : 'flex justify-end mt-auto'} pt-8`}>
       <button
-        onClick={onNext}
-        disabled={!selectedPackageWeightOption}
+        onClick={()=>{
+          if(selectedPackageWeightOption) {
+            onNext();
+          }else{
+                  showNotification({
+        message: 'Please choose package weight',
+        type: 'error',
+      })
+          }
+        }}
+        // disabled={!selectedPackageWeightOption}
         className={`${isMobile
             ? 'w-full bg-black text-white py-3 rounded-lg text-lg font-semibold'
             : `pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${selectedPackageWeightOption ? '' : 'hidden'}`
-          } ${!selectedPackageWeightOption ? 'opacity-50 cursor-not-allowed' : ''}`}
+          }`}
       >
         Next
       </button>

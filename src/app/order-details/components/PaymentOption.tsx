@@ -253,7 +253,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
 
           <div className="flex items-center gap-2 mb-6 text-black-600 font-semibold" onClick={() => gotoPromo()}>
             <Image src={Cash} alt="info" width={24} height={24} />
-            <span>Pay at your convenient</span>
+            <span>Pay cash at</span>
           </div>
 
           {/* Payment Buttons */}

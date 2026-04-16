@@ -127,17 +127,17 @@ const initialPackageType: PackageDetails = { src: '', alt: '', text: '' };
 const initialCoverOptions = [
   {
     label: 'Office Envelope',
-    subLabel: `28 x 12.5 cm`,
+    subLabel: `W 28 x H 12.5 cm`,
     selected: true,
   },
   {
-    label: 'A3, A4 Envelop',
-    subLabel: `28 x 39 cm`,
+    label: 'A4 Envelop',
+    subLabel: `W 21 x H 31 cm`,
     selected: false,
   },
   {
     label: 'Paper Bag',
-    subLabel: `35 x 50 cm`,
+    subLabel: `W 35 x H 40 cm`,
     selected: false,
   },
 ];
