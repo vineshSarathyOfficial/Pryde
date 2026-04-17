@@ -1,8 +1,20 @@
 import { NextResponse } from "next/server";
 import prisma from "../../../../lib/prisma";
-import dayjs from "dayjs";
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 
+export function formatDate(dateString: any): string {
+  if (!dateString) return '';
+
+  return dayjs.utc(dateString)
+    .tz('Asia/Kolkata')
+    .format('ddd, D MMM YY - h:mm A');
+}
 export async function POST(req: Request) {
   try {
     const { orderId } = await req.json();
@@ -40,15 +52,8 @@ export async function POST(req: Request) {
       const statusKey = entry.status;
       const prettyLabel = statusLabelMap[statusKey] || statusKey;
 
-      // format: Sat, 26th Nov '25 - 9:02 am
-      const date = new Date(entry?.created_at || '');
-      const day = date.toLocaleDateString('en-US', { weekday: 'short' });
-      const dayNum = date.getDate();
-      const month = date.toLocaleDateString('en-US', { month: 'short' });
-      const year = date.toLocaleDateString('en-US', { year: '2-digit' });
-      const time = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-      const formattedDate = `${day}, ${dayNum} ${month} ${year} - ${time}`;
-      // console.log(formattedDate)
+      const formattedDate = formatDate(entry?.created_at);
+      console.log(formattedDate)
       const isDelivered = statusKey === "delivered";
 
       return {
