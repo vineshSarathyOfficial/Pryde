@@ -6,6 +6,7 @@ import { Package, Clock, MapPin, Calendar, Truck, CheckCircle, XCircle } from 'l
 import { useProfileStore } from '../store/useProfileStore';
 import { getOrderList } from '../services/orderService';
 import { cancelOrder } from '../delivery-partner/services';
+import { showNotification } from '../components/NotificationAlert';
 
 interface Order {
   id: string;
@@ -109,7 +110,18 @@ export default function YourOrdersPage() {
     }
   };
   const handleCancelOrder = async (orderId: string) => {
-    await cancelOrder(orderId, 'User cancelled order').then(() => fetchOrders());
+    showNotification({
+      type: 'info',
+      message: 'Order cancellation request sent successfully',
+    })
+    await cancelOrder(orderId, 'User cancelled order').then(() => {
+      showNotification({
+        type: 'success',
+        message: 'Order cancelled successfully',
+      })
+      fetchOrders()
+    }
+  );
   };
 
   return (
@@ -166,18 +178,18 @@ export default function YourOrdersPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-black-500" />
-                    <span>Date: {order.schedule_pickup_date}</span>
+                    <span>Date: {new Date(order.schedule_pickup_date).toLocaleDateString()}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-black-500" />
-                    <span>Time: {new Date(order.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                    <span>Time: {new Date(order.created_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' })}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Package className="w-4 h-4 sm:w-5 sm:h-5 text-black-500" />
                     <span>Package Type: {order.package_type}</span>
                   </div>
                 </div>
-                {activeTab === 'current' && (
+                {order.status !== 'cancelled' && order.status !== 'delivered' && (
                  <div className="mt-6 flex flex-col sm:flex-row justify-end gap-3">
                   <Link href={`/track-order?orderId=${order.id}`} className="w-full sm:w-auto text-center bg-gray-200 text-gray-700 px-5 py-2 rounded-full font-medium hover:bg-gray-300 transition-colors duration-200 text-sm sm:text-base">
                     Track Order

@@ -12,7 +12,7 @@ import { useRouter } from 'next/navigation';
 export default function OrderSuccessComponent() {
   const isMobile = useMobileCheck();
   const resetAllStores = useResetStores();
-   const router = useRouter();
+  const router = useRouter();
 
   // useEffect(() => {
   //   showNotification({
@@ -36,6 +36,14 @@ export default function OrderSuccessComponent() {
         <h2 className="text-2xl font-bold mb-4">Booked Successfully</h2>
         <div className="flex flex-wrap justify-center gap-4">
           <p style={{ fontWeight: 500, fontSize: '16px', color: '#8B8888' }}>Thank you for choosing Pryde. Your booking details have been sent to your registered mobile number. Our delivery partner will contact you shortly to arrange parcel pickup.</p>
+        </div>
+        <div className="flex justify-end mt-auto pt-8 ">
+          <button
+            onClick={() => { router.push('/'); resetAllStores(); }}
+            className={`pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800`}
+          >
+            Back to Home
+          </button>
         </div>
       </div>
     )

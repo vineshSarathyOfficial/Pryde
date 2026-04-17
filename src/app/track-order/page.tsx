@@ -65,7 +65,7 @@ export default function TrackOrderPage() {
   const searchParams = useSearchParams();
   const orderId = searchParams.get("orderId") as string;
   const [trackingSteps, setTrackingSteps] = useState<any[]>([]);
-  console.log(orderId)
+  console.log(trackingSteps)
   useEffect(() => {
     getOrderTracking(orderId).then((res) => {
       if (res.success) {
@@ -97,7 +97,7 @@ export default function TrackOrderPage() {
             <h2 className="text-2xl font-bold mb-2 mt-4">Track Your Parcel</h2>
             <button className="w-full flex items-center justify-center mt-auto bg-[#E9E9E9] text-[#222222] py-4 rounded-lg text-lg font-semibold">
               <Image src={Pack} alt="Order ID" width={24} height={24} className="mr-2" />
-              {orderId}
+              Order ID : {orderId}
             </button>
             <div className="space-y-4 ">
               <Stepper trackingSteps={trackingSteps} />

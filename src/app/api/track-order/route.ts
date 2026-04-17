@@ -17,6 +17,7 @@ export async function POST(req: Request) {
         orderstatus: { orderBy: { created_at: "asc" } },
       },
     });
+    console.log(order)
 
     if (!order) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
@@ -40,8 +41,14 @@ export async function POST(req: Request) {
       const prettyLabel = statusLabelMap[statusKey] || statusKey;
 
       // format: Sat, 26th Nov '25 - 9:02 am
-      const formattedDate = dayjs(entry.created_at).format("ddd, D MMM 'YY - h:mm a");
-
+      const date = new Date(entry?.created_at || '');
+      const day = date.toLocaleDateString('en-US', { weekday: 'short' });
+      const dayNum = date.getDate();
+      const month = date.toLocaleDateString('en-US', { month: 'short' });
+      const year = date.toLocaleDateString('en-US', { year: '2-digit' });
+      const time = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+      const formattedDate = `${day}, ${dayNum} ${month} ${year} - ${time}`;
+      // console.log(formattedDate)
       const isDelivered = statusKey === "delivered";
 
       return {

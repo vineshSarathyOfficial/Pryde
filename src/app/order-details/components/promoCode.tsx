@@ -25,13 +25,13 @@ const couponList = [
     name: 'pryde25',
     description: 'Get upto 25% discount on your shipping',
     discount: 25,
-  },
-  {
-    id: 2,
-    name: 'Newyear15',
-    description: 'Get 15% discount on your shipping',
-    discount: 15,
-  },
+  }
+  // {
+  //   id: 2,
+  //   name: 'Newyear15',
+  //   description: 'Get 15% discount on your shipping',
+  //   discount: 15,
+  // },
 ]
   if (isMobile) {
     return (
