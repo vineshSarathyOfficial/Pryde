@@ -37,10 +37,10 @@ export default function OrderSuccessComponent() {
         <div className="flex flex-wrap justify-center gap-4">
           <p style={{ fontWeight: 500, fontSize: '16px', color: '#8B8888' }}>Thank you for choosing Pryde. Your booking details have been sent to your registered mobile number. Our delivery partner will contact you shortly to arrange parcel pickup.</p>
         </div>
-        <div className="flex justify-end mt-auto pt-8 ">
+        <div className="flex text-center justify-center pt-8 w-full">
           <button
             onClick={() => { router.push('/'); resetAllStores(); }}
-            className={`pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800`}
+            className={`w-full pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800`}
           >
             Back to Home
           </button>

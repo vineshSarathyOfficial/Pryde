@@ -17,6 +17,7 @@ import Paints from '../../assests/package-contnet/PaintsNonHazardous.png';
 import Hardwares from '../../assests/package-contnet/HardwaresMachines.png';
 import FMCG from '../../assests/package-contnet/FMCGProducts.png';
 import { useMobileCheck } from '../../hooks/useMobileCheck';
+import { showNotification } from '@/app/components/NotificationAlert';
 
 interface PackageContentItem {
   src: string;
@@ -66,17 +67,25 @@ export default function PackageContentComponent({ onNext, selectedContent, setSe
       ))}
     </div>
   );
-
+console.log()
   const renderNextButton = () => (
     <div className={`${isMobile ? 'mt-auto pt-8' : 'flex justify-end mt-auto pt-8'}`}>
       <button
-        onClick={onNext}
-        disabled={!selectedContent}
+        onClick={()=>{
+          if(!Boolean(selectedContent.alt)){
+            showNotification({
+              message: 'Please select a package content',
+              type: 'error',
+            })
+            return;
+          }
+          onNext()
+        }}
         className={`${
           isMobile
             ? `w-full bg-black text-white py-3 rounded-lg text-lg font-semibold ${selectedContent ? '' : 'hidden'}`
             : `pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${selectedContent ? '' : 'hidden'}`
-        } ${!selectedContent ? 'opacity-50 cursor-not-allowed' : ''}`}
+        } `}
       >
         Next
       </button>

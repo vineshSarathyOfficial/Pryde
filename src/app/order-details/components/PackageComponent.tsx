@@ -9,6 +9,7 @@ import PaperBag from '../../assests/package-type/paperBag.png'
 import Others from '../../assests/package-type/others.png';
 import Restricted from '../../assests/package-type/restricted.png';
 import { PackageImageComponent } from '../../components/PackageImageComponent';
+import { showNotification } from '@/app/components/NotificationAlert';
 
 interface PackageItem {
   src: any;
@@ -52,13 +53,21 @@ export default function PackageComponent({ onNext, selectedPackage, setSelectedP
   const renderNextButton = () => (
     <div className={`${isMobile ? 'mt-auto pt-8' : 'flex justify-end mt-auto pt-8'}`}>
       <button
-        onClick={onNext}
-        disabled={!selectedPackage}
+        onClick={()=>{
+          if(!Boolean(selectedPackage.alt)){
+            showNotification({
+              message: 'Please select a package type',
+              type: 'error',
+            })
+            return;
+          }
+          onNext()
+        }}
         className={`${
           isMobile
             ? 'w-full bg-black text-white py-3 rounded-lg text-lg font-semibold'
             : `pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${selectedPackage ? '' : 'hidden'}`
-        } ${!selectedPackage ? 'opacity-50 cursor-not-allowed' : ''}`}
+        }`}
       >
         Next
       </button>
