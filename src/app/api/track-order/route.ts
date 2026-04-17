@@ -8,7 +8,7 @@ dayjs.extend(utc);
 dayjs.extend(timezone);
 
 
-export function formatDate(dateString: any): string {
+function formatDate(dateString: any): string {
   if (!dateString) return '';
 
   return dayjs.utc(dateString)
@@ -29,7 +29,6 @@ export async function POST(req: Request) {
         orderstatus: { orderBy: { created_at: "asc" } },
       },
     });
-    console.log(order)
 
     if (!order) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
@@ -53,7 +52,7 @@ export async function POST(req: Request) {
       const prettyLabel = statusLabelMap[statusKey] || statusKey;
 
       const formattedDate = formatDate(entry?.created_at);
-      console.log(formattedDate)
+
       const isDelivered = statusKey === "delivered";
 
       return {
