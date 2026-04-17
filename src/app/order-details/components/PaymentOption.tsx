@@ -26,11 +26,12 @@ import Cash from '@/app/assests/cash.png';
 import RestrictedItem from './RestrictedItem';
 import PackageDimesion from '../../assests/package-type/dimension.png';
 import { useRouter } from 'next/navigation';
+import PremiumInfoModal from '@/app/components/PremiumInfoModal';
 
 
 export default function PaymentOptionComponent({ step, gotoPromo, onNext, selectedOption, setSelectedOption, setPaymentProgress, paymentProgress }: { step: number; gotoPromo: () => void; onNext: (transactionID: string) => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; setPaymentProgress: (progress: boolean) => void; paymentProgress: boolean; }) {
   const isMobile = useMobileCheck();
-  const { packageType, selectedPackageWeightOption } = useOrderDetailsStore();
+  const { packageType, selectedPackageWeightOption, packageContent } = useOrderDetailsStore();
   const [clickedInfo, setClickedInfo] = useState(false);
   const [showTotalInfo, setShowTotalInfo] = useState(false);
   const [totalPopupTransform, setTotalPopupTransform] = useState('translateY(100%)');
@@ -45,6 +46,8 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
   const [isPaymentProcessing, setIsPaymentProcessing] = useState(false);
   const router = useRouter();
   const { setOrder, order } = useOrderStore();
+  const isPremium = packageContent?.[0]?.alt === 'Premium';
+  const [showPremiumInfo, setShowPremiumInfo] = useState(false);
 
   // State for payment method selection
   // const [paymentMethod, setPaymentMethod] = useState('online'); // 'online' or 'cash'
@@ -80,6 +83,9 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
       basePrice = (priceOptions['Others'] as Record<string, number>)[selectedPackageWeightOption] || 0;
     }
     const updatedDeliveryOption = [...deliveryOptions]
+    if (isPremium) {
+      basePrice += 49;
+    }
     setDeliveryOptions(updatedDeliveryOption.map((i) => ({ ...i, description: deliveryText, price: basePrice })))
 
     setOgPrice(basePrice);
@@ -91,6 +97,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
     if (needCover) {
       finalPrice += 9;
     }
+
     setUnDiscountedPrice(finalPrice);
     // Apply promo to final price
     let displayPrice = finalPrice;
@@ -116,7 +123,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
   //     setTimeout(() => setShowPopup(false), 500);
   //   }
   // }, [clickedInfo]);
-
+// console.log(isPremium)
   useEffect(() => {
     if (showTotalInfo) {
       setTotalPopupTransform('translateY(0%)');
@@ -210,23 +217,21 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
             <Image src={InfoIcon} alt="info" width={13} height={13} className="inline-block" />
             <p className="text-sm text-gray-500" style={{ fontWeight: 500, fontSize: '13px', color: '#7B7777' }}>Book before 3pm for same day pickup and delivery.</p>
           </div>
-          <div className="flex items-start gap-3 p-2 mt-2">
+          {!isPremium && <div className="flex items-center gap-3 p-2 mt-2">
             <div className="w-6 h-6 border-2 border-gray-800 rounded flex items-center justify-center flex-shrink-0 mt-1">
               <Image src={isSecured ? Secure : UnSelectedSecure} alt="secure" width={24} height={24} onClick={() => setIsSecured(!isSecured)} />
             </div>
             <div className="flex-1">
-              <h3 className="font-bold text-lg mb-1">
-                Secure your package for just ₹49
-              </h3>
-              <p className="text-gray-500 text-sm">
-                Claim upto ₹299 in case of loss or damage
+              <p className="font-bold text-sm">
+                Add Premium Packaging at just ₹49 <Image src={SmallInfo} onClick={() => setShowPremiumInfo(!showPremiumInfo)} alt="info" width={13} height={13} className="inline-block" />
               </p>
             </div>
-          </div>
+          </div>}
 
         </div>
 
-
+      {/* Modal is fixed-position, so it overlays the full screen */}
+      <PremiumInfoModal isOpen={showPremiumInfo} onClose={() => setShowPremiumInfo(false)} />
         {/* Sticky payment footer */}
         <div className="p-4 shadow-[0_-4px_6px_rgba(0,0,0,0.1)]" style={{ position: 'sticky', bottom: 0 }}>
           {/* Total */}
@@ -357,6 +362,10 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
                     <span>GST Inc</span>
                     <span>₹0</span>
                   </div>
+                  {isPremium && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
+                    <span>Premium Package</span>
+                    <span className="text-gray-900"> ₹49</span>
+                  </div>}
                   {needCover && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
                     <span>Added cover</span>
                     <span className="text-gray-900"> ₹9</span>
@@ -365,7 +374,6 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
                     <span>Package Insurance</span>
                     <span>+ ₹49</span>
                   </div>}
-
                   {promoCode && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
                     <span>Coupon Applied</span>
                     <span className="text-gray-900">- ₹{unDiscountedPrice - promoPrice}</span>

@@ -67,7 +67,7 @@ export default function PackageContentComponent({ onNext, selectedContent, setSe
       ))}
     </div>
   );
-console.log()
+
   const renderNextButton = () => (
     <div className={`${isMobile ? 'mt-auto pt-8' : 'flex justify-end mt-auto pt-8'}`}>
       <button
@@ -83,7 +83,7 @@ console.log()
         }}
         className={`${
           isMobile
-            ? `w-full bg-black text-white py-3 rounded-lg text-lg font-semibold ${selectedContent ? '' : 'hidden'}`
+            ? `w-full ${selectedContent.alt === 'Premium' ? 'bg-[#F8A023]' : 'bg-black'}  text-white py-3 rounded-lg text-lg font-semibold ${selectedContent ? '' : 'hidden'}`
             : `pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${selectedContent ? '' : 'hidden'}`
         } `}
       >

@@ -10,7 +10,6 @@ export default function PackageValueComponent({ onNext, selectedContent, setSele
   const { packageValue, setPackageValue } = useOrderDetailsStore();
   const isMobile = useMobileCheck();
   
-
   if (isMobile) {
     return (
       <div className="h-[calc(100vh-180px)] flex flex-col p-4">
@@ -24,6 +23,7 @@ export default function PackageValueComponent({ onNext, selectedContent, setSele
             text={selectedContent?.[0]?.text}
             selectedPackage={selectedContent}
             onClick={() => setSelectedContent(selectedContent)}
+            infoIcon={selectedContent?.[0]?.alt === 'Premium'}
           />
         </div>
         <h2 className="text-2xl font-bold mb-4 mt-8">Package Value</h2>

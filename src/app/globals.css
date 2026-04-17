@@ -385,12 +385,53 @@ h3 {
   cursor: pointer;
   border-radius: 10px;
 
-  &.selected {
+  /* Premium package (infoIcon=true): rounded gradient border */
+  &.premium-border {
+    /* Use a pseudo-element for the gradient border so border-radius is
+       guaranteed to apply across browsers. */
+    position: relative;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    overflow: hidden; /* also clips inner image to rounded corners */
+  }
+
+  &.premium-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px; /* border thickness */
+    border-radius: 10px;
+    background: linear-gradient(135deg, #B4957A, #FCCA9E);
+
+    /* Punch the center out so only the border remains */
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &.premium-border > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Premium selected background should be #FCE4C3 */
+  &.premium-border.selected {
+    background: #FCE4C3;
+  }
+
+  /* Non-premium selected state */
+  &.selected:not(.premium-border) {
     background: #EDF6FC;
     border: 2px solid #0D75EB80;
   }
 
-  &:not(.selected) {
+  /* Non-premium not-selected state */
+  &:not(.selected):not(.premium-border) {
     border: 1px solid #C5C3C3;
   }
 }
@@ -889,6 +930,14 @@ h3 {
 }
 
 .premium-info {
-    top: -15px;
-    right: -13px;
+    top: -11px;
+    right: -11px;
+}
+
+.premium-stars {
+    z-index: 9;
+    height: 20px;
+    width: 20px;
+    right: 8px;
+    top: 8px;
 }

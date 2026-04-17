@@ -4,6 +4,7 @@ import Image from "next/image";
 import React, { useState } from 'react';
 import SmallInfo from '@/app/assests/smallinfo.svg';
 import PremiumInfoModal from './PremiumInfoModal';
+import Stars from '@/app/assests/premium/stars.png';
 
 export const PackageImageComponent = ({
   src,
@@ -23,12 +24,7 @@ export const PackageImageComponent = ({
   const [isPremiumInfoOpen, setIsPremiumInfoOpen] = useState(false);
 
   return (
-    <div className="flex flex-col items-center max-w-[150px]">
-      <div
-        className={` relative package-image rounded flex items-center justify-center transition-all duration-300 cursor-pointer 
-        ${alt === selectedPackage?.alt ? 'selected' : 'not-selected'}`}
-        onClick={onClick}
-      >
+    <div className="relative flex flex-col items-center max-w-[150px]">
         {infoIcon && (
           <button
             type="button"
@@ -43,6 +39,16 @@ export const PackageImageComponent = ({
             <Image className="w-4 h-4" src={SmallInfo} alt="info" unoptimized />
           </button>
         )}
+        {infoIcon && (
+          <Image className="absolute premium-stars" src={Stars} alt="stars" unoptimized />
+        )}
+
+      <div
+        className={`${infoIcon ? 'premium-border' : ''} package-image rounded flex items-center justify-center transition-all duration-300 cursor-pointer 
+        ${alt === selectedPackage?.alt ? 'selected' : 'not-selected'}
+        `}
+        onClick={onClick}
+      >
         <Image className="pryde-product-image" src={src} alt={alt} unoptimized />
       </div>
       <p className="package-title-text text-center mt-2">{text}</p>

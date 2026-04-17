@@ -250,7 +250,7 @@ export default function OrderDetails() {
     <PackageValueComponent key={otherPackage ? (isEnvelope ? "step-4" : "step-5") : (isEnvelope ? "step-3" : "step-4")} onNext={handleNext} selectedContent={packageContent} setSelectedContent={setPackageContent} />,
     <SchedulePickUpComponent key={otherPackage ? (isEnvelope ? "step-5" : "step-6") : (isEnvelope ? "step-4" : "step-5")} onNext={handleNext} needCover={needCover} setNeedCover={setNeedCover}
       selectedDate={new Date(pickupSchedule.date)} setSelectedDate={(date: Date) => setPickupSchedule({ ...pickupSchedule, date: date.toISOString().split('T')[0] })} />,
-    <PaymentOptionComponent key={otherPackage ? (isEnvelope ? "step-6" : "step-7") : (isEnvelope ? "step-5" : "step-6")} step={step} gotoPromo={handleNext} onNext={handleProceedToPay} selectedOption={selectedOption}
+    <PaymentOptionComponent key={otherPackage ? (isEnvelope ? "step-6" : "step-7") : (isEnvelope ? "step-5" : "step-6")} step={step}  gotoPromo={handleNext} onNext={handleProceedToPay} selectedOption={selectedOption}
       setSelectedOption={setSelectedOption} promoCode={promoCode} setPaymentProgress={setPaymentProgress} paymentProgress={paymentProgress} />,
       <PromoCodeComponent key={'step-10'} onNext={handleBack} promoCode={promoCode} setPromoCode={setPromoCode} />,
     // <RestrictedItem key={otherPackage ? (isEnvelope ? "step-7" : "step-8") : (isEnvelope ? "step-6" : "step-7")} />,
