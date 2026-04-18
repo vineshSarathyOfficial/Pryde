@@ -83,9 +83,9 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
       basePrice = (priceOptions['Others'] as Record<string, number>)[selectedPackageWeightOption] || 0;
     }
     const updatedDeliveryOption = [...deliveryOptions]
-    if (isPremium) {
-      basePrice += 49;
-    }
+    // if (isPremium) {
+    //   basePrice += 49;
+    // }
     setDeliveryOptions(updatedDeliveryOption.map((i) => ({ ...i, description: deliveryText, price: basePrice })))
 
     setOgPrice(basePrice);
@@ -96,6 +96,9 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
     }
     if (needCover) {
       finalPrice += 9;
+    }
+    if (isPremium) {
+      finalPrice += 49;
     }
 
     setUnDiscountedPrice(finalPrice);
@@ -123,7 +126,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
   //     setTimeout(() => setShowPopup(false), 500);
   //   }
   // }, [clickedInfo]);
-// console.log(isPremium)
+  // console.log(isPremium)
   useEffect(() => {
     if (showTotalInfo) {
       setTotalPopupTransform('translateY(0%)');
@@ -131,14 +134,14 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
       setTotalPopupTransform('translateY(100%)');
     }
   }, [showTotalInfo]);
-  const handlePayment = async (method: 'online' | 'cash') => {
+  const handlePayment = async (method: 'online' | 'cash_pickup' | 'cash_delivery') => {
     if (!authenticated) {
       showNotification({ message: 'Please login to proceed with payment.', type: 'error' });
       router.push(`/user-login?step=${step}`);
       return;
     }
 
-    setPaymentMethod(method);
+    // setPaymentMethod(method);
     setIsPaymentProcessing(true);
 
     try {
@@ -157,9 +160,9 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
         } else {
           showNotification({ message: 'Payment failed. Please try again.', type: 'error' });
         }
-      } else if (method === 'cash') {
+      } else if (method === 'cash_pickup' || method === 'cash_delivery') {
         setPaymentProgress(true);
-        onNext('');
+        onNext(method);
       } else {
         alert('Please select a payment method.');
         showNotification({ message: 'Please select a payment method.', type: 'error' });
@@ -217,21 +220,45 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
             <Image src={InfoIcon} alt="info" width={13} height={13} className="inline-block" />
             <p className="text-sm text-gray-500" style={{ fontWeight: 500, fontSize: '13px', color: '#7B7777' }}>Book before 3pm for same day pickup and delivery.</p>
           </div>
-          {!isPremium && <div className="flex items-center gap-3 p-2 mt-2">
-            <div className="w-6 h-6 border-2 border-gray-800 rounded flex items-center justify-center flex-shrink-0 mt-1">
-              <Image src={isSecured ? Secure : UnSelectedSecure} alt="secure" width={24} height={24} onClick={() => setIsSecured(!isSecured)} />
-            </div>
-            <div className="flex-1">
-              <p className="font-bold text-sm">
-                Add Premium Packaging at just ₹49 <Image src={SmallInfo} onClick={() => setShowPremiumInfo(!showPremiumInfo)} alt="info" width={13} height={13} className="inline-block" />
+          {!isPremium && <div className="flex items-center align-normal gap-2 p-2 mt-2">
+
+            <div className="flex items-center gap-1">
+              <label htmlFor="use-your-receiver-details-toggle" className="relative flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  id="use-your-receiver-details-toggle"
+                  className="sr-only peer"
+                  checked={isSecured}
+                  onChange={() => setIsSecured(!isSecured)}
+                />
+                <div className="w-5 h-5 bg-gray-400 rounded-full flex items-center justify-center peer-checked:bg-gray-600" style={{ borderRadius: '5px' }}>
+                  {isSecured && (
+                    <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  )}
+                </div>
+                <span className="ml-2 text-lg flex gap-2 text-gray-900">
+                <p className="font-bold text-sm">
+                  Add Premium Packaging at just ₹49
+                </p>
+                  <Image src={SmallInfo} onClick={() => setShowPremiumInfo(!showPremiumInfo)} alt="info" width={13} height={13} className="inline-block" />
+                  </span>
+              </label>
+              {/* <div className="border-gray-800 rounded flex items-center justify-center flex-shrink-0 mt-1">
+              <Image src={isSecured ? Secure : UnSelectedSecure} alt="secure" width={16} height={16} onClick={() => setIsSecured(!isSecured)} />
+            </div> */}
+              {/* <p className="font-bold text-sm">
+                Add Premium Packaging at just ₹49 
               </p>
+              <Image src={SmallInfo} onClick={() => setShowPremiumInfo(!showPremiumInfo)} alt="info" width={13} height={13} className="inline-block" /> */}
             </div>
           </div>}
 
         </div>
 
-      {/* Modal is fixed-position, so it overlays the full screen */}
-      <PremiumInfoModal isOpen={showPremiumInfo} onClose={() => setShowPremiumInfo(false)} />
+        {/* Modal is fixed-position, so it overlays the full screen */}
+        <PremiumInfoModal isOpen={showPremiumInfo} onClose={() => setShowPremiumInfo(false)} />
         {/* Sticky payment footer */}
         <div className="p-4 shadow-[0_-4px_6px_rgba(0,0,0,0.1)]" style={{ position: 'sticky', bottom: 0 }}>
           {/* Total */}
@@ -266,7 +293,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
             <button
               onClick={() => {
                 setCashPaymentType('COP');
-                handlePayment('cash');
+                handlePayment('cash_pickup');
               }}
               disabled={paymentProgress}
               className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 transition-colors hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed"
@@ -278,7 +305,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
             <button
               onClick={() => {
                 setCashPaymentType('COD');
-                handlePayment('cash');
+                handlePayment('cash_delivery');
               }}
               disabled={paymentProgress}
               className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 transition-colors hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed"
@@ -364,14 +391,14 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
                   </div>
                   {isPremium && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
                     <span>Premium Package</span>
-                    <span className="text-gray-900"> ₹49</span>
+                    <span className="text-gray-900"> + ₹49</span>
                   </div>}
                   {needCover && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
                     <span>Added cover</span>
-                    <span className="text-gray-900"> ₹9</span>
+                    <span className="text-gray-900"> + ₹9</span>
                   </div>}
                   {isSecured && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
-                    <span>Package Insurance</span>
+                    <span>Package Package</span>
                     <span>+ ₹49</span>
                   </div>}
                   {promoCode && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
@@ -556,7 +583,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
           <div className="flex justify-between items-center mt-2">
             <a href="#" className="text-black-600 text-sm font-semibold">Apply Coupon Code &#x25BE;</a>
             <button
-              onClick={() => handlePayment('cash')}
+              onClick={() => handlePayment('cash_pickup')}
               className="bg-black text-white px-8 py-3 rounded-lg hover:bg-gray-800 font-semibold"
             >
               Proceed to pay

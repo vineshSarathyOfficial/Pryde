@@ -275,7 +275,7 @@ export default function MobileSenderReceiverDetails() {
                                     value={pickUpDetails.instruction}
                                     onChange={(e) => setPickUpDetails({ instruction: e.target.value })}
                                 />
-                                <div className="input-class-pryde rounded-lg flex p-2">
+                                <div className="rounded-lg flex p-2">
                                     <label htmlFor="use-your-sender-details-toggle" className="relative flex items-center cursor-pointer">
                                         <input
                                             type="checkbox"
@@ -284,7 +284,7 @@ export default function MobileSenderReceiverDetails() {
                                             checked={useYourSenderDetails}
                                             onChange={() => handleUseYourSenderDetails()}
                                         />
-                                        <div className="w-6 h-6 bg-gray-400 rounded-none flex items-center justify-center peer-checked:bg-gray-600">
+                                        <div className="w-6 h-6 bg-gray-400 flex items-center justify-center peer-checked:bg-gray-600" style={{borderRadius:'5px'}}>
                                             {useYourSenderDetails && (
                                                 <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
@@ -379,7 +379,7 @@ export default function MobileSenderReceiverDetails() {
                                     value={dropDetails.instruction}
                                     onChange={(e) => setDropDetails({ instruction: e.target.value })}
                                 />
-                                <div className="input-class-pryde rounded-lg flex p-2">
+                                <div className="rounded-lg flex p-2">
                                     <label htmlFor="use-your-receiver-details-toggle" className="relative flex items-center cursor-pointer">
                                         <input
                                             type="checkbox"
@@ -388,7 +388,7 @@ export default function MobileSenderReceiverDetails() {
                                             checked={useYourReceiverDetails}
                                             onChange={() => handleUseYourReceiverDetails()}
                                         />
-                                        <div className="w-6 h-6 bg-gray-400 rounded-none flex items-center justify-center peer-checked:bg-gray-600">
+                                        <div className="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center peer-checked:bg-gray-600" style={{borderRadius:'5px'}}>
                                             {useYourReceiverDetails && (
                                                 <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>

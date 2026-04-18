@@ -152,8 +152,9 @@ export default function OrderDetails() {
 
 // important note
 //  for now we are not accepting online payment method, so in this below payload im setting default cash methods
-  const handleProceedToPay = async(transactionID:string=order.paymentDetails?.razorpay_payment_id || '') => {
-    // console.log(transactionID)
+  const handleProceedToPay = async(method:string) => {
+    console.log(method)
+
     setPaymentProgress(true);
    const orderID = generatePrydeID().toString();
    const orderPayload : OrderData = {
@@ -187,7 +188,7 @@ export default function OrderDetails() {
     schedule_pickup_option: "Immediate",
     delivery_option: "Express",
     payment_method: "Cash",
-    cash_payment_type: cashPaymentType as "COD" | "COP" | undefined,
+    cash_payment_type: method === 'cash_pickup' ? "COP" : "COD",
     transaction_id: `${orderID}_Cash`,
     status: 'yetToPickUp',
     user_id: id,

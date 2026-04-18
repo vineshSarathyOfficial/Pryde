@@ -93,7 +93,7 @@ const handleCollectOrder = async () => {
           <div className="w-px h-full bg-gray-300"></div>
         </div>
         <div className="flex-grow">
-          <h2 className="text-xl font-bold">{sender_name}</h2>
+          <h2 className="text-xl font-bold">{sender_name} {}</h2>
           <div className="flex items-center my-2">
             <span className="text-green-500 mr-2">●</span>
             <p>{sender_address}</p>
@@ -103,7 +103,7 @@ const handleCollectOrder = async () => {
             <p>{receiver_address}</p>
           </div>
           <div className="flex justify-between items-center mb-4">
-            <p className="text-blue-500 font-bold text-lg">{phone}</p>
+            <a href={`tel:${phone}`} className="text-blue-500 font-bold text-lg">{phone}</a>
             <p className={`${paymentColor} font-bold`}>{payment}</p>
           </div>
           {order.status === 'delivered' ? <button className="w-full bg-green-600 text-white py-3 rounded-lg font-bold text-lg">Delivered</button> : 

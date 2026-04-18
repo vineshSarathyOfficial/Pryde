@@ -207,7 +207,7 @@ export default function Navbar() {
                   </Link>
                   <Link href="/join-delivery-partner" onClick={() => setIsMenuOpen(false)}>
                     <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                      Delivery Partner
+                      Join as Delivery Partner
                     </button>
                   </Link>
                   <Link href="/business-delivery" onClick={() => setIsMenuOpen(false)}> 
@@ -227,7 +227,7 @@ export default function Navbar() {
                 : <>
                    <Link href="/join-delivery-partner" onClick={() => setIsMenuOpen(false)}>
                     <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                      Delivery Partner
+                      Join as Delivery Partner
                     </button>
                   </Link>
                   <Link href="/business-delivery" onClick={() => setIsMenuOpen(false)}>

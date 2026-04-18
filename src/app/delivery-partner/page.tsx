@@ -74,7 +74,7 @@ const DeliveryPartnerPage = () => {
     <div className="p-4 font-sans bg-gray-50 min-h-screen">
       <div className="container mx-auto">
         <div className="md:flex md:justify-between md:items-center mb-6">
-          <h1 className="text-2xl font-bold mb-4 md:mb-0">Today's Orders</h1>
+          <h1 className="text-2xl font-bold mb-4 md:mb-0"> Today's Orders </h1>
           <div className="flex justify-around md:justify-end md:space-x-4">
 
             {/* Pickup Tab */}
