@@ -197,7 +197,7 @@ const handleCollectOrder = async () => {
               Recommended
             </span>
           )}
-          {distanceLabel && (
+          {/* {distanceLabel && (
             <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700">
               {distanceLabel}
             </span>
@@ -206,7 +206,7 @@ const handleCollectOrder = async () => {
             <span className="rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-700">
               {durationText}
             </span>
-          )}
+          )} */}
           <span className={`rounded-full px-3 py-1 text-xs font-semibold ${scheduleBadge.className}`}>
             {scheduleBadge.label}
           </span>
