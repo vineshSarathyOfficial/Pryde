@@ -24,6 +24,7 @@
     "bcryptjs": "^3.0.2",
     "dayjs": "^1.11.19",
     "dotenv": "^17.2.3",
+    "file-saver": "^2.0.5",
     "framer-motion": "^12.23.5",
     "html2canvas": "^1.4.1",
     "jose": "^6.1.0",
@@ -46,6 +47,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
+    "@types/file-saver": "^2.0.7",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^20",
     "@types/pg": "^8.15.6",

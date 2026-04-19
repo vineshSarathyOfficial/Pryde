@@ -15,10 +15,79 @@ interface OrderCardProps {
     pickup_location?: string;
     status?: string;
     delivery_location: string;
+    pickupZoneId?: string;
+    deliveryZoneId?: string;
+    schedule_pickup_date?: string;
+    payment_method?: string;
+    package_type?: string;
   };
   index: number;
   onClick: () => void;
 }
+
+const getStartOfDay = (date: Date) => {
+  const normalizedDate = new Date(date);
+  normalizedDate.setHours(0, 0, 0, 0);
+  return normalizedDate;
+};
+
+const getScheduleBadge = (scheduleDate?: string) => {
+  if (!scheduleDate) {
+    return {
+      label: 'No Date',
+      dateText: 'Schedule unavailable',
+      className: 'bg-gray-100 text-gray-700',
+    };
+  }
+
+  const orderDate = getStartOfDay(new Date(scheduleDate));
+  const today = getStartOfDay(new Date());
+  const tomorrow = new Date(today);
+  tomorrow.setDate(today.getDate() + 1);
+  const dayAfterTomorrow = new Date(today);
+  dayAfterTomorrow.setDate(today.getDate() + 2);
+
+  let label = orderDate.toLocaleDateString('en-US', {
+    day: 'numeric',
+    month: 'short',
+  });
+  let className = 'bg-gray-100 text-gray-700';
+
+  if (orderDate.getTime() < today.getTime()) {
+    label = 'Past';
+    className = 'bg-amber-100 text-amber-700';
+  } else if (orderDate.getTime() === today.getTime()) {
+    label = 'Today';
+    className = 'bg-green-100 text-green-700';
+  } else if (orderDate.getTime() === tomorrow.getTime()) {
+    label = 'Tomorrow';
+    className = 'bg-blue-100 text-blue-700';
+  } else if (orderDate.getTime() === dayAfterTomorrow.getTime()) {
+    label = 'Day After';
+    className = 'bg-purple-100 text-purple-700';
+  }
+
+  return {
+    label,
+    dateText: orderDate.toLocaleDateString('en-US', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    }),
+    className,
+  };
+};
+
+const formatStatus = (status?: string) => {
+  if (!status) {
+    return 'Pending';
+  }
+
+  return status
+    .replace(/([A-Z])/g, ' $1')
+    .replace(/^./, (char) => char.toUpperCase())
+    .trim();
+};
 
 const OrderCard: React.FC<OrderCardProps & { type: 'pickup' | 'delivery' } & { id: string } & { refetch: () => void }> = ({
   order,
@@ -38,7 +107,15 @@ const OrderCard: React.FC<OrderCardProps & { type: 'pickup' | 'delivery' } & { i
     payment,
     paymentColor,
     isFirst = false,
+    pickupZoneId,
+    deliveryZoneId,
+    schedule_pickup_date,
+    payment_method,
+    package_type,
   } = order;
+  const scheduleBadge = getScheduleBadge(schedule_pickup_date);
+  const zoneValue = type === 'pickup' ? pickupZoneId : deliveryZoneId;
+
   const handleStartDelivery = async () => {
     setLoading(true);
     try {
@@ -83,29 +160,87 @@ const handleCollectOrder = async () => {
   }
 }
   return (
-    <div className="mb-4 cursor-pointer" onClick={onClick}>
-      <p className="text-gray-500 mb-1">Order Id: {orderId}</p>
-      <div className="bg-white rounded-lg p-4 shadow-md flex">
-        <div className="flex flex-col items-center mr-4">
-          <div className={`w-6 h-6 ${isFirst ? 'bg-green-500' : 'bg-red-500'} rounded-full flex items-center justify-center text-white font-bold`}>
+    <div
+      className="mb-4 cursor-pointer rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
+      onClick={onClick}
+    >
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Order ID</p>
+          <p className="text-sm font-semibold text-gray-700">{orderId}</p>
+        </div>
+        <div className="flex flex-wrap justify-end gap-2">
+          <span className={`rounded-full px-3 py-1 text-xs font-semibold ${scheduleBadge.className}`}>
+            {scheduleBadge.label}
+          </span>
+          <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700">
+            {type === 'pickup' ? 'Pickup' : 'Delivery'}
+          </span>
+        </div>
+      </div>
+
+      <div className="flex">
+        <div className="mr-4 flex flex-col items-center">
+          <div className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white ${isFirst ? 'bg-green-500' : 'bg-red-500'}`}>
             {index}
           </div>
-          <div className="w-px h-full bg-gray-300"></div>
+          <div className="mt-2 h-full w-px bg-gray-200"></div>
         </div>
         <div className="flex-grow">
-          <h2 className="text-xl font-bold">{sender_name} {}</h2>
-          <div className="flex items-center my-2">
-            <span className="text-green-500 mr-2">●</span>
-            <p>{sender_address}</p>
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <h2 className="text-xl font-bold text-gray-900">{sender_name}</h2>
+            {zoneValue && (
+              <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800">
+                {`Zone ${zoneValue}`}
+              </span>
+            )}
+            <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">
+              {formatStatus(order.status)}
+            </span>
           </div>
-          <div className="flex items-center mb-2">
-            <span className="text-red-500 mr-2">●</span>
-            <p>{receiver_address}</p>
+
+          <div className="mb-3 rounded-xl bg-gray-50 p-3">
+            <div className="mb-2 flex items-start">
+              <span className="mr-2 mt-1 text-green-500">●</span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Pickup Address</p>
+                <p className="text-sm text-gray-700">{sender_address}</p>
+              </div>
+            </div>
+            <div className="flex items-start">
+              <span className="mr-2 mt-1 text-red-500">●</span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Delivery Address</p>
+                <p className="text-sm text-gray-700">{receiver_address}</p>
+              </div>
+            </div>
           </div>
-          <div className="flex justify-between items-center mb-4">
-            <a href={`tel:${phone}`} className="text-blue-500 font-bold text-lg">{phone}</a>
-            <p className={`${paymentColor} font-bold`}>{payment}</p>
+
+          <div className="mb-4 grid grid-cols-2 gap-3">
+            <div className="rounded-xl border border-gray-100 bg-white p-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Scheduled</p>
+              <p className="mt-1 text-sm font-semibold text-gray-800">{scheduleBadge.dateText}</p>
+            </div>
+            <div className="rounded-xl border border-gray-100 bg-white p-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Package</p>
+              <p className="mt-1 text-sm font-semibold text-gray-800">{package_type || 'Standard'}</p>
+            </div>
+            <div className="rounded-xl border border-gray-100 bg-white p-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Payment</p>
+              <p className={`mt-1 text-sm font-semibold ${paymentColor || 'text-gray-800'}`}>{payment || payment_method || 'Pending'}</p>
+            </div>
+            <div className="rounded-xl border border-gray-100 bg-white p-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Contact</p>
+              <a
+                href={`tel:${phone}`}
+                onClick={(e) => e.stopPropagation()}
+                className="mt-1 block text-sm font-semibold text-blue-600"
+              >
+                {phone}
+              </a>
+            </div>
           </div>
+
           {order.status === 'delivered' ? <button className="w-full bg-green-600 text-white py-3 rounded-lg font-bold text-lg">Delivered</button> : 
             <button
             onClick={(e) => {

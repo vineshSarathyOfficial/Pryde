@@ -13,7 +13,7 @@ const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: 
   // const [otpLoading, setOtpLoading] = useState(false);
   const [orderCollectLoading, setOrderCollectLoading] = useState(false);
   const [showCancelOptions, setShowCancelOptions] = useState(false);
-console.log(order)
+// console.log(order)
   const handleStatusChange = async () => {
     setLoading(true);
     await updateOrderStatus({...order,cash_collected:!order.cash_collected})

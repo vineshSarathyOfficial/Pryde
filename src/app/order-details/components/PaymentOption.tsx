@@ -134,14 +134,14 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
       setTotalPopupTransform('translateY(100%)');
     }
   }, [showTotalInfo]);
-  const handlePayment = async (method: 'online' | 'cash_pickup' | 'cash_delivery') => {
+  const handlePayment = async (method: 'online' | 'cash') => {
     if (!authenticated) {
       showNotification({ message: 'Please login to proceed with payment.', type: 'error' });
       router.push(`/user-login?step=${step}`);
       return;
     }
 
-    // setPaymentMethod(method);
+    setPaymentMethod(method);
     setIsPaymentProcessing(true);
 
     try {
@@ -160,9 +160,9 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
         } else {
           showNotification({ message: 'Payment failed. Please try again.', type: 'error' });
         }
-      } else if (method === 'cash_pickup' || method === 'cash_delivery') {
+      } else if (method === 'cash') {
         setPaymentProgress(true);
-        onNext(method);
+        onNext('');
       } else {
         alert('Please select a payment method.');
         showNotification({ message: 'Please select a payment method.', type: 'error' });
@@ -293,7 +293,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
             <button
               onClick={() => {
                 setCashPaymentType('COP');
-                handlePayment('cash_pickup');
+                handlePayment('cash');
               }}
               disabled={paymentProgress}
               className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 transition-colors hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed"
@@ -305,7 +305,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
             <button
               onClick={() => {
                 setCashPaymentType('COD');
-                handlePayment('cash_delivery');
+                handlePayment('cash');
               }}
               disabled={paymentProgress}
               className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 transition-colors hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed"
@@ -583,7 +583,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
           <div className="flex justify-between items-center mt-2">
             <a href="#" className="text-black-600 text-sm font-semibold">Apply Coupon Code &#x25BE;</a>
             <button
-              onClick={() => handlePayment('cash_pickup')}
+              onClick={() => handlePayment('cash')}
               className="bg-black text-white px-8 py-3 rounded-lg hover:bg-gray-800 font-semibold"
             >
               Proceed to pay

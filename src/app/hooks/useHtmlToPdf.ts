@@ -3,6 +3,7 @@
 import { useCallback } from "react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
+import { saveAs } from "file-saver";
 import LOGO_PATH from '../assests/newLogo.png';
 import { ArrowRight } from "lucide-react";
 
@@ -89,7 +90,13 @@ export function useLabelPdf() {
       });
 
       pdf.addImage(imgData, "JPEG", 0, 0, 4.5, 2.5);
-      pdf.save(`label_${data.orderId}.pdf`);
+      // pdf.save(`label_${data.orderId}.pdf`); // Commented out PDF save for now
+
+      canvas.toBlob((blob) => {
+        if (blob) {
+          saveAs(blob, `label_${data.orderId}.jpeg`);
+        }
+      }, "image/jpeg", 0.9);
 
     } finally {
       document.body.removeChild(tempContainer);
