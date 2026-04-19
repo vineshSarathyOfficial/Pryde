@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { getPartnerEarnings, PartnerEarningsResponse } from '../services';
 
 interface EarningsState {
@@ -16,6 +16,16 @@ const DeliveryPartnerEarningsPage = () => {
   });
   const [earningsFrom, setEarningsFrom] = useState<string>('');
   const [earningsTo, setEarningsTo] = useState<string>('');
+
+  useEffect(() => {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    const todayString = `${year}-${month}-${day}`;
+    setEarningsFrom(todayString);
+    setEarningsTo(todayString);
+  }, []);
 
   const fetchEarnings = async (from?: string, to?: string) => {
     if (!from || !to) {
