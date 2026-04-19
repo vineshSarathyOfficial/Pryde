@@ -44,7 +44,10 @@ export default function Navbar() {
   }, [profileMenuRef]);
 
   useEffect(() => {
-    if (isDeliveryPartner && !['/login', '/delivery-partner','/about'].includes(pathname)) {
+    const allowedPaths = ['/login', '/about'];
+    const isDeliveryPartnerSection = pathname.startsWith('/delivery-partner');
+
+    if (isDeliveryPartner && !allowedPaths.includes(pathname) && !isDeliveryPartnerSection) {
       router.push('/delivery-partner');
     }
   }, [isDeliveryPartner, pathname, router]);
@@ -174,7 +177,7 @@ export default function Navbar() {
               {authenticated ?
                 <>
                   {isDeliveryPartner ? <>
-                  <Link href="/delivery-partner" onClick={() => setIsMenuOpen(false)}>
+                  <Link href="/delivery-partner/earnings" onClick={() => setIsMenuOpen(false)}>
                     <button className="w-full text-left px-4 py-3  text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
                       Today’s earnings
                     </button>

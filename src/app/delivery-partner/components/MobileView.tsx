@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import OTPInput from './OTPInput';
 import { order } from '../page';
-import { updateOrderStatus,completePickup, completeDelivery, cancelOrder } from '../services';
+import { updateOrderStatus, completePickup, completeDelivery, cancelOrder, recordPartnerEarning } from '../services';
 import { sendOtp, verifyOtp } from '@/app/services/otpService';
 import { showNotification } from '@/app/components/NotificationAlert';
 import router from 'next/router';
@@ -16,9 +16,17 @@ const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: 
 // console.log(order)
   const handleStatusChange = async () => {
     setLoading(true);
-    await updateOrderStatus({...order,cash_collected:!order.cash_collected})
-     refetch();
-     setLoading(false);
+    try {
+      const response = await recordPartnerEarning(order.id, type);
+      if (response?.success) {
+        refetch();
+        showNotification({ message: 'Payment recorded successfully', type: 'success' });
+      }
+    } catch (error: any) {
+      showNotification({ message: error?.message || 'Failed to record payment', type: 'error' });
+    } finally {
+      setLoading(false);
+    }
   };
   console.log(showOtpInput)
   const handleOtpSubmit = async (otp: string) => {
@@ -165,12 +173,15 @@ const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: 
         </div>
       </div>
       <div className="mt-4 space-y-2">
-        {Boolean(order.cash_collected) || order.payment_method === 'online' ? <button disabled={true} className="w-full opacity-50 bg-green-600 text-white py-3 rounded-lg font-bold text-lg">
-          Payment Received
-        </button>:
-        <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg" onClick={handleStatusChange} disabled={loading}>
-          {loading ? 'Loading...' : `Receive ₹ ${order.amount}`}
-        </button>}
+        {Boolean(order.cash_collected) || order.payment_method === 'online' ? (
+          <button disabled={true} className="w-full opacity-50 bg-green-600 text-white py-3 rounded-lg font-bold text-lg">
+            Payment Received
+          </button>
+        ) : (
+          <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg" onClick={handleStatusChange} disabled={loading}>
+            {loading ? 'Loading...' : `Receive ₹ ${order.amount}`}
+          </button>
+        )}
 
         {showOtpInput ? (
           <OTPInput

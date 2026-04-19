@@ -29,7 +29,7 @@ import { useRouter } from 'next/navigation';
 import PremiumInfoModal from '@/app/components/PremiumInfoModal';
 
 
-export default function PaymentOptionComponent({ step, gotoPromo, onNext, selectedOption, setSelectedOption, setPaymentProgress, paymentProgress }: { step: number; gotoPromo: () => void; onNext: (transactionID: string) => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; setPaymentProgress: (progress: boolean) => void; paymentProgress: boolean; }) {
+export default function PaymentOptionComponent({ step, gotoPromo, onNext, selectedOption, setSelectedOption, setPaymentProgress, paymentProgress }: { step: number; gotoPromo: () => void; onNext: (type: 'pickup' | 'delivery') => void; selectedOption: DeliveryOption; setSelectedOption: (option: DeliveryOption) => void; promoCode: string; setPaymentProgress: (progress: boolean) => void; paymentProgress: boolean; }) {
   const isMobile = useMobileCheck();
   const { packageType, selectedPackageWeightOption, packageContent } = useOrderDetailsStore();
   const [clickedInfo, setClickedInfo] = useState(false);
@@ -134,7 +134,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
       setTotalPopupTransform('translateY(100%)');
     }
   }, [showTotalInfo]);
-  const handlePayment = async (method: 'online' | 'cash') => {
+  const handlePayment = async (method: 'online' | 'cash', type: 'pickup' | 'delivery') => {
     if (!authenticated) {
       showNotification({ message: 'Please login to proceed with payment.', type: 'error' });
       router.push(`/user-login?step=${step}`);
@@ -162,7 +162,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
         }
       } else if (method === 'cash') {
         setPaymentProgress(true);
-        onNext('');
+        onNext(type);
       } else {
         alert('Please select a payment method.');
         showNotification({ message: 'Please select a payment method.', type: 'error' });
@@ -293,7 +293,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
             <button
               onClick={() => {
                 setCashPaymentType('COP');
-                handlePayment('cash');
+                handlePayment('cash', 'pickup');
               }}
               disabled={paymentProgress}
               className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 transition-colors hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed"
@@ -305,7 +305,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
             <button
               onClick={() => {
                 setCashPaymentType('COD');
-                handlePayment('cash');
+                handlePayment('cash', 'delivery');
               }}
               disabled={paymentProgress}
               className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 transition-colors hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed"
@@ -583,7 +583,7 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
           <div className="flex justify-between items-center mt-2">
             <a href="#" className="text-black-600 text-sm font-semibold">Apply Coupon Code &#x25BE;</a>
             <button
-              onClick={() => handlePayment('cash')}
+              onClick={() => handlePayment('cash', 'delivery')}
               className="bg-black text-white px-8 py-3 rounded-lg hover:bg-gray-800 font-semibold"
             >
               Proceed to pay

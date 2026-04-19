@@ -481,31 +481,25 @@ const DeliveryPartnerPage = () => {
       <div className="container mx-auto">
         <div className="md:flex md:justify-between md:items-center mb-6">
           <h1 className="text-2xl font-bold mb-4 md:mb-0">Orders</h1>
-          {/* fetch location of the delivery boy and need to show him filtered orders for pickup or delivery, so he can easy pickup are delivery one by one  */}
           <div className="flex justify-around md:justify-end md:space-x-4">
-
-            {/* Pickup Tab */}
             <div
               className={`rounded-lg p-4 text-center w-40 cursor-pointer ${pickUpTab ? "bg-black text-white" : "bg-gray-200 text-black"
                 }`}
-              onClick={() => setPickUpTab(true)}   // FIXED
+              onClick={() => setPickUpTab(true)}
             >
               <p className="text-lg">Pickup</p>
               <p className="text-3xl font-bold">{pickupOrders.length}</p>
             </div>
 
-            {/* Delivery Tab */}
             <div
               className={`rounded-lg p-4 text-center w-40 cursor-pointer ${!pickUpTab ? "bg-black text-white" : "bg-gray-200 text-black"
                 }`}
-              onClick={() => setPickUpTab(false)}  // FIXED
+              onClick={() => setPickUpTab(false)}
             >
               <p className="text-lg">Delivery</p>
               <p className="text-3xl font-bold">{deliveryOrders.length}</p>
             </div>
-
           </div>
-
         </div>
         <div className="mb-6 overflow-x-auto">
           <div className="inline-flex min-w-full rounded-2xl bg-gray-200 p-1">
