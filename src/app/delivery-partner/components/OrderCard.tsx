@@ -23,6 +23,10 @@ interface OrderCardProps {
   };
   index: number;
   onClick: () => void;
+  distanceKm?: number | null;
+  distanceText?: string | null;
+  durationText?: string | null;
+  isRecommended?: boolean;
 }
 
 const getStartOfDay = (date: Date) => {
@@ -89,6 +93,18 @@ const formatStatus = (status?: string) => {
     .trim();
 };
 
+const formatDistance = (distanceKm?: number | null) => {
+  if (distanceKm === null || distanceKm === undefined) {
+    return null;
+  }
+
+  if (distanceKm < 1) {
+    return `${Math.round(distanceKm * 1000)} m away`;
+  }
+
+  return `${distanceKm.toFixed(1)} km away`;
+};
+
 const OrderCard: React.FC<OrderCardProps & { type: 'pickup' | 'delivery' } & { id: string } & { refetch: () => void }> = ({
   order,
   index,
@@ -96,6 +112,10 @@ const OrderCard: React.FC<OrderCardProps & { type: 'pickup' | 'delivery' } & { i
   type,
   id,
   refetch,
+  distanceKm,
+  distanceText,
+  durationText,
+  isRecommended = false,
 }) => {
   const [loading, setLoading] = useState(false);
   const {
@@ -115,6 +135,8 @@ const OrderCard: React.FC<OrderCardProps & { type: 'pickup' | 'delivery' } & { i
   } = order;
   const scheduleBadge = getScheduleBadge(schedule_pickup_date);
   const zoneValue = type === 'pickup' ? pickupZoneId : deliveryZoneId;
+  const distanceLabel = distanceText || formatDistance(distanceKm);
+  console.log(distanceLabel,'distanceLabel')
 
   const handleStartDelivery = async () => {
     setLoading(true);
@@ -170,6 +192,21 @@ const handleCollectOrder = async () => {
           <p className="text-sm font-semibold text-gray-700">{orderId}</p>
         </div>
         <div className="flex flex-wrap justify-end gap-2">
+          {isRecommended && (
+            <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
+              Recommended
+            </span>
+          )}
+          {distanceLabel && (
+            <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700">
+              {distanceLabel}
+            </span>
+          )}
+          {durationText && (
+            <span className="rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-700">
+              {durationText}
+            </span>
+          )}
           <span className={`rounded-full px-3 py-1 text-xs font-semibold ${scheduleBadge.className}`}>
             {scheduleBadge.label}
           </span>
@@ -222,13 +259,21 @@ const handleCollectOrder = async () => {
               <p className="mt-1 text-sm font-semibold text-gray-800">{scheduleBadge.dateText}</p>
             </div>
             <div className="rounded-xl border border-gray-100 bg-white p-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Package</p>
-              <p className="mt-1 text-sm font-semibold text-gray-800">{package_type || 'Standard'}</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Distance</p>
+              <p className="mt-1 text-sm font-semibold text-gray-800">{distanceLabel || 'Location needed'}</p>
             </div>
             <div className="rounded-xl border border-gray-100 bg-white p-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">ETA</p>
+              <p className="mt-1 text-sm font-semibold text-gray-800">{durationText || 'Calculating route'}</p>
+            </div>
+            {/* <div className="rounded-xl border border-gray-100 bg-white p-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Package</p>
+              <p className="mt-1 text-sm font-semibold text-gray-800">{package_type || 'Standard'}</p>
+            </div> */}
+            {/* <div className="rounded-xl border border-gray-100 bg-white p-3">
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Payment</p>
               <p className={`mt-1 text-sm font-semibold ${paymentColor || 'text-gray-800'}`}>{payment || payment_method || 'Pending'}</p>
-            </div>
+            </div> */}
             <div className="rounded-xl border border-gray-100 bg-white p-3">
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Contact</p>
               <a
