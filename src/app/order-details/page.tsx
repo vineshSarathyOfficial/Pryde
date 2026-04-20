@@ -77,6 +77,7 @@ export default function OrderDetails() {
     promoPrice,
     promoCode,
     setPromoCode,
+    coverOptions
   } = useOrderDetailsStore();
 
   useEffect(() => {
@@ -194,6 +195,7 @@ export default function OrderDetails() {
     amount: promoPrice > 0 ? promoPrice : (selectedOption?.price || 0),
     otp:otpNeeded,
     need_cover: needCover,
+    cover_options: coverOptions[0]?.label || null,
   }
   // console.log(orderPayload)
   // if(!orderPayload.transaction_id && paymentMethod === 'online') return;

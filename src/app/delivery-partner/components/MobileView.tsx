@@ -13,7 +13,12 @@ const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: 
   // const [otpLoading, setOtpLoading] = useState(false);
   const [orderCollectLoading, setOrderCollectLoading] = useState(false);
   const [showCancelOptions, setShowCancelOptions] = useState(false);
-// console.log(order)
+  const isPickupPayment =
+  order?.cash_payment_type === 'COP' && type === 'pickup';
+
+const isDeliveryPayment =
+  order?.cash_payment_type === 'COD' && type === 'delivery';
+// console.log(isPickuppayment)
   const handleStatusChange = async () => {
     setLoading(true);
     try {
@@ -160,7 +165,7 @@ const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: 
           </div>
           <div className="p-2 border-r border-t">
             <p className="font-bold">Cover</p>
-            <p>{order.need_cover ? 'Yes' : 'No'}</p>
+            <p>{order?.need_cover ? order?.cover_options : 'No'}</p>
           </div>
           <div className="p-2 border-r border-t">
             <p className="font-bold">Weight</p>
@@ -173,15 +178,24 @@ const MobileView = ({ order, onClose, refetch, type }: { order: order; onClose: 
         </div>
       </div>
       <div className="mt-4 space-y-2">
-        {Boolean(order.cash_collected) || order.payment_method === 'online' ? (
-          <button disabled={true} className="w-full opacity-50 bg-green-600 text-white py-3 rounded-lg font-bold text-lg">
-            Payment Received
-          </button>
-        ) : (
-          <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg" onClick={handleStatusChange} disabled={loading}>
-            {loading ? 'Loading...' : `Receive ₹ ${order.amount}`}
-          </button>
-        )}
+{(isPickupPayment || isDeliveryPayment) && (
+  order?.cash_collected ? (
+    <button
+      disabled
+      className="w-full opacity-50 bg-green-600 text-white py-3 rounded-lg font-bold text-lg"
+    >
+      Payment Received
+    </button>
+  ) : (
+    <button
+      className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg"
+      onClick={handleStatusChange}
+      disabled={loading}
+    >
+      {loading ? 'Loading...' : `Receive ₹ ${order.amount}`}
+    </button>
+  )
+)}
 
         {showOtpInput ? (
           <OTPInput

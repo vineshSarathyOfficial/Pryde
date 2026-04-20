@@ -39,6 +39,8 @@ export interface order {
   delivery_location: string;
   deliveryPartnerID: string;
   need_cover?: boolean;
+  cash_payment_type?: string;
+  cover_options?: string | null;
 };
 
 type DateFilter = 'all' | 'past' | 'today' | 'tomorrow' | 'dayAfterTomorrow';

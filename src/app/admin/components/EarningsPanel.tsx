@@ -131,7 +131,9 @@ const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners }) => {
               Total Cash Collected
             </p>
             <p className="mt-1 text-lg font-bold text-gray-900">
-              ₹{data.summary.totalCollected.toFixed(2)}
+              ₹{(
+  data.summary.totalCollected - data.summary.pendingTotal
+).toFixed(2)}
             </p>
             <p className="mt-1 text-xs text-gray-500">
               Pending: ₹{data.summary.pendingTotal.toFixed(2)}
