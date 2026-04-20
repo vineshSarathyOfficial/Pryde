@@ -4,9 +4,10 @@ import prisma from "../../../../../../lib/prisma";
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id: transactionId } = await context.params;
     const authHeader = req.headers.get("authorization");
     if (!authHeader?.startsWith("Bearer ")) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -19,10 +20,8 @@ export async function PATCH(
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
-    const { id } = params;
-
     const transaction = await prisma.cashTransaction.findUnique({
-      where: { id },
+      where: { id: transactionId },
     });
 
     if (!transaction) {
@@ -44,7 +43,7 @@ export async function PATCH(
     }
 
     const updated = await prisma.cashTransaction.update({
-      where: { id },
+      where: { id: transactionId },
       data: {
         status: "transferred_to_admin",
         transferTime: new Date(),

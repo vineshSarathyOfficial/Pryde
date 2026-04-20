@@ -16,7 +16,7 @@ function parseDateOnly(value: string | null): Date | null {
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   console.log("GET /api/earnings/drivers/[id] called");
   try {
@@ -36,7 +36,7 @@ export async function GET(
       return NextResponse.json({ error: "Invalid token: uuid missing" }, { status: 400 });
     }
 
-    const driverId = (await params).id;
+    const { id: driverId } = await context.params;
     const { searchParams } = new URL(req.url);
     const type = searchParams.get("type") || "pending";
     const dateParam = searchParams.get("date");
