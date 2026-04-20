@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "../../../../../lib/prisma";
+import { CashTransactionService } from "../../../services/cashTransactionService";
 
 export async function POST(req: Request) {
   try {
@@ -55,12 +56,20 @@ export async function POST(req: Request) {
     // ---------------------------------------------------
     // 5. UPDATE ORDER → pickedUp
     // ---------------------------------------------------
+    const updateData: any = {
+      status: requiresHandoff ? "pickedUp" : "inTransit",
+    };
+
+    if (order.payment_method === "Cash" && order.cash_payment_type === "COP") {
+      updateData.cash_collected = true;
+      console.log(`Order ${orderId}: Setting cash_collected to true for COP cash payment.`);
+    }
+
     const updatedOrder = await prisma.orders.update({
       where: { id: orderId },
-      data: {
-        status: requiresHandoff ? "pickedUp" : "inTransit",
-      },
+      data: updateData,
     });
+    console.log(`Order ${orderId} updated. New status: ${updatedOrder.status}, cash_collected: ${updatedOrder.cash_collected}`);
 
     // ---------------------------------------------------
     // 6. RECORD HISTORY ENTRY
@@ -74,6 +83,13 @@ export async function POST(req: Request) {
           : "Parcel picked up. Same partner will deliver.",
       },
     });
+
+    // ---------------------------------------------------
+    // 7. CREATE CASH TRANSACTION IF APPLICABLE
+    // ---------------------------------------------------
+    if (order.payment_method === "Cash" && (order.pickupPartnerID || order.deliveryPartnerID)) {
+      await CashTransactionService.handleOrderStatusChange(orderId, "pickedUp");
+    }
 
     return NextResponse.json({
       success: true,

@@ -43,6 +43,11 @@ export type Zone = $Result.DefaultSelection<Prisma.$ZonePayload>
  * 
  */
 export type Pincode = $Result.DefaultSelection<Prisma.$PincodePayload>
+/**
+ * Model CashTransaction
+ * 
+ */
+export type CashTransaction = $Result.DefaultSelection<Prisma.$CashTransactionPayload>
 
 /**
  * Enums
@@ -56,11 +61,25 @@ export namespace $Enums {
 
 export type status = (typeof status)[keyof typeof status]
 
+
+export const CashTransactionStatus: {
+  held_by_driver: 'held_by_driver',
+  transferred_to_admin: 'transferred_to_admin',
+  cancelled: 'cancelled',
+  refunded: 'refunded'
+};
+
+export type CashTransactionStatus = (typeof CashTransactionStatus)[keyof typeof CashTransactionStatus]
+
 }
 
 export type status = $Enums.status
 
 export const status: typeof $Enums.status
+
+export type CashTransactionStatus = $Enums.CashTransactionStatus
+
+export const CashTransactionStatus: typeof $Enums.CashTransactionStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -238,6 +257,16 @@ export class PrismaClient<
     * ```
     */
   get pincode(): Prisma.PincodeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.cashTransaction`: Exposes CRUD operations for the **CashTransaction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CashTransactions
+    * const cashTransactions = await prisma.cashTransaction.findMany()
+    * ```
+    */
+  get cashTransaction(): Prisma.CashTransactionDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -677,7 +706,8 @@ export namespace Prisma {
     otps: 'otps',
     profiles: 'profiles',
     Zone: 'Zone',
-    Pincode: 'Pincode'
+    Pincode: 'Pincode',
+    CashTransaction: 'CashTransaction'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -693,7 +723,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "orders" | "orderstatus" | "otps" | "profiles" | "zone" | "pincode"
+      modelProps: "orders" | "orderstatus" | "otps" | "profiles" | "zone" | "pincode" | "cashTransaction"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1141,6 +1171,80 @@ export namespace Prisma {
           }
         }
       }
+      CashTransaction: {
+        payload: Prisma.$CashTransactionPayload<ExtArgs>
+        fields: Prisma.CashTransactionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CashTransactionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CashTransactionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CashTransactionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CashTransactionPayload>
+          }
+          findFirst: {
+            args: Prisma.CashTransactionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CashTransactionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CashTransactionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CashTransactionPayload>
+          }
+          findMany: {
+            args: Prisma.CashTransactionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CashTransactionPayload>[]
+          }
+          create: {
+            args: Prisma.CashTransactionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CashTransactionPayload>
+          }
+          createMany: {
+            args: Prisma.CashTransactionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CashTransactionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CashTransactionPayload>[]
+          }
+          delete: {
+            args: Prisma.CashTransactionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CashTransactionPayload>
+          }
+          update: {
+            args: Prisma.CashTransactionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CashTransactionPayload>
+          }
+          deleteMany: {
+            args: Prisma.CashTransactionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CashTransactionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CashTransactionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CashTransactionPayload>[]
+          }
+          upsert: {
+            args: Prisma.CashTransactionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CashTransactionPayload>
+          }
+          aggregate: {
+            args: Prisma.CashTransactionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCashTransaction>
+          }
+          groupBy: {
+            args: Prisma.CashTransactionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CashTransactionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CashTransactionCountArgs<ExtArgs>
+            result: $Utils.Optional<CashTransactionCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1239,6 +1343,7 @@ export namespace Prisma {
     profiles?: profilesOmit
     zone?: ZoneOmit
     pincode?: PincodeOmit
+    cashTransaction?: CashTransactionOmit
   }
 
   /* Types for Logging */
@@ -1320,10 +1425,12 @@ export namespace Prisma {
 
   export type OrdersCountOutputType = {
     orderstatus: number
+    cashTransactions: number
   }
 
   export type OrdersCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orderstatus?: boolean | OrdersCountOutputTypeCountOrderstatusArgs
+    cashTransactions?: boolean | OrdersCountOutputTypeCountCashTransactionsArgs
   }
 
   // Custom InputTypes
@@ -1344,6 +1451,13 @@ export namespace Prisma {
     where?: orderstatusWhereInput
   }
 
+  /**
+   * OrdersCountOutputType without action
+   */
+  export type OrdersCountOutputTypeCountCashTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CashTransactionWhereInput
+  }
+
 
   /**
    * Count Type ProfilesCountOutputType
@@ -1351,10 +1465,12 @@ export namespace Prisma {
 
   export type ProfilesCountOutputType = {
     orders: number
+    cashTransactions: number
   }
 
   export type ProfilesCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orders?: boolean | ProfilesCountOutputTypeCountOrdersArgs
+    cashTransactions?: boolean | ProfilesCountOutputTypeCountCashTransactionsArgs
   }
 
   // Custom InputTypes
@@ -1373,6 +1489,13 @@ export namespace Prisma {
    */
   export type ProfilesCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ordersWhereInput
+  }
+
+  /**
+   * ProfilesCountOutputType without action
+   */
+  export type ProfilesCountOutputTypeCountCashTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CashTransactionWhereInput
   }
 
 
@@ -1915,6 +2038,7 @@ export namespace Prisma {
     pickupZone?: boolean | orders$pickupZoneArgs<ExtArgs>
     profiles?: boolean | profilesDefaultArgs<ExtArgs>
     orderstatus?: boolean | orders$orderstatusArgs<ExtArgs>
+    cashTransactions?: boolean | orders$cashTransactionsArgs<ExtArgs>
     _count?: boolean | OrdersCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["orders"]>
 
@@ -2059,6 +2183,7 @@ export namespace Prisma {
     pickupZone?: boolean | orders$pickupZoneArgs<ExtArgs>
     profiles?: boolean | profilesDefaultArgs<ExtArgs>
     orderstatus?: boolean | orders$orderstatusArgs<ExtArgs>
+    cashTransactions?: boolean | orders$cashTransactionsArgs<ExtArgs>
     _count?: boolean | OrdersCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ordersIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2079,6 +2204,7 @@ export namespace Prisma {
       pickupZone: Prisma.$ZonePayload<ExtArgs> | null
       profiles: Prisma.$profilesPayload<ExtArgs>
       orderstatus: Prisma.$orderstatusPayload<ExtArgs>[]
+      cashTransactions: Prisma.$CashTransactionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2519,6 +2645,7 @@ export namespace Prisma {
     pickupZone<T extends orders$pickupZoneArgs<ExtArgs> = {}>(args?: Subset<T, orders$pickupZoneArgs<ExtArgs>>): Prisma__ZoneClient<$Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     profiles<T extends profilesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, profilesDefaultArgs<ExtArgs>>): Prisma__profilesClient<$Result.GetResult<Prisma.$profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     orderstatus<T extends orders$orderstatusArgs<ExtArgs> = {}>(args?: Subset<T, orders$orderstatusArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$orderstatusPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    cashTransactions<T extends orders$cashTransactionsArgs<ExtArgs> = {}>(args?: Subset<T, orders$cashTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CashTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3043,6 +3170,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrderstatusScalarFieldEnum | OrderstatusScalarFieldEnum[]
+  }
+
+  /**
+   * orders.cashTransactions
+   */
+  export type orders$cashTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionInclude<ExtArgs> | null
+    where?: CashTransactionWhereInput
+    orderBy?: CashTransactionOrderByWithRelationInput | CashTransactionOrderByWithRelationInput[]
+    cursor?: CashTransactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CashTransactionScalarFieldEnum | CashTransactionScalarFieldEnum[]
   }
 
   /**
@@ -5377,6 +5528,7 @@ export namespace Prisma {
     phone?: boolean
     password?: boolean
     orders?: boolean | profiles$ordersArgs<ExtArgs>
+    cashTransactions?: boolean | profiles$cashTransactionsArgs<ExtArgs>
     _count?: boolean | ProfilesCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["profiles"]>
 
@@ -5413,6 +5565,7 @@ export namespace Prisma {
   export type profilesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "created_at" | "full_name" | "avatar_url" | "role" | "phone" | "password", ExtArgs["result"]["profiles"]>
   export type profilesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orders?: boolean | profiles$ordersArgs<ExtArgs>
+    cashTransactions?: boolean | profiles$cashTransactionsArgs<ExtArgs>
     _count?: boolean | ProfilesCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type profilesIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -5422,6 +5575,7 @@ export namespace Prisma {
     name: "profiles"
     objects: {
       orders: Prisma.$ordersPayload<ExtArgs>[]
+      cashTransactions: Prisma.$CashTransactionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5826,6 +5980,7 @@ export namespace Prisma {
   export interface Prisma__profilesClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     orders<T extends profiles$ordersArgs<ExtArgs> = {}>(args?: Subset<T, profiles$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ordersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    cashTransactions<T extends profiles$cashTransactionsArgs<ExtArgs> = {}>(args?: Subset<T, profiles$cashTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CashTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6271,6 +6426,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrdersScalarFieldEnum | OrdersScalarFieldEnum[]
+  }
+
+  /**
+   * profiles.cashTransactions
+   */
+  export type profiles$cashTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionInclude<ExtArgs> | null
+    where?: CashTransactionWhereInput
+    orderBy?: CashTransactionOrderByWithRelationInput | CashTransactionOrderByWithRelationInput[]
+    cursor?: CashTransactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CashTransactionScalarFieldEnum | CashTransactionScalarFieldEnum[]
   }
 
   /**
@@ -8497,6 +8676,1158 @@ export namespace Prisma {
 
 
   /**
+   * Model CashTransaction
+   */
+
+  export type AggregateCashTransaction = {
+    _count: CashTransactionCountAggregateOutputType | null
+    _avg: CashTransactionAvgAggregateOutputType | null
+    _sum: CashTransactionSumAggregateOutputType | null
+    _min: CashTransactionMinAggregateOutputType | null
+    _max: CashTransactionMaxAggregateOutputType | null
+  }
+
+  export type CashTransactionAvgAggregateOutputType = {
+    amount: Decimal | null
+  }
+
+  export type CashTransactionSumAggregateOutputType = {
+    amount: Decimal | null
+  }
+
+  export type CashTransactionMinAggregateOutputType = {
+    id: string | null
+    orderId: string | null
+    driverId: string | null
+    amount: Decimal | null
+    status: $Enums.CashTransactionStatus | null
+    paymentTime: Date | null
+    transferTime: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type CashTransactionMaxAggregateOutputType = {
+    id: string | null
+    orderId: string | null
+    driverId: string | null
+    amount: Decimal | null
+    status: $Enums.CashTransactionStatus | null
+    paymentTime: Date | null
+    transferTime: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type CashTransactionCountAggregateOutputType = {
+    id: number
+    orderId: number
+    driverId: number
+    amount: number
+    status: number
+    paymentTime: number
+    transferTime: number
+    created_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type CashTransactionAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type CashTransactionSumAggregateInputType = {
+    amount?: true
+  }
+
+  export type CashTransactionMinAggregateInputType = {
+    id?: true
+    orderId?: true
+    driverId?: true
+    amount?: true
+    status?: true
+    paymentTime?: true
+    transferTime?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type CashTransactionMaxAggregateInputType = {
+    id?: true
+    orderId?: true
+    driverId?: true
+    amount?: true
+    status?: true
+    paymentTime?: true
+    transferTime?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type CashTransactionCountAggregateInputType = {
+    id?: true
+    orderId?: true
+    driverId?: true
+    amount?: true
+    status?: true
+    paymentTime?: true
+    transferTime?: true
+    created_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type CashTransactionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CashTransaction to aggregate.
+     */
+    where?: CashTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CashTransactions to fetch.
+     */
+    orderBy?: CashTransactionOrderByWithRelationInput | CashTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CashTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CashTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CashTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CashTransactions
+    **/
+    _count?: true | CashTransactionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CashTransactionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CashTransactionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CashTransactionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CashTransactionMaxAggregateInputType
+  }
+
+  export type GetCashTransactionAggregateType<T extends CashTransactionAggregateArgs> = {
+        [P in keyof T & keyof AggregateCashTransaction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCashTransaction[P]>
+      : GetScalarType<T[P], AggregateCashTransaction[P]>
+  }
+
+
+
+
+  export type CashTransactionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CashTransactionWhereInput
+    orderBy?: CashTransactionOrderByWithAggregationInput | CashTransactionOrderByWithAggregationInput[]
+    by: CashTransactionScalarFieldEnum[] | CashTransactionScalarFieldEnum
+    having?: CashTransactionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CashTransactionCountAggregateInputType | true
+    _avg?: CashTransactionAvgAggregateInputType
+    _sum?: CashTransactionSumAggregateInputType
+    _min?: CashTransactionMinAggregateInputType
+    _max?: CashTransactionMaxAggregateInputType
+  }
+
+  export type CashTransactionGroupByOutputType = {
+    id: string
+    orderId: string
+    driverId: string
+    amount: Decimal
+    status: $Enums.CashTransactionStatus
+    paymentTime: Date | null
+    transferTime: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+    _count: CashTransactionCountAggregateOutputType | null
+    _avg: CashTransactionAvgAggregateOutputType | null
+    _sum: CashTransactionSumAggregateOutputType | null
+    _min: CashTransactionMinAggregateOutputType | null
+    _max: CashTransactionMaxAggregateOutputType | null
+  }
+
+  type GetCashTransactionGroupByPayload<T extends CashTransactionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CashTransactionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CashTransactionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CashTransactionGroupByOutputType[P]>
+            : GetScalarType<T[P], CashTransactionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CashTransactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    driverId?: boolean
+    amount?: boolean
+    status?: boolean
+    paymentTime?: boolean
+    transferTime?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    orders?: boolean | ordersDefaultArgs<ExtArgs>
+    driver?: boolean | profilesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["cashTransaction"]>
+
+  export type CashTransactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    driverId?: boolean
+    amount?: boolean
+    status?: boolean
+    paymentTime?: boolean
+    transferTime?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    orders?: boolean | ordersDefaultArgs<ExtArgs>
+    driver?: boolean | profilesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["cashTransaction"]>
+
+  export type CashTransactionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    driverId?: boolean
+    amount?: boolean
+    status?: boolean
+    paymentTime?: boolean
+    transferTime?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    orders?: boolean | ordersDefaultArgs<ExtArgs>
+    driver?: boolean | profilesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["cashTransaction"]>
+
+  export type CashTransactionSelectScalar = {
+    id?: boolean
+    orderId?: boolean
+    driverId?: boolean
+    amount?: boolean
+    status?: boolean
+    paymentTime?: boolean
+    transferTime?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type CashTransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderId" | "driverId" | "amount" | "status" | "paymentTime" | "transferTime" | "created_at" | "updated_at", ExtArgs["result"]["cashTransaction"]>
+  export type CashTransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orders?: boolean | ordersDefaultArgs<ExtArgs>
+    driver?: boolean | profilesDefaultArgs<ExtArgs>
+  }
+  export type CashTransactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orders?: boolean | ordersDefaultArgs<ExtArgs>
+    driver?: boolean | profilesDefaultArgs<ExtArgs>
+  }
+  export type CashTransactionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orders?: boolean | ordersDefaultArgs<ExtArgs>
+    driver?: boolean | profilesDefaultArgs<ExtArgs>
+  }
+
+  export type $CashTransactionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CashTransaction"
+    objects: {
+      orders: Prisma.$ordersPayload<ExtArgs>
+      driver: Prisma.$profilesPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      orderId: string
+      driverId: string
+      amount: Prisma.Decimal
+      status: $Enums.CashTransactionStatus
+      paymentTime: Date | null
+      transferTime: Date | null
+      created_at: Date | null
+      updated_at: Date | null
+    }, ExtArgs["result"]["cashTransaction"]>
+    composites: {}
+  }
+
+  type CashTransactionGetPayload<S extends boolean | null | undefined | CashTransactionDefaultArgs> = $Result.GetResult<Prisma.$CashTransactionPayload, S>
+
+  type CashTransactionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CashTransactionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CashTransactionCountAggregateInputType | true
+    }
+
+  export interface CashTransactionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CashTransaction'], meta: { name: 'CashTransaction' } }
+    /**
+     * Find zero or one CashTransaction that matches the filter.
+     * @param {CashTransactionFindUniqueArgs} args - Arguments to find a CashTransaction
+     * @example
+     * // Get one CashTransaction
+     * const cashTransaction = await prisma.cashTransaction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CashTransactionFindUniqueArgs>(args: SelectSubset<T, CashTransactionFindUniqueArgs<ExtArgs>>): Prisma__CashTransactionClient<$Result.GetResult<Prisma.$CashTransactionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CashTransaction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CashTransactionFindUniqueOrThrowArgs} args - Arguments to find a CashTransaction
+     * @example
+     * // Get one CashTransaction
+     * const cashTransaction = await prisma.cashTransaction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CashTransactionFindUniqueOrThrowArgs>(args: SelectSubset<T, CashTransactionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CashTransactionClient<$Result.GetResult<Prisma.$CashTransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CashTransaction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CashTransactionFindFirstArgs} args - Arguments to find a CashTransaction
+     * @example
+     * // Get one CashTransaction
+     * const cashTransaction = await prisma.cashTransaction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CashTransactionFindFirstArgs>(args?: SelectSubset<T, CashTransactionFindFirstArgs<ExtArgs>>): Prisma__CashTransactionClient<$Result.GetResult<Prisma.$CashTransactionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CashTransaction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CashTransactionFindFirstOrThrowArgs} args - Arguments to find a CashTransaction
+     * @example
+     * // Get one CashTransaction
+     * const cashTransaction = await prisma.cashTransaction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CashTransactionFindFirstOrThrowArgs>(args?: SelectSubset<T, CashTransactionFindFirstOrThrowArgs<ExtArgs>>): Prisma__CashTransactionClient<$Result.GetResult<Prisma.$CashTransactionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CashTransactions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CashTransactionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CashTransactions
+     * const cashTransactions = await prisma.cashTransaction.findMany()
+     * 
+     * // Get first 10 CashTransactions
+     * const cashTransactions = await prisma.cashTransaction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const cashTransactionWithIdOnly = await prisma.cashTransaction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CashTransactionFindManyArgs>(args?: SelectSubset<T, CashTransactionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CashTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CashTransaction.
+     * @param {CashTransactionCreateArgs} args - Arguments to create a CashTransaction.
+     * @example
+     * // Create one CashTransaction
+     * const CashTransaction = await prisma.cashTransaction.create({
+     *   data: {
+     *     // ... data to create a CashTransaction
+     *   }
+     * })
+     * 
+     */
+    create<T extends CashTransactionCreateArgs>(args: SelectSubset<T, CashTransactionCreateArgs<ExtArgs>>): Prisma__CashTransactionClient<$Result.GetResult<Prisma.$CashTransactionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CashTransactions.
+     * @param {CashTransactionCreateManyArgs} args - Arguments to create many CashTransactions.
+     * @example
+     * // Create many CashTransactions
+     * const cashTransaction = await prisma.cashTransaction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CashTransactionCreateManyArgs>(args?: SelectSubset<T, CashTransactionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CashTransactions and returns the data saved in the database.
+     * @param {CashTransactionCreateManyAndReturnArgs} args - Arguments to create many CashTransactions.
+     * @example
+     * // Create many CashTransactions
+     * const cashTransaction = await prisma.cashTransaction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CashTransactions and only return the `id`
+     * const cashTransactionWithIdOnly = await prisma.cashTransaction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CashTransactionCreateManyAndReturnArgs>(args?: SelectSubset<T, CashTransactionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CashTransactionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CashTransaction.
+     * @param {CashTransactionDeleteArgs} args - Arguments to delete one CashTransaction.
+     * @example
+     * // Delete one CashTransaction
+     * const CashTransaction = await prisma.cashTransaction.delete({
+     *   where: {
+     *     // ... filter to delete one CashTransaction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CashTransactionDeleteArgs>(args: SelectSubset<T, CashTransactionDeleteArgs<ExtArgs>>): Prisma__CashTransactionClient<$Result.GetResult<Prisma.$CashTransactionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CashTransaction.
+     * @param {CashTransactionUpdateArgs} args - Arguments to update one CashTransaction.
+     * @example
+     * // Update one CashTransaction
+     * const cashTransaction = await prisma.cashTransaction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CashTransactionUpdateArgs>(args: SelectSubset<T, CashTransactionUpdateArgs<ExtArgs>>): Prisma__CashTransactionClient<$Result.GetResult<Prisma.$CashTransactionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CashTransactions.
+     * @param {CashTransactionDeleteManyArgs} args - Arguments to filter CashTransactions to delete.
+     * @example
+     * // Delete a few CashTransactions
+     * const { count } = await prisma.cashTransaction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CashTransactionDeleteManyArgs>(args?: SelectSubset<T, CashTransactionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CashTransactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CashTransactionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CashTransactions
+     * const cashTransaction = await prisma.cashTransaction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CashTransactionUpdateManyArgs>(args: SelectSubset<T, CashTransactionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CashTransactions and returns the data updated in the database.
+     * @param {CashTransactionUpdateManyAndReturnArgs} args - Arguments to update many CashTransactions.
+     * @example
+     * // Update many CashTransactions
+     * const cashTransaction = await prisma.cashTransaction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CashTransactions and only return the `id`
+     * const cashTransactionWithIdOnly = await prisma.cashTransaction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CashTransactionUpdateManyAndReturnArgs>(args: SelectSubset<T, CashTransactionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CashTransactionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CashTransaction.
+     * @param {CashTransactionUpsertArgs} args - Arguments to update or create a CashTransaction.
+     * @example
+     * // Update or create a CashTransaction
+     * const cashTransaction = await prisma.cashTransaction.upsert({
+     *   create: {
+     *     // ... data to create a CashTransaction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CashTransaction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CashTransactionUpsertArgs>(args: SelectSubset<T, CashTransactionUpsertArgs<ExtArgs>>): Prisma__CashTransactionClient<$Result.GetResult<Prisma.$CashTransactionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CashTransactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CashTransactionCountArgs} args - Arguments to filter CashTransactions to count.
+     * @example
+     * // Count the number of CashTransactions
+     * const count = await prisma.cashTransaction.count({
+     *   where: {
+     *     // ... the filter for the CashTransactions we want to count
+     *   }
+     * })
+    **/
+    count<T extends CashTransactionCountArgs>(
+      args?: Subset<T, CashTransactionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CashTransactionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CashTransaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CashTransactionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CashTransactionAggregateArgs>(args: Subset<T, CashTransactionAggregateArgs>): Prisma.PrismaPromise<GetCashTransactionAggregateType<T>>
+
+    /**
+     * Group by CashTransaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CashTransactionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CashTransactionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CashTransactionGroupByArgs['orderBy'] }
+        : { orderBy?: CashTransactionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CashTransactionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCashTransactionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CashTransaction model
+   */
+  readonly fields: CashTransactionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CashTransaction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CashTransactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    orders<T extends ordersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ordersDefaultArgs<ExtArgs>>): Prisma__ordersClient<$Result.GetResult<Prisma.$ordersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    driver<T extends profilesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, profilesDefaultArgs<ExtArgs>>): Prisma__profilesClient<$Result.GetResult<Prisma.$profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CashTransaction model
+   */
+  interface CashTransactionFieldRefs {
+    readonly id: FieldRef<"CashTransaction", 'String'>
+    readonly orderId: FieldRef<"CashTransaction", 'String'>
+    readonly driverId: FieldRef<"CashTransaction", 'String'>
+    readonly amount: FieldRef<"CashTransaction", 'Decimal'>
+    readonly status: FieldRef<"CashTransaction", 'CashTransactionStatus'>
+    readonly paymentTime: FieldRef<"CashTransaction", 'DateTime'>
+    readonly transferTime: FieldRef<"CashTransaction", 'DateTime'>
+    readonly created_at: FieldRef<"CashTransaction", 'DateTime'>
+    readonly updated_at: FieldRef<"CashTransaction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CashTransaction findUnique
+   */
+  export type CashTransactionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CashTransaction to fetch.
+     */
+    where: CashTransactionWhereUniqueInput
+  }
+
+  /**
+   * CashTransaction findUniqueOrThrow
+   */
+  export type CashTransactionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CashTransaction to fetch.
+     */
+    where: CashTransactionWhereUniqueInput
+  }
+
+  /**
+   * CashTransaction findFirst
+   */
+  export type CashTransactionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CashTransaction to fetch.
+     */
+    where?: CashTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CashTransactions to fetch.
+     */
+    orderBy?: CashTransactionOrderByWithRelationInput | CashTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CashTransactions.
+     */
+    cursor?: CashTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CashTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CashTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CashTransactions.
+     */
+    distinct?: CashTransactionScalarFieldEnum | CashTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * CashTransaction findFirstOrThrow
+   */
+  export type CashTransactionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CashTransaction to fetch.
+     */
+    where?: CashTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CashTransactions to fetch.
+     */
+    orderBy?: CashTransactionOrderByWithRelationInput | CashTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CashTransactions.
+     */
+    cursor?: CashTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CashTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CashTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CashTransactions.
+     */
+    distinct?: CashTransactionScalarFieldEnum | CashTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * CashTransaction findMany
+   */
+  export type CashTransactionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which CashTransactions to fetch.
+     */
+    where?: CashTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CashTransactions to fetch.
+     */
+    orderBy?: CashTransactionOrderByWithRelationInput | CashTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CashTransactions.
+     */
+    cursor?: CashTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CashTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CashTransactions.
+     */
+    skip?: number
+    distinct?: CashTransactionScalarFieldEnum | CashTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * CashTransaction create
+   */
+  export type CashTransactionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CashTransaction.
+     */
+    data: XOR<CashTransactionCreateInput, CashTransactionUncheckedCreateInput>
+  }
+
+  /**
+   * CashTransaction createMany
+   */
+  export type CashTransactionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CashTransactions.
+     */
+    data: CashTransactionCreateManyInput | CashTransactionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CashTransaction createManyAndReturn
+   */
+  export type CashTransactionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * The data used to create many CashTransactions.
+     */
+    data: CashTransactionCreateManyInput | CashTransactionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CashTransaction update
+   */
+  export type CashTransactionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CashTransaction.
+     */
+    data: XOR<CashTransactionUpdateInput, CashTransactionUncheckedUpdateInput>
+    /**
+     * Choose, which CashTransaction to update.
+     */
+    where: CashTransactionWhereUniqueInput
+  }
+
+  /**
+   * CashTransaction updateMany
+   */
+  export type CashTransactionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CashTransactions.
+     */
+    data: XOR<CashTransactionUpdateManyMutationInput, CashTransactionUncheckedUpdateManyInput>
+    /**
+     * Filter which CashTransactions to update
+     */
+    where?: CashTransactionWhereInput
+    /**
+     * Limit how many CashTransactions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CashTransaction updateManyAndReturn
+   */
+  export type CashTransactionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * The data used to update CashTransactions.
+     */
+    data: XOR<CashTransactionUpdateManyMutationInput, CashTransactionUncheckedUpdateManyInput>
+    /**
+     * Filter which CashTransactions to update
+     */
+    where?: CashTransactionWhereInput
+    /**
+     * Limit how many CashTransactions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CashTransaction upsert
+   */
+  export type CashTransactionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CashTransaction to update in case it exists.
+     */
+    where: CashTransactionWhereUniqueInput
+    /**
+     * In case the CashTransaction found by the `where` argument doesn't exist, create a new CashTransaction with this data.
+     */
+    create: XOR<CashTransactionCreateInput, CashTransactionUncheckedCreateInput>
+    /**
+     * In case the CashTransaction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CashTransactionUpdateInput, CashTransactionUncheckedUpdateInput>
+  }
+
+  /**
+   * CashTransaction delete
+   */
+  export type CashTransactionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionInclude<ExtArgs> | null
+    /**
+     * Filter which CashTransaction to delete.
+     */
+    where: CashTransactionWhereUniqueInput
+  }
+
+  /**
+   * CashTransaction deleteMany
+   */
+  export type CashTransactionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CashTransactions to delete
+     */
+    where?: CashTransactionWhereInput
+    /**
+     * Limit how many CashTransactions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CashTransaction without action
+   */
+  export type CashTransactionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CashTransaction
+     */
+    select?: CashTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CashTransaction
+     */
+    omit?: CashTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CashTransactionInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -8609,6 +9940,21 @@ export namespace Prisma {
   };
 
   export type PincodeScalarFieldEnum = (typeof PincodeScalarFieldEnum)[keyof typeof PincodeScalarFieldEnum]
+
+
+  export const CashTransactionScalarFieldEnum: {
+    id: 'id',
+    orderId: 'orderId',
+    driverId: 'driverId',
+    amount: 'amount',
+    status: 'status',
+    paymentTime: 'paymentTime',
+    transferTime: 'transferTime',
+    created_at: 'created_at',
+    updated_at: 'updated_at'
+  };
+
+  export type CashTransactionScalarFieldEnum = (typeof CashTransactionScalarFieldEnum)[keyof typeof CashTransactionScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -8749,6 +10095,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'CashTransactionStatus'
+   */
+  export type EnumCashTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CashTransactionStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'CashTransactionStatus[]'
+   */
+  export type ListEnumCashTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CashTransactionStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -8813,6 +10173,7 @@ export namespace Prisma {
     pickupZone?: XOR<ZoneNullableScalarRelationFilter, ZoneWhereInput> | null
     profiles?: XOR<ProfilesScalarRelationFilter, profilesWhereInput>
     orderstatus?: OrderstatusListRelationFilter
+    cashTransactions?: CashTransactionListRelationFilter
   }
 
   export type ordersOrderByWithRelationInput = {
@@ -8860,6 +10221,7 @@ export namespace Prisma {
     pickupZone?: ZoneOrderByWithRelationInput
     profiles?: profilesOrderByWithRelationInput
     orderstatus?: orderstatusOrderByRelationAggregateInput
+    cashTransactions?: CashTransactionOrderByRelationAggregateInput
   }
 
   export type ordersWhereUniqueInput = Prisma.AtLeast<{
@@ -8910,6 +10272,7 @@ export namespace Prisma {
     pickupZone?: XOR<ZoneNullableScalarRelationFilter, ZoneWhereInput> | null
     profiles?: XOR<ProfilesScalarRelationFilter, profilesWhereInput>
     orderstatus?: OrderstatusListRelationFilter
+    cashTransactions?: CashTransactionListRelationFilter
   }, "id" | "id" | "transaction_id">
 
   export type ordersOrderByWithAggregationInput = {
@@ -9137,6 +10500,7 @@ export namespace Prisma {
     phone?: StringNullableFilter<"profiles"> | string | null
     password?: StringNullableFilter<"profiles"> | string | null
     orders?: OrdersListRelationFilter
+    cashTransactions?: CashTransactionListRelationFilter
   }
 
   export type profilesOrderByWithRelationInput = {
@@ -9148,6 +10512,7 @@ export namespace Prisma {
     phone?: SortOrderInput | SortOrder
     password?: SortOrderInput | SortOrder
     orders?: ordersOrderByRelationAggregateInput
+    cashTransactions?: CashTransactionOrderByRelationAggregateInput
   }
 
   export type profilesWhereUniqueInput = Prisma.AtLeast<{
@@ -9162,6 +10527,7 @@ export namespace Prisma {
     role?: StringNullableFilter<"profiles"> | string | null
     password?: StringNullableFilter<"profiles"> | string | null
     orders?: OrdersListRelationFilter
+    cashTransactions?: CashTransactionListRelationFilter
   }, "id" | "phone">
 
   export type profilesOrderByWithAggregationInput = {
@@ -9290,6 +10656,86 @@ export namespace Prisma {
     zoneId?: IntWithAggregatesFilter<"Pincode"> | number
   }
 
+  export type CashTransactionWhereInput = {
+    AND?: CashTransactionWhereInput | CashTransactionWhereInput[]
+    OR?: CashTransactionWhereInput[]
+    NOT?: CashTransactionWhereInput | CashTransactionWhereInput[]
+    id?: UuidFilter<"CashTransaction"> | string
+    orderId?: StringFilter<"CashTransaction"> | string
+    driverId?: UuidFilter<"CashTransaction"> | string
+    amount?: DecimalFilter<"CashTransaction"> | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusFilter<"CashTransaction"> | $Enums.CashTransactionStatus
+    paymentTime?: DateTimeNullableFilter<"CashTransaction"> | Date | string | null
+    transferTime?: DateTimeNullableFilter<"CashTransaction"> | Date | string | null
+    created_at?: DateTimeNullableFilter<"CashTransaction"> | Date | string | null
+    updated_at?: DateTimeNullableFilter<"CashTransaction"> | Date | string | null
+    orders?: XOR<OrdersScalarRelationFilter, ordersWhereInput>
+    driver?: XOR<ProfilesScalarRelationFilter, profilesWhereInput>
+  }
+
+  export type CashTransactionOrderByWithRelationInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    driverId?: SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    paymentTime?: SortOrderInput | SortOrder
+    transferTime?: SortOrderInput | SortOrder
+    created_at?: SortOrderInput | SortOrder
+    updated_at?: SortOrderInput | SortOrder
+    orders?: ordersOrderByWithRelationInput
+    driver?: profilesOrderByWithRelationInput
+  }
+
+  export type CashTransactionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CashTransactionWhereInput | CashTransactionWhereInput[]
+    OR?: CashTransactionWhereInput[]
+    NOT?: CashTransactionWhereInput | CashTransactionWhereInput[]
+    orderId?: StringFilter<"CashTransaction"> | string
+    driverId?: UuidFilter<"CashTransaction"> | string
+    amount?: DecimalFilter<"CashTransaction"> | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusFilter<"CashTransaction"> | $Enums.CashTransactionStatus
+    paymentTime?: DateTimeNullableFilter<"CashTransaction"> | Date | string | null
+    transferTime?: DateTimeNullableFilter<"CashTransaction"> | Date | string | null
+    created_at?: DateTimeNullableFilter<"CashTransaction"> | Date | string | null
+    updated_at?: DateTimeNullableFilter<"CashTransaction"> | Date | string | null
+    orders?: XOR<OrdersScalarRelationFilter, ordersWhereInput>
+    driver?: XOR<ProfilesScalarRelationFilter, profilesWhereInput>
+  }, "id">
+
+  export type CashTransactionOrderByWithAggregationInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    driverId?: SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    paymentTime?: SortOrderInput | SortOrder
+    transferTime?: SortOrderInput | SortOrder
+    created_at?: SortOrderInput | SortOrder
+    updated_at?: SortOrderInput | SortOrder
+    _count?: CashTransactionCountOrderByAggregateInput
+    _avg?: CashTransactionAvgOrderByAggregateInput
+    _max?: CashTransactionMaxOrderByAggregateInput
+    _min?: CashTransactionMinOrderByAggregateInput
+    _sum?: CashTransactionSumOrderByAggregateInput
+  }
+
+  export type CashTransactionScalarWhereWithAggregatesInput = {
+    AND?: CashTransactionScalarWhereWithAggregatesInput | CashTransactionScalarWhereWithAggregatesInput[]
+    OR?: CashTransactionScalarWhereWithAggregatesInput[]
+    NOT?: CashTransactionScalarWhereWithAggregatesInput | CashTransactionScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"CashTransaction"> | string
+    orderId?: StringWithAggregatesFilter<"CashTransaction"> | string
+    driverId?: UuidWithAggregatesFilter<"CashTransaction"> | string
+    amount?: DecimalWithAggregatesFilter<"CashTransaction"> | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusWithAggregatesFilter<"CashTransaction"> | $Enums.CashTransactionStatus
+    paymentTime?: DateTimeNullableWithAggregatesFilter<"CashTransaction"> | Date | string | null
+    transferTime?: DateTimeNullableWithAggregatesFilter<"CashTransaction"> | Date | string | null
+    created_at?: DateTimeNullableWithAggregatesFilter<"CashTransaction"> | Date | string | null
+    updated_at?: DateTimeNullableWithAggregatesFilter<"CashTransaction"> | Date | string | null
+  }
+
   export type ordersCreateInput = {
     id: string
     created_at?: Date | string | null
@@ -9332,6 +10778,7 @@ export namespace Prisma {
     pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
     profiles: profilesCreateNestedOneWithoutOrdersInput
     orderstatus?: orderstatusCreateNestedManyWithoutOrdersInput
+    cashTransactions?: CashTransactionCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUncheckedCreateInput = {
@@ -9376,6 +10823,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     need_cover?: boolean | null
     orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
+    cashTransactions?: CashTransactionUncheckedCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUpdateInput = {
@@ -9420,6 +10868,7 @@ export namespace Prisma {
     pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
     profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
     orderstatus?: orderstatusUpdateManyWithoutOrdersNestedInput
+    cashTransactions?: CashTransactionUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateInput = {
@@ -9464,6 +10913,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
     orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
+    cashTransactions?: CashTransactionUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersCreateManyInput = {
@@ -9726,6 +11176,7 @@ export namespace Prisma {
     phone?: string | null
     password?: string | null
     orders?: ordersCreateNestedManyWithoutProfilesInput
+    cashTransactions?: CashTransactionCreateNestedManyWithoutDriverInput
   }
 
   export type profilesUncheckedCreateInput = {
@@ -9737,6 +11188,7 @@ export namespace Prisma {
     phone?: string | null
     password?: string | null
     orders?: ordersUncheckedCreateNestedManyWithoutProfilesInput
+    cashTransactions?: CashTransactionUncheckedCreateNestedManyWithoutDriverInput
   }
 
   export type profilesUpdateInput = {
@@ -9748,6 +11200,7 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: ordersUpdateManyWithoutProfilesNestedInput
+    cashTransactions?: CashTransactionUpdateManyWithoutDriverNestedInput
   }
 
   export type profilesUncheckedUpdateInput = {
@@ -9759,6 +11212,7 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
     orders?: ordersUncheckedUpdateManyWithoutProfilesNestedInput
+    cashTransactions?: CashTransactionUncheckedUpdateManyWithoutDriverNestedInput
   }
 
   export type profilesCreateManyInput = {
@@ -9878,6 +11332,88 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     code?: StringFieldUpdateOperationsInput | string
     zoneId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CashTransactionCreateInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    status: $Enums.CashTransactionStatus
+    paymentTime?: Date | string | null
+    transferTime?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    orders: ordersCreateNestedOneWithoutCashTransactionsInput
+    driver: profilesCreateNestedOneWithoutCashTransactionsInput
+  }
+
+  export type CashTransactionUncheckedCreateInput = {
+    id?: string
+    orderId: string
+    driverId: string
+    amount: Decimal | DecimalJsLike | number | string
+    status: $Enums.CashTransactionStatus
+    paymentTime?: Date | string | null
+    transferTime?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type CashTransactionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusFieldUpdateOperationsInput | $Enums.CashTransactionStatus
+    paymentTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transferTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    orders?: ordersUpdateOneRequiredWithoutCashTransactionsNestedInput
+    driver?: profilesUpdateOneRequiredWithoutCashTransactionsNestedInput
+  }
+
+  export type CashTransactionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    driverId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusFieldUpdateOperationsInput | $Enums.CashTransactionStatus
+    paymentTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transferTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type CashTransactionCreateManyInput = {
+    id?: string
+    orderId: string
+    driverId: string
+    amount: Decimal | DecimalJsLike | number | string
+    status: $Enums.CashTransactionStatus
+    paymentTime?: Date | string | null
+    transferTime?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type CashTransactionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusFieldUpdateOperationsInput | $Enums.CashTransactionStatus
+    paymentTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transferTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type CashTransactionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    driverId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusFieldUpdateOperationsInput | $Enums.CashTransactionStatus
+    paymentTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transferTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -10033,12 +11569,22 @@ export namespace Prisma {
     none?: orderstatusWhereInput
   }
 
+  export type CashTransactionListRelationFilter = {
+    every?: CashTransactionWhereInput
+    some?: CashTransactionWhereInput
+    none?: CashTransactionWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
   }
 
   export type orderstatusOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CashTransactionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -10587,6 +12133,72 @@ export namespace Prisma {
     zoneId?: SortOrder
   }
 
+  export type EnumCashTransactionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CashTransactionStatus | EnumCashTransactionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CashTransactionStatus[] | ListEnumCashTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CashTransactionStatus[] | ListEnumCashTransactionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCashTransactionStatusFilter<$PrismaModel> | $Enums.CashTransactionStatus
+  }
+
+  export type OrdersScalarRelationFilter = {
+    is?: ordersWhereInput
+    isNot?: ordersWhereInput
+  }
+
+  export type CashTransactionCountOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    driverId?: SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    paymentTime?: SortOrder
+    transferTime?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type CashTransactionAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type CashTransactionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    driverId?: SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    paymentTime?: SortOrder
+    transferTime?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type CashTransactionMinOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    driverId?: SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    paymentTime?: SortOrder
+    transferTime?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type CashTransactionSumOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type EnumCashTransactionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CashTransactionStatus | EnumCashTransactionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CashTransactionStatus[] | ListEnumCashTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CashTransactionStatus[] | ListEnumCashTransactionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCashTransactionStatusWithAggregatesFilter<$PrismaModel> | $Enums.CashTransactionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCashTransactionStatusFilter<$PrismaModel>
+    _max?: NestedEnumCashTransactionStatusFilter<$PrismaModel>
+  }
+
   export type ZoneCreateNestedOneWithoutDeliveryOrdersInput = {
     create?: XOR<ZoneCreateWithoutDeliveryOrdersInput, ZoneUncheckedCreateWithoutDeliveryOrdersInput>
     connectOrCreate?: ZoneCreateOrConnectWithoutDeliveryOrdersInput
@@ -10612,11 +12224,25 @@ export namespace Prisma {
     connect?: orderstatusWhereUniqueInput | orderstatusWhereUniqueInput[]
   }
 
+  export type CashTransactionCreateNestedManyWithoutOrdersInput = {
+    create?: XOR<CashTransactionCreateWithoutOrdersInput, CashTransactionUncheckedCreateWithoutOrdersInput> | CashTransactionCreateWithoutOrdersInput[] | CashTransactionUncheckedCreateWithoutOrdersInput[]
+    connectOrCreate?: CashTransactionCreateOrConnectWithoutOrdersInput | CashTransactionCreateOrConnectWithoutOrdersInput[]
+    createMany?: CashTransactionCreateManyOrdersInputEnvelope
+    connect?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+  }
+
   export type orderstatusUncheckedCreateNestedManyWithoutOrdersInput = {
     create?: XOR<orderstatusCreateWithoutOrdersInput, orderstatusUncheckedCreateWithoutOrdersInput> | orderstatusCreateWithoutOrdersInput[] | orderstatusUncheckedCreateWithoutOrdersInput[]
     connectOrCreate?: orderstatusCreateOrConnectWithoutOrdersInput | orderstatusCreateOrConnectWithoutOrdersInput[]
     createMany?: orderstatusCreateManyOrdersInputEnvelope
     connect?: orderstatusWhereUniqueInput | orderstatusWhereUniqueInput[]
+  }
+
+  export type CashTransactionUncheckedCreateNestedManyWithoutOrdersInput = {
+    create?: XOR<CashTransactionCreateWithoutOrdersInput, CashTransactionUncheckedCreateWithoutOrdersInput> | CashTransactionCreateWithoutOrdersInput[] | CashTransactionUncheckedCreateWithoutOrdersInput[]
+    connectOrCreate?: CashTransactionCreateOrConnectWithoutOrdersInput | CashTransactionCreateOrConnectWithoutOrdersInput[]
+    createMany?: CashTransactionCreateManyOrdersInputEnvelope
+    connect?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -10697,6 +12323,20 @@ export namespace Prisma {
     deleteMany?: orderstatusScalarWhereInput | orderstatusScalarWhereInput[]
   }
 
+  export type CashTransactionUpdateManyWithoutOrdersNestedInput = {
+    create?: XOR<CashTransactionCreateWithoutOrdersInput, CashTransactionUncheckedCreateWithoutOrdersInput> | CashTransactionCreateWithoutOrdersInput[] | CashTransactionUncheckedCreateWithoutOrdersInput[]
+    connectOrCreate?: CashTransactionCreateOrConnectWithoutOrdersInput | CashTransactionCreateOrConnectWithoutOrdersInput[]
+    upsert?: CashTransactionUpsertWithWhereUniqueWithoutOrdersInput | CashTransactionUpsertWithWhereUniqueWithoutOrdersInput[]
+    createMany?: CashTransactionCreateManyOrdersInputEnvelope
+    set?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    disconnect?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    delete?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    connect?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    update?: CashTransactionUpdateWithWhereUniqueWithoutOrdersInput | CashTransactionUpdateWithWhereUniqueWithoutOrdersInput[]
+    updateMany?: CashTransactionUpdateManyWithWhereWithoutOrdersInput | CashTransactionUpdateManyWithWhereWithoutOrdersInput[]
+    deleteMany?: CashTransactionScalarWhereInput | CashTransactionScalarWhereInput[]
+  }
+
   export type NullableIntFieldUpdateOperationsInput = {
     set?: number | null
     increment?: number
@@ -10717,6 +12357,20 @@ export namespace Prisma {
     update?: orderstatusUpdateWithWhereUniqueWithoutOrdersInput | orderstatusUpdateWithWhereUniqueWithoutOrdersInput[]
     updateMany?: orderstatusUpdateManyWithWhereWithoutOrdersInput | orderstatusUpdateManyWithWhereWithoutOrdersInput[]
     deleteMany?: orderstatusScalarWhereInput | orderstatusScalarWhereInput[]
+  }
+
+  export type CashTransactionUncheckedUpdateManyWithoutOrdersNestedInput = {
+    create?: XOR<CashTransactionCreateWithoutOrdersInput, CashTransactionUncheckedCreateWithoutOrdersInput> | CashTransactionCreateWithoutOrdersInput[] | CashTransactionUncheckedCreateWithoutOrdersInput[]
+    connectOrCreate?: CashTransactionCreateOrConnectWithoutOrdersInput | CashTransactionCreateOrConnectWithoutOrdersInput[]
+    upsert?: CashTransactionUpsertWithWhereUniqueWithoutOrdersInput | CashTransactionUpsertWithWhereUniqueWithoutOrdersInput[]
+    createMany?: CashTransactionCreateManyOrdersInputEnvelope
+    set?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    disconnect?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    delete?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    connect?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    update?: CashTransactionUpdateWithWhereUniqueWithoutOrdersInput | CashTransactionUpdateWithWhereUniqueWithoutOrdersInput[]
+    updateMany?: CashTransactionUpdateManyWithWhereWithoutOrdersInput | CashTransactionUpdateManyWithWhereWithoutOrdersInput[]
+    deleteMany?: CashTransactionScalarWhereInput | CashTransactionScalarWhereInput[]
   }
 
   export type ordersCreateNestedOneWithoutOrderstatusInput = {
@@ -10750,11 +12404,25 @@ export namespace Prisma {
     connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
   }
 
+  export type CashTransactionCreateNestedManyWithoutDriverInput = {
+    create?: XOR<CashTransactionCreateWithoutDriverInput, CashTransactionUncheckedCreateWithoutDriverInput> | CashTransactionCreateWithoutDriverInput[] | CashTransactionUncheckedCreateWithoutDriverInput[]
+    connectOrCreate?: CashTransactionCreateOrConnectWithoutDriverInput | CashTransactionCreateOrConnectWithoutDriverInput[]
+    createMany?: CashTransactionCreateManyDriverInputEnvelope
+    connect?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+  }
+
   export type ordersUncheckedCreateNestedManyWithoutProfilesInput = {
     create?: XOR<ordersCreateWithoutProfilesInput, ordersUncheckedCreateWithoutProfilesInput> | ordersCreateWithoutProfilesInput[] | ordersUncheckedCreateWithoutProfilesInput[]
     connectOrCreate?: ordersCreateOrConnectWithoutProfilesInput | ordersCreateOrConnectWithoutProfilesInput[]
     createMany?: ordersCreateManyProfilesInputEnvelope
     connect?: ordersWhereUniqueInput | ordersWhereUniqueInput[]
+  }
+
+  export type CashTransactionUncheckedCreateNestedManyWithoutDriverInput = {
+    create?: XOR<CashTransactionCreateWithoutDriverInput, CashTransactionUncheckedCreateWithoutDriverInput> | CashTransactionCreateWithoutDriverInput[] | CashTransactionUncheckedCreateWithoutDriverInput[]
+    connectOrCreate?: CashTransactionCreateOrConnectWithoutDriverInput | CashTransactionCreateOrConnectWithoutDriverInput[]
+    createMany?: CashTransactionCreateManyDriverInputEnvelope
+    connect?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
   }
 
   export type ordersUpdateManyWithoutProfilesNestedInput = {
@@ -10771,6 +12439,20 @@ export namespace Prisma {
     deleteMany?: ordersScalarWhereInput | ordersScalarWhereInput[]
   }
 
+  export type CashTransactionUpdateManyWithoutDriverNestedInput = {
+    create?: XOR<CashTransactionCreateWithoutDriverInput, CashTransactionUncheckedCreateWithoutDriverInput> | CashTransactionCreateWithoutDriverInput[] | CashTransactionUncheckedCreateWithoutDriverInput[]
+    connectOrCreate?: CashTransactionCreateOrConnectWithoutDriverInput | CashTransactionCreateOrConnectWithoutDriverInput[]
+    upsert?: CashTransactionUpsertWithWhereUniqueWithoutDriverInput | CashTransactionUpsertWithWhereUniqueWithoutDriverInput[]
+    createMany?: CashTransactionCreateManyDriverInputEnvelope
+    set?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    disconnect?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    delete?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    connect?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    update?: CashTransactionUpdateWithWhereUniqueWithoutDriverInput | CashTransactionUpdateWithWhereUniqueWithoutDriverInput[]
+    updateMany?: CashTransactionUpdateManyWithWhereWithoutDriverInput | CashTransactionUpdateManyWithWhereWithoutDriverInput[]
+    deleteMany?: CashTransactionScalarWhereInput | CashTransactionScalarWhereInput[]
+  }
+
   export type ordersUncheckedUpdateManyWithoutProfilesNestedInput = {
     create?: XOR<ordersCreateWithoutProfilesInput, ordersUncheckedCreateWithoutProfilesInput> | ordersCreateWithoutProfilesInput[] | ordersUncheckedCreateWithoutProfilesInput[]
     connectOrCreate?: ordersCreateOrConnectWithoutProfilesInput | ordersCreateOrConnectWithoutProfilesInput[]
@@ -10783,6 +12465,20 @@ export namespace Prisma {
     update?: ordersUpdateWithWhereUniqueWithoutProfilesInput | ordersUpdateWithWhereUniqueWithoutProfilesInput[]
     updateMany?: ordersUpdateManyWithWhereWithoutProfilesInput | ordersUpdateManyWithWhereWithoutProfilesInput[]
     deleteMany?: ordersScalarWhereInput | ordersScalarWhereInput[]
+  }
+
+  export type CashTransactionUncheckedUpdateManyWithoutDriverNestedInput = {
+    create?: XOR<CashTransactionCreateWithoutDriverInput, CashTransactionUncheckedCreateWithoutDriverInput> | CashTransactionCreateWithoutDriverInput[] | CashTransactionUncheckedCreateWithoutDriverInput[]
+    connectOrCreate?: CashTransactionCreateOrConnectWithoutDriverInput | CashTransactionCreateOrConnectWithoutDriverInput[]
+    upsert?: CashTransactionUpsertWithWhereUniqueWithoutDriverInput | CashTransactionUpsertWithWhereUniqueWithoutDriverInput[]
+    createMany?: CashTransactionCreateManyDriverInputEnvelope
+    set?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    disconnect?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    delete?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    connect?: CashTransactionWhereUniqueInput | CashTransactionWhereUniqueInput[]
+    update?: CashTransactionUpdateWithWhereUniqueWithoutDriverInput | CashTransactionUpdateWithWhereUniqueWithoutDriverInput[]
+    updateMany?: CashTransactionUpdateManyWithWhereWithoutDriverInput | CashTransactionUpdateManyWithWhereWithoutDriverInput[]
+    deleteMany?: CashTransactionScalarWhereInput | CashTransactionScalarWhereInput[]
   }
 
   export type PincodeCreateNestedManyWithoutZoneInput = {
@@ -10931,6 +12627,38 @@ export namespace Prisma {
     upsert?: ZoneUpsertWithoutPincodesInput
     connect?: ZoneWhereUniqueInput
     update?: XOR<XOR<ZoneUpdateToOneWithWhereWithoutPincodesInput, ZoneUpdateWithoutPincodesInput>, ZoneUncheckedUpdateWithoutPincodesInput>
+  }
+
+  export type ordersCreateNestedOneWithoutCashTransactionsInput = {
+    create?: XOR<ordersCreateWithoutCashTransactionsInput, ordersUncheckedCreateWithoutCashTransactionsInput>
+    connectOrCreate?: ordersCreateOrConnectWithoutCashTransactionsInput
+    connect?: ordersWhereUniqueInput
+  }
+
+  export type profilesCreateNestedOneWithoutCashTransactionsInput = {
+    create?: XOR<profilesCreateWithoutCashTransactionsInput, profilesUncheckedCreateWithoutCashTransactionsInput>
+    connectOrCreate?: profilesCreateOrConnectWithoutCashTransactionsInput
+    connect?: profilesWhereUniqueInput
+  }
+
+  export type EnumCashTransactionStatusFieldUpdateOperationsInput = {
+    set?: $Enums.CashTransactionStatus
+  }
+
+  export type ordersUpdateOneRequiredWithoutCashTransactionsNestedInput = {
+    create?: XOR<ordersCreateWithoutCashTransactionsInput, ordersUncheckedCreateWithoutCashTransactionsInput>
+    connectOrCreate?: ordersCreateOrConnectWithoutCashTransactionsInput
+    upsert?: ordersUpsertWithoutCashTransactionsInput
+    connect?: ordersWhereUniqueInput
+    update?: XOR<XOR<ordersUpdateToOneWithWhereWithoutCashTransactionsInput, ordersUpdateWithoutCashTransactionsInput>, ordersUncheckedUpdateWithoutCashTransactionsInput>
+  }
+
+  export type profilesUpdateOneRequiredWithoutCashTransactionsNestedInput = {
+    create?: XOR<profilesCreateWithoutCashTransactionsInput, profilesUncheckedCreateWithoutCashTransactionsInput>
+    connectOrCreate?: profilesCreateOrConnectWithoutCashTransactionsInput
+    upsert?: profilesUpsertWithoutCashTransactionsInput
+    connect?: profilesWhereUniqueInput
+    update?: XOR<XOR<profilesUpdateToOneWithWhereWithoutCashTransactionsInput, profilesUpdateWithoutCashTransactionsInput>, profilesUncheckedUpdateWithoutCashTransactionsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -11288,6 +13016,23 @@ export namespace Prisma {
     _max?: NestedIntFilter<$PrismaModel>
   }
 
+  export type NestedEnumCashTransactionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CashTransactionStatus | EnumCashTransactionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CashTransactionStatus[] | ListEnumCashTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CashTransactionStatus[] | ListEnumCashTransactionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCashTransactionStatusFilter<$PrismaModel> | $Enums.CashTransactionStatus
+  }
+
+  export type NestedEnumCashTransactionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CashTransactionStatus | EnumCashTransactionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CashTransactionStatus[] | ListEnumCashTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CashTransactionStatus[] | ListEnumCashTransactionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCashTransactionStatusWithAggregatesFilter<$PrismaModel> | $Enums.CashTransactionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCashTransactionStatusFilter<$PrismaModel>
+    _max?: NestedEnumCashTransactionStatusFilter<$PrismaModel>
+  }
+
   export type ZoneCreateWithoutDeliveryOrdersInput = {
     name: string
     partner: string
@@ -11336,6 +13081,7 @@ export namespace Prisma {
     role?: string | null
     phone?: string | null
     password?: string | null
+    cashTransactions?: CashTransactionCreateNestedManyWithoutDriverInput
   }
 
   export type profilesUncheckedCreateWithoutOrdersInput = {
@@ -11346,6 +13092,7 @@ export namespace Prisma {
     role?: string | null
     phone?: string | null
     password?: string | null
+    cashTransactions?: CashTransactionUncheckedCreateNestedManyWithoutDriverInput
   }
 
   export type profilesCreateOrConnectWithoutOrdersInput = {
@@ -11376,6 +13123,38 @@ export namespace Prisma {
 
   export type orderstatusCreateManyOrdersInputEnvelope = {
     data: orderstatusCreateManyOrdersInput | orderstatusCreateManyOrdersInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CashTransactionCreateWithoutOrdersInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    status: $Enums.CashTransactionStatus
+    paymentTime?: Date | string | null
+    transferTime?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    driver: profilesCreateNestedOneWithoutCashTransactionsInput
+  }
+
+  export type CashTransactionUncheckedCreateWithoutOrdersInput = {
+    id?: string
+    driverId: string
+    amount: Decimal | DecimalJsLike | number | string
+    status: $Enums.CashTransactionStatus
+    paymentTime?: Date | string | null
+    transferTime?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type CashTransactionCreateOrConnectWithoutOrdersInput = {
+    where: CashTransactionWhereUniqueInput
+    create: XOR<CashTransactionCreateWithoutOrdersInput, CashTransactionUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type CashTransactionCreateManyOrdersInputEnvelope = {
+    data: CashTransactionCreateManyOrdersInput | CashTransactionCreateManyOrdersInput[]
     skipDuplicates?: boolean
   }
 
@@ -11450,6 +13229,7 @@ export namespace Prisma {
     role?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
+    cashTransactions?: CashTransactionUpdateManyWithoutDriverNestedInput
   }
 
   export type profilesUncheckedUpdateWithoutOrdersInput = {
@@ -11460,6 +13240,7 @@ export namespace Prisma {
     role?: NullableStringFieldUpdateOperationsInput | string | null
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     password?: NullableStringFieldUpdateOperationsInput | string | null
+    cashTransactions?: CashTransactionUncheckedUpdateManyWithoutDriverNestedInput
   }
 
   export type orderstatusUpsertWithWhereUniqueWithoutOrdersInput = {
@@ -11488,6 +13269,37 @@ export namespace Prisma {
     created_at?: DateTimeNullableFilter<"orderstatus"> | Date | string | null
     updated_at?: DateTimeNullableFilter<"orderstatus"> | Date | string | null
     description?: StringNullableFilter<"orderstatus"> | string | null
+  }
+
+  export type CashTransactionUpsertWithWhereUniqueWithoutOrdersInput = {
+    where: CashTransactionWhereUniqueInput
+    update: XOR<CashTransactionUpdateWithoutOrdersInput, CashTransactionUncheckedUpdateWithoutOrdersInput>
+    create: XOR<CashTransactionCreateWithoutOrdersInput, CashTransactionUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type CashTransactionUpdateWithWhereUniqueWithoutOrdersInput = {
+    where: CashTransactionWhereUniqueInput
+    data: XOR<CashTransactionUpdateWithoutOrdersInput, CashTransactionUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type CashTransactionUpdateManyWithWhereWithoutOrdersInput = {
+    where: CashTransactionScalarWhereInput
+    data: XOR<CashTransactionUpdateManyMutationInput, CashTransactionUncheckedUpdateManyWithoutOrdersInput>
+  }
+
+  export type CashTransactionScalarWhereInput = {
+    AND?: CashTransactionScalarWhereInput | CashTransactionScalarWhereInput[]
+    OR?: CashTransactionScalarWhereInput[]
+    NOT?: CashTransactionScalarWhereInput | CashTransactionScalarWhereInput[]
+    id?: UuidFilter<"CashTransaction"> | string
+    orderId?: StringFilter<"CashTransaction"> | string
+    driverId?: UuidFilter<"CashTransaction"> | string
+    amount?: DecimalFilter<"CashTransaction"> | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusFilter<"CashTransaction"> | $Enums.CashTransactionStatus
+    paymentTime?: DateTimeNullableFilter<"CashTransaction"> | Date | string | null
+    transferTime?: DateTimeNullableFilter<"CashTransaction"> | Date | string | null
+    created_at?: DateTimeNullableFilter<"CashTransaction"> | Date | string | null
+    updated_at?: DateTimeNullableFilter<"CashTransaction"> | Date | string | null
   }
 
   export type ordersCreateWithoutOrderstatusInput = {
@@ -11531,6 +13343,7 @@ export namespace Prisma {
     deliveryZone?: ZoneCreateNestedOneWithoutDeliveryOrdersInput
     pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
     profiles: profilesCreateNestedOneWithoutOrdersInput
+    cashTransactions?: CashTransactionCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUncheckedCreateWithoutOrderstatusInput = {
@@ -11574,6 +13387,7 @@ export namespace Prisma {
     cash_collected?: boolean | null
     pickupPartnerID?: string | null
     need_cover?: boolean | null
+    cashTransactions?: CashTransactionUncheckedCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersCreateOrConnectWithoutOrderstatusInput = {
@@ -11633,6 +13447,7 @@ export namespace Prisma {
     deliveryZone?: ZoneUpdateOneWithoutDeliveryOrdersNestedInput
     pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
     profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
+    cashTransactions?: CashTransactionUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateWithoutOrderstatusInput = {
@@ -11676,6 +13491,7 @@ export namespace Prisma {
     cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    cashTransactions?: CashTransactionUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersCreateWithoutProfilesInput = {
@@ -11719,6 +13535,7 @@ export namespace Prisma {
     deliveryZone?: ZoneCreateNestedOneWithoutDeliveryOrdersInput
     pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
     orderstatus?: orderstatusCreateNestedManyWithoutOrdersInput
+    cashTransactions?: CashTransactionCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUncheckedCreateWithoutProfilesInput = {
@@ -11762,6 +13579,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     need_cover?: boolean | null
     orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
+    cashTransactions?: CashTransactionUncheckedCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersCreateOrConnectWithoutProfilesInput = {
@@ -11771,6 +13589,38 @@ export namespace Prisma {
 
   export type ordersCreateManyProfilesInputEnvelope = {
     data: ordersCreateManyProfilesInput | ordersCreateManyProfilesInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CashTransactionCreateWithoutDriverInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    status: $Enums.CashTransactionStatus
+    paymentTime?: Date | string | null
+    transferTime?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    orders: ordersCreateNestedOneWithoutCashTransactionsInput
+  }
+
+  export type CashTransactionUncheckedCreateWithoutDriverInput = {
+    id?: string
+    orderId: string
+    amount: Decimal | DecimalJsLike | number | string
+    status: $Enums.CashTransactionStatus
+    paymentTime?: Date | string | null
+    transferTime?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
+  export type CashTransactionCreateOrConnectWithoutDriverInput = {
+    where: CashTransactionWhereUniqueInput
+    create: XOR<CashTransactionCreateWithoutDriverInput, CashTransactionUncheckedCreateWithoutDriverInput>
+  }
+
+  export type CashTransactionCreateManyDriverInputEnvelope = {
+    data: CashTransactionCreateManyDriverInput | CashTransactionCreateManyDriverInput[]
     skipDuplicates?: boolean
   }
 
@@ -11836,6 +13686,22 @@ export namespace Prisma {
     need_cover?: BoolNullableFilter<"orders"> | boolean | null
   }
 
+  export type CashTransactionUpsertWithWhereUniqueWithoutDriverInput = {
+    where: CashTransactionWhereUniqueInput
+    update: XOR<CashTransactionUpdateWithoutDriverInput, CashTransactionUncheckedUpdateWithoutDriverInput>
+    create: XOR<CashTransactionCreateWithoutDriverInput, CashTransactionUncheckedCreateWithoutDriverInput>
+  }
+
+  export type CashTransactionUpdateWithWhereUniqueWithoutDriverInput = {
+    where: CashTransactionWhereUniqueInput
+    data: XOR<CashTransactionUpdateWithoutDriverInput, CashTransactionUncheckedUpdateWithoutDriverInput>
+  }
+
+  export type CashTransactionUpdateManyWithWhereWithoutDriverInput = {
+    where: CashTransactionScalarWhereInput
+    data: XOR<CashTransactionUpdateManyMutationInput, CashTransactionUncheckedUpdateManyWithoutDriverInput>
+  }
+
   export type PincodeCreateWithoutZoneInput = {
     code: string
   }
@@ -11896,6 +13762,7 @@ export namespace Prisma {
     pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
     profiles: profilesCreateNestedOneWithoutOrdersInput
     orderstatus?: orderstatusCreateNestedManyWithoutOrdersInput
+    cashTransactions?: CashTransactionCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUncheckedCreateWithoutDeliveryZoneInput = {
@@ -11939,6 +13806,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     need_cover?: boolean | null
     orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
+    cashTransactions?: CashTransactionUncheckedCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersCreateOrConnectWithoutDeliveryZoneInput = {
@@ -11992,6 +13860,7 @@ export namespace Prisma {
     deliveryZone?: ZoneCreateNestedOneWithoutDeliveryOrdersInput
     profiles: profilesCreateNestedOneWithoutOrdersInput
     orderstatus?: orderstatusCreateNestedManyWithoutOrdersInput
+    cashTransactions?: CashTransactionCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersUncheckedCreateWithoutPickupZoneInput = {
@@ -12035,6 +13904,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     need_cover?: boolean | null
     orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
+    cashTransactions?: CashTransactionUncheckedCreateNestedManyWithoutOrdersInput
   }
 
   export type ordersCreateOrConnectWithoutPickupZoneInput = {
@@ -12150,12 +14020,275 @@ export namespace Prisma {
     pickupOrders?: ordersUncheckedUpdateManyWithoutPickupZoneNestedInput
   }
 
+  export type ordersCreateWithoutCashTransactionsInput = {
+    id: string
+    created_at?: Date | string | null
+    pickup_location: string
+    delivery_location: string
+    sender_name: string
+    sender_phone: string
+    sender_email?: string | null
+    sender_address: string
+    receiver_name: string
+    receiver_phone: string
+    receiver_email?: string | null
+    package_type: string
+    package_weight_category: string
+    package_weight: Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit: string
+    package_contains?: string | null
+    package_value: Decimal | DecimalJsLike | number | string
+    schedule_pickup_date: Date | string
+    schedule_pickup_option: string
+    delivery_option: string
+    payment_method: string
+    transaction_id: string
+    status: string
+    receiver_address: string
+    deliveryPartner?: string | null
+    deliveryPartnerID?: string | null
+    amount?: Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
+    need_cover?: boolean | null
+    deliveryZone?: ZoneCreateNestedOneWithoutDeliveryOrdersInput
+    pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
+    profiles: profilesCreateNestedOneWithoutOrdersInput
+    orderstatus?: orderstatusCreateNestedManyWithoutOrdersInput
+  }
+
+  export type ordersUncheckedCreateWithoutCashTransactionsInput = {
+    id: string
+    created_at?: Date | string | null
+    pickup_location: string
+    delivery_location: string
+    sender_name: string
+    sender_phone: string
+    sender_email?: string | null
+    sender_address: string
+    receiver_name: string
+    receiver_phone: string
+    receiver_email?: string | null
+    package_type: string
+    package_weight_category: string
+    package_weight: Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit: string
+    package_contains?: string | null
+    package_value: Decimal | DecimalJsLike | number | string
+    schedule_pickup_date: Date | string
+    schedule_pickup_option: string
+    delivery_option: string
+    payment_method: string
+    transaction_id: string
+    status: string
+    receiver_address: string
+    user_id: string
+    deliveryPartner?: string | null
+    deliveryPartnerID?: string | null
+    amount?: Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: string | null
+    delivery_pincode?: string | null
+    pickupZoneId?: number | null
+    deliveryZoneId?: number | null
+    pickupPartner?: string | null
+    cash_collected?: boolean | null
+    pickupPartnerID?: string | null
+    need_cover?: boolean | null
+    orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
+  }
+
+  export type ordersCreateOrConnectWithoutCashTransactionsInput = {
+    where: ordersWhereUniqueInput
+    create: XOR<ordersCreateWithoutCashTransactionsInput, ordersUncheckedCreateWithoutCashTransactionsInput>
+  }
+
+  export type profilesCreateWithoutCashTransactionsInput = {
+    id?: string
+    created_at?: Date | string | null
+    full_name?: string | null
+    avatar_url?: string | null
+    role?: string | null
+    phone?: string | null
+    password?: string | null
+    orders?: ordersCreateNestedManyWithoutProfilesInput
+  }
+
+  export type profilesUncheckedCreateWithoutCashTransactionsInput = {
+    id?: string
+    created_at?: Date | string | null
+    full_name?: string | null
+    avatar_url?: string | null
+    role?: string | null
+    phone?: string | null
+    password?: string | null
+    orders?: ordersUncheckedCreateNestedManyWithoutProfilesInput
+  }
+
+  export type profilesCreateOrConnectWithoutCashTransactionsInput = {
+    where: profilesWhereUniqueInput
+    create: XOR<profilesCreateWithoutCashTransactionsInput, profilesUncheckedCreateWithoutCashTransactionsInput>
+  }
+
+  export type ordersUpsertWithoutCashTransactionsInput = {
+    update: XOR<ordersUpdateWithoutCashTransactionsInput, ordersUncheckedUpdateWithoutCashTransactionsInput>
+    create: XOR<ordersCreateWithoutCashTransactionsInput, ordersUncheckedCreateWithoutCashTransactionsInput>
+    where?: ordersWhereInput
+  }
+
+  export type ordersUpdateToOneWithWhereWithoutCashTransactionsInput = {
+    where?: ordersWhereInput
+    data: XOR<ordersUpdateWithoutCashTransactionsInput, ordersUncheckedUpdateWithoutCashTransactionsInput>
+  }
+
+  export type ordersUpdateWithoutCashTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickup_location?: StringFieldUpdateOperationsInput | string
+    delivery_location?: StringFieldUpdateOperationsInput | string
+    sender_name?: StringFieldUpdateOperationsInput | string
+    sender_phone?: StringFieldUpdateOperationsInput | string
+    sender_email?: NullableStringFieldUpdateOperationsInput | string | null
+    sender_address?: StringFieldUpdateOperationsInput | string
+    receiver_name?: StringFieldUpdateOperationsInput | string
+    receiver_phone?: StringFieldUpdateOperationsInput | string
+    receiver_email?: NullableStringFieldUpdateOperationsInput | string | null
+    package_type?: StringFieldUpdateOperationsInput | string
+    package_weight_category?: StringFieldUpdateOperationsInput | string
+    package_weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit?: StringFieldUpdateOperationsInput | string
+    package_contains?: NullableStringFieldUpdateOperationsInput | string | null
+    package_value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    schedule_pickup_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    schedule_pickup_option?: StringFieldUpdateOperationsInput | string
+    delivery_option?: StringFieldUpdateOperationsInput | string
+    payment_method?: StringFieldUpdateOperationsInput | string
+    transaction_id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    receiver_address?: StringFieldUpdateOperationsInput | string
+    deliveryPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    deliveryZone?: ZoneUpdateOneWithoutDeliveryOrdersNestedInput
+    pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
+    profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
+    orderstatus?: orderstatusUpdateManyWithoutOrdersNestedInput
+  }
+
+  export type ordersUncheckedUpdateWithoutCashTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pickup_location?: StringFieldUpdateOperationsInput | string
+    delivery_location?: StringFieldUpdateOperationsInput | string
+    sender_name?: StringFieldUpdateOperationsInput | string
+    sender_phone?: StringFieldUpdateOperationsInput | string
+    sender_email?: NullableStringFieldUpdateOperationsInput | string | null
+    sender_address?: StringFieldUpdateOperationsInput | string
+    receiver_name?: StringFieldUpdateOperationsInput | string
+    receiver_phone?: StringFieldUpdateOperationsInput | string
+    receiver_email?: NullableStringFieldUpdateOperationsInput | string | null
+    package_type?: StringFieldUpdateOperationsInput | string
+    package_weight_category?: StringFieldUpdateOperationsInput | string
+    package_weight?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    package_dimension_lwh?: NullableJsonNullValueInput | InputJsonValue
+    package_dimension_ft?: NullableJsonNullValueInput | InputJsonValue
+    package_measure_unit?: StringFieldUpdateOperationsInput | string
+    package_contains?: NullableStringFieldUpdateOperationsInput | string | null
+    package_value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    schedule_pickup_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    schedule_pickup_option?: StringFieldUpdateOperationsInput | string
+    delivery_option?: StringFieldUpdateOperationsInput | string
+    payment_method?: StringFieldUpdateOperationsInput | string
+    transaction_id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    receiver_address?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    deliveryPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cash_payment_type?: NullableStringFieldUpdateOperationsInput | string | null
+    otp?: NullableJsonNullValueInput | InputJsonValue
+    pickup_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    delivery_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    pickupZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryZoneId?: NullableIntFieldUpdateOperationsInput | number | null
+    pickupPartner?: NullableStringFieldUpdateOperationsInput | string | null
+    cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
+    need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
+  }
+
+  export type profilesUpsertWithoutCashTransactionsInput = {
+    update: XOR<profilesUpdateWithoutCashTransactionsInput, profilesUncheckedUpdateWithoutCashTransactionsInput>
+    create: XOR<profilesCreateWithoutCashTransactionsInput, profilesUncheckedCreateWithoutCashTransactionsInput>
+    where?: profilesWhereInput
+  }
+
+  export type profilesUpdateToOneWithWhereWithoutCashTransactionsInput = {
+    where?: profilesWhereInput
+    data: XOR<profilesUpdateWithoutCashTransactionsInput, profilesUncheckedUpdateWithoutCashTransactionsInput>
+  }
+
+  export type profilesUpdateWithoutCashTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    orders?: ordersUpdateManyWithoutProfilesNestedInput
+  }
+
+  export type profilesUncheckedUpdateWithoutCashTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    full_name?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar_url?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    orders?: ordersUncheckedUpdateManyWithoutProfilesNestedInput
+  }
+
   export type orderstatusCreateManyOrdersInput = {
     id?: string
     status: string
     created_at?: Date | string | null
     updated_at?: Date | string | null
     description?: string | null
+  }
+
+  export type CashTransactionCreateManyOrdersInput = {
+    id?: string
+    driverId: string
+    amount: Decimal | DecimalJsLike | number | string
+    status: $Enums.CashTransactionStatus
+    paymentTime?: Date | string | null
+    transferTime?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
   }
 
   export type orderstatusUpdateWithoutOrdersInput = {
@@ -12180,6 +14313,39 @@ export namespace Prisma {
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type CashTransactionUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusFieldUpdateOperationsInput | $Enums.CashTransactionStatus
+    paymentTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transferTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    driver?: profilesUpdateOneRequiredWithoutCashTransactionsNestedInput
+  }
+
+  export type CashTransactionUncheckedUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    driverId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusFieldUpdateOperationsInput | $Enums.CashTransactionStatus
+    paymentTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transferTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type CashTransactionUncheckedUpdateManyWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    driverId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusFieldUpdateOperationsInput | $Enums.CashTransactionStatus
+    paymentTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transferTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ordersCreateManyProfilesInput = {
@@ -12224,6 +14390,17 @@ export namespace Prisma {
     need_cover?: boolean | null
   }
 
+  export type CashTransactionCreateManyDriverInput = {
+    id?: string
+    orderId: string
+    amount: Decimal | DecimalJsLike | number | string
+    status: $Enums.CashTransactionStatus
+    paymentTime?: Date | string | null
+    transferTime?: Date | string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+  }
+
   export type ordersUpdateWithoutProfilesInput = {
     id?: StringFieldUpdateOperationsInput | string
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12265,6 +14442,7 @@ export namespace Prisma {
     deliveryZone?: ZoneUpdateOneWithoutDeliveryOrdersNestedInput
     pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
     orderstatus?: orderstatusUpdateManyWithoutOrdersNestedInput
+    cashTransactions?: CashTransactionUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateWithoutProfilesInput = {
@@ -12308,6 +14486,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
     orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
+    cashTransactions?: CashTransactionUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateManyWithoutProfilesInput = {
@@ -12350,6 +14529,39 @@ export namespace Prisma {
     cash_collected?: NullableBoolFieldUpdateOperationsInput | boolean | null
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+  }
+
+  export type CashTransactionUpdateWithoutDriverInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusFieldUpdateOperationsInput | $Enums.CashTransactionStatus
+    paymentTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transferTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    orders?: ordersUpdateOneRequiredWithoutCashTransactionsNestedInput
+  }
+
+  export type CashTransactionUncheckedUpdateWithoutDriverInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusFieldUpdateOperationsInput | $Enums.CashTransactionStatus
+    paymentTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transferTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type CashTransactionUncheckedUpdateManyWithoutDriverInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumCashTransactionStatusFieldUpdateOperationsInput | $Enums.CashTransactionStatus
+    paymentTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transferTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type PincodeCreateManyZoneInput = {
@@ -12496,6 +14708,7 @@ export namespace Prisma {
     pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
     profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
     orderstatus?: orderstatusUpdateManyWithoutOrdersNestedInput
+    cashTransactions?: CashTransactionUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateWithoutDeliveryZoneInput = {
@@ -12539,6 +14752,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
     orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
+    cashTransactions?: CashTransactionUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateManyWithoutDeliveryZoneInput = {
@@ -12624,6 +14838,7 @@ export namespace Prisma {
     deliveryZone?: ZoneUpdateOneWithoutDeliveryOrdersNestedInput
     profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
     orderstatus?: orderstatusUpdateManyWithoutOrdersNestedInput
+    cashTransactions?: CashTransactionUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateWithoutPickupZoneInput = {
@@ -12667,6 +14882,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
     orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
+    cashTransactions?: CashTransactionUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
   export type ordersUncheckedUpdateManyWithoutPickupZoneInput = {

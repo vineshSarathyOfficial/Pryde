@@ -8,8 +8,8 @@ datasource db {
 }
 
 model orders {
-  id                      String        @id @unique
-  created_at              DateTime?     @default(now()) @db.Timestamptz(6)
+  id                      String            @id @unique
+  created_at              DateTime?         @default(now()) @db.Timestamptz(6)
   pickup_location         String
   delivery_location       String
   sender_name             String
@@ -21,23 +21,23 @@ model orders {
   receiver_email          String?
   package_type            String
   package_weight_category String
-  package_weight          Decimal       @db.Decimal
+  package_weight          Decimal           @db.Decimal
   package_dimension_lwh   Json?
   package_dimension_ft    Json?
   package_measure_unit    String
   package_contains        String?
-  package_value           Decimal       @db.Decimal
-  schedule_pickup_date    DateTime      @db.Date
+  package_value           Decimal           @db.Decimal
+  schedule_pickup_date    DateTime          @db.Date
   schedule_pickup_option  String
   delivery_option         String
   payment_method          String
-  transaction_id          String        @unique
+  transaction_id          String            @unique
   status                  String
   receiver_address        String
-  user_id                 String        @db.Uuid
+  user_id                 String            @db.Uuid
   deliveryPartner         String?
-  deliveryPartnerID       String?       @db.Uuid
-  amount                  Decimal?      @db.Decimal
+  deliveryPartnerID       String?           @db.Uuid
+  amount                  Decimal?          @db.Decimal
   cash_payment_type       String?
   otp                     Json?
   pickup_pincode          String?
@@ -46,12 +46,13 @@ model orders {
   deliveryZoneId          Int?
   pickupPartner           String?
   cash_collected          Boolean?
-  pickupPartnerID         String?       @db.Uuid
+  pickupPartnerID         String?           @db.Uuid
   need_cover              Boolean?
-  deliveryZone            Zone?         @relation("DeliveryZoneOrders", fields: [deliveryZoneId], references: [id])
-  pickupZone              Zone?         @relation("PickupZoneOrders", fields: [pickupZoneId], references: [id])
-  profiles                profiles      @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  deliveryZone            Zone?             @relation("DeliveryZoneOrders", fields: [deliveryZoneId], references: [id])
+  pickupZone              Zone?             @relation("PickupZoneOrders", fields: [pickupZoneId], references: [id])
+  profiles                profiles          @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
   orderstatus             orderstatus[]
+  cashTransactions        CashTransaction[]
 }
 
 model orderstatus {
@@ -78,14 +79,15 @@ model otps {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model profiles {
-  id         String    @id @default(uuid()) @db.Uuid
-  created_at DateTime? @default(now()) @db.Timestamptz(6)
-  full_name  String?
-  avatar_url String?
-  role       String?
-  phone      String?   @unique
-  password   String?
-  orders     orders[]
+  id               String            @id @default(uuid()) @db.Uuid
+  created_at       DateTime?         @default(now()) @db.Timestamptz(6)
+  full_name        String?
+  avatar_url       String?
+  role             String?
+  phone            String?           @unique
+  password         String?
+  orders           orders[]
+  cashTransactions CashTransaction[]
 }
 
 model Zone {
@@ -109,4 +111,32 @@ enum status {
   yetToPickUp
   pickedUp
   delivered
+}
+
+/// Cash transaction status for tracking cash-on-delivery payments
+enum CashTransactionStatus {
+  held_by_driver
+  transferred_to_admin
+  cancelled
+  refunded
+}
+
+model CashTransaction {
+  id           String                @id @default(uuid()) @db.Uuid
+  orderId      String
+  driverId     String                @db.Uuid
+  amount       Decimal               @db.Decimal
+  status       CashTransactionStatus
+  paymentTime  DateTime?             @db.Timestamptz(6)
+  transferTime DateTime?             @db.Timestamptz(6)
+  created_at   DateTime?             @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime?             @default(now()) @db.Timestamptz(6)
+
+  orders orders   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  driver profiles @relation(fields: [driverId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([driverId])
+  @@index([status])
+  @@index([created_at])
 }

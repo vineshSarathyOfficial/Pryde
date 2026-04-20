@@ -1,26 +1,44 @@
 "use client"
 
-import React,{useEffect, useState} from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import OrderList from './components/OrderList';
-import UserList from './components/UserList'; // Import the new UserList component
+import UserList from './components/UserList';
+import EarningsPanel from './components/EarningsPanel';
 import { useProfileStore } from '../store/useProfileStore';
 import { useRouter } from 'next/navigation';
 import { getUsers, UserProfile } from '../services/userService';
 import { getOrderList, OrderData } from '../services/orderService';
-import ShippingLabelPDF from './components/ShippingInvoice';
+
+type AdminTab = 'overview' | 'orders' | 'users' | 'partners' | 'earnings';
+type ThemeMode = 'light' | 'dark';
 
 const AdminDashboardPage = () => {
-  const { id, authenticated, role } = useProfileStore();
+  const { authenticated, role, full_name } = useProfileStore();
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState('orders'); // State to manage active tab
+  const [activeTab, setActiveTab] = useState<AdminTab>('overview');
+  const [theme, setTheme] = useState<ThemeMode>('light');
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [usersLoading, setUsersLoading] = useState(true);
   const [usersError, setUsersError] = useState<string | null>(null);
-
   const [orders, setOrders] = useState<OrderData[]>([]);
   const [ordersLoading, setOrdersLoading] = useState(true);
   const [ordersError, setOrdersError] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showNotifications, setShowNotifications] = useState(false);
+
+  useEffect(() => {
+    const storedTheme = typeof window !== 'undefined' ? window.localStorage.getItem('admin-theme') : null;
+    if (storedTheme === 'dark' || storedTheme === 'light') {
+      setTheme(storedTheme);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('admin-theme', theme);
+    }
+  }, [theme]);
 
   useEffect(() => {
     if (!authenticated) {
@@ -76,110 +94,304 @@ const AdminDashboardPage = () => {
     fetchOrdersData();
   }, [authenticated, role, router]);
 
+  const totalOrders = orders.length;
+  const completedOrders = useMemo(
+    () => orders.filter((order) => order.status === 'delivered').length,
+    [orders]
+  );
+  const pendingOrders = totalOrders - completedOrders;
+
+  const deliveryPartners = useMemo(
+    () => users.filter((user) => user.role === 'delivery_partner'),
+    [users]
+  );
+
   if (!authenticated) {
     return null;
   }
 
-  return (
-    <div className="min-h-screen bg-gray-100 p-8">
-      <h1 className="text-3xl font-bold text-gray-800 mb-6">Admin Dashboard</h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {/* Placeholder for dashboard widgets */}
-        <div className="bg-white p-6 rounded-lg shadow-md">
-          <h2 className="text-xl font-semibold text-gray-700 mb-4">Orders Overview</h2>
-          <p className="text-gray-600">Total orders: 120</p>
-          <p className="text-gray-600">Pending orders: 15</p>
-          <p className="text-gray-600">Completed orders: 100</p>
-        </div>
-        <div className="bg-white p-6 rounded-lg shadow-md">
-          <h2 className="text-xl font-semibold text-gray-700 mb-4">Workers Status</h2>
-          <p className="text-gray-600">Active workers: 8</p>
-          <p className="text-gray-600">On-duty: 5</p>
-          <p className="text-gray-600">Available: 3</p>
-        </div>
-        <div className="bg-white p-6 rounded-lg shadow-md">
-          <h2 className="text-xl font-semibold text-gray-700 mb-4">Quick Actions</h2>
-          <Link href="/admin/create-order">
-            <button className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 mr-2">
-              Create New Order
-            </button>
-          </Link>
-          <Link href="/admin/create-user">
-            <button className="bg-purple-500 text-white px-4 py-2 rounded-md hover:bg-purple-600 mr-2">
-              Create New User
-            </button>
-          </Link>
-          <button className="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600">Manage Workers</button>
-        </div>
-      </div>
+  const isDark = theme === 'dark';
 
-      {/* Tabs for Orders and Users */}
-      <div className="mt-8">
-        <div className="sm:hidden">
-          <label htmlFor="tabs" className="sr-only">
-            Select a tab
-          </label>
-          <select
-            id="tabs"
-            name="tabs"
-            className="block w-full rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500"
-            value={activeTab}
-            onChange={(e) => setActiveTab(e.target.value)}
-          >
-            <option value="orders">Orders</option>
-            <option value="users">Users</option>
-          </select>
-        </div>
-        <div className="hidden sm:block">
-          <nav className="-mb-px flex space-x-8" aria-label="Tabs">
+  return (
+    <div className={isDark ? 'min-h-screen bg-slate-950 text-slate-50' : 'min-h-screen bg-slate-50 text-slate-900'}>
+      <div className="flex min-h-screen">
+        <aside
+          className={
+            isDark
+              ? 'hidden border-r border-slate-800 bg-slate-900/80 px-4 py-6 md:flex md:w-64 md:flex-col md:space-y-6'
+              : 'hidden border-r border-slate-200 bg-white/90 px-4 py-6 md:flex md:w-64 md:flex-col md:space-y-6'
+          }
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-500 to-sky-400 text-xs font-semibold text-white">
+                ADM
+              </div>
+              <div>
+                <p className="text-sm font-semibold leading-tight">Admin Console</p>
+                <p className="text-xs text-slate-400">Pryde Delivery</p>
+              </div>
+            </div>
+          </div>
+          <nav className="mt-4 space-y-1 text-sm">
             <button
-              onClick={() => setActiveTab('orders')}
-              className={`${
-                activeTab === 'orders'
-                  ? 'border-indigo-500 text-indigo-600'
-                  : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
-              } whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium`}
+              type="button"
+              onClick={() => setActiveTab('overview')}
+              className={
+                activeTab === 'overview'
+                  ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
+                  : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+              }
             >
-              Orders
+              <span>Overview</span>
             </button>
             <button
-              onClick={() => setActiveTab('users')}
-              className={`${
-                activeTab === 'users'
-                  ? 'border-indigo-500 text-indigo-600'
-                  : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700'
-              } whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium`}
+              type="button"
+              onClick={() => setActiveTab('orders')}
+              className={
+                activeTab === 'orders'
+                  ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
+                  : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+              }
             >
-              Users
+              <span>Orders</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('users')}
+              className={
+                activeTab === 'users'
+                  ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
+                  : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+              }
+            >
+              <span>Users</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('partners')}
+              className={
+                activeTab === 'partners'
+                  ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
+                  : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+              }
+            >
+              <span>Delivery Partners</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('earnings')}
+              className={
+                activeTab === 'earnings'
+                  ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
+                  : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+              }
+            >
+              <span>Earnings</span>
             </button>
           </nav>
+          <div className="mt-auto space-y-2 text-xs text-slate-400">
+            <p>Logged in as</p>
+            <p className="text-sm font-semibold text-slate-200 truncate">{full_name || 'Admin'}</p>
+          </div>
+        </aside>
+
+        <div className="flex flex-1 flex-col">
+          <header
+            className={
+              isDark
+                ? 'flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-4 py-3 md:px-6'
+                : 'flex items-center justify-between border-b border-slate-200 bg-white/90 px-4 py-3 md:px-6'
+            }
+          >
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 text-slate-300 md:hidden"
+                onClick={() => setActiveTab('overview')}
+              >
+                ☰
+              </button>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Admin</p>
+                <h1 className="text-lg font-semibold leading-tight">
+                  {activeTab === 'overview' && 'Dashboard Overview'}
+                  {activeTab === 'orders' && 'Orders Management'}
+                  {activeTab === 'users' && 'Users Management'}
+                  {activeTab === 'partners' && 'Delivery Partners'}
+                  {activeTab === 'earnings' && 'Earnings & Collections'}
+                </h1>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <div
+                className={
+                  isDark
+                    ? 'hidden items-center gap-1 rounded-full bg-slate-800 px-3 py-1.5 text-xs text-slate-300 sm:flex'
+                    : 'hidden items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-xs text-slate-600 sm:flex'
+                }
+              >
+                <span>Search</span>
+                <input
+                  className={
+                    isDark
+                      ? 'ml-1 w-40 bg-transparent text-xs text-slate-50 placeholder:text-slate-500 focus:outline-none'
+                      : 'ml-1 w-40 bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none'
+                  }
+                  placeholder="Orders, users..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
+              <button
+                type="button"
+                className={
+                  isDark
+                    ? 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-xs text-slate-200'
+                    : 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-xs text-slate-700'
+                }
+                onClick={() => setTheme(isDark ? 'light' : 'dark')}
+              >
+                {isDark ? '☀' : '☾'}
+              </button>
+              <button
+                type="button"
+                className={
+                  isDark
+                    ? 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-xs text-slate-200'
+                    : 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-xs text-slate-700'
+                }
+                onClick={() => setShowNotifications(true)}
+              >
+                •
+              </button>
+            </div>
+          </header>
+
+          <main className="flex-1 px-4 py-4 md:px-6 md:py-6">
+            {activeTab === 'overview' && (
+              <div className="space-y-6">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  <div
+                    className={
+                      isDark
+                        ? 'rounded-2xl bg-gradient-to-tr from-indigo-500 to-sky-500 p-4 text-white shadow-lg'
+                        : 'rounded-2xl bg-gradient-to-tr from-indigo-500 to-sky-500 p-4 text-white shadow-lg'
+                    }
+                  >
+                    <p className="text-xs uppercase tracking-wide">Total Orders</p>
+                    <p className="mt-2 text-3xl font-bold">{totalOrders}</p>
+                    <p className="mt-1 text-xs text-indigo-100">
+                      Completed {completedOrders} · Pending {pendingOrders}
+                    </p>
+                  </div>
+                  <div
+                    className={
+                      isDark
+                        ? 'rounded-2xl bg-slate-900 p-4 shadow-lg'
+                        : 'rounded-2xl bg-white p-4 shadow-lg'
+                    }
+                  >
+                    <p className="text-xs uppercase tracking-wide text-slate-400">Registered Users</p>
+                    <p className="mt-2 text-3xl font-bold">{users.length}</p>
+                    <p className="mt-1 text-xs text-slate-400">
+                      Delivery partners {deliveryPartners.length}
+                    </p>
+                  </div>
+                  <div
+                    className={
+                      isDark
+                        ? 'rounded-2xl bg-slate-900 p-4 shadow-lg'
+                        : 'rounded-2xl bg-white p-4 shadow-lg'
+                    }
+                  >
+                    <p className="text-xs uppercase tracking-wide text-slate-400">Quick Actions</p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <Link href="/admin/create-order">
+                        <button className="rounded-full bg-indigo-500 px-3 py-1 text-xs font-semibold text-white hover:bg-indigo-600">
+                          New Order
+                        </button>
+                      </Link>
+                      <Link href="/admin/create-user">
+                        <button className="rounded-full bg-sky-500 px-3 py-1 text-xs font-semibold text-white hover:bg-sky-600">
+                          New User
+                        </button>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'orders' && (
+              <OrderList
+                orders={orders}
+                loading={ordersLoading}
+                error={ordersError}
+                users={users}
+                searchQuery={searchQuery}
+              />
+            )}
+
+            {activeTab === 'users' && (
+              <UserList
+                users={users}
+                loading={usersLoading}
+                error={usersError}
+                searchQuery={searchQuery}
+              />
+            )}
+
+            {activeTab === 'partners' && (
+              <UserList
+                users={deliveryPartners}
+                loading={usersLoading}
+                error={usersError}
+                searchQuery={searchQuery}
+              />
+            )}
+
+            {activeTab === 'earnings' && (
+              <EarningsPanel partners={deliveryPartners} />
+            )}
+          </main>
         </div>
       </div>
 
-      {/* Content based on active tab */}
-      <div className="mt-8">
-        {activeTab === 'orders' && <OrderList orders={orders} loading={ordersLoading} error={ordersError} users={users} />}
-        {activeTab === 'users' && <UserList users={users} loading={usersLoading} error={usersError} />}
-      </div>
-      {/* <ShippingLabelPDF
-  orderId="324231"
-  sender={{
-    name: "MOHAMED IBRAHIM",
-    address: "45/3, 4th cross st., sasthiri colony\nchromepet, chennai - 600 044.",
-    phone: "7904451578"
-  }}
-  receiver={{
-    name: "MOHAN KUMAR",
-    address: "131/5, 7th cross st., wireless road\nTiruchirappalli - 620 007.",
-    phone: "7904451578"
-  }}
-  packageType="Envelop/Pouch"
-  packageContent="Document"
-  orderValue={500}
-  weight="2 Kg"
-  amount="Rs 110 COD"
-/> */}
-
+      {showNotifications && (
+        <div className="fixed inset-0 z-50 flex items-start justify-end bg-black/40 pt-16 pr-4">
+          <div
+            className={
+              isDark
+                ? 'w-full max-w-sm rounded-2xl bg-slate-900 p-4 shadow-2xl'
+                : 'w-full max-w-sm rounded-2xl bg-white p-4 shadow-2xl'
+            }
+          >
+            <div className="mb-2 flex items-center justify-between">
+              <p className="text-sm font-semibold">Notifications</p>
+              <button
+                type="button"
+                onClick={() => setShowNotifications(false)}
+                className="text-xs text-slate-400 hover:text-slate-600"
+              >
+                Close
+              </button>
+            </div>
+            <div className="space-y-2 text-xs">
+              <div
+                className={
+                  isDark
+                    ? 'rounded-xl bg-slate-800 px-3 py-2 text-slate-200'
+                    : 'rounded-xl bg-slate-100 px-3 py-2 text-slate-800'
+                }
+              >
+                <p className="font-semibold">System ready</p>
+                <p className="text-[11px]">Admin dashboard UI updated.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -1,118 +1,102 @@
-"use client"
-import React, { useState, useMemo, useEffect } from 'react';
-import DataTable from 'react-data-table-component';
-import styled from 'styled-components';
-import { getUsers, UserProfile } from '../../services/userService';
-
-// Styled component for the table to apply Tailwind-like styles
-const StyledDataTable = styled(DataTable)`
-  .rdt_TableHead {
-    background-color: #f9fafb; /* bg-gray-50 */
-  }
-  .rdt_TableHeadRow {
-    border-bottom: 1px solid #e5e7eb; /* divide-gray-200 */
-  }
-  .rdt_TableCol {
-    padding: 12px 24px; /* px-6 py-3 */
-    text-align: left;
-    font-size: 0.75rem; /* text-xs */
-    font-weight: 500; /* font-medium */
-    color: #6b7280; /* text-gray-500 */
-    text-transform: uppercase;
-    letter-spacing: 0.05em; /* tracking-wider */
-  }
-  .rdt_TableRow {
-    border-bottom: 1px solid #e5e7eb; /* divide-gray-200 */
-  }
-  .rdt_TableCell {
-    padding: 16px 24px; /* px-6 py-4 */
-    white-space: nowrap;
-    font-size: 0.875rem; /* text-sm */
-    color: #4b5563; /* text-gray-700 */
-  }
-  .rdt_TableCell:first-child {
-    font-weight: 500; /* font-medium */
-    color: #1f2937; /* text-gray-900 */
-  }
-`;
+"use client";
+import React, { useState, useMemo, useEffect } from "react";
+import { UserProfile } from "../../services/userService";
 
 interface UserListProps {
   users: UserProfile[];
   loading: boolean;
   error: string | null;
+  searchQuery?: string;
 }
 
-const UserList: React.FC<UserListProps> = ({ users: initialUsers, loading, error }) => {
-  const [users, setUsers] = useState<UserProfile[]>(initialUsers);
-  const [filterRole, setFilterRole] = useState<string>('');
+const UserList: React.FC<UserListProps> = ({
+  users: initialUsers,
+  loading,
+  error,
+  searchQuery,
+}) => {
+  const [users, setUsers] = useState<UserProfile[]>([]);
+  const [filterRole, setFilterRole] = useState("");
+  const [sortKey, setSortKey] = useState<string>("id");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
+
+  const [currentPage, setPage] = useState(1);
+  const rowsPerPage = 10;
 
   useEffect(() => {
     setUsers(initialUsers);
   }, [initialUsers]);
 
-  const handleFilterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setFilterRole(e.target.value);
+  const handleSortChange = (key: string) => {
+    if (sortKey === key) {
+      setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
+    } else {
+      setSortKey(key);
+      setSortDirection("asc");
+    }
   };
 
   const filteredUsers = useMemo(() => {
-    if (!filterRole) {
-      return users;
+    let result = users;
+
+    if (filterRole) {
+      result = result.filter((u) => u.role === filterRole);
     }
-    return users.filter(user => user.role === filterRole);
-  }, [users, filterRole]);
 
-  const columns = useMemo(
-    () => [
-      {
-        name: 'ID',
-        selector: (row: UserProfile) => row.id,
-        sortable: true,
-      },
-      {
-        name: 'Full Name',
-        selector: (row: UserProfile) => row.full_name || 'N/A',
-        sortable: true,
-      },
-      {
-        name: 'Mobile',
-        selector: (row: UserProfile) => row.phone || 'N/A',
-        sortable: true,
-      },
-      {
-        name: 'Role',
-        selector: (row: UserProfile) => row.role || 'N/A',
-        sortable: true,
-      },
-      {
-        name: 'Created At',
-        selector: (row: UserProfile) => row.created_at ? new Date(row.created_at).toLocaleDateString() : 'N/A',
-        sortable: true,
-      },
-    ],
-    []
-  );
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      result = result.filter((u) => {
+        return (
+          (u.full_name || "").toLowerCase().includes(q) ||
+          (u.phone || "").toLowerCase().includes(q) ||
+          (u.role || "").toLowerCase().includes(q)
+        );
+      });
+    }
 
-  if (loading) {
-    return <div className="text-center py-8">Loading users...</div>;
-  }
+    return result;
+  }, [users, filterRole, searchQuery]);
 
-  if (error) {
-    return <div className="text-center py-8 text-red-600">Error: {error}</div>;
-  }
+  const sortedUsers = useMemo(() => {
+    return [...filteredUsers].sort((a, b) => {
+      const valA = (a as any)[sortKey] || "";
+      const valB = (b as any)[sortKey] || "";
+
+      if (valA < valB) return sortDirection === "asc" ? -1 : 1;
+      if (valA > valB) return sortDirection === "asc" ? 1 : -1;
+      return 0;
+    });
+  }, [filteredUsers, sortKey, sortDirection]);
+
+  const totalPages = Math.ceil(sortedUsers.length / rowsPerPage);
+
+  const paginatedUsers = useMemo(() => {
+    const start = (currentPage - 1) * rowsPerPage;
+    return sortedUsers.slice(start, start + rowsPerPage);
+  }, [sortedUsers, currentPage]);
+
+  if (loading) return <div className="py-8 text-center">Loading users...</div>;
+  if (error) return <div className="py-8 text-center text-red-500">{error}</div>;
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md">
-      <h2 className="text-xl font-semibold text-gray-700 mb-4">Users List</h2>
+    <div className="rounded-2xl bg-white p-4 shadow-md ring-1 ring-slate-100">
+      {/* Header */}
+      <div className="mb-4 flex items-center justify-between">
+        <div>
+          <h2 className="text-sm font-semibold text-slate-800">Users</h2>
+          <p className="text-xs text-slate-400">
+            {filteredUsers.length} result
+            {filteredUsers.length === 1 ? "" : "s"} found
+          </p>
+        </div>
+      </div>
+
+      {/* Filter */}
       <div className="mb-4">
-        <label htmlFor="roleFilter" className="block text-sm font-medium text-gray-700">
-          Filter by Role:
-        </label>
         <select
-          id="roleFilter"
-          name="roleFilter"
-          className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+          className="rounded-md border bg-slate-50 text-slate-700 px-2 py-1 text-xs"
           value={filterRole}
-          onChange={handleFilterChange}
+          onChange={(e) => setFilterRole(e.target.value)}
         >
           <option value="">All Roles</option>
           <option value="admin">Admin</option>
@@ -120,14 +104,93 @@ const UserList: React.FC<UserListProps> = ({ users: initialUsers, loading, error
           <option value="deliveryPartner">Delivery Partner</option>
         </select>
       </div>
-      <StyledDataTable<any>
-        columns={columns}
-        data={filteredUsers}
-        pagination
-        highlightOnHover
-        pointerOnHover
-        noDataComponent="No users to display"
-      />
+
+      {/* Table */}
+      <div className="overflow-x-auto">
+        <table className="min-w-full text-left text-xs">
+          <thead className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
+            <tr>
+              {[
+                { key: "id", label: "ID" },
+                { key: "full_name", label: "Name" },
+                { key: "phone", label: "Mobile" },
+                { key: "role", label: "Role" },
+                { key: "created_at", label: "Created" },
+              ].map((col) => (
+                <th
+                  key={col.key}
+                  onClick={() => handleSortChange(col.key)}
+                  className="cursor-pointer px-3 py-2"
+                >
+                  <span className="inline-flex items-center gap-1">
+                    {col.label}
+                    {sortKey === col.key &&
+                      (sortDirection === "asc" ? "▲" : "▼")}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+
+          <tbody className="divide-y divide-slate-100 text-[11px] text-slate-700">
+            {paginatedUsers.map((user) => (
+              <tr key={user.id} className="hover:bg-slate-50">
+                <td className="px-3 py-2 font-mono text-slate-900">
+                  {user.id}
+                </td>
+                <td className="px-3 py-2">{user.full_name || "N/A"}</td>
+                <td className="px-3 py-2">{user.phone || "N/A"}</td>
+                <td className="px-3 py-2">
+                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px]">
+                    {user.role || "N/A"}
+                  </span>
+                </td>
+                <td className="px-3 py-2">
+                  {user.created_at
+                    ? new Date(user.created_at).toLocaleDateString()
+                    : "N/A"}
+                </td>
+              </tr>
+            ))}
+
+            {!paginatedUsers.length && (
+              <tr>
+                <td
+                  colSpan={5}
+                  className="px-3 py-8 text-center text-slate-400"
+                >
+                  No users to display
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Pagination */}
+      <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500">
+        <span>
+          Page {currentPage} of {totalPages}
+        </span>
+
+        <div className="flex gap-1">
+          <button
+            className="rounded px-2 py-1 hover:bg-slate-100"
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+          >
+            Prev
+          </button>
+
+          <button
+            className="rounded px-2 py-1 hover:bg-slate-100"
+            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
+        </div>
+      </div>
     </div>
   );
 };

@@ -21,6 +21,46 @@ export interface EarningsTrendPoint {
 export interface PartnerEarningsResponse {
   summaries: RoleEarningsSummary[];
   trend: EarningsTrendPoint[];
+  orders: {
+    pickup: {
+      orderId: string;
+      amount: number;
+      createdAt: string;
+      status: string;
+      role: "pickup";
+    }[];
+    delivery: {
+      orderId: string;
+      amount: number;
+      createdAt: string;
+      status: string;
+      role: "delivery";
+    }[];
+  };
+}
+
+export interface DriverCashTransaction {
+  id: string;
+  orderId: string;
+  amount: number;
+  status: string;
+  paymentTime: string | null;
+  createdAt: string | null;
+  order: {
+    id: string;
+    receiver_name: string;
+    receiver_address: string;
+    delivery_location: string;
+    created_at: string | null;
+    cash_payment_type: string | null;
+  } | null;
+}
+
+export interface DriverCashEarningsResponse {
+  driverId: string;
+  type: string;
+  total: number;
+  transactions: DriverCashTransaction[];
 }
 
 export async function getOrderListbyPartnerId(partnerId: string) {
@@ -112,6 +152,36 @@ export async function getPartnerEarnings(from?: string, to?: string): Promise<Pa
   if (!response.ok) {
     const errorBody = await response.json().catch(() => null);
     const message = errorBody?.error || "Failed to fetch earnings data";
+    throw new Error(message);
+  }
+
+  return response.json();
+}
+
+export async function getDriverPendingCash(driverId: string, date?: string): Promise<DriverCashEarningsResponse> {
+  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+
+  if (!token) {
+    throw new Error("Not authenticated");
+  }
+
+  const searchParams = new URLSearchParams();
+  searchParams.set("type", "pending");
+  if (date) {
+    searchParams.set("date", date);
+  }
+
+  const response = await fetch(`/api/earnings/drivers/${driverId}?${searchParams.toString()}`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!response.ok) {
+    const errorBody = await response.json().catch(() => null);
+    const message = errorBody?.error || "Failed to fetch pending cash";
     throw new Error(message);
   }
 

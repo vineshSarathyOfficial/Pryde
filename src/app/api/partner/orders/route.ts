@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "../../../../../lib/prisma";
+import { CashTransactionService } from "../../../services/cashTransactionService";
 
 export async function POST(req: Request) {
   try {
@@ -137,13 +138,15 @@ export async function DELETE(req: Request) {
     // ------------------------------------------
     // CREATE CANCELLED ORDER REASON
     // ------------------------------------------
-     await prisma.orderstatus.create({
+    await prisma.orderstatus.create({
       data: {
         order_id: orderId,
         status: "cancelled",
         description: reason,
       },
     });
+
+    await CashTransactionService.handleOrderCancellation(orderId);
 
     return NextResponse.json({
       message: "Order cancelled successfully",

@@ -203,6 +203,18 @@ exports.Prisma.PincodeScalarFieldEnum = {
   zoneId: 'zoneId'
 };
 
+exports.Prisma.CashTransactionScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  driverId: 'driverId',
+  amount: 'amount',
+  status: 'status',
+  paymentTime: 'paymentTime',
+  transferTime: 'transferTime',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -228,7 +240,12 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-
+exports.CashTransactionStatus = exports.$Enums.CashTransactionStatus = {
+  held_by_driver: 'held_by_driver',
+  transferred_to_admin: 'transferred_to_admin',
+  cancelled: 'cancelled',
+  refunded: 'refunded'
+};
 
 exports.Prisma.ModelName = {
   orders: 'orders',
@@ -236,7 +253,8 @@ exports.Prisma.ModelName = {
   otps: 'otps',
   profiles: 'profiles',
   Zone: 'Zone',
-  Pincode: 'Pincode'
+  Pincode: 'Pincode',
+  CashTransaction: 'CashTransaction'
 };
 
 /**

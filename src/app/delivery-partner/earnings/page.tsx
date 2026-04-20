@@ -1,11 +1,19 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { getPartnerEarnings, PartnerEarningsResponse } from '../services';
+import { getPartnerEarnings, getDriverPendingCash, PartnerEarningsResponse, DriverCashTransaction } from '../services';
+import { useProfileStore } from '../../store/useProfileStore';
 
 interface EarningsState {
   loading: boolean;
   error: string | null;
   data: PartnerEarningsResponse | null;
+}
+
+interface CashToCollectState {
+  loading: boolean;
+  error: string | null;
+  total: number;
+  transactions: DriverCashTransaction[];
 }
 
 const DeliveryPartnerEarningsPage = () => {
@@ -16,6 +24,16 @@ const DeliveryPartnerEarningsPage = () => {
   });
   const [earningsFrom, setEarningsFrom] = useState<string>('');
   const [earningsTo, setEarningsTo] = useState<string>('');
+  const [activeRole, setActiveRole] = useState<"pickup" | "delivery" | null>(null);
+  const [showBreakdown, setShowBreakdown] = useState(false);
+  const [cashToCollect, setCashToCollect] = useState<CashToCollectState>({
+    loading: false,
+    error: null,
+    total: 0,
+    transactions: [],
+  });
+
+  const profile = useProfileStore();
 
   useEffect(() => {
     const today = new Date();
@@ -25,6 +43,8 @@ const DeliveryPartnerEarningsPage = () => {
     const todayString = `${year}-${month}-${day}`;
     setEarningsFrom(todayString);
     setEarningsTo(todayString);
+    fetchEarnings(todayString, todayString);
+    fetchCashToCollect(todayString);
   }, []);
 
   const fetchEarnings = async (from?: string, to?: string) => {
@@ -60,8 +80,38 @@ const DeliveryPartnerEarningsPage = () => {
     }
   };
 
+  const fetchCashToCollect = async (date?: string) => {
+    if (!profile.id) {
+      return;
+    }
+
+    try {
+      setCashToCollect((previous) => ({
+        ...previous,
+        loading: true,
+        error: null,
+      }));
+
+      const response = await getDriverPendingCash(profile.id as string, date);
+
+      setCashToCollect({
+        loading: false,
+        error: null,
+        total: response.total,
+        transactions: response.transactions,
+      });
+    } catch (error: any) {
+      setCashToCollect({
+        loading: false,
+        error: error?.message || 'Unable to load pending cash',
+        total: 0,
+        transactions: [],
+      });
+    }
+  };
+
   const summaries = earningsState.data?.summaries ?? [];
-  const trend = earningsState.data?.trend ?? [];
+  const ordersByRole = earningsState.data?.orders ?? { pickup: [], delivery: [] };
 
   return (
     <div className="p-4 font-sans bg-gray-50 min-h-screen">
@@ -91,6 +141,7 @@ const DeliveryPartnerEarningsPage = () => {
                 onChange={(event) => {
                   const next = event.target.value;
                   setEarningsTo(next);
+                  fetchCashToCollect(next);
                 }}
                 className="w-32 rounded-lg border border-gray-300 px-2 py-1 text-xs text-gray-800 focus:border-black focus:outline-none"
               />
@@ -118,11 +169,66 @@ const DeliveryPartnerEarningsPage = () => {
           </div>
         </div>
 
+        {cashToCollect.transactions.length > 0 && (
+          <div className="mb-6 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+              Cash to Collect
+            </p>
+            <div className="mt-2 flex items-baseline justify-between">
+              <p className="text-sm text-gray-600">
+                Pending cash from customers before handing over to admin.
+              </p>
+              <p className="text-lg font-bold text-gray-900">
+                ₹{cashToCollect.total.toFixed(2)}
+              </p>
+            </div>
+            <div className="mt-3 max-h-64 overflow-y-auto divide-y divide-gray-100">
+              {cashToCollect.transactions.map((tx) => (
+                <div key={tx.id} className="py-2 text-xs text-gray-800">
+                  <div className="flex justify-between">
+                    <span className="font-mono text-[11px]">#{tx.orderId}</span>
+                    <span className="font-semibold">₹{tx.amount.toFixed(2)}</span>
+                  </div>
+                  {tx.order && (
+                    <div className="mt-1">
+                      <p className="text-[11px] text-gray-600">
+                        {tx.order.receiver_address}
+                      </p>
+                      <p className="text-[11px] text-gray-400">
+                        {tx.order.cash_payment_type || 'Cash'} •{" "}
+                        {tx.order.created_at
+                          ? new Date(tx.order.created_at).toLocaleString('en-IN', {
+                              day: '2-digit',
+                              month: 'short',
+                              year: 'numeric',
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })
+                          : ''}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+            {cashToCollect.loading && (
+              <p className="mt-2 text-[11px] text-gray-500">Refreshing pending cash…</p>
+            )}
+            {cashToCollect.error && (
+              <p className="mt-2 text-[11px] text-red-600">{cashToCollect.error}</p>
+            )}
+          </div>
+        )}
+
         <div className="mb-6 grid gap-4 md:grid-cols-2">
           {summaries.map((summary) => (
             <div
               key={summary.role}
-              className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm"
+              className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm cursor-pointer hover:border-black"
+              onClick={() => {
+                setActiveRole(summary.role);
+                setShowBreakdown(true);
+              }}
             >
               <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                 {summary.role === 'pickup' ? 'As Pickup Partner' : 'As Delivery Partner'}
@@ -163,6 +269,66 @@ const DeliveryPartnerEarningsPage = () => {
             </div>
           )}
         </div>
+        {showBreakdown && activeRole && (
+          <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+            <div className="w-full max-w-2xl rounded-2xl bg-white p-4 shadow-xl max-h-[80vh] overflow-y-auto">
+              <div className="mb-3 flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-semibold text-gray-800">
+                    {activeRole === 'pickup' ? 'Pickup Partner Earnings' : 'Delivery Partner Earnings'}
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    Showing orders from {earningsFrom || '-'} to {earningsTo || '-'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowBreakdown(false)}
+                  className="rounded-full border border-gray-300 px-2 py-1 text-xs text-gray-700 hover:bg-gray-100"
+                >
+                  Close
+                </button>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="min-w-full text-left text-xs">
+                  <thead className="border-b bg-gray-50 text-[11px] uppercase tracking-wide text-gray-500">
+                    <tr>
+                      <th className="px-3 py-2">Order ID</th>
+                      <th className="px-3 py-2">Amount</th>
+                      <th className="px-3 py-2">Date & Time</th>
+                      <th className="px-3 py-2">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    {(activeRole === 'pickup' ? ordersByRole.pickup : ordersByRole.delivery).map((entry) => (
+                      <tr key={entry.orderId} className="text-gray-700">
+                        <td className="px-3 py-2 text-[11px] font-mono">{entry.orderId}</td>
+                        <td className="px-3 py-2 text-[11px]">₹{entry.amount.toFixed(2)}</td>
+                        <td className="px-3 py-2 text-[11px]">
+                          {new Date(entry.createdAt).toLocaleString('en-IN', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </td>
+                        <td className="px-3 py-2 text-[11px]">{entry.status}</td>
+                      </tr>
+                    ))}
+                    {(activeRole === 'pickup' ? ordersByRole.pickup : ordersByRole.delivery).length === 0 && (
+                      <tr>
+                        <td colSpan={4} className="px-3 py-4 text-center text-[11px] text-gray-500">
+                          No orders found in this range.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
 {/* 
         {trend.length > 0 && (
           <div className="mb-6 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">

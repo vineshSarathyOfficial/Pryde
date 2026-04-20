@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "../../../../../lib/prisma";
+import { CashTransactionService } from "../../../services/cashTransactionService";
 
 export async function POST(req: Request) {
   try {
@@ -48,12 +49,20 @@ export async function POST(req: Request) {
     // -----------------------------------
     // Mark Delivered
     // -----------------------------------
+    const updateData: any = {
+      status: "delivered",
+    };
+
+    if (order.payment_method === "Cash") {
+      updateData.cash_collected = true;
+      console.log(`Order ${orderId}: Setting cash_collected to true for cash payment.`);
+    }
+
     const updatedOrder = await prisma.orders.update({
       where: { id: orderId },
-      data: {
-        status: "delivered",
-      },
+      data: updateData,
     });
+    console.log(`Order ${orderId} updated. New status: ${updatedOrder.status}, cash_collected: ${updatedOrder.cash_collected}`);
 
     // -----------------------------------
     // Create status history entry
@@ -65,6 +74,13 @@ export async function POST(req: Request) {
         description: "Order successfully delivered",
       },
     });
+
+    // -----------------------------------
+    // CREATE CASH TRANSACTION IF APPLICABLE
+    // -----------------------------------
+    if (order.payment_method === "Cash" && order.deliveryPartnerID) {
+      await CashTransactionService.handleOrderStatusChange(orderId, "delivered");
+    }
 
     return NextResponse.json({
       success: true,

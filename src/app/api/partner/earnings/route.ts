@@ -24,6 +24,14 @@ interface EarningsTrendPoint {
   totalEarnings: number;
 }
 
+interface EarningsOrderEntry {
+  orderId: string;
+  amount: number;
+  createdAt: string;
+  status: string;
+  role: RoleKey;
+}
+
 function parseDateOnly(value: string | null): Date | null {
   if (!value) {
     return null;
@@ -145,6 +153,10 @@ export async function GET(req: NextRequest) {
           { role: "delivery", today: emptyDelivery, total: emptyDelivery },
         ],
         trend: [] as EarningsTrendPoint[],
+        orders: {
+          pickup: [] as EarningsOrderEntry[],
+          delivery: [] as EarningsOrderEntry[],
+        },
       });
     }
 
@@ -154,6 +166,10 @@ export async function GET(req: NextRequest) {
     const deliveryTotal = createEmptyBucket();
 
     const trendByDate: Record<string, { pickup: number; delivery: number }> = {};
+    const ordersByRole: { pickup: EarningsOrderEntry[]; delivery: EarningsOrderEntry[] } = {
+      pickup: [],
+      delivery: [],
+    };
 
     for (const order of orders) {
       if (!order.created_at) {
@@ -172,28 +188,49 @@ export async function GET(req: NextRequest) {
         createdAt.getTime() >= todayStart.getTime() &&
         createdAt.getTime() <= todayEnd.getTime();
 
-      if (order.pickupPartnerID === partnerId) {
+      const isPickup = order.pickupPartnerID === partnerId;
+      const isDelivery = order.deliveryPartnerID === partnerId;
+
+      if (!isPickup && !isDelivery) {
+        continue;
+      }
+
+      const primaryRole: RoleKey =
+        isPickup && isDelivery ? "pickup" : isPickup ? "pickup" : "delivery";
+
+      // New logic to correctly attribute earnings based on cash_payment_type
+      if (order.cash_payment_type === "COP" && isPickup) {
         addToBucket(pickupTotal, amount);
         if (isToday) {
           addToBucket(pickupToday, amount);
         }
-
         if (!trendByDate[dateKey]) {
           trendByDate[dateKey] = { pickup: 0, delivery: 0 };
         }
         trendByDate[dateKey].pickup += amount;
-      }
-
-      if (order.deliveryPartnerID === partnerId) {
+        ordersByRole.pickup.push({
+          orderId: order.id,
+          amount,
+          createdAt: createdAt.toISOString(),
+          status: order.status,
+          role: "pickup",
+        });
+      } else if (order.cash_payment_type === "COD" && isDelivery) {
         addToBucket(deliveryTotal, amount);
         if (isToday) {
           addToBucket(deliveryToday, amount);
         }
-
         if (!trendByDate[dateKey]) {
           trendByDate[dateKey] = { pickup: 0, delivery: 0 };
         }
         trendByDate[dateKey].delivery += amount;
+        ordersByRole.delivery.push({
+          orderId: order.id,
+          amount,
+          createdAt: createdAt.toISOString(),
+          status: order.status,
+          role: "delivery",
+        });
       }
     }
 
@@ -222,6 +259,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       summaries,
       trend,
+      orders: ordersByRole,
     });
   } catch (err: any) {
     return NextResponse.json(
