@@ -18,6 +18,7 @@ const AdminDashboardPage = () => {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [theme, setTheme] = useState<ThemeMode>('light');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [usersLoading, setUsersLoading] = useState(true);
   const [usersError, setUsersError] = useState<string | null>(null);
@@ -111,10 +112,110 @@ const AdminDashboardPage = () => {
   }
 
   const isDark = theme === 'dark';
+  const handleSelectTab = (tab: AdminTab) => {
+    setActiveTab(tab);
+    setMobileMenuOpen(false);
+  };
 
   return (
     <div className={isDark ? 'min-h-screen bg-slate-950 text-slate-50' : 'min-h-screen bg-slate-50 text-slate-900'}>
       <div className="flex min-h-screen">
+        {mobileMenuOpen && (
+          <div className="fixed inset-0 z-50 md:hidden">
+            <button
+              type="button"
+              className="absolute inset-0 bg-black/40"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+            <aside
+              className={
+                isDark
+                  ? 'absolute left-0 top-0 h-full w-72 border-r border-slate-800 bg-slate-900 px-4 py-6'
+                  : 'absolute left-0 top-0 h-full w-72 border-r border-slate-200 bg-white px-4 py-6'
+              }
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-500 to-sky-400 text-xs font-semibold text-white">
+                    ADM
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold leading-tight">Admin Console</p>
+                    <p className="text-xs text-slate-400">Pryde Delivery</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className={isDark ? 'rounded-lg bg-slate-800 px-2 py-1 text-xs text-slate-200' : 'rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-700'}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Close
+                </button>
+              </div>
+              <nav className="mt-6 space-y-1 text-sm">
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab('overview')}
+                  className={
+                    activeTab === 'overview'
+                      ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
+                      : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+                  }
+                >
+                  <span>Overview</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab('orders')}
+                  className={
+                    activeTab === 'orders'
+                      ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
+                      : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+                  }
+                >
+                  <span>Orders</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab('users')}
+                  className={
+                    activeTab === 'users'
+                      ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
+                      : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+                  }
+                >
+                  <span>Users</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab('partners')}
+                  className={
+                    activeTab === 'partners'
+                      ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
+                      : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+                  }
+                >
+                  <span>Delivery Partners</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab('earnings')}
+                  className={
+                    activeTab === 'earnings'
+                      ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
+                      : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+                  }
+                >
+                  <span>Earnings</span>
+                </button>
+              </nav>
+              <div className="mt-6 space-y-2 text-xs text-slate-400">
+                <p>Logged in as</p>
+                <p className="text-sm font-semibold text-slate-200 truncate">{full_name || 'Admin'}</p>
+              </div>
+            </aside>
+          </div>
+        )}
         <aside
           className={
             isDark
@@ -136,7 +237,7 @@ const AdminDashboardPage = () => {
           <nav className="mt-4 space-y-1 text-sm">
             <button
               type="button"
-              onClick={() => setActiveTab('overview')}
+              onClick={() => handleSelectTab('overview')}
               className={
                 activeTab === 'overview'
                   ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
@@ -147,7 +248,7 @@ const AdminDashboardPage = () => {
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab('orders')}
+              onClick={() => handleSelectTab('orders')}
               className={
                 activeTab === 'orders'
                   ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
@@ -158,7 +259,7 @@ const AdminDashboardPage = () => {
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab('users')}
+              onClick={() => handleSelectTab('users')}
               className={
                 activeTab === 'users'
                   ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
@@ -169,7 +270,7 @@ const AdminDashboardPage = () => {
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab('partners')}
+              onClick={() => handleSelectTab('partners')}
               className={
                 activeTab === 'partners'
                   ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
@@ -180,7 +281,7 @@ const AdminDashboardPage = () => {
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab('earnings')}
+              onClick={() => handleSelectTab('earnings')}
               className={
                 activeTab === 'earnings'
                   ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
@@ -208,7 +309,7 @@ const AdminDashboardPage = () => {
               <button
                 type="button"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 text-slate-300 md:hidden"
-                onClick={() => setActiveTab('overview')}
+                onClick={() => setMobileMenuOpen(true)}
               >
                 ☰
               </button>

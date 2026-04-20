@@ -87,3 +87,15 @@ export function getZone(pincode: string) {
   }
   return null; // not found
 }
+
+export function parseDateOnly(value: string | null): Date | null {
+  if (!value) {
+    return null;
+  }
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return null;
+  }
+  date.setHours(0, 0, 0, 0);
+  return date;
+}

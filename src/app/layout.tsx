@@ -23,11 +23,11 @@ export const metadata: Metadata = {
   title: "Pryde Delivery",
   description:
     "Experience the most affordable, fastest, and safest intra-city parcel delivery — built for both businesses and individuals. From doorstep pickup to secure drop-off. Deliver with pryde!",
-  // icons: {
-  //   icon: "/favicon.ico",          // main tab icon
-  //   shortcut: "/favicon.ico",
-  //   apple: "/apple-touch-icon.png" // optional if you have it
-  // },
+  icons: {
+    icon: "/favicon.ico",          // main tab icon
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png" // optional if you have it
+  },
   openGraph: {
     title: "Pryde Delivery",
     description:
