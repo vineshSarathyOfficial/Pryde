@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from 'react'
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Loader from "./components/Loader";
@@ -8,7 +8,17 @@ import Navbar from "./components/Navbar";
 import DesktopGuard from "./components/DesktopGuard";
 import { NavbarProvider } from "./context/NavbarContext";
 import { NotificationAlert } from "./components/NotificationAlert";
+import ApiLoaderProvider from "./components/ApiLoaderProvider";
+import ApiLoaderOverlay from "./components/ApiLoaderOverlay";
 // import './delivery-details/delivery-styles.css'
+
+/** Set `NEXT_PUBLIC_API_LOADER_ENABLED=false` (or `0`, `no`, `off`) to disable the global API overlay. */
+const isApiLoaderEnabled = (() => {
+  const raw = process.env.NEXT_PUBLIC_API_LOADER_ENABLED;
+  if (raw == null || raw === "") return true;
+  const v = raw.toLowerCase().trim();
+  return !["false", "0", "no", "off"].includes(v);
+})();
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,10 +35,25 @@ export const metadata: Metadata = {
   description:
     "Experience the most affordable, fastest, and safest intra-city parcel delivery — built for both businesses and individuals. From doorstep pickup to secure drop-off. Deliver with pryde!",
   icons: {
-    icon: "/favicon.ico",          // main tab icon
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
     shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png" // optional if you have it
+    apple: "/apple-touch-icon.png",
+    other: [
+      {
+        rel: "android-chrome-192x192",
+        url: "/android-chrome-192x192.png",
+      },
+      {
+        rel: "android-chrome-512x512",
+        url: "/android-chrome-512x512.png",
+      },
+    ],
   },
+  manifest: "/site.webmanifest",
   openGraph: {
     title: "Pryde Delivery",
     description:
@@ -46,8 +71,6 @@ export const metadata: Metadata = {
   },
 };
 
-
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -58,15 +81,21 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-<Suspense fallback={<>...</>}>
-        <DesktopGuard>
+        <Suspense fallback={<>...</>}>
+          <DesktopGuard>
           <Loader />
+          {isApiLoaderEnabled && (
+            <>
+              <ApiLoaderProvider />
+              <ApiLoaderOverlay />
+            </>
+          )}
           <NavbarProvider>
             <Navbar />
             <PageTransition>{children}</PageTransition>
             <NotificationAlert />
           </NavbarProvider>
-        </DesktopGuard>
+          </DesktopGuard>
         </Suspense>
       </body>
     </html>

@@ -161,7 +161,8 @@ exports.Prisma.OrdersScalarFieldEnum = {
   cash_collected: 'cash_collected',
   pickupPartnerID: 'pickupPartnerID',
   cover_options: 'cover_options',
-  need_cover: 'need_cover'
+  need_cover: 'need_cover',
+  isSecured: 'isSecured'
 };
 
 exports.Prisma.OrderstatusScalarFieldEnum = {

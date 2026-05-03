@@ -2,10 +2,28 @@ import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import prisma from "../../../../lib/prisma";
 
-// helper function to extract pincode from address
-function extractPincode(address: string) {
-  const match = address?.match(/\b\d{6}\b/);
-  return match ? match[0] : null;
+/**
+ * Pull 6-digit India PIN from free-text addresses.
+ * Avoids false positives when door/flat numbers are 6 digits (e.g. "123123, ... 600128, India").
+ * Prefer the PIN immediately before ", India" (common Maps format), else the last postal-like match.
+ */
+function extractPincode(address: string | undefined): string | null {
+  if (!address?.trim()) {
+    return null;
+  }
+
+  const beforeIndia = address.match(
+    /\b([1-9]\d{5})\b\s*,?\s*India\b/i
+  );
+  if (beforeIndia) {
+    return beforeIndia[1];
+  }
+
+  const matches = [...address.matchAll(/\b([1-9]\d{5})\b/g)].map((m) => m[1]);
+  if (matches.length === 0) {
+    return null;
+  }
+  return matches[matches.length - 1];
 }
 
 // ✅ Fetch all orders for logged-in user and specific orderId
@@ -99,6 +117,18 @@ export async function GET(req: NextRequest) {
 //     return NextResponse.json({ error: err.message }, { status: 500 });
 //   }
 // }
+function normalizeOrderInput(body: any) {
+  const { isSecured, is_secured, ...rest } = body;
+
+  return {
+    ...rest,
+    ...(typeof isSecured === "boolean"
+      ? { isSecured }
+      : typeof is_secured === "boolean"
+      ? { isSecured: is_secured }
+      : {}),
+  };
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -124,8 +154,10 @@ export async function POST(req: NextRequest) {
     // -------------------------------------
     // 2. EXTRACT PINCODES
     // -------------------------------------
-    const pickup_pincode = extractPincode(body.sender_address);
-    const delivery_pincode = extractPincode(body.receiver_address);
+    const pickup_pincode = extractPincode(body.sender_address as string);
+    const delivery_pincode = extractPincode(
+      body.receiver_address as string
+    );
 
     if (!pickup_pincode || !delivery_pincode) {
       return NextResponse.json(
@@ -222,6 +254,7 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({ order: newOrder }, { status: 201 });
+
 
   } catch (err: any) {
     console.error("Error in POST /api/orders:", err);

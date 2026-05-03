@@ -1,6 +1,37 @@
 import { NextResponse } from "next/server";
+import type { Prisma } from "../../../../../prisma/src/app/generated/prisma";
 import prisma from "../../../../../lib/prisma";
 import { CashTransactionService } from "../../../services/cashTransactionService";
+
+/** Relation keys from Prisma queries — if present, Prisma picks relational update input where `user_id` is invalid. */
+const ORDER_RELATION_KEYS = new Set([
+  "profiles",
+  "deliveryZone",
+  "pickupZone",
+  "orderstatus",
+  "cashTransactions",
+]);
+
+/** Fields returned to the client but not columns on `orders`. */
+const ORDER_CLIENT_ONLY_KEYS = new Set([
+  "distanceKm",
+  "distanceText",
+  "durationMinutes",
+  "durationText",
+  "isRecommended",
+]);
+
+function toOrdersUncheckedUpdateData(
+  order: Record<string, unknown>
+): Prisma.ordersUncheckedUpdateInput {
+  const data: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(order)) {
+    if (key === "id") continue;
+    if (ORDER_RELATION_KEYS.has(key) || ORDER_CLIENT_ONLY_KEYS.has(key)) continue;
+    data[key] = value;
+  }
+  return data as Prisma.ordersUncheckedUpdateInput;
+}
 
 export async function POST(req: Request) {
   try {
@@ -93,7 +124,7 @@ export async function PUT(req: Request) {
 
     const updatedOrder = await prisma.orders.update({
       where: { id: order.id },
-      data: order,
+      data: toOrdersUncheckedUpdateData(order as Record<string, unknown>),
     });
 
     return NextResponse.json({

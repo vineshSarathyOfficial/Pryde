@@ -61,7 +61,7 @@ export async function POST(req: Request) {
     };
 
     if (order.payment_method === "Cash" && order.cash_payment_type === "COP") {
-      updateData.cash_collected = true;
+      // updateData.cash_collected = true;
       console.log(`Order ${orderId}: Setting cash_collected to true for COP cash payment.`);
     }
 

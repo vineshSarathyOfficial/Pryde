@@ -42,6 +42,7 @@ export interface OrderData {
   otp?: Record<'pickup' | 'delivery', boolean>;
   need_cover?: boolean;
   cover_options?: string | null;
+  isSecured?: boolean;
 }
 
 // export async function getOrderStatus(orderId: string) {

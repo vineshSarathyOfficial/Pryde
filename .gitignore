@@ -42,3 +42,15 @@ next-env.d.ts
 
 /generated
 src/generated
+.aider*
+
+# 🧠 Agent files
+agent/
+memory.txt
+plan.txt
+agent.log
+
+# Aider files
+.aider*
+.aider.cache/
+.aider.chat.history.md

@@ -169,11 +169,11 @@ export default function Navbar() {
                 <span className="text-lg font-semibold text-white">{phone}</span>
                 </div>}
               </div>
-              <Link href="/about" onClick={() => setIsMenuOpen(false)}>
+              {!isDeliveryPartner && <Link href="/about" onClick={() => setIsMenuOpen(false)}>
                 <button className="w-full text-left text-lg px-4 py-3 text-white bg-[#564F4F] hover:bg-gray-700 mb-5 transition-colors duration-200">
                   About
                 </button>
-              </Link>
+              </Link>}
               {authenticated ?
                 <>
                   {isDeliveryPartner ? <>
@@ -184,17 +184,7 @@ export default function Navbar() {
                   </Link>
                   <Link href="/delivery-partner" onClick={() => setIsMenuOpen(false)}>
                     <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                     Yesterday’s Orders
-                    </button>
-                  </Link>
-                  <Link href="/delivery-partner" onClick={() => setIsMenuOpen(false)}> 
-                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                      This week orders
-                    </button>
-                  </Link>
-                  <Link href="/delivery-partner" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                      Pending orders
+                     Orders
                     </button>
                   </Link>
                   <Link href="/support" onClick={() => setIsMenuOpen(false)}>

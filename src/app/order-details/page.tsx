@@ -19,7 +19,7 @@ import SchedulePickUpComponent from './components/SchedulePickUp';
 import PaymentOptionComponent from './components/PaymentOption';
 import OrderSuccessComponent from './components/OrderSuccess';
 import { useMobileCheck } from '../hooks/useMobileCheck';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useNavbar } from '../context/NavbarContext';
 import { useEffect } from 'react';
 import { DeliveryOption, useOrderDetailsStore } from '../store/useOrderDetailsStore';
@@ -37,6 +37,7 @@ export default function OrderDetails() {
   const [proceedToPay, setProceedToPay] = useState(false)
   const isMobile = useMobileCheck();
   const router = useRouter();
+  const pathname = usePathname();
   const { setHandleBack } = useNavbar();
   const { order } = useOrderStore();
   const { pickUpDetails, dropDetails, setPickUpDetails, setDropDetails } = useLocationStore();
@@ -48,10 +49,31 @@ export default function OrderDetails() {
   const resetAllStores = useResetStores();
 
   useEffect(() => {
-      if (stepParam) {
-        setStep(Number(stepParam));
+    if (!stepParam) {
+      return;
+    }
+    const parsedStep = Number(stepParam);
+    if (!Number.isNaN(parsedStep)) {
+      setStep(parsedStep);
+    }
+  }, [stepParam]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    const currentStep = params.get('step');
+    if (currentStep !== null) {
+      const parsedCurrentStep = Number(currentStep);
+      if (!Number.isNaN(parsedCurrentStep) && parsedCurrentStep !== step) {
+        return;
       }
-  }, []);
+    }
+    const stepAsString = String(step);
+    if (currentStep === stepAsString) {
+      return;
+    }
+    params.set('step', stepAsString);
+    router.replace(`${pathname}?${params.toString()}`);
+  }, [pathname, router, searchParams, step]);
   const {
     packageType,
     setPackageType,
@@ -77,7 +99,8 @@ export default function OrderDetails() {
     promoPrice,
     promoCode,
     setPromoCode,
-    coverOptions
+    coverOptions,
+    isSecured,
   } = useOrderDetailsStore();
 
   useEffect(() => {
@@ -196,6 +219,7 @@ export default function OrderDetails() {
     otp:otpNeeded,
     need_cover: needCover,
     cover_options: coverOptions[0]?.label || null,
+    isSecured,
   }
   // console.log(orderPayload)
   // if(!orderPayload.transaction_id && paymentMethod === 'online') return;

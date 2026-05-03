@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { User, MapPin, Phone, Landmark, ClipboardList, CheckCircle, VerifiedIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import InputBlock from '@/app/components/InputBlock';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useNavbar } from '@/app/context/NavbarContext';
 import { useLocationStore } from '@/app/store/useLocationStore';
 import { sendOtp, verifyOtp } from '@/app/services/otpService';
@@ -18,6 +18,7 @@ export default function MobileSenderReceiverDetails() {
     const [otpTimer, setOtpTimer] = useState(0); // New state for OTP timer
     const [isPhoneVerified, setIsPhoneVerified] = useState(false); // New state for phone verification
     const router = useRouter();
+    const pathname = usePathname();
     const [senderEnableOTP, setSenderEnableOTP] = useState(false);
     const [receiverEnableOTP, setReceiverEnableOTP] = useState(false);
     const searchParams = useSearchParams();
@@ -67,10 +68,19 @@ export default function MobileSenderReceiverDetails() {
 
     useEffect(() => {
         const view = searchParams.get('view');
-        if (view === 'receiver') {
-            setIsSender(false);
-        }
+        const shouldShowSender = view !== 'receiver';
+        setIsSender((previous) => (previous === shouldShowSender ? previous : shouldShowSender));
     }, [searchParams]);
+
+    useEffect(() => {
+        const params = new URLSearchParams(searchParams.toString());
+        const nextView = isSender ? 'sender' : 'receiver';
+        if (params.get('view') === nextView) {
+            return;
+        }
+        params.set('view', nextView);
+        router.replace(`${pathname}?${params.toString()}`);
+    }, [isSender, pathname, router, searchParams]);
 
     useEffect(() => {
         let timerInterval: NodeJS.Timeout;

@@ -8,8 +8,17 @@ export const useLoader = () => {
   const pathname = usePathname();
 
   useEffect(() => {
+    const getPathnameFromUrl = (url: string) => {
+      try {
+        return new URL(url, window.location.origin).pathname;
+      } catch {
+        return url.split('?')[0].split('#')[0];
+      }
+    };
+
     const handleStart = (url: string) => {
-      if (url !== pathname) {
+      const targetPathname = getPathnameFromUrl(url);
+      if (targetPathname !== pathname) {
         Promise.resolve().then(() => {
           setLoading(true);
         });

@@ -29,6 +29,7 @@ const CreateOrderPage = () => {
     transaction_id: '',
     status: 'yetToPickUp', // Default value
     user_id: null, // Will be set by backend based on authenticated user
+    isSecured: false,
   };
 
   const [formData, setFormData] = useState<OrderData>(initialFormData);

@@ -1619,6 +1619,7 @@ export namespace Prisma {
     pickupPartnerID: string | null
     cover_options: string | null
     need_cover: boolean | null
+    isSecured: boolean | null
   }
 
   export type OrdersMaxAggregateOutputType = {
@@ -1660,6 +1661,7 @@ export namespace Prisma {
     pickupPartnerID: string | null
     cover_options: string | null
     need_cover: boolean | null
+    isSecured: boolean | null
   }
 
   export type OrdersCountAggregateOutputType = {
@@ -1704,6 +1706,7 @@ export namespace Prisma {
     pickupPartnerID: number
     cover_options: number
     need_cover: number
+    isSecured: number
     _all: number
   }
 
@@ -1763,6 +1766,7 @@ export namespace Prisma {
     pickupPartnerID?: true
     cover_options?: true
     need_cover?: true
+    isSecured?: true
   }
 
   export type OrdersMaxAggregateInputType = {
@@ -1804,6 +1808,7 @@ export namespace Prisma {
     pickupPartnerID?: true
     cover_options?: true
     need_cover?: true
+    isSecured?: true
   }
 
   export type OrdersCountAggregateInputType = {
@@ -1848,6 +1853,7 @@ export namespace Prisma {
     pickupPartnerID?: true
     cover_options?: true
     need_cover?: true
+    isSecured?: true
     _all?: true
   }
 
@@ -1979,6 +1985,7 @@ export namespace Prisma {
     pickupPartnerID: string | null
     cover_options: string | null
     need_cover: boolean | null
+    isSecured: boolean | null
     _count: OrdersCountAggregateOutputType | null
     _avg: OrdersAvgAggregateOutputType | null
     _sum: OrdersSumAggregateOutputType | null
@@ -2042,6 +2049,7 @@ export namespace Prisma {
     pickupPartnerID?: boolean
     cover_options?: boolean
     need_cover?: boolean
+    isSecured?: boolean
     deliveryZone?: boolean | orders$deliveryZoneArgs<ExtArgs>
     pickupZone?: boolean | orders$pickupZoneArgs<ExtArgs>
     profiles?: boolean | profilesDefaultArgs<ExtArgs>
@@ -2092,6 +2100,7 @@ export namespace Prisma {
     pickupPartnerID?: boolean
     cover_options?: boolean
     need_cover?: boolean
+    isSecured?: boolean
     deliveryZone?: boolean | orders$deliveryZoneArgs<ExtArgs>
     pickupZone?: boolean | orders$pickupZoneArgs<ExtArgs>
     profiles?: boolean | profilesDefaultArgs<ExtArgs>
@@ -2139,6 +2148,7 @@ export namespace Prisma {
     pickupPartnerID?: boolean
     cover_options?: boolean
     need_cover?: boolean
+    isSecured?: boolean
     deliveryZone?: boolean | orders$deliveryZoneArgs<ExtArgs>
     pickupZone?: boolean | orders$pickupZoneArgs<ExtArgs>
     profiles?: boolean | profilesDefaultArgs<ExtArgs>
@@ -2186,9 +2196,10 @@ export namespace Prisma {
     pickupPartnerID?: boolean
     cover_options?: boolean
     need_cover?: boolean
+    isSecured?: boolean
   }
 
-  export type ordersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "created_at" | "pickup_location" | "delivery_location" | "sender_name" | "sender_phone" | "sender_email" | "sender_address" | "receiver_name" | "receiver_phone" | "receiver_email" | "package_type" | "package_weight_category" | "package_weight" | "package_dimension_lwh" | "package_dimension_ft" | "package_measure_unit" | "package_contains" | "package_value" | "schedule_pickup_date" | "schedule_pickup_option" | "delivery_option" | "payment_method" | "transaction_id" | "status" | "receiver_address" | "user_id" | "deliveryPartner" | "deliveryPartnerID" | "amount" | "cash_payment_type" | "otp" | "pickup_pincode" | "delivery_pincode" | "pickupZoneId" | "deliveryZoneId" | "pickupPartner" | "cash_collected" | "pickupPartnerID" | "cover_options" | "need_cover", ExtArgs["result"]["orders"]>
+  export type ordersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "created_at" | "pickup_location" | "delivery_location" | "sender_name" | "sender_phone" | "sender_email" | "sender_address" | "receiver_name" | "receiver_phone" | "receiver_email" | "package_type" | "package_weight_category" | "package_weight" | "package_dimension_lwh" | "package_dimension_ft" | "package_measure_unit" | "package_contains" | "package_value" | "schedule_pickup_date" | "schedule_pickup_option" | "delivery_option" | "payment_method" | "transaction_id" | "status" | "receiver_address" | "user_id" | "deliveryPartner" | "deliveryPartnerID" | "amount" | "cash_payment_type" | "otp" | "pickup_pincode" | "delivery_pincode" | "pickupZoneId" | "deliveryZoneId" | "pickupPartner" | "cash_collected" | "pickupPartnerID" | "cover_options" | "need_cover" | "isSecured", ExtArgs["result"]["orders"]>
   export type ordersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     deliveryZone?: boolean | orders$deliveryZoneArgs<ExtArgs>
     pickupZone?: boolean | orders$pickupZoneArgs<ExtArgs>
@@ -2259,6 +2270,7 @@ export namespace Prisma {
       pickupPartnerID: string | null
       cover_options: string | null
       need_cover: boolean | null
+      isSecured: boolean | null
     }, ExtArgs["result"]["orders"]>
     composites: {}
   }
@@ -2728,6 +2740,7 @@ export namespace Prisma {
     readonly pickupPartnerID: FieldRef<"orders", 'String'>
     readonly cover_options: FieldRef<"orders", 'String'>
     readonly need_cover: FieldRef<"orders", 'Boolean'>
+    readonly isSecured: FieldRef<"orders", 'Boolean'>
   }
     
 
@@ -9895,7 +9908,8 @@ export namespace Prisma {
     cash_collected: 'cash_collected',
     pickupPartnerID: 'pickupPartnerID',
     cover_options: 'cover_options',
-    need_cover: 'need_cover'
+    need_cover: 'need_cover',
+    isSecured: 'isSecured'
   };
 
   export type OrdersScalarFieldEnum = (typeof OrdersScalarFieldEnum)[keyof typeof OrdersScalarFieldEnum]
@@ -10184,6 +10198,7 @@ export namespace Prisma {
     pickupPartnerID?: UuidNullableFilter<"orders"> | string | null
     cover_options?: StringNullableFilter<"orders"> | string | null
     need_cover?: BoolNullableFilter<"orders"> | boolean | null
+    isSecured?: BoolNullableFilter<"orders"> | boolean | null
     deliveryZone?: XOR<ZoneNullableScalarRelationFilter, ZoneWhereInput> | null
     pickupZone?: XOR<ZoneNullableScalarRelationFilter, ZoneWhereInput> | null
     profiles?: XOR<ProfilesScalarRelationFilter, profilesWhereInput>
@@ -10233,6 +10248,7 @@ export namespace Prisma {
     pickupPartnerID?: SortOrderInput | SortOrder
     cover_options?: SortOrderInput | SortOrder
     need_cover?: SortOrderInput | SortOrder
+    isSecured?: SortOrderInput | SortOrder
     deliveryZone?: ZoneOrderByWithRelationInput
     pickupZone?: ZoneOrderByWithRelationInput
     profiles?: profilesOrderByWithRelationInput
@@ -10285,6 +10301,7 @@ export namespace Prisma {
     pickupPartnerID?: UuidNullableFilter<"orders"> | string | null
     cover_options?: StringNullableFilter<"orders"> | string | null
     need_cover?: BoolNullableFilter<"orders"> | boolean | null
+    isSecured?: BoolNullableFilter<"orders"> | boolean | null
     deliveryZone?: XOR<ZoneNullableScalarRelationFilter, ZoneWhereInput> | null
     pickupZone?: XOR<ZoneNullableScalarRelationFilter, ZoneWhereInput> | null
     profiles?: XOR<ProfilesScalarRelationFilter, profilesWhereInput>
@@ -10334,6 +10351,7 @@ export namespace Prisma {
     pickupPartnerID?: SortOrderInput | SortOrder
     cover_options?: SortOrderInput | SortOrder
     need_cover?: SortOrderInput | SortOrder
+    isSecured?: SortOrderInput | SortOrder
     _count?: ordersCountOrderByAggregateInput
     _avg?: ordersAvgOrderByAggregateInput
     _max?: ordersMaxOrderByAggregateInput
@@ -10386,6 +10404,7 @@ export namespace Prisma {
     pickupPartnerID?: UuidNullableWithAggregatesFilter<"orders"> | string | null
     cover_options?: StringNullableWithAggregatesFilter<"orders"> | string | null
     need_cover?: BoolNullableWithAggregatesFilter<"orders"> | boolean | null
+    isSecured?: BoolNullableWithAggregatesFilter<"orders"> | boolean | null
   }
 
   export type orderstatusWhereInput = {
@@ -10794,6 +10813,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
     deliveryZone?: ZoneCreateNestedOneWithoutDeliveryOrdersInput
     pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
     profiles: profilesCreateNestedOneWithoutOrdersInput
@@ -10843,6 +10863,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
     orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
     cashTransactions?: CashTransactionUncheckedCreateNestedManyWithoutOrdersInput
   }
@@ -10886,6 +10907,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
     deliveryZone?: ZoneUpdateOneWithoutDeliveryOrdersNestedInput
     pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
     profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
@@ -10935,6 +10957,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
     orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
     cashTransactions?: CashTransactionUncheckedUpdateManyWithoutOrdersNestedInput
   }
@@ -10981,6 +11004,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
   }
 
   export type ordersUpdateManyMutationInput = {
@@ -11022,6 +11046,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
   }
 
   export type ordersUncheckedUpdateManyInput = {
@@ -11066,6 +11091,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
   }
 
   export type orderstatusCreateInput = {
@@ -11656,6 +11682,7 @@ export namespace Prisma {
     pickupPartnerID?: SortOrder
     cover_options?: SortOrder
     need_cover?: SortOrder
+    isSecured?: SortOrder
   }
 
   export type ordersAvgOrderByAggregateInput = {
@@ -11705,6 +11732,7 @@ export namespace Prisma {
     pickupPartnerID?: SortOrder
     cover_options?: SortOrder
     need_cover?: SortOrder
+    isSecured?: SortOrder
   }
 
   export type ordersMinOrderByAggregateInput = {
@@ -11746,6 +11774,7 @@ export namespace Prisma {
     pickupPartnerID?: SortOrder
     cover_options?: SortOrder
     need_cover?: SortOrder
+    isSecured?: SortOrder
   }
 
   export type ordersSumOrderByAggregateInput = {
@@ -13370,6 +13399,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
     deliveryZone?: ZoneCreateNestedOneWithoutDeliveryOrdersInput
     pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
     profiles: profilesCreateNestedOneWithoutOrdersInput
@@ -13418,6 +13448,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
     cashTransactions?: CashTransactionUncheckedCreateNestedManyWithoutOrdersInput
   }
 
@@ -13476,6 +13507,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
     deliveryZone?: ZoneUpdateOneWithoutDeliveryOrdersNestedInput
     pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
     profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
@@ -13524,6 +13556,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
     cashTransactions?: CashTransactionUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
@@ -13566,6 +13599,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
     deliveryZone?: ZoneCreateNestedOneWithoutDeliveryOrdersInput
     pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
     orderstatus?: orderstatusCreateNestedManyWithoutOrdersInput
@@ -13613,6 +13647,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
     orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
     cashTransactions?: CashTransactionUncheckedCreateNestedManyWithoutOrdersInput
   }
@@ -13720,6 +13755,7 @@ export namespace Prisma {
     pickupPartnerID?: UuidNullableFilter<"orders"> | string | null
     cover_options?: StringNullableFilter<"orders"> | string | null
     need_cover?: BoolNullableFilter<"orders"> | boolean | null
+    isSecured?: BoolNullableFilter<"orders"> | boolean | null
   }
 
   export type CashTransactionUpsertWithWhereUniqueWithoutDriverInput = {
@@ -13796,6 +13832,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
     pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
     profiles: profilesCreateNestedOneWithoutOrdersInput
     orderstatus?: orderstatusCreateNestedManyWithoutOrdersInput
@@ -13843,6 +13880,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
     orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
     cashTransactions?: CashTransactionUncheckedCreateNestedManyWithoutOrdersInput
   }
@@ -13896,6 +13934,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
     deliveryZone?: ZoneCreateNestedOneWithoutDeliveryOrdersInput
     profiles: profilesCreateNestedOneWithoutOrdersInput
     orderstatus?: orderstatusCreateNestedManyWithoutOrdersInput
@@ -13943,6 +13982,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
     orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
     cashTransactions?: CashTransactionUncheckedCreateNestedManyWithoutOrdersInput
   }
@@ -14099,6 +14139,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
     deliveryZone?: ZoneCreateNestedOneWithoutDeliveryOrdersInput
     pickupZone?: ZoneCreateNestedOneWithoutPickupOrdersInput
     profiles: profilesCreateNestedOneWithoutOrdersInput
@@ -14147,6 +14188,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
     orderstatus?: orderstatusUncheckedCreateNestedManyWithoutOrdersInput
   }
 
@@ -14232,6 +14274,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
     deliveryZone?: ZoneUpdateOneWithoutDeliveryOrdersNestedInput
     pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
     profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
@@ -14280,6 +14323,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
     orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
   }
 
@@ -14433,6 +14477,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
   }
 
   export type CashTransactionCreateManyDriverInput = {
@@ -14485,6 +14530,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
     deliveryZone?: ZoneUpdateOneWithoutDeliveryOrdersNestedInput
     pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
     orderstatus?: orderstatusUpdateManyWithoutOrdersNestedInput
@@ -14532,6 +14578,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
     orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
     cashTransactions?: CashTransactionUncheckedUpdateManyWithoutOrdersNestedInput
   }
@@ -14577,6 +14624,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
   }
 
   export type CashTransactionUpdateWithoutDriverInput = {
@@ -14658,6 +14706,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
   }
 
   export type ordersCreateManyPickupZoneInput = {
@@ -14701,6 +14750,7 @@ export namespace Prisma {
     pickupPartnerID?: string | null
     cover_options?: string | null
     need_cover?: boolean | null
+    isSecured?: boolean | null
   }
 
   export type PincodeUpdateWithoutZoneInput = {
@@ -14756,6 +14806,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
     pickupZone?: ZoneUpdateOneWithoutPickupOrdersNestedInput
     profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
     orderstatus?: orderstatusUpdateManyWithoutOrdersNestedInput
@@ -14803,6 +14854,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
     orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
     cashTransactions?: CashTransactionUncheckedUpdateManyWithoutOrdersNestedInput
   }
@@ -14848,6 +14900,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
   }
 
   export type ordersUpdateWithoutPickupZoneInput = {
@@ -14889,6 +14942,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
     deliveryZone?: ZoneUpdateOneWithoutDeliveryOrdersNestedInput
     profiles?: profilesUpdateOneRequiredWithoutOrdersNestedInput
     orderstatus?: orderstatusUpdateManyWithoutOrdersNestedInput
@@ -14936,6 +14990,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
     orderstatus?: orderstatusUncheckedUpdateManyWithoutOrdersNestedInput
     cashTransactions?: CashTransactionUncheckedUpdateManyWithoutOrdersNestedInput
   }
@@ -14981,6 +15036,7 @@ export namespace Prisma {
     pickupPartnerID?: NullableStringFieldUpdateOperationsInput | string | null
     cover_options?: NullableStringFieldUpdateOperationsInput | string | null
     need_cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    isSecured?: NullableBoolFieldUpdateOperationsInput | boolean | null
   }
 
 

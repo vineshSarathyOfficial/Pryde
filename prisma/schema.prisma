@@ -49,6 +49,7 @@ model orders {
   pickupPartnerID         String?       @db.Uuid
   cover_options           String?
   need_cover              Boolean?
+  isSecured               Boolean?      @map("is_secured")
   deliveryZone            Zone?         @relation("DeliveryZoneOrders", fields: [deliveryZoneId], references: [id])
   pickupZone              Zone?         @relation("PickupZoneOrders", fields: [pickupZoneId], references: [id])
   profiles                profiles      @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
