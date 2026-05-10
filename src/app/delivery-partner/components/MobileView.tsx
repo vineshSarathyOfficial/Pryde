@@ -110,10 +110,6 @@ const MobileView = ({
   };
 
   const handleCollectOrder = async () => {
-    if (type === "pickup") {
-      showNotification({ message: "Please verify VOTP first!", type: "error" });
-      return;
-    }
     if (order.otp?.pickup) {
       showNotification({ message: "Please verify OTP first!", type: "error" });
       return;
