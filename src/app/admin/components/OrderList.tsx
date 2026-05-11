@@ -138,155 +138,400 @@ const OrderList: React.FC<OrderListProps> = ({ orders: initialOrders, loading, e
     return <div className="text-center py-8 text-red-600">Error: {error}</div>;
   }
 
-  console.log(paginatedOrders)
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-md ring-1 ring-slate-100">
-      <div className="mb-4 flex items-center justify-between">
-        <div>
-          <h2 className="text-sm font-semibold text-slate-800">Orders</h2>
-          <p className="text-xs text-slate-400">
-            {filteredOrders.length} result{filteredOrders.length === 1 ? '' : 's'} found
+   <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+  {/* HEADER */}
+  <div className="border-b border-gray-100 p-4">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h2 className="text-lg font-bold text-black">
+          Orders
+        </h2>
+
+        <p className="mt-1 text-sm text-gray-500">
+          {filteredOrders.length} result
+          {filteredOrders.length === 1
+            ? ""
+            : "s"}{" "}
+          found
+        </p>
+      </div>
+
+      {/* QUICK STATS */}
+      <div className="flex items-center gap-2 overflow-x-auto">
+        <div className="rounded-2xl bg-blue-50 px-3 py-2">
+          <p className="text-[11px] font-semibold text-blue-700">
+            Total
+          </p>
+
+          <p className="text-sm font-bold text-blue-900">
+            {filteredOrders.length}
+          </p>
+        </div>
+
+        <div className="rounded-2xl bg-emerald-50 px-3 py-2">
+          <p className="text-[11px] font-semibold text-emerald-700">
+            Amount
+          </p>
+
+          <p className="text-sm font-bold text-emerald-900">
+            ₹
+            {filteredOrders
+              .reduce(
+                (acc, row) =>
+                  acc +
+                  Number(row.amount || 0),
+                0
+              )
+              .toFixed(0)}
           </p>
         </div>
       </div>
-      <div className="overflow-x-auto">
-        <table className="min-w-full text-left text-xs">
-          <thead className="border-b border-slate-200 bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
-            <tr>
-              <th
-                className="cursor-pointer px-3 py-2"
-                onClick={() => handleSortChange('id')}
-              >
-                <span className="inline-flex items-center gap-1">
-                  Order ID
-                  {sortKey === 'id' && (sortDirection === 'asc' ? '▲' : '▼')}
-                </span>
-              </th>
-              <th
-                className="cursor-pointer px-3 py-2"
-                onClick={() => handleSortChange('sender_name')}
-              >
-                <span className="inline-flex items-center gap-1">
-                  Customer
-                  {sortKey === 'sender_name' && (sortDirection === 'asc' ? '▲' : '▼')}
-                </span>
-              </th>
-              <th
-                className="cursor-pointer px-3 py-2"
-                onClick={() => handleSortChange('status')}
-              >
-                <span className="inline-flex items-center gap-1">
-                  Status
-                  {sortKey === 'status' && (sortDirection === 'asc' ? '▲' : '▼')}
-                </span>
-              </th>
-              <th
-                className="cursor-pointer px-3 py-2"
-                onClick={() => handleSortChange('deliveryPartner')}
-              >
-                <span className="inline-flex items-center gap-1">
-                  Delivery Partner
-                  {sortKey === 'deliveryPartner' && (sortDirection === 'asc' ? '▲' : '▼')}
-                </span>
-              </th>
-              <th
-                className="cursor-pointer px-3 py-2 text-right"
-                onClick={() => handleSortChange('amount')}
-              >
-                <span className="inline-flex items-center gap-1">
-                  Amount
-                  {sortKey === 'amount' && (sortDirection === 'asc' ? '▲' : '▼')}
-                </span>
-              </th>
-              <th className="px-3 py-2 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100 text-[11px] text-slate-700">
-            {paginatedOrders.map((row) => (
-              <tr key={row.id} className="hover:bg-slate-50">
-                <td className="px-3 py-2 font-mono text-[11px] text-slate-900">{row.id}</td>
-                <td className="px-3 py-2">{row.sender_name}</td>
-                <td className="px-3 py-2">
-                  <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-700">
-                    {row.status}
-                  </span>
-                </td>
-                <td className="px-3 py-2">
-                  {row.deliveryPartner || (
-                    <span className="text-[10px] text-slate-400">Unassigned</span>
-                  )}
-                </td>
-                <td className="px-3 py-2 text-right">
-                  ₹{Number(row.amount || 0).toFixed(2)}
-                </td>
-                <td className="px-3 py-2 text-right">
-                  <div className="inline-flex items-center gap-2">
-                    <button
-                      onClick={() => handleViewClick(row)}
-                      className="rounded-full px-2 py-1 text-[10px] font-semibold text-indigo-600 hover:bg-indigo-50"
-                    >
-                      View
-                    </button>
-                    {!row.deliveryPartnerID && (
-                      <button
-                        onClick={() => handleAssignClick(row)}
-                        className="rounded-full px-2 py-1 text-[10px] font-semibold text-sky-600 hover:bg-sky-50"
-                      >
-                        Assign
-                      </button>
-                    )}
-                  </div>
-                </td>
-              </tr>
-            ))}
-            {!paginatedOrders.length && (
-              <tr>
-                <td colSpan={6} className="px-3 py-8 text-center text-[11px] text-slate-400">
-                  No orders to display
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-      <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500">
-        <span>
-          Page {currentPage} of {totalPages}
-        </span>
-        <div className="inline-flex items-center gap-1">
-          <button
-            type="button"
-            className="rounded-full px-2 py-1 text-[10px] text-slate-600 hover:bg-slate-100"
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={currentPage === 1}
-          >
-            Prev
-          </button>
-          <button
-            type="button"
-            className="rounded-full px-2 py-1 text-[10px] text-slate-600 hover:bg-slate-100"
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            disabled={currentPage === totalPages}
-          >
-            Next
-          </button>
-        </div>
-      </div>
-      <OrderActionModal
-        isOpen={isActionModalOpen}
-        onClose={handleActionModalClose}
-        order={selectedOrder}
-        actionType={actionType}
-        onConfirm={handleConfirmAction}
-        users={users}
-      />
-
-      <OrderDetailModal
-        isOpen={isDetailModalOpen}
-        onClose={handleDetailModalClose}
-        order={selectedOrder}
-      />
     </div>
+  </div>
+
+  {/* MOBILE VIEW */}
+  <div className="block md:hidden">
+    <div className="divide-y divide-gray-100">
+      {paginatedOrders.map((row) => (
+        <div
+          key={row.id}
+          className="p-4"
+        >
+          {/* TOP */}
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold text-black">
+                #{row.id}
+              </p>
+
+              <p className="mt-1 text-sm text-gray-700">
+                {row.sender_name}
+              </p>
+
+              <p className="mt-1 text-xs text-gray-500">
+                {row.deliveryPartner ||
+                  "Unassigned"}
+              </p>
+            </div>
+
+            <div className="flex flex-col items-end">
+              <p className="text-lg font-bold text-black">
+                ₹
+                {Number(
+                  row.amount || 0
+                ).toFixed(2)}
+              </p>
+
+              <span className="mt-1 inline-flex rounded-full bg-gray-100 px-2 py-1 text-[10px] font-semibold text-gray-700">
+                {row.status}
+              </span>
+            </div>
+          </div>
+
+          {/* ACTIONS */}
+          <div className="mt-4 flex items-center gap-2">
+            <button
+              onClick={() =>
+                handleViewClick(row)
+              }
+              className="flex-1 rounded-2xl bg-black py-2.5 text-sm font-semibold text-white transition active:scale-[0.98]"
+            >
+              View
+            </button>
+
+            {!row.deliveryPartnerID && (
+              <button
+                onClick={() =>
+                  handleAssignClick(row)
+                }
+                className="flex-1 rounded-2xl bg-blue-600 py-2.5 text-sm font-semibold text-white transition active:scale-[0.98]"
+              >
+                Assign
+              </button>
+            )}
+          </div>
+        </div>
+      ))}
+
+      {!paginatedOrders.length && (
+        <div className="p-10 text-center">
+          <p className="text-sm text-gray-400">
+            No orders to display
+          </p>
+        </div>
+      )}
+    </div>
+  </div>
+
+  {/* DESKTOP TABLE */}
+  <div className="hidden overflow-x-auto md:block">
+    <table className="min-w-full">
+      <thead className="border-b border-gray-100 bg-gray-50">
+        <tr className="text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+          {/* ORDER ID */}
+          <th
+            className="cursor-pointer px-5 py-4"
+            onClick={() =>
+              handleSortChange("id")
+            }
+          >
+            <span className="inline-flex items-center gap-1">
+              Order ID
+              {sortKey === "id" &&
+                (sortDirection === "asc"
+                  ? "▲"
+                  : "▼")}
+            </span>
+          </th>
+
+          {/* CUSTOMER */}
+          <th
+            className="cursor-pointer px-5 py-4"
+            onClick={() =>
+              handleSortChange(
+                "sender_name"
+              )
+            }
+          >
+            <span className="inline-flex items-center gap-1">
+              Customer
+              {sortKey ===
+                "sender_name" &&
+                (sortDirection === "asc"
+                  ? "▲"
+                  : "▼")}
+            </span>
+          </th>
+
+          {/* STATUS */}
+          <th
+            className="cursor-pointer px-5 py-4"
+            onClick={() =>
+              handleSortChange(
+                "status"
+              )
+            }
+          >
+            <span className="inline-flex items-center gap-1">
+              Status
+              {sortKey ===
+                "status" &&
+                (sortDirection === "asc"
+                  ? "▲"
+                  : "▼")}
+            </span>
+          </th>
+
+          {/* PARTNER */}
+          <th
+            className="cursor-pointer px-5 py-4"
+            onClick={() =>
+              handleSortChange(
+                "deliveryPartner"
+              )
+            }
+          >
+            <span className="inline-flex items-center gap-1">
+              Delivery Partner
+              {sortKey ===
+                "deliveryPartner" &&
+                (sortDirection === "asc"
+                  ? "▲"
+                  : "▼")}
+            </span>
+          </th>
+
+          {/* AMOUNT */}
+          <th
+            className="cursor-pointer px-5 py-4 text-right"
+            onClick={() =>
+              handleSortChange(
+                "amount"
+              )
+            }
+          >
+            <span className="inline-flex items-center gap-1">
+              Amount
+              {sortKey ===
+                "amount" &&
+                (sortDirection === "asc"
+                  ? "▲"
+                  : "▼")}
+            </span>
+          </th>
+
+          {/* ACTIONS */}
+          <th className="px-5 py-4 text-right">
+            Actions
+          </th>
+        </tr>
+      </thead>
+
+      <tbody className="divide-y divide-gray-100 text-sm">
+        {paginatedOrders.map((row) => (
+          <tr
+            key={row.id}
+            className="transition hover:bg-gray-50"
+          >
+            {/* ORDER ID */}
+            <td className="px-5 py-4 font-mono font-semibold text-black">
+              #{row.id}
+            </td>
+
+            {/* CUSTOMER */}
+            <td className="px-5 py-4">
+              <div>
+                <p className="font-medium text-black">
+                  {row.sender_name}
+                </p>
+
+                <p className="mt-1 text-xs text-gray-500">
+                  {
+                    row.sender_phone
+                  }
+                </p>
+              </div>
+            </td>
+
+            {/* STATUS */}
+            <td className="px-5 py-4">
+              <span className="inline-flex rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700">
+                {row.status}
+              </span>
+            </td>
+
+            {/* PARTNER */}
+            <td className="px-5 py-4">
+              {row.deliveryPartner ? (
+                <span className="font-medium text-black">
+                  {
+                    row.deliveryPartner
+                  }
+                </span>
+              ) : (
+                <span className="text-xs text-gray-400">
+                  Unassigned
+                </span>
+              )}
+            </td>
+
+            {/* AMOUNT */}
+            <td className="px-5 py-4 text-right text-base font-bold text-black">
+              ₹
+              {Number(
+                row.amount || 0
+              ).toFixed(2)}
+            </td>
+
+            {/* ACTIONS */}
+            <td className="px-5 py-4">
+              <div className="flex items-center justify-end gap-2">
+                {/* VIEW */}
+                <button
+                  onClick={() =>
+                    handleViewClick(row)
+                  }
+                  className="rounded-xl bg-black px-4 py-2 text-xs font-semibold text-white transition active:scale-[0.98]"
+                >
+                  View
+                </button>
+
+                {/* ASSIGN */}
+                {!row.deliveryPartnerID && (
+                  <button
+                    onClick={() =>
+                      handleAssignClick(
+                        row
+                      )
+                    }
+                    className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition active:scale-[0.98]"
+                  >
+                    Assign
+                  </button>
+                )}
+              </div>
+            </td>
+          </tr>
+        ))}
+
+        {!paginatedOrders.length && (
+          <tr>
+            <td
+              colSpan={6}
+              className="px-5 py-12 text-center"
+            >
+              <p className="text-sm text-gray-400">
+                No orders to display
+              </p>
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+
+  {/* PAGINATION */}
+  <div className="border-t border-gray-100 p-4">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-sm text-gray-500">
+        Page {currentPage} of{" "}
+        {totalPages}
+      </p>
+
+      <div className="flex items-center gap-2">
+        {/* PREV */}
+        <button
+          type="button"
+          className="rounded-2xl border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition active:scale-[0.98] disabled:opacity-50"
+          onClick={() =>
+            setPage((p) =>
+              Math.max(1, p - 1)
+            )
+          }
+          disabled={currentPage === 1}
+        >
+          Prev
+        </button>
+
+        {/* NEXT */}
+        <button
+          type="button"
+          className="rounded-2xl bg-black px-4 py-2 text-sm font-semibold text-white transition active:scale-[0.98] disabled:opacity-50"
+          onClick={() =>
+            setPage((p) =>
+              Math.min(
+                totalPages,
+                p + 1
+              )
+            )
+          }
+          disabled={
+            currentPage === totalPages
+          }
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+
+  {/* MODALS */}
+  <OrderActionModal
+    isOpen={isActionModalOpen}
+    onClose={handleActionModalClose}
+    order={selectedOrder}
+    actionType={actionType}
+    onConfirm={handleConfirmAction}
+    users={users}
+  />
+
+  <OrderDetailModal
+    isOpen={isDetailModalOpen}
+    onClose={handleDetailModalClose}
+    order={selectedOrder}
+  />
+</div>
   );
 };
 

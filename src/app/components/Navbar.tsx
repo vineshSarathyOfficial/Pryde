@@ -82,6 +82,10 @@ export default function Navbar() {
     return null;
   }
 
+  if(role === 'admin') {
+    return null;
+  }
+
   return (
     <div className="relative z-50">
       <nav className="nav-class-pryde flex items-center justify-between !px-6 !py-4 backdrop-blur-sm relative z-50">

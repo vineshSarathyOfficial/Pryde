@@ -33,7 +33,7 @@ export interface OrderData {
   delivery_option: 'Express' | 'Standard';
   payment_method: string;
   transaction_id: string | undefined;
-  status: 'yetToPickUp' | 'pickedUp' | 'delivered';
+  status: 'yetToPickUp' | 'pickedUp' | 'delivered' | 'cancelled';
   user_id: string | null;
   deliveryPartner?: string; // Changed worker to deliveryPartner
   deliveryPartnerID?:UUID;

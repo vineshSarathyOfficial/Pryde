@@ -14,7 +14,7 @@ type AdminTab = 'overview' | 'orders' | 'users' | 'partners' | 'earnings';
 type ThemeMode = 'light' | 'dark';
 
 const AdminDashboardPage = () => {
-  const { authenticated, role, full_name } = useProfileStore();
+  const { authenticated, role, full_name, resetProfile } = useProfileStore();
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [theme, setTheme] = useState<ThemeMode>('light');
@@ -117,6 +117,12 @@ const AdminDashboardPage = () => {
     setMobileMenuOpen(false);
   };
 
+  const handleLogout = () => {
+    resetProfile();
+    localStorage.removeItem('token');
+    router.push('/');
+  };
+
   return (
     <div className={isDark ? 'min-h-screen bg-slate-950 text-slate-50' : 'min-h-screen bg-slate-50 text-slate-900'}>
       <div className="flex min-h-screen">
@@ -186,7 +192,7 @@ const AdminDashboardPage = () => {
                 >
                   <span>Users</span>
                 </button>
-                <button
+                {/* <button
                   type="button"
                   onClick={() => handleSelectTab('partners')}
                   className={
@@ -196,7 +202,7 @@ const AdminDashboardPage = () => {
                   }
                 >
                   <span>Delivery Partners</span>
-                </button>
+                </button> */}
                 <button
                   type="button"
                   onClick={() => handleSelectTab('earnings')}
@@ -268,7 +274,7 @@ const AdminDashboardPage = () => {
             >
               <span>Users</span>
             </button>
-            <button
+            {/* <button
               type="button"
               onClick={() => handleSelectTab('partners')}
               className={
@@ -278,7 +284,7 @@ const AdminDashboardPage = () => {
               }
             >
               <span>Delivery Partners</span>
-            </button>
+            </button> */}
             <button
               type="button"
               onClick={() => handleSelectTab('earnings')}
@@ -365,6 +371,17 @@ const AdminDashboardPage = () => {
                 onClick={() => setShowNotifications(true)}
               >
                 •
+              </button>
+              <button
+                type="button"
+                className={
+                  isDark
+                    ? 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-xs text-slate-200'
+                    : 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-xs text-slate-700'
+                }
+                onClick={handleLogout}
+              >
+                ↪
               </button>
             </div>
           </header>

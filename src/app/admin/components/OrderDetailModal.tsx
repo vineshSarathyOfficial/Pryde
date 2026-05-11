@@ -1,5 +1,5 @@
-import React from 'react';
-import { OrderData } from '../../services/orderService';
+import React from "react";
+import { OrderData } from "../../services/orderService";
 
 interface OrderDetailModalProps {
   isOpen: boolean;
@@ -7,34 +7,223 @@ interface OrderDetailModalProps {
   order: OrderData | null;
 }
 
-const OrderDetailModal: React.FC<OrderDetailModalProps> = ({ isOpen, onClose, order }) => {
+const OrderDetailModal: React.FC<
+  OrderDetailModalProps
+> = ({
+  isOpen,
+  onClose,
+  order,
+}) => {
   if (!isOpen || !order) return null;
 
   return (
-    <div className="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full flex justify-center items-center">
-      <div className="bg-white p-8 rounded-lg shadow-xl max-w-md w-full">
-        <h2 className="text-2xl font-bold mb-4 text-gray-800">Order Details</h2>
-        <div className="space-y-2 text-gray-700">
-          <p><strong>Order ID:</strong> {order.id}</p>
-          <p><strong>Customer Name:</strong> {order.sender_name}</p>
-          <p><strong>Customer Phone:</strong> {order.sender_phone}</p>
-          <p><strong>Sender Address:</strong> {order.sender_address}</p>
-          <p><strong>Receiver Name:</strong> {order.receiver_name}</p>
-          <p><strong>Receiver Phone:</strong> {order.receiver_phone}</p>
-          <p><strong>Receiver Address:</strong> {order.receiver_address}</p>
-          <p><strong>Package Type:</strong> {order.package_type}</p>
-          <p><strong>Package Content:</strong> {order.package_contains}</p>
-          <p><strong>Package Value:</strong> ${order.package_value}</p>
-          <p><strong>Status:</strong> {order.status}</p>
-          <p><strong>Delivery Partner:</strong> {order.deliveryPartner || 'Unassigned'}</p>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-sm md:items-center">
+      {/* Modal */}
+      <div className="max-h-[92vh] w-full overflow-hidden rounded-t-3xl bg-white shadow-2xl md:max-w-2xl md:rounded-3xl">
+        {/* Header */}
+        <div className="sticky top-0 z-10 border-b border-gray-100 bg-white px-5 py-4">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                Order Details
+              </p>
+
+              <h2 className="mt-1 text-2xl font-bold text-black">
+                #{order.id}
+              </h2>
+            </div>
+
+            {/* Status */}
+            <div
+              className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                order.status ===
+                "delivered"
+                  ? "bg-emerald-50 text-emerald-700"
+                  : order.status ===
+                    "cancelled"
+                  ? "bg-red-50 text-red-700"
+                  : "bg-yellow-50 text-yellow-700"
+              }`}
+            >
+              {order.status}
+            </div>
+          </div>
         </div>
-        <div className="mt-6 flex justify-end">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-          >
-            Close
-          </button>
+
+        {/* Body */}
+        <div className="max-h-[70vh] overflow-y-auto px-5 py-5">
+          <div className="space-y-5">
+            {/* Sender */}
+            <div className="rounded-3xl border border-gray-200 bg-white p-4 shadow-sm">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-bold text-black">
+                  Sender
+                </h3>
+
+                <div className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                  Pickup
+                </div>
+              </div>
+
+              <div className="mt-4 space-y-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    Name
+                  </p>
+
+                  <p className="mt-1 text-sm font-medium text-black">
+                    {order.sender_name}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    Phone
+                  </p>
+
+                  <a
+                    href={`tel:${order.sender_phone}`}
+                    className="mt-1 block text-sm font-medium text-blue-600"
+                  >
+                    {order.sender_phone}
+                  </a>
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    Address
+                  </p>
+
+                  <p className="mt-1 text-sm text-gray-700">
+                    {order.sender_address}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Receiver */}
+            <div className="rounded-3xl border border-gray-200 bg-white p-4 shadow-sm">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-bold text-black">
+                  Receiver
+                </h3>
+
+                <div className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                  Delivery
+                </div>
+              </div>
+
+              <div className="mt-4 space-y-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    Name
+                  </p>
+
+                  <p className="mt-1 text-sm font-medium text-black">
+                    {order.receiver_name}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    Phone
+                  </p>
+
+                  <a
+                    href={`tel:${order.receiver_phone}`}
+                    className="mt-1 block text-sm font-medium text-blue-600"
+                  >
+                    {order.receiver_phone}
+                  </a>
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    Address
+                  </p>
+
+                  <p className="mt-1 text-sm text-gray-700">
+                    {order.receiver_address}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Package */}
+            <div className="rounded-3xl border border-gray-200 bg-white p-4 shadow-sm">
+              <h3 className="text-lg font-bold text-black">
+                Package Information
+              </h3>
+
+              <div className="mt-4 grid grid-cols-2 gap-4">
+                <div className="rounded-2xl bg-gray-50 p-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    Type
+                  </p>
+
+                  <p className="mt-1 text-sm font-semibold text-black">
+                    {order.package_type}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-gray-50 p-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    Value
+                  </p>
+
+                  <p className="mt-1 text-sm font-semibold text-black">
+                    ₹{order.package_value}
+                  </p>
+                </div>
+
+                <div className="col-span-2 rounded-2xl bg-gray-50 p-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    Package Content
+                  </p>
+
+                  <p className="mt-1 text-sm text-gray-700">
+                    {order.package_contains}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Delivery Partner */}
+            <div className="rounded-3xl border border-gray-200 bg-white p-4 shadow-sm">
+              <h3 className="text-lg font-bold text-black">
+                Delivery Partner
+              </h3>
+
+              <div className="mt-4 flex items-center justify-between rounded-2xl bg-gray-50 p-4">
+                <div>
+                  <p className="text-sm font-semibold text-black">
+                    {order.deliveryPartner ||
+                      "Unassigned"}
+                  </p>
+
+                  <p className="mt-1 text-xs text-gray-500">
+                    Assigned Partner
+                  </p>
+                </div>
+
+                <div className="rounded-full bg-black px-3 py-1 text-xs font-semibold text-white">
+                  Active
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="sticky bottom-0 border-t border-gray-100 bg-white p-4">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={onClose}
+              className="flex-1 rounded-2xl bg-black py-3 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98]"
+            >
+              Close
+            </button>
+          </div>
         </div>
       </div>
     </div>
