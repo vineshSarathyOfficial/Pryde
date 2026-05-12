@@ -79,326 +79,272 @@ const UserList: React.FC<UserListProps> = ({
   if (error) return <div className="py-8 text-center text-red-500">{error}</div>;
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
-      {/* HEADER */}
-      <div className="border-b border-gray-100 p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          {/* LEFT */}
-          <div>
-            <h2 className="text-lg font-bold text-black">
-              Users
-            </h2>
+<div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+  {/* TOP BAR */}
+  <div className="border-b border-gray-100 p-4">
+    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      {/* LEFT */}
+      <div>
+        <h2 className="text-xl font-bold text-black">
+          Users
+        </h2>
 
-            <p className="mt-1 text-sm text-gray-500">
-              {filteredUsers.length} result
-              {filteredUsers.length === 1
-                ? ""
-                : "s"}{" "}
-              found
-            </p>
-          </div>
+        <p className="mt-1 text-sm text-gray-500">
+          Manage platform users
+        </p>
+      </div>
 
-          {/* STATS */}
-          {/* <div className="flex items-center gap-2 overflow-x-auto">
-
-            <div className="rounded-2xl bg-blue-50 px-3 py-2">
-              <p className="text-[11px] font-semibold text-blue-700">
-                Total
-              </p>
-
-              <p className="text-sm font-bold text-blue-900">
-                {filteredUsers.length}
-              </p>
-            </div>
-
-            <div className="rounded-2xl bg-emerald-50 px-3 py-2">
-              <p className="text-[11px] font-semibold text-emerald-700">
-                Delivery Partners
-              </p>
-
-              <p className="text-sm font-bold text-emerald-900">
-                {
-                  filteredUsers.filter(
-                    (u) =>
-                      u.role ===
-                      "delivery_partner"
-                  ).length
-                }
-              </p>
-            </div>
-          </div> */}
-        </div>
-
+      {/* RIGHT */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         {/* FILTER */}
-        <div className="mt-4">
-          <select
-            className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-medium text-gray-700 outline-none transition focus:border-black sm:w-auto"
-            value={filterRole}
-            onChange={(e) =>
-              setFilterRole(
-                e.target.value
-              )
-            }
-          >
-            <option value="">
-              All Roles
-            </option>
+        <select
+          className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm font-medium text-gray-700 outline-none transition focus:border-black"
+          value={filterRole}
+          onChange={(e) =>
+            setFilterRole(
+              e.target.value
+            )
+          }
+        >
+          <option value="">
+            All Roles
+          </option>
 
-            <option value="admin">
-              Admin
-            </option>
+          <option value="admin">
+            Admin
+          </option>
 
-            <option value="user">
-              User
-            </option>
+          <option value="user">
+            User
+          </option>
 
-            <option value="delivery_partner">
-              Delivery Partner
-            </option>
-          </select>
-        </div>
-      </div>
+          <option value="delivery_partner">
+            Delivery Partner
+          </option>
+        </select>
 
-      {/* MOBILE VIEW */}
-      <div className="block md:hidden">
-        <div className="divide-y divide-gray-100">
-          {paginatedUsers.map((user) => (
-            <div
-              key={user.id}
-              className="p-4"
-            >
-              <div className="flex items-start justify-between gap-3">
-                {/* LEFT */}
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-black">
-                    {user.full_name ||
-                      "N/A"}
-                  </p>
-
-                  <p className="mt-1 text-sm text-gray-600">
-                    {user.phone ||
-                      "N/A"}
-                  </p>
-
-                  <p className="mt-2 text-xs text-gray-400">
-                    {user.created_at
-                      ? new Date(
-                        user.created_at
-                      ).toLocaleDateString()
-                      : "N/A"}
-                  </p>
-                </div>
-
-                {/* ROLE */}
-                <div>
-                  <span
-                    className={`inline-flex rounded-full px-3 py-1 text-[10px] font-semibold ${user.role ===
-                        "admin"
-                        ? "bg-red-50 text-red-700"
-                        : user.role ===
-                          "delivery_partner"
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-blue-50 text-blue-700"
-                      }`}
-                  >
-                    {user.role ===
-                      "admin"
-                      ? "Admin"
-                      : user.role ===
-                        "user"
-                        ? "User"
-                        : user.role ===
-                          "delivery_partner"
-                          ? "Delivery Partner"
-                          : "N/A"}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
-
-          {!paginatedUsers.length && (
-            <div className="p-10 text-center">
-              <p className="text-sm text-gray-400">
-                No users to display
-              </p>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* DESKTOP TABLE */}
-      <div className="hidden overflow-x-auto md:block">
-        <table className="min-w-full">
-          {/* HEAD */}
-          <thead className="border-b border-gray-100 bg-gray-50">
-            <tr className="text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
-              {[
-                {
-                  key: "full_name",
-                  label: "Name",
-                },
-                {
-                  key: "phone",
-                  label: "Mobile",
-                },
-                {
-                  key: "role",
-                  label: "Role",
-                },
-                {
-                  key: "created_at",
-                  label: "Created",
-                },
-              ].map((col) => (
-                <th
-                  key={col.key}
-                  onClick={() =>
-                    handleSortChange(
-                      col.key
-                    )
-                  }
-                  className="cursor-pointer px-5 py-4"
-                >
-                  <span className="inline-flex items-center gap-1">
-                    {col.label}
-
-                    {sortKey ===
-                      col.key &&
-                      (sortDirection ===
-                        "asc"
-                        ? "▲"
-                        : "▼")}
-                  </span>
-                </th>
-              ))}
-            </tr>
-          </thead>
-
-          {/* BODY */}
-          <tbody className="divide-y divide-gray-100 text-sm">
-            {paginatedUsers.map(
-              (user) => (
-                <tr
-                  key={user.id}
-                  className="transition hover:bg-gray-50"
-                >
-                  {/* NAME */}
-                  <td className="px-5 py-4">
-                    <div>
-                      <p className="font-semibold text-black">
-                        {user.full_name ||
-                          "N/A"}
-                      </p>
-
-                      <p className="mt-1 text-xs text-gray-500">
-                        ID: {user.id}
-                      </p>
-                    </div>
-                  </td>
-
-                  {/* PHONE */}
-                  <td className="px-5 py-4 font-medium text-black">
-                    {user.phone ||
-                      "N/A"}
-                  </td>
-
-                  {/* ROLE */}
-                  <td className="px-5 py-4">
-                    <span
-                      className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${user.role ===
-                          "admin"
-                          ? "bg-red-50 text-red-700"
-                          : user.role ===
-                            "delivery_partner"
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-blue-50 text-blue-700"
-                        }`}
-                    >
-                      {user.role ===
-                        "admin"
-                        ? "Admin"
-                        : user.role ===
-                          "user"
-                          ? "User"
-                          : user.role ===
-                            "delivery_partner"
-                            ? "Delivery Partner"
-                            : "N/A"}
-                    </span>
-                  </td>
-
-                  {/* CREATED */}
-                  <td className="px-5 py-4 text-gray-600">
-                    {user.created_at
-                      ? new Date(
-                        user.created_at
-                      ).toLocaleDateString()
-                      : "N/A"}
-                  </td>
-                </tr>
-              )
-            )}
-
-            {!paginatedUsers.length && (
-              <tr>
-                <td
-                  colSpan={5}
-                  className="px-5 py-12 text-center"
-                >
-                  <p className="text-sm text-gray-400">
-                    No users to display
-                  </p>
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      {/* PAGINATION */}
-      <div className="border-t border-gray-100 p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-gray-500">
-            Page {currentPage} of{" "}
-            {totalPages}
-          </p>
-
-          <div className="flex items-center gap-2">
-            {/* PREV */}
-            <button
-              className="rounded-2xl border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition active:scale-[0.98] disabled:opacity-50"
-              onClick={() =>
-                setPage((p) =>
-                  Math.max(1, p - 1)
-                )
-              }
-              disabled={currentPage === 1}
-            >
-              Prev
-            </button>
-
-            {/* NEXT */}
-            <button
-              className="rounded-2xl bg-black px-4 py-2 text-sm font-semibold text-white transition active:scale-[0.98] disabled:opacity-50"
-              onClick={() =>
-                setPage((p) =>
-                  Math.min(
-                    totalPages,
-                    p + 1
-                  )
-                )
-              }
-              disabled={
-                currentPage === totalPages
-              }
-            >
-              Next
-            </button>
-          </div>
+        {/* COUNT */}
+        <div className="rounded-2xl bg-black px-4 py-2.5 text-sm font-semibold text-white">
+          {filteredUsers.length} Users
         </div>
       </div>
     </div>
+  </div>
+
+  {/* TABLE */}
+  <div className="overflow-x-auto">
+    <table className="min-w-full">
+      {/* HEAD */}
+      <thead className="sticky top-0 z-10 border-b border-gray-100 bg-gray-50">
+        <tr>
+          {[
+            {
+              key: "full_name",
+              label: "User",
+            },
+            {
+              key: "phone",
+              label: "Phone",
+            },
+            {
+              key: "role",
+              label: "Role",
+            },
+            {
+              key: "created_at",
+              label: "Created",
+            },
+          ].map((col) => (
+            <th
+              key={col.key}
+              onClick={() =>
+                handleSortChange(
+                  col.key
+                )
+              }
+              className="cursor-pointer px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500"
+            >
+              <span className="inline-flex items-center gap-1">
+                {col.label}
+
+                {sortKey ===
+                  col.key &&
+                  (sortDirection ===
+                  "asc"
+                    ? "▲"
+                    : "▼")}
+              </span>
+            </th>
+          ))}
+        </tr>
+      </thead>
+
+      {/* BODY */}
+      <tbody className="divide-y divide-gray-100">
+        {paginatedUsers.map(
+          (user, index) => (
+            <tr
+              key={user.id}
+              className={`transition hover:bg-gray-50 ${
+                index % 2 === 0
+                  ? "bg-white"
+                  : "bg-gray-50/30"
+              }`}
+            >
+              {/* USER */}
+              <td className="px-6 py-4">
+                <div className="flex items-center gap-3">
+                  {/* AVATAR */}
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-black text-sm font-bold text-white">
+                    {(
+                      user.full_name ||
+                      "U"
+                    )
+                      .charAt(0)
+                      .toUpperCase()}
+                  </div>
+
+                  {/* INFO */}
+                  <div>
+                    <p className="font-semibold text-black">
+                      {user.full_name ||
+                        "N/A"}
+                    </p>
+
+                    <p className="mt-1 text-xs text-gray-500">
+                      ID: {user.id}
+                    </p>
+                  </div>
+                </div>
+              </td>
+
+              {/* PHONE */}
+              <td className="px-6 py-4">
+                <span className="font-medium text-gray-700">
+                  {user.phone ||
+                    "N/A"}
+                </span>
+              </td>
+
+              {/* ROLE */}
+              <td className="px-6 py-4">
+                <span
+                  className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+                    user.role ===
+                    "admin"
+                      ? "bg-red-50 text-red-700"
+                      : user.role ===
+                        "delivery_partner"
+                      ? "bg-emerald-50 text-emerald-700"
+                      : "bg-blue-50 text-blue-700"
+                  }`}
+                >
+                  {user.role ===
+                  "admin"
+                    ? "Admin"
+                    : user.role ===
+                      "user"
+                    ? "User"
+                    : "Delivery Partner"}
+                </span>
+              </td>
+
+              {/* CREATED */}
+              <td className="px-6 py-4">
+                <div>
+                  <p className="font-medium text-black">
+                    {user.created_at
+                      ? new Date(
+                          user.created_at
+                        ).toLocaleDateString()
+                      : "N/A"}
+                  </p>
+
+                  <p className="mt-1 text-xs text-gray-500">
+                    {user.created_at
+                      ? new Date(
+                          user.created_at
+                        ).toLocaleTimeString()
+                      : ""}
+                  </p>
+                </div>
+              </td>
+            </tr>
+          )
+        )}
+
+        {/* EMPTY */}
+        {!paginatedUsers.length && (
+          <tr>
+            <td
+              colSpan={4}
+              className="px-6 py-16 text-center"
+            >
+              <div className="flex flex-col items-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gray-100">
+                  👥
+                </div>
+
+                <p className="mt-4 text-sm font-medium text-gray-500">
+                  No users found
+                </p>
+              </div>
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+
+  {/* FOOTER */}
+  <div className="border-t border-gray-100 px-6 py-4">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {/* LEFT */}
+      <p className="text-sm text-gray-500">
+        Showing page{" "}
+        <span className="font-semibold text-black">
+          {currentPage}
+        </span>{" "}
+        of{" "}
+        <span className="font-semibold text-black">
+          {totalPages}
+        </span>
+      </p>
+
+      {/* PAGINATION */}
+      <div className="flex items-center gap-2">
+        <button
+          className="rounded-2xl border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 active:scale-[0.98] disabled:opacity-40"
+          onClick={() =>
+            setPage((p) =>
+              Math.max(1, p - 1)
+            )
+          }
+          disabled={currentPage === 1}
+        >
+          Prev
+        </button>
+
+        <button
+          className="rounded-2xl bg-black px-4 py-2 text-sm font-semibold text-white transition active:scale-[0.98] disabled:opacity-40"
+          onClick={() =>
+            setPage((p) =>
+              Math.min(
+                totalPages,
+                p + 1
+              )
+            )
+          }
+          disabled={
+            currentPage === totalPages
+          }
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
   );
 };
 
