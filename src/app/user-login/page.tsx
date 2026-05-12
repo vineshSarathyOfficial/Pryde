@@ -124,9 +124,9 @@ export default function UserLogin() {
                     exit="exit"
                     variants={slideVariants}
                     transition={{ duration: 0.3 }}
-                    className="p-4 bg-white flex flex-col h-[calc(100vh-180px)]"
+                    className="flex min-h-[calc(100dvh-80px)] flex-col bg-white p-4"
                 >
-                    <div className='overflow-y-auto'>
+                    <div className='flex-1 overflow-y-auto pb-4'>
                         <h2 className="text-2xl font-bold mb-2 mt-4">{`Login to Pryde`}</h2>
                         <div className="space-y-4">
                             <div>
@@ -156,40 +156,107 @@ export default function UserLogin() {
                                 />
                                 {otpSent && <Edit size={20} onClick={() => setOtpSent(false)} className="absolute top-1/2 right-4 transform -translate-y-1/2 cursor-pointer" />}
                             </div>
-                            {otpSent && (<div>
-                                <div className="flex justify-between gap-2 mt-1">
-                                    {otp.map((digit, index) => (
-                                        <input
-                                            key={index}
-                                            type="number"
-                                            maxLength={1}
-                                            className="w-1/6 px-4 py-2 border border-gray-300 rounded-md shadow-sm text-center text-lg font-semibold focus:ring-black focus:border-black sm:text-sm"
-                                            value={digit}
-                                            onChange={(e) => handleChange(e, index)}
-                                            onKeyDown={(e) => handleKeyDown(e, index)}
-                                            ref={(el) => { inputRefs.current[index] = el; }}
-                                        />
-                                    ))}
-                                </div>
-                                <div className="mt-4 text-center">
-                                    {canResend ? (
-                                        <button
-                                            onClick={handleRequestOtp}
-                                            className="text-black font-semibold hover:underline"
-                                        >
-                                            Resend OTP
-                                        </button>
-                                    ) : (
-                                        <p className="text-gray-500">Resend OTP in {resendTimer}s</p>
-                                    )}
-                                </div>
-                            </div>)}
+                            {otpSent && (
+  <div className="mt-6">
+    {/* TOP */}
+    {/* <div className="mb-5 text-center">
+      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-black text-xl text-white shadow-sm">
+        🔐
+      </div>
+
+      <h3 className="mt-4 text-xl font-bold text-black">
+        Verify OTP
+      </h3>
+
+      <p className="mt-1 text-sm text-gray-500">
+        Enter the 6-digit code
+        sent to
+      </p>
+
+      <p className="mt-1 text-sm font-semibold text-black">
+        +91 {mobileNumber}
+      </p>
+    </div> */}
+
+    {/* OTP INPUTS */}
+    <div className="flex items-center justify-center gap-2 sm:gap-3">
+      {otp.map((digit, index) => (
+        <input
+          key={index}
+          type="text"
+          inputMode="numeric"
+          pattern="[0-9]*"
+          maxLength={1}
+          className="
+            h-14
+            w-12
+            rounded-2xl
+            border
+            border-gray-200
+            bg-gray-50
+            text-center
+            text-xl
+            font-bold
+            text-black
+            outline-none
+            transition-all
+            duration-200
+            focus:scale-105
+            focus:border-black
+            focus:bg-white
+            focus:shadow-lg
+            sm:h-16
+            sm:w-14
+          "
+          value={
+            digit === 0
+              ? ""
+              : digit
+          }
+          onChange={(e) =>
+            handleChange(e, index)
+          }
+          onKeyDown={(e) =>
+            handleKeyDown(e, index)
+          }
+          ref={(el) => {
+            inputRefs.current[index] =
+              el;
+          }}
+        />
+      ))}
+    </div>
+
+    {/* RESEND */}
+    <div className="mt-5 text-center">
+      {canResend ? (
+        <button
+          onClick={
+            handleRequestOtp
+          }
+          className="text-sm font-semibold text-black underline underline-offset-4 transition hover:opacity-70"
+        >
+          Resend OTP
+        </button>
+      ) : (
+        <p className="text-sm text-gray-400">
+          Resend OTP in{" "}
+          <span className="font-semibold text-black">
+            {resendTimer}s
+          </span>
+        </p>
+      )}
+    </div>
+  </div>
+)}
 
                         </div>
                     </div>
-                    <button onClick={() => !otpSent ? handleRequestOtp() : handleVerifyOtp()} className={`w-full mt-auto bg-black text-white py-4 rounded-lg text-lg font-semibold ${disabledOtp ? 'cursor-not-allowed opacity-50' : ''}`}>
+                    <div className="sticky bottom-0 bg-white pt-3">
+                    <button onClick={() => !otpSent ? handleRequestOtp() : handleVerifyOtp()} className={`w-full rounded-2xl bg-black py-4 text-lg font-semibold text-white shadow-lg transition active:scale-[0.98]${disabledOtp ? 'cursor-not-allowed opacity-50' : ''}`}>
                         {!otpSent ? "Next" : "Verify OTP"}
                     </button>
+                    </div>
                 </motion.div>
             </AnimatePresence>
         </div>

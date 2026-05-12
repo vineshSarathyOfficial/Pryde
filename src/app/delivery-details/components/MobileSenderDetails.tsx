@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { User, MapPin, Phone, Landmark, ClipboardList, CheckCircle, VerifiedIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import InputBlock from '@/app/components/InputBlock';
@@ -14,7 +14,6 @@ import { useOrderDetailsStore } from '@/app/store/useOrderDetailsStore';
 
 
 export default function MobileSenderReceiverDetails() {
-    const [isSender, setIsSender] = useState(true);
     const [otpTimer, setOtpTimer] = useState(0); // New state for OTP timer
     const [isPhoneVerified, setIsPhoneVerified] = useState(false); // New state for phone verification
     const router = useRouter();
@@ -66,21 +65,23 @@ export default function MobileSenderReceiverDetails() {
 
     // }
 
-    useEffect(() => {
-        const view = searchParams.get('view');
-        const shouldShowSender = view !== 'receiver';
-        setIsSender((previous) => (previous === shouldShowSender ? previous : shouldShowSender));
-    }, [searchParams]);
+    const view = searchParams.get('view');
+    const isSender = view !== 'receiver';
 
-    useEffect(() => {
+    const replaceView = useCallback((nextView: 'sender' | 'receiver') => {
         const params = new URLSearchParams(searchParams.toString());
-        const nextView = isSender ? 'sender' : 'receiver';
         if (params.get('view') === nextView) {
             return;
         }
         params.set('view', nextView);
         router.replace(`${pathname}?${params.toString()}`);
-    }, [isSender, pathname, router, searchParams]);
+    }, [pathname, router, searchParams]);
+
+    useEffect(() => {
+        if (view === null) {
+            replaceView('sender');
+        }
+    }, [replaceView, view]);
 
     useEffect(() => {
         let timerInterval: NodeJS.Timeout;
@@ -102,7 +103,7 @@ export default function MobileSenderReceiverDetails() {
     useEffect(() => {
         const handleBack = () => {
             if (!isSender) {
-                setIsSender(true);
+                replaceView('sender');
             } else {
                 router.push('/');
             }
@@ -113,7 +114,7 @@ export default function MobileSenderReceiverDetails() {
         return () => {
             setHandleBack(null);
         };
-    }, [isSender, router, setHandleBack, setIsSender]);
+    }, [isSender, replaceView, router, setHandleBack]);
 
     const slideVariants = {
         hidden: { x: '100%', opacity: 0 },
@@ -140,7 +141,7 @@ export default function MobileSenderReceiverDetails() {
             //     }
             //     setIsSender(false);
             // } else {
-            setIsSender(false);
+            replaceView('receiver');
         } else {
             showNotification({
                 message: 'Please fill all the nessacary details',
@@ -214,9 +215,9 @@ export default function MobileSenderReceiverDetails() {
                         exit="exit"
                         variants={slideVariants}
                         transition={{ duration: 0.3 }}
-                        className="p-4 bg-white flex flex-col h-[calc(100vh-180px)]"
+                        className="flex min-h-[calc(100dvh-80px)] flex-col bg-white p-4"
                     >
-                        <div className='overflow-y-auto'>
+                        <div className='flex-1 overflow-y-auto pb-4'>
                             <h2 className="text-2xl font-bold mb-2 mt-4">{`Enter Sender's Details`}</h2>
                             <div className="space-y-4">
                                 <InputBlock
@@ -294,7 +295,7 @@ export default function MobileSenderReceiverDetails() {
                                             checked={useYourSenderDetails}
                                             onChange={() => handleUseYourSenderDetails()}
                                         />
-                                        <div className="w-6 h-6 bg-gray-400 flex items-center justify-center peer-checked:bg-gray-600" style={{borderRadius:'5px'}}>
+                                        <div className="w-6 h-6 bg-gray-400 flex items-center justify-center peer-checked:bg-gray-600" style={{ borderRadius: '5px' }}>
                                             {useYourSenderDetails && (
                                                 <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
@@ -306,9 +307,13 @@ export default function MobileSenderReceiverDetails() {
                                 </div>
                             </div>
                         </div>
-                        <button onClick={handleNextPage} className="w-full mt-auto bg-black text-white py-4 rounded-lg text-lg font-semibold">
-                            Next
-                        </button>
+                        <div className="sticky bottom-0 bg-white pt-3">
+                            <button
+                                onClick={handleNextPage}
+                                className="w-full rounded-2xl bg-black py-4 text-lg font-semibold text-white shadow-lg transition active:scale-[0.98]"
+                            >Next</button>
+                        </div>
+
                     </motion.div>
                 ) : (
                     <motion.div
@@ -318,9 +323,9 @@ export default function MobileSenderReceiverDetails() {
                         exit="exit"
                         variants={slideVariants}
                         transition={{ duration: 0.3 }}
-                        className="p-4 bg-white flex flex-col h-[calc(100vh-180px)]"
+                        className="flex min-h-[calc(100dvh-80px)] flex-col bg-white p-4"
                     >
-                        <div className='overflow-y-auto'>
+                        <div className='flex-1 overflow-y-auto pb-4'>
                             <h2 className="text-2xl font-bold  mb-2 mt-4">{`Enter Receiver's Details`}</h2>
                             <div className="">
                                 <InputBlock
@@ -398,7 +403,7 @@ export default function MobileSenderReceiverDetails() {
                                             checked={useYourReceiverDetails}
                                             onChange={() => handleUseYourReceiverDetails()}
                                         />
-                                        <div className="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center peer-checked:bg-gray-600" style={{borderRadius:'5px'}}>
+                                        <div className="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center peer-checked:bg-gray-600" style={{ borderRadius: '5px' }}>
                                             {useYourReceiverDetails && (
                                                 <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
@@ -410,9 +415,13 @@ export default function MobileSenderReceiverDetails() {
                                 </div>
                             </div>
                         </div>
-                        <button onClick={handleNextRoute} className="w-full mt-auto bg-black text-white py-4 rounded-lg text-lg font-semibold">
-                            Select Package
-                        </button>
+                        <div className="sticky bottom-0 bg-white pt-3">
+                            <button
+                                onClick={handleNextRoute}
+                                className="w-full rounded-2xl bg-black py-4 text-lg font-semibold text-white shadow-lg transition active:scale-[0.98]"
+                            >Select Package</button>
+                        </div>
+
                     </motion.div>
                 )}
             </AnimatePresence>
