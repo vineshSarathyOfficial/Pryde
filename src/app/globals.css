@@ -930,6 +930,7 @@ h3 {
 }
 
 .premium-info {
+  position: absolute;
     top: -11px;
     right: -11px;
 }
@@ -940,6 +941,7 @@ h3 {
     width: 20px;
     right: 8px;
     top: 8px;
+    position: absolute;
 }
 
 .api-loader-overlay {

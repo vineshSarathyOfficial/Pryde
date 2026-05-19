@@ -74,7 +74,13 @@ export default function PackageTypeComponent({
 
 
   const renderNextButton = () => (
-    <div className={`${isMobile ? 'mt-auto' : 'flex justify-end mt-auto'} pt-8`}>
+   <div
+  className={`${
+    isMobile
+      ? "sticky bottom-0 bg-white pt-3 pb-2"
+      : "flex justify-end mt-auto pt-8"
+  }`}
+>
       <button
         onClick={()=>{
           if(selectedPackageWeightOption) {
@@ -88,7 +94,7 @@ export default function PackageTypeComponent({
         }}
         // disabled={!selectedPackageWeightOption}
         className={`${isMobile
-            ? 'w-full bg-black text-white py-3 rounded-lg text-lg font-semibold'
+            ? 'w-full rounded-2xl bg-black py-4 text-lg font-semibold text-white shadow-lg transition active:scale-[0.98]'
             : `pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${selectedPackageWeightOption ? '' : 'hidden'}`
           }`}
       >
@@ -103,8 +109,14 @@ export default function PackageTypeComponent({
   //   return <OtherPackageContent />
   // }
   return (
-    <div className={`${isMobile ? 'h-[calc(100vh-180px)] p-4' : 'h-full'} flex flex-col`}>
-      <div className='overflow-y-auto'>
+    <div
+  className={`${
+    isMobile
+      ? "min-h-[calc(100dvh-80px)] p-4"
+      : "h-full"
+  } flex flex-col overflow-hidden`}
+>
+      <div className="flex-1 overflow-x-hidden overflow-y-auto">
         <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4`}>
           {isMobile ? 'Packaging Type' : 'Your Package type'}
         </h2>
@@ -120,7 +132,7 @@ export default function PackageTypeComponent({
           />
         </div>
 
-        <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4 mt-8`}>Choose Package Weight</h2>
+        <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4 mt-4`}>Choose Package Weight</h2>
         {renderWeightOptions()}
         <div className="flex justify-center">
          {selectedPackageWeightOption && <Image src={PackageDimesion} alt={'dimenstion'} /> } 

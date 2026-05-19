@@ -1,60 +1,141 @@
 "use client";
 
 import Image from "next/image";
-import React, { useState } from 'react';
-import SmallInfo from '@/app/assests/smallinfo.svg';
-import PremiumInfoModal from './PremiumInfoModal';
-import Stars from '@/app/assests/premium/stars.png';
+import React, {
+  useState,
+} from "react";
 
-export const PackageImageComponent = ({
-  src,
-  alt,
-  onClick,
-  text,
-  selectedPackage,
-  infoIcon=false,
-}: {
-  src: any;
-  alt: string;
-  onClick?: () => void;
-  text: string;
-  selectedPackage?: { alt: string } | null;
-  infoIcon?: boolean;
-}) => {
-  const [isPremiumInfoOpen, setIsPremiumInfoOpen] = useState(false);
+import SmallInfo from "@/app/assests/smallinfo.svg";
+import PremiumInfoModal from "./PremiumInfoModal";
+import Stars from "@/app/assests/premium/stars.png";
 
-  return (
-    <div className="relative flex flex-col items-center max-w-[150px]">
+export const PackageImageComponent =
+  ({
+    src,
+    alt,
+    onClick,
+    text,
+    selectedPackage,
+    infoIcon = false,
+  }: {
+    src: any;
+    alt: string;
+    onClick?: () => void;
+    text: string;
+    selectedPackage?: {
+      alt: string;
+    } | null;
+    infoIcon?: boolean;
+  }) => {
+    const [
+      isPremiumInfoOpen,
+      setIsPremiumInfoOpen,
+    ] = useState(false);
+
+    return (
+      <div className="relative flex max-w-[150px] flex-col items-center">
+        {/* INFO ICON */}
         {infoIcon && (
           <button
             type="button"
-            className="absolute premium-info flex items-center justify-center"
+            className="premium-info z-20 flex items-center justify-center rounded-full transition active:scale-90"
             aria-label="Premium package info"
             onClick={(e) => {
-              // Prevent selecting the package when clicking the info icon
               e.stopPropagation();
-              setIsPremiumInfoOpen(true);
+
+              setIsPremiumInfoOpen(
+                true
+              );
             }}
           >
-            <Image className="w-4 h-4" src={SmallInfo} alt="info" unoptimized />
+            <Image
+              className="h-4 w-4"
+              src={SmallInfo}
+              alt="info"
+              unoptimized
+            />
           </button>
         )}
+
+        {/* STARS */}
         {infoIcon && (
-          <Image className="absolute premium-stars" src={Stars} alt="stars" unoptimized />
+          <Image
+            className="premium-stars pointer-events-none"
+            src={Stars}
+            alt="stars"
+            unoptimized
+          />
         )}
 
-      <div
-        className={`${infoIcon ? 'premium-border' : ''} package-image rounded flex items-center justify-center transition-all duration-300 cursor-pointer 
-        ${alt === selectedPackage?.alt ? 'selected' : 'not-selected'}
-        `}
-        onClick={onClick}
-      >
-        <Image className="pryde-product-image" src={src} alt={alt} unoptimized />
-      </div>
-      <p className="package-title-text text-center mt-2">{text}</p>
+        {/* CARD */}
+        <div
+          className={`
+            ${
+              infoIcon
+                ? "premium-border"
+                : ""
+            }
 
-      {/* Modal is fixed-position, so it overlays the full screen */}
-      <PremiumInfoModal isOpen={isPremiumInfoOpen} onClose={() => setIsPremiumInfoOpen(false)} />
-    </div>
-  );
-};
+            package-image
+            rounded
+            flex
+            items-center
+            justify-center
+            cursor-pointer
+            transition-all
+            duration-200
+            select-none
+
+            hover:scale-[1.03]
+            hover:shadow-md
+
+            active:scale-[0.96]
+
+            ${
+              alt ===
+              selectedPackage?.alt
+                ? `
+                  selected
+                  shadow-lg
+                `
+                : `
+                  not-selected
+                `
+            }
+          `}
+          onClick={onClick}
+        >
+          <Image
+            className="
+              pryde-product-image
+              transition-transform
+              duration-200
+              pointer-events-none
+
+              group-hover:scale-105
+            "
+            src={src}
+            alt={alt}
+            unoptimized
+          />
+        </div>
+
+        {/* TITLE */}
+        <p className="package-title-text mt-2 text-center transition-colors duration-200">
+          {text}
+        </p>
+
+        {/* MODAL */}
+        <PremiumInfoModal
+          isOpen={
+            isPremiumInfoOpen
+          }
+          onClose={() =>
+            setIsPremiumInfoOpen(
+              false
+            )
+          }
+        />
+      </div>
+    );
+  };

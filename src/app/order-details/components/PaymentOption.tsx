@@ -190,248 +190,653 @@ export default function PaymentOptionComponent({ step, gotoPromo, onNext, select
   //     </div>
   //   )
   // }
-  if (isMobile) {
-    return (
-      <div className="flex flex-col h-[calc(100vh-150px)] bg-white"> {/* Main mobile container, full height */}
-        <div className="flex-grow overflow-y-auto p-4"> {/* Scrollable content area */}
-          <Image src={NewRider} alt="delivery" width={300} height={200} className='mx-auto' />
-          <div className="space-y-4 mt-4">
-            {deliveryOptions.map((option: { id: string; icon: string; title: string; description: string; price: number; pickup: string }) => (
+if (isMobile) {
+  return (
+    <div className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden bg-white">
+      {/* SCROLLABLE CONTENT */}
+      <div className="flex-1 overflow-y-auto overflow-x-hidden p-4">
+        {/* HERO */}
+        <Image
+          src={NewRider}
+          alt="delivery"
+          width={300}
+          height={200}
+          className="mx-auto"
+        />
+
+        {/* DELIVERY OPTIONS */}
+        <div className="mt-4 space-y-4">
+          {deliveryOptions.map(
+            (
+              option: {
+                id: string;
+                icon: string;
+                title: string;
+                description: string;
+                price: number;
+                pickup: string;
+              }
+            ) => (
               <div
                 key={option.id}
-                className={`flex items-center p-1 border rounded-xl cursor-pointer ${selectedOption && selectedOption.id === option.id ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
-                  }`}
-                onClick={() => setSelectedOption(option)}
+                className={`
+                  flex
+                  cursor-pointer
+                  items-center
+                  rounded-2xl
+                  border
+                  p-2
+                  transition-all
+                  duration-200
+                  active:scale-[0.98]
+
+                  ${
+                    selectedOption &&
+                    selectedOption.id ===
+                      option.id
+                      ? `
+                        border-black
+                        bg-gray-50
+                        shadow-md
+                      `
+                      : `
+                        border-gray-200
+                        bg-white
+                      `
+                  }
+                `}
+                onClick={() =>
+                  setSelectedOption(
+                    option
+                  )
+                }
               >
-                <Image src={option.icon} alt={option.title} width={50} height={50} />
-                <div className="ml-4 flex-grow">
-                  {/* <h3 className="font-bold" style={{ fontWeight: 500, fontSize: '20px' }}>{option.title}</h3> */}
-                  <h2 className="text-xl font-bold" onClick={() => setClickedInfo(!clickedInfo)}>{option.title} <Image src={SmallInfo} alt="info" width={13} height={13} className="inline-block" /></h2>
-                  <p className="text-sm" style={{ fontWeight: 500, fontSize: '13px' }}>{option.description}</p>
+                {/* ICON */}
+                <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-xl bg-[#F7F7F7]">
+                  <Image
+                    src={option.icon}
+                    alt={option.title}
+                    width={48}
+                    height={48}
+                  />
                 </div>
+
+                {/* TEXT */}
+                <div className="ml-4 flex-1">
+                  <div className="flex items-center gap-1">
+                    <h2 className="text-xl font-bold leading-tight">
+                      {option.title}
+                    </h2>
+
+                    <Image
+                      src={SmallInfo}
+                      alt="info"
+                      width={13}
+                      height={13}
+                      className="cursor-pointer"
+                      onClick={(
+                        e
+                      ) => {
+                        e.stopPropagation();
+
+                        setClickedInfo(
+                          true
+                        );
+                      }}
+                    />
+                  </div>
+
+                  <p
+                    className="text-sm text-gray-600"
+                    style={{
+                      fontWeight:
+                        500,
+                      fontSize:
+                        "13px",
+                    }}
+                  >
+                    {
+                      option.description
+                    }
+                  </p>
+                </div>
+
+                {/* PRICE */}
                 <div className="text-right">
-                  <p style={{ fontWeight: 500, fontSize: '20px', width: '55px' }}>₹ {option.price}</p>
+                  <p
+                    className="whitespace-nowrap text-xl font-semibold"
+                    style={{
+                      width:
+                        "55px",
+                    }}
+                  >
+                    ₹{" "}
+                    {
+                      option.price
+                    }
+                  </p>
                 </div>
               </div>
-            ))}
-          </div>
-          <div className="flex items-center justify-center gap-1 mt-2">
+            )
+          )}
+        </div>
 
-            <Image src={InfoIcon} alt="info" width={13} height={13} className="inline-block" />
-            <p className="text-sm text-gray-500" style={{ fontWeight: 500, fontSize: '13px', color: '#7B7777' }}>Book before 3pm for same day pickup and delivery.</p>
-          </div>
-          {!isPremium && <div className="flex items-center align-normal gap-2 p-2 mt-2">
+        {/* NOTE */}
+        <div className="mt-3 flex items-center justify-center gap-1 px-2 text-center">
+          <Image
+            src={InfoIcon}
+            alt="info"
+            width={13}
+            height={13}
+            className="inline-block"
+          />
 
-            <div className="flex items-center gap-1">
-              <label htmlFor="use-your-receiver-details-toggle" className="relative flex items-center cursor-pointer">
+          <p
+            className="text-sm text-gray-500"
+            style={{
+              fontWeight: 500,
+              fontSize:
+                "13px",
+              color:
+                "#7B7777",
+            }}
+          >
+            Book before 3pm
+            for same day
+            pickup and
+            delivery.
+          </p>
+        </div>
+
+        {/* PREMIUM */}
+        {!isPremium && (
+          <div className="mt-3 rounded-2xl border border-gray-200 bg-white p-3">
+            <div className="flex items-start gap-3">
+              {/* CHECKBOX */}
+              <label
+                htmlFor="use-your-receiver-details-toggle"
+                className="relative mt-1 flex cursor-pointer items-center"
+              >
                 <input
                   type="checkbox"
                   id="use-your-receiver-details-toggle"
-                  className="sr-only peer"
-                  checked={isSecured}
-                  onChange={() => setIsSecured(!isSecured)}
+                  className="peer sr-only"
+                  checked={
+                    isSecured
+                  }
+                  onChange={() =>
+                    setIsSecured(
+                      !isSecured
+                    )
+                  }
                 />
-                <div className="w-5 h-5 bg-gray-400 rounded-full flex items-center justify-center peer-checked:bg-gray-600" style={{ borderRadius: '5px' }}>
+
+                <div
+                  className="
+                    flex
+                    h-5
+                    w-5
+                    items-center
+                    justify-center
+                    rounded-md
+                    bg-gray-300
+                    transition-all
+
+                    peer-checked:bg-black
+                  "
+                >
                   {isSecured && (
-                    <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                    <svg
+                      className="h-3 w-3 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M5 13l4 4L19 7"
+                      />
                     </svg>
                   )}
                 </div>
-                <span className="ml-2 text-lg flex gap-2 text-gray-900">
-                <p className="font-bold text-sm">
-                  Add Premium Packaging at just ₹49
-                </p>
-                  <Image src={SmallInfo} onClick={() => setShowPremiumInfo(!showPremiumInfo)} alt="info" width={13} height={13} className="inline-block" />
-                  </span>
               </label>
-              {/* <div className="border-gray-800 rounded flex items-center justify-center flex-shrink-0 mt-1">
-              <Image src={isSecured ? Secure : UnSelectedSecure} alt="secure" width={16} height={16} onClick={() => setIsSecured(!isSecured)} />
-            </div> */}
-              {/* <p className="font-bold text-sm">
-                Add Premium Packaging at just ₹49 
-              </p>
-              <Image src={SmallInfo} onClick={() => setShowPremiumInfo(!showPremiumInfo)} alt="info" width={13} height={13} className="inline-block" /> */}
-            </div>
-          </div>}
 
-        </div>
+              {/* TEXT */}
+              <div className="flex-1">
+                <div className="flex items-center gap-2">
+                  <p className="text-sm font-bold">
+                    Add Premium
+                    Packaging at
+                    just ₹49
+                  </p>
 
-        {/* Modal is fixed-position, so it overlays the full screen */}
-        <PremiumInfoModal isOpen={showPremiumInfo} onClose={() => setShowPremiumInfo(false)} />
-        {/* Sticky payment footer */}
-        <div className="p-4 shadow-[0_-4px_6px_rgba(0,0,0,0.1)]" style={{ position: 'sticky', bottom: 0 }}>
-          {/* Total */}
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <div className="text-2xl font-bold">Total</div>
-              <Image src={SmallInfo} alt="info" width={13} height={13} className="inline-block cursor-pointer" onClick={() => setShowTotalInfo(true)} />
-              {/* <Info className="w-5 h-5 text-blue-500" /> */}
-            </div>
-            <div className="flex items-end gap-1">
-              {promoCode && promoPrice > 0 && <div className={`text-2xl font-bold text-black-600`}>₹ {promoPrice}</div>}
-              <div className={`text-2xl font-bold ${promoCode ? 'line-through text-gray-500' : ''}`}>₹ {unDiscountedPrice}</div>
-            </div>
-
-
-          </div>
-
-          {/* Apply Coupon */}
-          <button className="flex items-center gap-2 mb-6 text-black-600 font-semibold" onClick={() => gotoPromo()}>
-            <Image src={CouponIcon} alt="info" width={24} height={24} />
-            <span>{promoCode ? 'Coupon Code Applied' : 'Apply Coupon Code'}</span>
-            <ChevronRight className="w-5 h-5 ml-auto" />
-          </button>
-
-          <div className="flex items-center gap-2 mb-6 text-black-600 font-semibold" onClick={() => gotoPromo()}>
-            <Image src={Cash} alt="info" width={24} height={24} />
-            <span>Pay cash at</span>
-          </div>
-
-          {/* Payment Buttons */}
-          <div className="grid grid-cols-2 gap-4">
-            <button
-              onClick={() => {
-                setCashPaymentType('COP');
-                handlePayment('cash', 'pickup');
-              }}
-              disabled={paymentProgress}
-              className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 transition-colors hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed"
-            >
-              {renderCashIcon()}
-              <span className="text-xl">Pickup</span>
-            </button>
-
-            <button
-              onClick={() => {
-                setCashPaymentType('COD');
-                handlePayment('cash', 'delivery');
-              }}
-              disabled={paymentProgress}
-              className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 transition-colors hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed"
-            >
-              {renderCashIcon()}
-              <span className="text-xl">Delivery</span>
-            </button>
-          </div>
-          {/* {for now i'm hinding the online payments} */}
-          {/* {showCashOptions ? 
-            <div className="grid grid-cols-2 gap-4">
-            <button onClick={() => { setCashPaymentType('COP'); handlePayment('cash'); }} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
-              <span className="text-xl">Pickup</span>
-            </button>
-
-            <button onClick={() => { setCashPaymentType('COD'); handlePayment('cash'); }} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
-              <span className="text-xl">Delivery</span>
-            </button>
-          </div> 
-          : <div className="grid grid-cols-2 gap-4">
-            <button onClick={() => handlePayment('online')} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
-              <Image src={UPI} alt="upi" width={30} height={24} />
-              <span className="text-xl">UPI</span>
-            </button>
-            <button onClick={() => setShowCashOptions(true)} className="bg-black text-white rounded-xl py-4 px-6 font-bold flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors">
-              <Image src={Cash} alt="cash" width={30} height={24} />
-              <span className="text-xl">Cash</span>
-            </button>
-          </div>
-          } */}
-        </div>
-        {/* <LoginPopup isOpen={isLoginPopupOpen} onClose={() => setIsLoginPopupOpen(false)} /> */}
-        {clickedInfo && (
-          <div
-            className="fixed inset-0 bg-black bg-opacity-50 z-50"
-            onClick={() => setClickedInfo(false)}
-          >
-            <div
-              className="absolute bottom-0 left-0 right-0 bg-white rounded-t-lg shadow-lg flex flex-col"
-              style={{ transform: "translateY(0)", transition: "transform 0.5s ease-out", maxHeight: "99vh" }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="overflow-y-auto p-4 mt-16">
-                <Image src={PackageDimesion} alt={'dimenstion'} />
-                <RestrictedItem />
-              </div>
-              <div className="p-4">
-                <button
-                  onClick={() => setClickedInfo(false)}
-                  className="w-full bg-black text-white py-3 rounded-lg text-lg font-semibold"
-                >
-                  Okay
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-        {showTotalInfo && (
-          <div
-            className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-end"
-            onClick={() => setShowTotalInfo(false)}
-          >
-            <div
-              className="absolute bottom-0 left-0 right-0 bg-white rounded-t-[2rem] shadow-lg flex flex-col"
-              style={{
-                transform: totalPopupTransform,
-                transition: "transform 0.5s ease-out",
-                maxHeight: "99vh"
-              }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Content Section */}
-              <div className="overflow-y-auto p-8 pt-10">
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center text-lg font-medium text-gray-900">
-                    <span>Delivery Amount</span>
-                    <span>₹{ogPrice}</span>
-                  </div>
-
-                  <div className="flex justify-between items-center text-lg font-medium text-gray-900">
-                    <span>GST Inc</span>
-                    <span>₹0</span>
-                  </div>
-                  {isPremium && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
-                    <span>Premium Package</span>
-                    <span className="text-gray-900"> + ₹49</span>
-                  </div>}
-                  {needCover && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
-                    <span>Added cover</span>
-                    <span className="text-gray-900"> + ₹9</span>
-                  </div>}
-                  {isSecured && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
-                    <span>Package Package</span>
-                    <span>+ ₹49</span>
-                  </div>}
-                  {promoCode && <div className="flex justify-between items-center text-lg font-medium text-gray-900">
-                    <span>Coupon Applied</span>
-                    <span className="text-gray-900">- ₹{unDiscountedPrice - promoPrice}</span>
-                  </div>}
+                  <Image
+                    src={SmallInfo}
+                    onClick={() =>
+                      setShowPremiumInfo(
+                        !showPremiumInfo
+                      )
+                    }
+                    alt="info"
+                    width={13}
+                    height={13}
+                    className="cursor-pointer"
+                  />
                 </div>
 
-                {/* Divider */}
-                <hr className="my-6 border-gray-200" />
-
-                {/* Total Section */}
-                <div className="flex justify-between items-center mb-8">
-                  <h2 className="text-2xl font-bold">Total</h2>
-                  <span className="text-2xl font-bold">₹{promoPrice}</span>
-                </div>
-              </div>
-
-              {/* Button Section */}
-              <div className="p-8 pt-0">
-                <button
-                  onClick={() => setShowTotalInfo(false)}
-                  className="w-full bg-black text-white py-3 rounded-lg text-lg font-semibold"
-                >
-                  Okay
-                </button>
+                <p className="mt-1 text-xs text-gray-500">
+                  Extra protection
+                  for fragile
+                  packages
+                </p>
               </div>
             </div>
           </div>
         )}
       </div>
-    );
-  }
+
+      {/* PREMIUM MODAL */}
+      <PremiumInfoModal
+        isOpen={
+          showPremiumInfo
+        }
+        onClose={() =>
+          setShowPremiumInfo(
+            false
+          )
+        }
+      />
+
+      {/* FOOTER */}
+      <div className="shrink-0 border-t border-gray-100 bg-white p-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+        {/* TOTAL */}
+        <div className="mb-4 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="text-2xl font-bold">
+              Total
+            </div>
+
+            <Image
+              src={SmallInfo}
+              alt="info"
+              width={13}
+              height={13}
+              className="cursor-pointer"
+              onClick={() =>
+                setShowTotalInfo(
+                  true
+                )
+              }
+            />
+          </div>
+
+          <div className="flex items-end gap-1">
+            {promoCode &&
+              promoPrice >
+                0 && (
+                <div className="text-2xl font-bold">
+                  ₹{" "}
+                  {
+                    promoPrice
+                  }
+                </div>
+              )}
+
+            <div
+              className={`text-2xl font-bold ${
+                promoCode
+                  ? "text-gray-500 line-through"
+                  : ""
+              }`}
+            >
+              ₹{" "}
+              {
+                unDiscountedPrice
+              }
+            </div>
+          </div>
+        </div>
+
+        {/* COUPON */}
+        <button
+          className="mb-5 flex w-full items-center gap-2 rounded-2xl bg-[#F7F7F7] p-3 font-semibold transition active:scale-[0.98]"
+          onClick={() =>
+            gotoPromo()
+          }
+        >
+          <Image
+            src={CouponIcon}
+            alt="coupon"
+            width={24}
+            height={24}
+          />
+
+          <span>
+            {promoCode
+              ? "Coupon Code Applied"
+              : "Apply Coupon Code"}
+          </span>
+
+          <ChevronRight className="ml-auto h-5 w-5" />
+        </button>
+
+        {/* CASH */}
+        <div className="mb-5 flex items-center gap-2 rounded-2xl bg-[#F7F7F7] p-3 font-semibold">
+          <Image
+            src={Cash}
+            alt="cash"
+            width={24}
+            height={24}
+          />
+
+          <span>
+            Pay cash at
+          </span>
+        </div>
+
+        {/* BUTTONS */}
+        <div className="grid grid-cols-2 gap-4">
+          <button
+            onClick={() => {
+              setCashPaymentType(
+                "COP"
+              );
+
+              handlePayment(
+                "cash",
+                "pickup"
+              );
+            }}
+            disabled={
+              paymentProgress
+            }
+            className="
+              flex
+              items-center
+              justify-center
+              gap-2
+              rounded-2xl
+              bg-black
+              py-4
+              px-6
+              font-bold
+              text-white
+              transition-all
+              hover:bg-gray-800
+              active:scale-[0.98]
+              disabled:cursor-not-allowed
+              disabled:opacity-60
+            "
+          >
+            {renderCashIcon()}
+
+            <span className="text-xl">
+              Pickup
+            </span>
+          </button>
+
+          <button
+            onClick={() => {
+              setCashPaymentType(
+                "COD"
+              );
+
+              handlePayment(
+                "cash",
+                "delivery"
+              );
+            }}
+            disabled={
+              paymentProgress
+            }
+            className="
+              flex
+              items-center
+              justify-center
+              gap-2
+              rounded-2xl
+              bg-black
+              py-4
+              px-6
+              font-bold
+              text-white
+              transition-all
+              hover:bg-gray-800
+              active:scale-[0.98]
+              disabled:cursor-not-allowed
+              disabled:opacity-60
+            "
+          >
+            {renderCashIcon()}
+
+            <span className="text-xl">
+              Delivery
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* DELIVERY INFO MODAL */}
+      {clickedInfo && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50"
+          onClick={() =>
+            setClickedInfo(
+              false
+            )
+          }
+        >
+          <div
+            className="
+              fixed
+              bottom-0
+              left-0
+              right-0
+              z-[60]
+              flex
+              max-h-[90dvh]
+              flex-col
+              rounded-t-[2rem]
+              bg-white
+              shadow-2xl
+            "
+            style={{
+              transform:
+                "translateY(0)",
+              transition:
+                "transform 0.5s ease-out",
+            }}
+            onClick={(e) =>
+              e.stopPropagation()
+            }
+          >
+            <div className="flex justify-center pt-3">
+              <div className="h-1.5 w-14 rounded-full bg-gray-300" />
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-4 mt-4">
+              <Image
+                src={
+                  PackageDimesion
+                }
+                alt={
+                  "dimenstion"
+                }
+              />
+
+              <RestrictedItem />
+            </div>
+
+            <div className="p-4">
+              <button
+                onClick={() =>
+                  setClickedInfo(
+                    false
+                  )
+                }
+                className="w-full rounded-2xl bg-black py-4 text-lg font-semibold text-white"
+              >
+                Okay
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TOTAL MODAL */}
+      {showTotalInfo && (
+        <div
+          className="fixed inset-0 z-50 flex items-end bg-black/50"
+          onClick={() =>
+            setShowTotalInfo(
+              false
+            )
+          }
+        >
+          <div
+            className="
+              fixed
+              bottom-0
+              left-0
+              right-0
+              z-[60]
+              flex
+              max-h-[90dvh]
+              flex-col
+              rounded-t-[2rem]
+              bg-white
+              shadow-2xl
+            "
+            style={{
+              transform:
+                totalPopupTransform,
+              transition:
+                "transform 0.5s ease-out",
+            }}
+            onClick={(e) =>
+              e.stopPropagation()
+            }
+          >
+            <div className="flex justify-center pt-3">
+              <div className="h-1.5 w-14 rounded-full bg-gray-300" />
+            </div>
+
+            {/* CONTENT */}
+            <div className="flex-1 overflow-y-auto p-8 pt-10">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between text-lg font-medium text-gray-900">
+                  <span>
+                    Delivery Amount
+                  </span>
+
+                  <span>
+                    ₹{ogPrice}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between text-lg font-medium text-gray-900">
+                  <span>
+                    GST Inc
+                  </span>
+
+                  <span>
+                    ₹0
+                  </span>
+                </div>
+
+                {isPremium && (
+                  <div className="flex items-center justify-between text-lg font-medium text-gray-900">
+                    <span>
+                      Premium
+                      Package
+                    </span>
+
+                    <span>
+                      + ₹49
+                    </span>
+                  </div>
+                )}
+
+                {needCover && (
+                  <div className="flex items-center justify-between text-lg font-medium text-gray-900">
+                    <span>
+                      Added cover
+                    </span>
+
+                    <span>
+                      + ₹9
+                    </span>
+                  </div>
+                )}
+
+                {isSecured && (
+                  <div className="flex items-center justify-between text-lg font-medium text-gray-900">
+                    <span>
+                      Package
+                      Protection
+                    </span>
+
+                    <span>
+                      + ₹49
+                    </span>
+                  </div>
+                )}
+
+                {promoCode && (
+                  <div className="flex items-center justify-between text-lg font-medium text-gray-900">
+                    <span>
+                      Coupon
+                      Applied
+                    </span>
+
+                    <span>
+                      - ₹
+                      {unDiscountedPrice -
+                        promoPrice}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {/* DIVIDER */}
+              <hr className="my-6 border-gray-200" />
+
+              {/* TOTAL */}
+              <div className="mb-8 flex items-center justify-between">
+                <h2 className="text-2xl font-bold">
+                  Total
+                </h2>
+
+                <span className="text-2xl font-bold">
+                  ₹
+                  {
+                    promoPrice
+                  }
+                </span>
+              </div>
+            </div>
+
+            {/* BUTTON */}
+            <div className="p-8 pt-0">
+              <button
+                onClick={() =>
+                  setShowTotalInfo(
+                    false
+                  )
+                }
+                className="w-full rounded-2xl bg-black py-4 text-lg font-semibold text-white"
+              >
+                Okay
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
   return (
     <div className="h-full flex flex-col p-4 bg-white">
