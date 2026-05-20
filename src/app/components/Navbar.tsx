@@ -623,184 +623,222 @@ const handleLogout = () => {
               </div>
 
               {/* MENU */}
-              <div className="flex-1 space-y-3 overflow-y-auto p-4">
-                <Link
-                  href="/about"
-                  onClick={() =>
-                    setIsMenuOpen(
-                      false
-                    )
-                  }
-                  className="
-                    flex
-                    items-center
-                    gap-3
-                    rounded-2xl
-                    bg-[#F7F7F7]
-                    px-4
-                    py-4
-                    text-[16px]
-                    font-semibold
-                    text-black
-                  "
-                >
-                  <Package className="h-5 w-5" />
-                  About
-                </Link>
+           {/* MENU */}
+<div className="flex-1 space-y-3 overflow-y-auto p-4">
 
-                <Link
-                  href="/join-delivery-partner"
-                  onClick={() =>
-                    setIsMenuOpen(
-                      false
-                    )
-                  }
-                  className="
-                    flex
-                    items-center
-                    gap-3
-                    rounded-2xl
-                    bg-[#F7F7F7]
-                    px-4
-                    py-4
-                    text-[16px]
-                    font-semibold
-                    text-black
-                  "
-                >
-                  <Bike className="h-5 w-5" />
-                  Join as Delivery
-                  Partner
-                </Link>
+  {/* YOUR ORDERS - TOP PRIORITY */}
+  {authenticated && !isDeliveryPartner && (
+    <Link
+      href="/your-orders"
+      onClick={() =>
+        setIsMenuOpen(false)
+      }
+      className="
+        flex
+        items-center
+        gap-3
+        rounded-2xl
+        bg-[#F7F7F7]
+        px-4
+        py-4
+        text-[16px]
+        font-semibold
+        text-black
+      "
+    >
+      📦 Your Orders
+    </Link>
+  )}
 
-                <Link
-                  href="/business-delivery"
-                  onClick={() =>
-                    setIsMenuOpen(
-                      false
-                    )
-                  }
-                  className="
-                    flex
-                    items-center
-                    gap-3
-                    rounded-2xl
-                    bg-[#F7F7F7]
-                    px-4
-                    py-4
-                    text-[16px]
-                    font-semibold
-                    text-black
-                  "
-                >
-                  <Briefcase className="h-5 w-5" />
-                  Business
-                  Delivery
-                </Link>
+  {/* DELIVERY PARTNER OPTIONS */}
+  {authenticated &&
+    isDeliveryPartner && (
+      <>
+        <Link
+          href="/delivery-partner"
+          onClick={() =>
+            setIsMenuOpen(false)
+          }
+          className="
+            flex
+            items-center
+            gap-3
+            rounded-2xl
+            bg-[#F7F7F7]
+            px-4
+            py-4
+            text-[16px]
+            font-semibold
+            text-black
+          "
+        >
+          📦 Active Orders
+        </Link>
 
-                <Link
-                  href="/support"
-                  onClick={() =>
-                    setIsMenuOpen(
-                      false
-                    )
-                  }
-                  className="
-                    flex
-                    items-center
-                    gap-3
-                    rounded-2xl
-                    bg-[#F7F7F7]
-                    px-4
-                    py-4
-                    text-[16px]
-                    font-semibold
-                    text-black
-                  "
-                >
-                  <Headphones className="h-5 w-5" />
-                  Support
-                </Link>
+        <Link
+          href="/delivery-partner/earnings"
+          onClick={() =>
+            setIsMenuOpen(false)
+          }
+          className="
+            flex
+            items-center
+            gap-3
+            rounded-2xl
+            bg-[#F7F7F7]
+            px-4
+            py-4
+            text-[16px]
+            font-semibold
+            text-black
+          "
+        >
+          💰 Earnings
+        </Link>
 
-                {authenticated ? (
-                  <>
-                    <Link
-                      href="/your-orders"
-                      onClick={() =>
-                        setIsMenuOpen(
-                          false
-                        )
-                      }
-                      className="
-                        flex
-                        items-center
-                        gap-3
-                        rounded-2xl
-                        bg-[#F7F7F7]
-                        px-4
-                        py-4
-                        text-[16px]
-                        font-semibold
-                        text-black
-                      "
-                    >
-                      📦 Your Orders
-                    </Link>
+      </>
+    )}
 
-                    <button
-                      onClick={
-                        handleLogout
-                      }
-                      className="
-                        flex
-                        w-full
-                        items-center
-                        gap-3
-                        rounded-2xl
-                        bg-red-50
-                        px-4
-                        py-4
-                        text-[16px]
-                        font-semibold
-                        text-red-500
-                        transition-all
-                        duration-200
-                        active:scale-[0.98]
-                      "
-                    >
-                      <LogOut className="h-5 w-5" />
-                      Logout
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    onClick={() => {
-                      router.push(
-                        "/user-login"
-                      );
+  {/* COMMON OPTIONS */}
+  <Link
+    href="/about"
+    onClick={() =>
+      setIsMenuOpen(false)
+    }
+    className="
+      flex
+      items-center
+      gap-3
+      rounded-2xl
+      bg-[#F7F7F7]
+      px-4
+      py-4
+      text-[16px]
+      font-semibold
+      text-black
+    "
+  >
+    <Package className="h-5 w-5" />
+    About
+  </Link>
 
-                      setIsMenuOpen(
-                        false
-                      );
-                    }}
-                    className="
-                      flex
-                      w-full
-                      items-center
-                      justify-center
-                      rounded-2xl
-                      bg-black
-                      px-4
-                      py-4
-                      text-[16px]
-                      font-semibold
-                      text-white
-                    "
-                  >
-                    Login
-                  </button>
-                )}
-              </div>
+  {!isDeliveryPartner && (
+    <>
+      <Link
+        href="/join-delivery-partner"
+        onClick={() =>
+          setIsMenuOpen(false)
+        }
+        className="
+          flex
+          items-center
+          gap-3
+          rounded-2xl
+          bg-[#F7F7F7]
+          px-4
+          py-4
+          text-[16px]
+          font-semibold
+          text-black
+        "
+      >
+        <Bike className="h-5 w-5" />
+        Join as Delivery Partner
+      </Link>
+
+      <Link
+        href="/business-delivery"
+        onClick={() =>
+          setIsMenuOpen(false)
+        }
+        className="
+          flex
+          items-center
+          gap-3
+          rounded-2xl
+          bg-[#F7F7F7]
+          px-4
+          py-4
+          text-[16px]
+          font-semibold
+          text-black
+        "
+      >
+        <Briefcase className="h-5 w-5" />
+        Business Delivery
+      </Link>
+    </>
+  )}
+
+  <Link
+    href="/support"
+    onClick={() =>
+      setIsMenuOpen(false)
+    }
+    className="
+      flex
+      items-center
+      gap-3
+      rounded-2xl
+      bg-[#F7F7F7]
+      px-4
+      py-4
+      text-[16px]
+      font-semibold
+      text-black
+    "
+  >
+    <Headphones className="h-5 w-5" />
+    Support
+  </Link>
+
+  {/* LOGIN / LOGOUT */}
+  {authenticated ? (
+    <button
+      onClick={handleLogout}
+      className="
+        flex
+        w-full
+        items-center
+        justify-center
+        rounded-2xl
+        bg-red-50
+        px-4
+        py-4
+        text-[16px]
+        font-semibold
+        text-red-500
+        transition-all
+        duration-200
+        active:scale-[0.97]
+      "
+    >
+      Logout
+    </button>
+  ) : (
+    <button
+      onClick={() => {
+        router.push("/user-login");
+        setIsMenuOpen(false);
+      }}
+      className="
+        flex
+        w-full
+        items-center
+        justify-center
+        rounded-2xl
+        bg-black
+        px-4
+        py-4
+        text-[16px]
+        font-semibold
+        text-white
+      "
+    >
+      Login
+    </button>
+  )}
+</div>
             </motion.div>
           </>
         )}
