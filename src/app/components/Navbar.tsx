@@ -1,56 +1,148 @@
-'use client';
+"use client";
 
-import React, { useState, useRef, useEffect } from 'react';
-import Image from 'next/image';
-import { Menu, X, User } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import LOGO from '../assests/newLogo.png';
-import LeftArrow from '../assests/left.svg';
-import LogoMobile from '../assests/logoMobile.png';
-import DeliveryPartnerLogo from '../assests/join-delivery-partner.svg';
-import ServiceLogo from '../assests/service-logo.svg';
-import { useMobileCheck } from '../hooks/useMobileCheck';
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { useNavbar } from '../context/NavbarContext';
-import { useResetStores } from '../hooks/useResetStores';
-import LoginPopup from './LoginPopup';
-import { useProfileStore } from '../store/useProfileStore';
+import React, {
+  useState,
+  useRef,
+  useEffect,
+} from "react";
+
+import Image from "next/image";
+import Link from "next/link";
+
+import {
+  Menu,
+  X,
+  User,
+  ChevronRight,
+  Package,
+  Headphones,
+  Briefcase,
+  Bike,
+  LogOut,
+} from "lucide-react";
+
+import {
+  motion,
+  AnimatePresence,
+} from "framer-motion";
+
+import LOGO from "../assests/newLogo.png";
+import LeftArrow from "../assests/left.svg";
+import LogoMobile from "../assests/logoMobile.png";
+
+import { useMobileCheck } from "../hooks/useMobileCheck";
+import {
+  usePathname,
+  useRouter,
+} from "next/navigation";
+
+import { useNavbar } from "../context/NavbarContext";
+import { useResetStores } from "../hooks/useResetStores";
+
+import LoginPopup from "./LoginPopup";
+
+import { useProfileStore } from "../store/useProfileStore";
+import { showNotification } from "./NotificationAlert";
 
 export default function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false); // State for profile menu
-  const [isLoginPopupOpen, setIsLoginPopupOpen] = useState(false); // State for login popup
-  const profileMenuRef = useRef<HTMLDivElement>(null); // Ref for profile menu
-  const { authenticated,resetProfile,full_name,phone,role }: any = useProfileStore();
-  const isMobile = useMobileCheck();
-  const pathname = usePathname();
+  const [isMenuOpen, setIsMenuOpen] =
+    useState(false);
+
+  const [
+    isProfileMenuOpen,
+    setIsProfileMenuOpen,
+  ] = useState(false);
+
+  const [
+    isLoginPopupOpen,
+    setIsLoginPopupOpen,
+  ] = useState(false);
+
+  const profileMenuRef =
+    useRef<HTMLDivElement>(null);
+
+  const {
+    authenticated,
+    resetProfile,
+    full_name,
+    phone,
+    role,
+  }: any = useProfileStore();
+
+  const isMobile =
+    useMobileCheck();
+
+  const pathname =
+    usePathname();
+
   const router = useRouter();
-  const { handleBack } = useNavbar();
-  const resetAllStores = useResetStores();
-  const isDeliveryPartner = role === 'delivery_partner';
+
+  const { handleBack } =
+    useNavbar();
+
+  const resetAllStores =
+    useResetStores();
+
+  const isDeliveryPartner =
+    role ===
+    "delivery_partner";
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
-        setIsProfileMenuOpen(false);
+    const handleClickOutside = (
+      event: MouseEvent
+    ) => {
+      if (
+        profileMenuRef.current &&
+        !profileMenuRef.current.contains(
+          event.target as Node
+        )
+      ) {
+        setIsProfileMenuOpen(
+          false
+        );
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener(
+      "mousedown",
+      handleClickOutside
+    );
+
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener(
+        "mousedown",
+        handleClickOutside
+      );
     };
-  }, [profileMenuRef]);
+  }, []);
 
   useEffect(() => {
-    const allowedPaths = ['/login', '/about'];
-    const isDeliveryPartnerSection = pathname.startsWith('/delivery-partner');
+    const allowedPaths = [
+      "/login",
+      "/about",
+    ];
 
-    if (isDeliveryPartner && !allowedPaths.includes(pathname) && !isDeliveryPartnerSection) {
-      router.push('/delivery-partner');
+    const isDeliveryPartnerSection =
+      pathname.startsWith(
+        "/delivery-partner"
+      );
+
+    if (
+      isDeliveryPartner &&
+      !allowedPaths.includes(
+        pathname
+      ) &&
+      !isDeliveryPartnerSection
+    ) {
+      router.push(
+        "/delivery-partner"
+      );
     }
-  }, [isDeliveryPartner, pathname, router]);
+  }, [
+    isDeliveryPartner,
+    pathname,
+    router,
+  ]);
 
   const onBackClick = () => {
     if (handleBack) {
@@ -60,196 +152,671 @@ export default function Navbar() {
     }
   };
 
-  const handleLogout = () => {
-    resetProfile();
-    setIsMenuOpen(false);
-    localStorage.removeItem('token');
-    router.push('/');
-  };
+const handleLogout = () => {
+  // Close menu instantly
+  setIsMenuOpen(false);
+
+  // Clear auth data
+  resetProfile();
+
+  localStorage.removeItem("token");
+
+  // Show success toast
+  showNotification({
+    message: "Logged out successfully",
+    type: "success",
+  });
+
+  // Small delay for better UX
+  setTimeout(() => {
+    router.push("/");
+  }, 500);
+};
 
   const showNavbar = () => {
-    if (!isMobile && (pathname.startsWith('/delivery-details') || pathname.startsWith('/order-details') || pathname.startsWith('/track-order'))) {
+    if (
+      !isMobile &&
+      (pathname.startsWith(
+        "/delivery-details"
+      ) ||
+        pathname.startsWith(
+          "/order-details"
+        ) ||
+        pathname.startsWith(
+          "/track-order"
+        ))
+    ) {
       return false;
     }
+
     return true;
   };
 
   const showBackButton = () => {
-    return pathname !== '/';
+    return pathname !== "/";
   };
 
   if (!showNavbar()) {
     return null;
   }
 
-  if(role === 'admin') {
+  if (role === "admin") {
     return null;
   }
 
   return (
     <div className="relative z-50">
-      <nav className="nav-class-pryde flex items-center justify-between !px-6 !py-4 backdrop-blur-sm relative z-50">
-        <div className="flex items-center space-x-2">
+      {/* NAVBAR */}
+      <nav
+        className="
+          sticky
+          top-0
+          z-50
+          flex
+          h-[80px]
+          items-center
+          justify-between
+          border-b
+          border-gray-100
+          bg-black
+          px-4
+          backdrop-blur-xl
+        "
+      >
+        {/* LEFT */}
+        <div className="flex items-center gap-2">
           {isMobile ? (
             <>
-              {!isDeliveryPartner && showBackButton() && (
-                <button onClick={onBackClick} className="cursor-pointer text-gray-600 hover:text-black ">
-                  <Image src={LeftArrow} alt="Left Arrow" height={30} />
-                </button>
-              )}
-              <Link href={isDeliveryPartner ? '/delivery-partner' : '/'} onClick={() => !isDeliveryPartner && resetAllStores()}>
-                <Image src={LogoMobile} alt="Pryde Logo" width={120} height={45} />
+              {!isDeliveryPartner &&
+                showBackButton() && (
+                  <button
+                    onClick={
+                      onBackClick
+                    }
+                    className="
+                      flex
+                      h-10
+                      w-10
+                      items-center
+                      justify-center
+                      rounded-full
+                      bg-[#F5F5F5]
+                      transition-all
+                      duration-200
+                      active:scale-95
+                    "
+                  >
+                    <Image
+                      src={
+                        LeftArrow
+                      }
+                      alt="back"
+                      height={
+                        24
+                      }
+                    />
+                  </button>
+                )}
+
+              <Link
+                href={
+                  isDeliveryPartner
+                    ? "/delivery-partner"
+                    : "/"
+                }
+                onClick={() =>
+                  !isDeliveryPartner &&
+                  resetAllStores()
+                }
+              >
+                <Image
+                  src={
+                    LogoMobile
+                  }
+                  alt="logo"
+                  width={120}
+                  height={45}
+                />
               </Link>
             </>
           ) : (
-            <Link href="/" onClick={resetAllStores}>
-              <Image src={LOGO} alt="Pryde Logo" width={200} height={60} />
+            <Link
+              href="/"
+              onClick={
+                resetAllStores
+              }
+            >
+              <Image
+                src={LOGO}
+                alt="logo"
+                width={180}
+                height={50}
+              />
             </Link>
           )}
         </div>
 
-        <div className="hidden md:flex items-center space-x-6">
-          <button className="text-white transition-all duration-300 transform hover:scale-105 shadow-lg cursor-pointer">
-            <Image src={DeliveryPartnerLogo} alt="Delivery Partner Logo" width={200} height={60} />
-          </button>
-          <button className="bg-white/20 hover:scale-105 transition-all duration-300 cursor-pointer">
-            <Image src={ServiceLogo} alt="Delivery Partner Logo" width={95} height={60} />
-          </button>
-          {/* User Profile Icon Button */}
-          <div className="relative" ref={profileMenuRef}>
+        {/* DESKTOP */}
+        <div className="hidden items-center gap-4 md:flex">
+          <Link
+            href="/join-delivery-partner"
+            className="
+              rounded-full
+              bg-black
+              px-5
+              py-3
+              text-sm
+              font-semibold
+              text-white
+              transition-all
+              duration-200
+              hover:scale-105
+            "
+          >
+            Join as Partner
+          </Link>
+
+          <Link
+            href="/business-delivery"
+            className="
+              rounded-full
+              border
+              border-gray-200
+              bg-white
+              px-5
+              py-3
+              text-sm
+              font-semibold
+              text-black
+              transition-all
+              duration-200
+              hover:bg-[#F7F7F7]
+            "
+          >
+            Business Delivery
+          </Link>
+
+          {/* PROFILE */}
+          <div
+            className="relative"
+            ref={
+              profileMenuRef
+            }
+          >
             <button
-              className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center cursor-pointer hover:bg-gray-300 transition-colors duration-200"
-              onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
+              className="
+                flex
+                h-11
+                w-11
+                items-center
+                justify-center
+                rounded-full
+                bg-[#F5F5F5]
+                transition-all
+                duration-200
+                hover:bg-[#EBEBEB]
+              "
+              onClick={() =>
+                setIsProfileMenuOpen(
+                  !isProfileMenuOpen
+                )
+              }
             >
-              <User className="w-5 h-5 text-gray-700" />
+              <User className="h-5 w-5 text-black" />
             </button>
+
             {isProfileMenuOpen && (
-              <div className="absolute z-50 right-0 top-12 bg-white p-2 rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none min-w-[160px]">
-                <div className="py-1">
-                 {authenticated ?
+              <div
+                className="
+                  absolute
+                  right-0
+                  top-14
+                  z-50
+                  min-w-[220px]
+                  rounded-3xl
+                  border
+                  border-gray-100
+                  bg-white
+                  p-2
+                  shadow-2xl
+                "
+              >
+                {authenticated ? (
                   <>
-                  <Link href="/your-orders" className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">Your Orders</Link>
-                  <button onClick={handleLogout} className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">Logout</button>
+                    <Link
+                      href="/your-orders"
+                      className="
+                        flex
+                        items-center
+                        justify-between
+                        rounded-2xl
+                        px-4
+                        py-3
+                        text-sm
+                        font-semibold
+                        text-black
+                        transition-all
+                        duration-200
+                        hover:bg-[#F7F7F7]
+                      "
+                    >
+                      Your Orders
+
+                      <ChevronRight className="h-4 w-4" />
+                    </Link>
+
+                    <button
+                      onClick={
+                        handleLogout
+                      }
+                      className="
+                        flex
+                        w-full
+                        items-center
+                        justify-between
+                        rounded-2xl
+                        px-4
+                        py-3
+                        text-sm
+                        font-semibold
+                        text-red-500
+                        transition-all
+                        duration-200
+                        hover:bg-red-50
+                        active:scale-[0.97]
+                      "
+                    >
+                      Logout
+
+                      <LogOut className="h-4 w-4" />
+                    </button>
                   </>
-                  :
-                  <button onClick={() => setIsLoginPopupOpen(true)} className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900">Login</button>
-                } 
-                </div>
+                ) : (
+                  <button
+                    onClick={() =>
+                      setIsLoginPopupOpen(
+                        true
+                      )
+                    }
+                    className="
+                      flex
+                      w-full
+                      items-center
+                      justify-between
+                      rounded-2xl
+                      px-4
+                      py-3
+                      text-sm
+                      font-semibold
+                      text-black
+                      transition-all
+                      duration-200
+                      hover:bg-[#F7F7F7]
+                    "
+                  >
+                    Login
+
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                )}
               </div>
             )}
           </div>
         </div>
 
-        {/* Mobile Menu Toggle Button */}
+        {/* MOBILE MENU BUTTON */}
         <button
-          className="md:hidden p-2"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="
+            md:hidden
+            flex
+            h-11
+            w-11
+            items-center
+            justify-center
+            rounded-full
+            bg-[#F5F5F5]
+            transition-all
+            duration-200
+            active:scale-95
+          "
+          onClick={() =>
+            setIsMenuOpen(
+              !isMenuOpen
+            )
+          }
         >
-          {isMenuOpen ? <X className="w-8 h-8 text-white" /> : <Menu className="w-8 h-8 text-white" />}
+          <Menu className="h-6 w-6 text-black" />
         </button>
       </nav>
 
-      {/* Mobile Menu Overlay */}
+      {/* MOBILE DRAWER */}
       <AnimatePresence>
         {isMenuOpen && (
+          <>
+            {/* OVERLAY */}
             <motion.div
-              initial={{ x: '100%' }}
-              animate={{ x: '0%' }}
-              exit={{ x: '100%' }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="fixed top-0 right-0 h-full w-3/4 bg-black shadow-lg pt-[80px]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className='bg-black h-[calc(100%-80px)]'>
-              {/* <div className="flex justify-end p-4 bg-black">
-                <button onClick={() => setIsMenuOpen(false)}>
-                  <X className="w-6 h-6 text-white" />
-                </button>
-              </div> */}
-              <div className="flex items-center mb-5  space-x-4 p-4 bg-black">
-                <User className="w-8 h-8 text-white" />
-                {authenticated && <div className="flex flex-col">
-                <span className="text-lg font-semibold text-white">{full_name}</span>
-                <span className="text-lg font-semibold text-white">{phone}</span>
-                </div>}
-              </div>
-              {!isDeliveryPartner && <Link href="/about" onClick={() => setIsMenuOpen(false)}>
-                <button className="w-full text-left text-lg px-4 py-3 text-white bg-[#564F4F] hover:bg-gray-700 mb-5 transition-colors duration-200">
-                  About
-                </button>
-              </Link>}
-              {authenticated ?
-                <>
-                  {isDeliveryPartner ? <>
-                  <Link href="/delivery-partner/earnings" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3  text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                      Today’s earnings
-                    </button>
-                  </Link>
-                  <Link href="/delivery-partner" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                     Orders
-                    </button>
-                  </Link>
-                  <Link href="/support" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                      Support
-                    </button>
-                  </Link>
-                  </>: <>
-                   <Link href="/your-orders" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3  text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                      Your Orders
-                    </button>
-                  </Link>
-                  <Link href="/join-delivery-partner" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                      Join as Delivery Partner
-                    </button>
-                  </Link>
-                  <Link href="/business-delivery" onClick={() => setIsMenuOpen(false)}> 
-                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                      Business Delivery
-                    </button>
-                  </Link>
-                  <Link href="/support" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                      Support
-                    </button>
-                  </Link> </>}
-                  <button onClick={handleLogout} className="w-full text-left px-4 py-3 text-red-500 bg-[#564F4F] text-lg hover:bg-gray-700 transition-colors duration-200">
-                    Logout
-                  </button>
-                </>
-                : <>
-                   <Link href="/join-delivery-partner" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                      Join as Delivery Partner
-                    </button>
-                  </Link>
-                  <Link href="/business-delivery" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                      Business Delivery
-                    </button>
-                  </Link>
-                  <Link href="/support" onClick={() => setIsMenuOpen(false)}>
-                    <button className="w-full text-left px-4 py-3 text-white bg-[#564F4F] text-lg mb-5 hover:bg-gray-700 transition-colors duration-200">
-                      Support
-                    </button>
-                  </Link>
-                <button onClick={() => {router.push('/user-login');setIsMenuOpen(false)}} className="w-full text-left text-lg px-4 py-3 text-green-500 bg-[#564F4F] hover:bg-gray-700 transition-colors duration-200">
-                  Log-in
-                </button>
-                </>
+              initial={{
+                opacity: 0,
+              }}
+              animate={{
+                opacity: 1,
+              }}
+              exit={{
+                opacity: 0,
+              }}
+              className="
+                fixed
+                inset-0
+                z-40
+                bg-black/40
+                backdrop-blur-sm
+              "
+              onClick={() =>
+                setIsMenuOpen(
+                  false
+                )
               }
+            />
+
+            {/* DRAWER */}
+            <motion.div
+              initial={{
+                x: "100%",
+              }}
+              animate={{
+                x: 0,
+              }}
+              exit={{
+                x: "100%",
+              }}
+              transition={{
+                duration: 0.3,
+                ease: "easeOut",
+              }}
+              className="
+                fixed
+                right-0
+                top-0
+                z-50
+                flex
+                h-[100dvh]
+                w-[85%]
+                max-w-[360px]
+                flex-col
+                overflow-hidden
+                rounded-l-[32px]
+                bg-white
+                shadow-2xl
+              "
+            >
+              {/* CLOSE BUTTON */}
+              <button
+                onClick={() =>
+                  setIsMenuOpen(
+                    false
+                  )
+                }
+                className="
+                  absolute
+                  right-4
+                  top-4
+                  z-50
+                  flex
+                  h-11
+                  w-11
+                  items-center
+                  justify-center
+                  rounded-full
+                  bg-[#F5F5F5]
+                  transition-all
+                  duration-200
+                  active:scale-95
+                "
+              >
+                <X className="h-6 w-6 text-black" />
+              </button>
+
+              {/* HEADER */}
+              <div className="border-b border-gray-100 px-5 pb-5 pt-8">
+                <div className="flex items-center gap-4">
+                  <div
+                    className="
+                      flex
+                      h-14
+                      w-14
+                      items-center
+                      justify-center
+                      rounded-full
+                      bg-black
+                    "
+                  >
+                    <User className="h-7 w-7 text-white" />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    {authenticated ? (
+                      <>
+                        <h2 className="truncate text-lg font-bold text-black">
+                          {
+                            full_name
+                          }
+                        </h2>
+
+                        <p className="mt-1 text-sm text-gray-500">
+                          {phone}
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <h2 className="text-lg font-bold text-black">
+                          Welcome
+                        </h2>
+
+                        <p className="mt-1 text-sm text-gray-500">
+                          Login to
+                          continue
+                        </p>
+                      </>
+                    )}
+                  </div>
+                </div>
               </div>
 
-            </motion.div>
+              {/* MENU */}
+              <div className="flex-1 space-y-3 overflow-y-auto p-4">
+                <Link
+                  href="/about"
+                  onClick={() =>
+                    setIsMenuOpen(
+                      false
+                    )
+                  }
+                  className="
+                    flex
+                    items-center
+                    gap-3
+                    rounded-2xl
+                    bg-[#F7F7F7]
+                    px-4
+                    py-4
+                    text-[16px]
+                    font-semibold
+                    text-black
+                  "
+                >
+                  <Package className="h-5 w-5" />
+                  About
+                </Link>
 
+                <Link
+                  href="/join-delivery-partner"
+                  onClick={() =>
+                    setIsMenuOpen(
+                      false
+                    )
+                  }
+                  className="
+                    flex
+                    items-center
+                    gap-3
+                    rounded-2xl
+                    bg-[#F7F7F7]
+                    px-4
+                    py-4
+                    text-[16px]
+                    font-semibold
+                    text-black
+                  "
+                >
+                  <Bike className="h-5 w-5" />
+                  Join as Delivery
+                  Partner
+                </Link>
+
+                <Link
+                  href="/business-delivery"
+                  onClick={() =>
+                    setIsMenuOpen(
+                      false
+                    )
+                  }
+                  className="
+                    flex
+                    items-center
+                    gap-3
+                    rounded-2xl
+                    bg-[#F7F7F7]
+                    px-4
+                    py-4
+                    text-[16px]
+                    font-semibold
+                    text-black
+                  "
+                >
+                  <Briefcase className="h-5 w-5" />
+                  Business
+                  Delivery
+                </Link>
+
+                <Link
+                  href="/support"
+                  onClick={() =>
+                    setIsMenuOpen(
+                      false
+                    )
+                  }
+                  className="
+                    flex
+                    items-center
+                    gap-3
+                    rounded-2xl
+                    bg-[#F7F7F7]
+                    px-4
+                    py-4
+                    text-[16px]
+                    font-semibold
+                    text-black
+                  "
+                >
+                  <Headphones className="h-5 w-5" />
+                  Support
+                </Link>
+
+                {authenticated ? (
+                  <>
+                    <Link
+                      href="/your-orders"
+                      onClick={() =>
+                        setIsMenuOpen(
+                          false
+                        )
+                      }
+                      className="
+                        flex
+                        items-center
+                        gap-3
+                        rounded-2xl
+                        bg-[#F7F7F7]
+                        px-4
+                        py-4
+                        text-[16px]
+                        font-semibold
+                        text-black
+                      "
+                    >
+                      📦 Your Orders
+                    </Link>
+
+                    <button
+                      onClick={
+                        handleLogout
+                      }
+                      className="
+                        flex
+                        w-full
+                        items-center
+                        gap-3
+                        rounded-2xl
+                        bg-red-50
+                        px-4
+                        py-4
+                        text-[16px]
+                        font-semibold
+                        text-red-500
+                        transition-all
+                        duration-200
+                        active:scale-[0.98]
+                      "
+                    >
+                      <LogOut className="h-5 w-5" />
+                      Logout
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    onClick={() => {
+                      router.push(
+                        "/user-login"
+                      );
+
+                      setIsMenuOpen(
+                        false
+                      );
+                    }}
+                    className="
+                      flex
+                      w-full
+                      items-center
+                      justify-center
+                      rounded-2xl
+                      bg-black
+                      px-4
+                      py-4
+                      text-[16px]
+                      font-semibold
+                      text-white
+                    "
+                  >
+                    Login
+                  </button>
+                )}
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
 
-      <LoginPopup isOpen={isLoginPopupOpen} onClose={() => setIsLoginPopupOpen(false)} />
+      {/* LOGIN POPUP */}
+      <LoginPopup
+        isOpen={
+          isLoginPopupOpen
+        }
+        onClose={() =>
+          setIsLoginPopupOpen(
+            false
+          )
+        }
+      />
     </div>
   );
 }

@@ -1,176 +1,305 @@
 "use client";
-import React, { useEffect, useState } from "react";
+
+import React, {
+  useEffect,
+  useState,
+} from "react";
+
 import Image from "next/image";
-import leftArrow from "../assests/left.svg";
-import rider from "../assests/rider.svg";
-import packageIcon from "../assests/packl.svg";
-import { useRouter, useSearchParams } from "next/navigation";
-import WrapperComponent from "../components/WrapperComponent";
-import { getOrderTracking } from "../services/orderService";
-import { AnimatePresence } from "framer-motion";
-import { motion } from "framer-motion";
-import Pack from '../assests/packl.png';
 
-// const TrackOrderPage = () => {
-//   const searchParams = useSearchParams();
-//   const orderId = searchParams.get("orderid") as string;
-//   const [trackingSteps, setTrackingSteps] = useState<any[]>([]);
+import {
+  useRouter,
+  useSearchParams,
+} from "next/navigation";
 
-//   useEffect(() => {
-//     getOrderTracking(orderId).then((res) => {
-//       if (res.success) {
-//         console.log(res.data.data)
-//         setTrackingSteps(res.data.data.steps);
-//       }
-//     });
-//   }, [orderId]);
+import {
+  AnimatePresence,
+  motion,
+} from "framer-motion";
 
-//   const lastCompletedStepIndex = trackingSteps?.findLastIndex(step => step.completed);
+import {
+  getOrderTracking,
+} from "../services/orderService";
 
-//   let greenLineHeight = 0;
-//   if (lastCompletedStepIndex !== -1) {
-//     greenLineHeight = ((lastCompletedStepIndex + 1) * 56) + 33;
-//   }
+import Pack from "../assests/packl.png";
 
-//   return (
-//     <WrapperComponent>
-//       {/* <button onClick={() => router.back()} className="mr-4">
-//         <Image src={leftArrow} alt="Back" width={24} height={24} />
-//       </button> */}
-//       <div className="grid grid-cols-1 md:grid-cols-5 m-h-[550px]  overflow-hidden">
-
-//         <div className="col-span-2 hidden lg:flex md:flex items-center justify-center bg-white">
-//           <Image src={rider} alt="Rider" className="max-h-[80%]" />
-//         </div>
-//         <div className="col-span-3 ml-5 relative p-1 overflow-hidden">
-//           <h2>Track Your Parcel</h2>
-//           <div className="flex">
-//             <Image src={packageIcon} alt="Order ID" width={24} height={24} className="mr-2" />
-//             <p className="order-id">Order ID :{orderId}</p>
-//           </div>
-//               <Stepper trackingSteps={trackingSteps} />
-
-//         </div>
-//       </div>
-//     </WrapperComponent>
-//   );
-// };
 export default function TrackOrderPage() {
   const router = useRouter();
+
+  const searchParams =
+    useSearchParams();
+
+  const orderId =
+    searchParams.get(
+      "orderId"
+    ) as string;
+
+  const [
+    trackingSteps,
+    setTrackingSteps,
+  ] = useState<any[]>([]);
+
   const slideVariants = {
-    hidden: { x: '100%', opacity: 0 },
-    visible: { x: 0, opacity: 1 },
-    exit: { x: '-100%', opacity: 0 },
+    hidden: {
+      x: "100%",
+      opacity: 0,
+    },
+
+    visible: {
+      x: 0,
+      opacity: 1,
+    },
+
+    exit: {
+      x: "-100%",
+      opacity: 0,
+    },
   };
-  const searchParams = useSearchParams();
-  const orderId = searchParams.get("orderId") as string;
-  const [trackingSteps, setTrackingSteps] = useState<any[]>([]);
-  console.log(trackingSteps)
+
   useEffect(() => {
-    getOrderTracking(orderId).then((res) => {
+    getOrderTracking(
+      orderId
+    ).then((res) => {
       if (res.success) {
-        // console.log(res.data.data)
-        setTrackingSteps(res.data.data.steps);
+        setTrackingSteps(
+          res.data.data.steps
+        );
       }
     });
   }, [orderId]);
 
-  const lastCompletedStepIndex = trackingSteps?.findLastIndex(step => step.completed);
+  const currentStep =
+    trackingSteps.findLast(
+      (step) =>
+        step.completed
+    );
 
-  let greenLineHeight = 0;
-  if (lastCompletedStepIndex !== -1) {
-    greenLineHeight = ((lastCompletedStepIndex + 1) * 56) + 33;
-  }
   return (
-    <div>
+    <div className="bg-white">
       <AnimatePresence mode="wait">
         <motion.div
-          key="sender"
+          key="tracking"
           initial="hidden"
           animate="visible"
           exit="exit"
-          variants={slideVariants}
-          transition={{ duration: 0.3 }}
-          className="p-4 bg-white flex flex-col h-[calc(100vh-180px)]"
+          variants={
+            slideVariants
+          }
+          transition={{
+            duration: 0.25,
+          }}
+          className="
+            flex
+            h-[calc(100dvh-80px)]
+            flex-col
+            overflow-hidden
+          "
         >
-          <div className='overflow-y-auto mb-6'>
-            <h2 className="text-2xl font-bold mb-2 mt-4">Track Your Parcel</h2>
-            <button className="w-full flex items-center justify-center mt-auto bg-[#E9E9E9] text-[#222222] py-4 rounded-lg text-lg font-semibold">
-              <Image src={Pack} alt="Order ID" width={24} height={24} className="mr-2" />
-              Order ID : {orderId}
-            </button>
-            <div className="space-y-4 ">
-              <Stepper trackingSteps={trackingSteps} />
+          {/* TOP */}
+          <div className="px-5 pt-5">
+            <h1 className="text-[30px] font-bold text-black">
+              Track Order
+            </h1>
+
+            <p className="mt-1 text-sm text-gray-500">
+              {orderId}
+            </p>
+
+            {/* ACTIVE STATUS */}
+            <div
+              className="
+                mt-5
+                flex
+                items-center
+                gap-4
+                rounded-3xl
+                bg-[#F6F6F6]
+                p-4
+              "
+            >
+              <div
+                className="
+                  flex
+                  h-14
+                  w-14
+                  items-center
+                  justify-center
+                  rounded-2xl
+                  bg-white
+                "
+              >
+                <Image
+                  src={Pack}
+                  alt="pack"
+                  width={28}
+                  height={28}
+                />
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-500">
+                  Current Status
+                </p>
+
+                <h2 className="mt-1 text-[18px] font-bold text-black">
+                  {currentStep
+                    ?.stepLabel ||
+                    "Order Placed"}
+                </h2>
+              </div>
             </div>
           </div>
-          <button onClick={() => { router.push('/') }} className="w-full mt-auto bg-black text-white py-4 rounded-lg text-lg font-semibold">
-            okay
-          </button>
+
+          {/* TIMELINE */}
+          <div
+            className="
+              flex-1
+              overflow-y-auto
+              px-5
+              pb-5
+              pt-8
+            "
+          >
+            <div className="space-y-1">
+              {trackingSteps?.map(
+                (
+                  step,
+                  index
+                ) => (
+                  <div
+                    key={step.id}
+                    className="
+                      relative
+                      flex
+                      gap-4
+                    "
+                  >
+                    {/* LEFT */}
+                    <div
+                      className="
+                        flex
+                        w-8
+                        flex-col
+                        items-center
+                      "
+                    >
+                      {/* DOT */}
+                      <div
+                        className={`
+                          z-10
+                          flex
+                          h-7
+                          w-7
+                          items-center
+                          justify-center
+                          rounded-full
+                          text-xs
+                          font-bold
+
+                          ${
+                            step.completed
+                              ? `
+                                bg-black
+                                text-white
+                              `
+                              : `
+                                border
+                                border-gray-300
+                                bg-white
+                              `
+                          }
+                        `}
+                      >
+                        {step.completed
+                          ? "✓"
+                          : ""}
+                      </div>
+
+                      {/* LINE */}
+                      {index !==
+                        trackingSteps.length -
+                          1 && (
+                        <div
+                          className={`
+                            w-[2px]
+                            flex-1
+                            min-h-[48px]
+
+                            ${
+                              step.completed
+                                ? "bg-black"
+                                : "bg-gray-200"
+                            }
+                          `}
+                        />
+                      )}
+                    </div>
+
+                    {/* RIGHT */}
+                    <div className="flex-1 pb-8">
+                      <h3
+                        className={`
+                          text-[16px]
+                          font-semibold
+
+                          ${
+                            step.completed
+                              ? "text-black"
+                              : "text-gray-400"
+                          }
+                        `}
+                      >
+                        {
+                          step.stepLabel
+                        }
+                      </h3>
+
+                      <p
+                        className={`
+                          mt-1
+                          text-sm
+                          leading-6
+
+                          ${
+                            step.completed
+                              ? "text-gray-500"
+                              : "text-gray-400"
+                          }
+                        `}
+                      >
+                        {
+                          step.stepDescription
+                        }
+                      </p>
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
+          </div>
+
+          {/* FOOTER */}
+          <div className="border-t border-gray-100 bg-white p-4">
+            <button
+              onClick={() =>
+                router.push("/")
+              }
+              className="
+                w-full
+                rounded-2xl
+                bg-black
+                py-4
+                text-lg
+                font-semibold
+                text-white
+                active:scale-[0.98]
+              "
+            >
+              Back to Home
+            </button>
+          </div>
         </motion.div>
       </AnimatePresence>
     </div>
   );
 }
-
-
-
-interface TrackingStep {
-  id: number;
-  stepLabel: string;
-  stepDescription: string;
-  completed: boolean;
-}
-
-interface StepperProps {
-  trackingSteps: TrackingStep[];
-}
-
-const Stepper = ({ trackingSteps }: StepperProps) => {
-  return (
-    <ol className="overflow-hidden space-y-8">
-      {trackingSteps?.map((step, index) => (
-        <li
-          key={step.id}
-          className={`relative flex-1 ${index < trackingSteps?.length - 1
-            ? `after:content-[''] after:w-0.5 after:h-full after:inline-block after:absolute after:-bottom-11 after:left-4 lg:after:left-5 ${step.completed ? "after:bg-green-600" : "after:bg-gray-200"
-            }`
-            : ""
-            }`}
-        >
-          <div className="flex items-center font-medium w-full">
-            <span
-              className={`w-8 h-8 ${step.completed
-                ? "bg-green-600 border-2 border-transparent text-white"
-                : "bg-gray-50 border-2 border-gray-200 text-gray-900"
-                } rounded-full flex justify-center items-center mr-3 text-sm lg:w-10 lg:h-10`}
-            >
-              {step.completed ? (
-                <svg
-                  className="w-5 h-5 stroke-white"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M5 12L9.28722 16.2923C9.62045 16.6259 9.78706 16.7927 9.99421 16.7928C10.2014 16.7929 10.3681 16.6262 10.7016 16.2929L20 7"
-                    stroke="stroke-current"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="my-path"
-                  ></path>
-                </svg>
-              ) : (
-                step.id
-              )}
-            </span>
-            <div className="block mt-2">
-              <p className="text-lg font-bold">{step.stepLabel}</p>
-              <p className="text-sm text-gray-500">{step.stepDescription}</p>
-            </div>
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-};

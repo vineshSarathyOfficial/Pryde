@@ -219,7 +219,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
             }
             onClick={() =>
               router.push(
-                "/track-order?orderid=Pryde-" +
+                "/track-order?orderId=" +
                 orderId
               )
             }

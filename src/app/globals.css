@@ -1063,3 +1063,42 @@ h3 {
     opacity: 0.7;
   }
 }
+
+
+/* Media Queries */
+/* Small Mobile */
+@media (max-width: 375px) {
+  .your-class {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+/* Medium Mobile */
+@media (min-width: 376px) and (max-width: 430px) {
+.premium-stars {
+    z-index: 9;
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: 8px;
+    right: 17px;
+}
+
+.premium-info {
+    position: absolute;
+    top: -11px;
+    right: -3px;
+}
+}
+
+/* Large Mobile */
+@media (min-width: 431px) and (max-width: 768px) {
+    .premium-stars {
+
+        right: 30px;
+    }
+    .premium-info {
+    right: 11px;
+}
+}
