@@ -77,7 +77,8 @@ const AdminDashboardPage = () => {
           const formattedOrders = result.data.map((order: OrderData) => ({
             ...order,
             customer: order.sender_name,
-            amount: order.package_value,
+            amount: order.amount,
+            packageValue: order.package_value,
             deliveryPartner: order.deliveryPartner || 'Unassigned',
           }));
           setOrders(formattedOrders);

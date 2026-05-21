@@ -114,13 +114,13 @@ const MobileView = ({
       showNotification({ message: "Please verify OTP first!", type: "error" });
       return;
     }
-    if ((order.payment_method === "cash" && !order.cash_collected) ) {
-      showNotification({
-        message: "Please collect cash first!",
-        type: "error",
-      });
-      return;
-    }
+    // if ((order.payment_method === "cash" && !order.cash_collected) ) {
+    //   showNotification({
+    //     message: "Please collect cash first!",
+    //     type: "error",
+    //   });
+    //   return;
+    // }
     setOrderCollectLoading(true);
     const res = await completePickup(order.id, order.pickupPartnerID);
     if (res?.success) {
@@ -195,6 +195,50 @@ const MobileView = ({
       setUpdatingAddOns(false);
     }
   };
+
+const handleNotReceived = async () => {
+  try {
+    let updatedType = order.cash_payment_type;
+
+    // COP -> COD
+    if (order.cash_payment_type === "COP") {
+      updatedType = "COD";
+    }
+
+    const updatedOrder = {
+      ...order,
+
+      cash_payment_type: updatedType,
+
+      cash_collected: false,
+    };
+
+    const res = await updateOrderStatus(updatedOrder);
+
+    if (res?.success) {
+      showNotification({
+        message:
+          updatedType === "COD"
+            ? "Payment moved to delivery collection"
+            : "Payment updated",
+
+        type: "success",
+      });
+
+      refetch();
+
+      setHidePaymentSection(true);
+    }
+  } catch (error: any) {
+    showNotification({
+      message:
+        error?.message ||
+        "Failed to update payment flow",
+
+      type: "error",
+    });
+  }
+};
 
   // const getCoverPrice = () => {
   //   const coverAlreadyAdded = order?.need_cover;
@@ -309,7 +353,7 @@ const MobileView = ({
           <button
             className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-600 transition active:scale-[0.98]"
             onClick={() =>
-              setHidePaymentSection(true)
+              handleNotReceived()
             }
           >
             Not Received

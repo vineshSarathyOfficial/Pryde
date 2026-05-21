@@ -43,6 +43,11 @@ export interface OrderData {
   need_cover?: boolean;
   cover_options?: string | null;
   isSecured?: boolean;
+  created_at?: Date;
+  deliveryZoneId?: string;
+  pickupZoneId?: string;
+  orderstatus?: any;
+  pickupPartner?: string;
 }
 
 // export async function getOrderStatus(orderId: string) {

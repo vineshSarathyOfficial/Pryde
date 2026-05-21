@@ -30,35 +30,91 @@ function extractPincode(address: string | undefined): string | null {
 
 export async function GET(req: NextRequest) {
   try {
-    const authHeader = req.headers.get("authorization");
-    if (!authHeader?.startsWith("Bearer ")) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const authHeader =
+      req.headers.get(
+        "authorization"
+      );
+
+    if (
+      !authHeader?.startsWith(
+        "Bearer "
+      )
+    ) {
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401 }
+      );
     }
 
-    const token = authHeader.split(" ")[1];
-    const decoded: any = jwt.verify(token, process.env.NEXT_PUBLIC_JWT_SECRET!);
+    const token =
+      authHeader.split(" ")[1];
+
+    const decoded: any =
+      jwt.verify(
+        token,
+        process.env.NEXT_PUBLIC_JWT_SECRET!
+      );
 
     let orders;
-    if (decoded.role !== "admin") {
-      orders = await prisma.orders.findMany({
-        where: {
-          user_id: decoded.uuid,
-        },
-        orderBy: {
-          created_at: "desc",
-        },
-      });
+
+    if (
+      decoded.role !== "admin"
+    ) {
+      orders =
+        await prisma.orders.findMany(
+          {
+            where: {
+              user_id:
+                decoded.uuid,
+            },
+
+            include: {
+              orderstatus: {
+                orderBy: {
+                  created_at:
+                    "asc",
+                },
+              },
+            },
+
+            orderBy: {
+              created_at:
+                "desc",
+            },
+          }
+        );
     } else {
-      orders = await prisma.orders.findMany({
-        orderBy: {
-          created_at: "desc",
-        },
-      });
+      orders =
+        await prisma.orders.findMany(
+          {
+            include: {
+              orderstatus: {
+                orderBy: {
+                  created_at:
+                    "asc",
+                },
+              },
+            },
+
+            orderBy: {
+              created_at:
+                "desc",
+            },
+          }
+        );
     }
 
-    return NextResponse.json({ orders });
+    return NextResponse.json({
+      orders,
+    });
   } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json(
+      {
+        error:
+          err.message,
+      },
+      { status: 500 }
+    );
   }
 }
 
