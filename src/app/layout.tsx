@@ -82,7 +82,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Suspense fallback={<>...</>}>
-          {/* <DesktopGuard> */}
+          <DesktopGuard>
           <Loader />
           {isApiLoaderEnabled && (
             <>
@@ -95,7 +95,7 @@ export default function RootLayout({
             <PageTransition>{children}</PageTransition>
             <NotificationAlert />
           </NavbarProvider>
-          {/* </DesktopGuard> */}
+          </DesktopGuard>
         </Suspense>
       </body>
     </html>
