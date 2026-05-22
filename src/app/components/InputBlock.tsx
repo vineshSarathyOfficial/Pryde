@@ -99,7 +99,7 @@ export default function InputBlock({
 
               bg-transparent
 
-              text-[15px]
+              text-[16px]
               font-medium
               text-black
 
@@ -128,7 +128,7 @@ export default function InputBlock({
 
               bg-transparent
 
-              text-[15px]
+              text-[16px]
               font-medium
               leading-6
               text-black

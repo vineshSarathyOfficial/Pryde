@@ -233,7 +233,7 @@ return (
           px-3
           pr-2
 
-          text-[14px]
+          text-[16px]
           font-medium
           text-black
 
@@ -408,7 +408,7 @@ return (
                   className="
                     line-clamp-2
 
-                    text-[14px]
+                    text-[16px]
                     font-medium
                     leading-5
                     text-black

@@ -385,7 +385,7 @@ return (
                       e.target.value
                     )
                   }
-                  className="ml-3 h-full w-full bg-transparent text-[15px] font-medium text-black outline-none placeholder:text-gray-400"
+                  className="ml-3 h-full w-full bg-transparent text-[16px] font-medium text-black outline-none placeholder:text-gray-400"
                 />
               </div>
             </div>
@@ -418,7 +418,7 @@ return (
                     )
                   }
                   maxLength={10}
-                  className="ml-2 h-full w-full bg-transparent text-[15px] font-semibold tracking-wide text-black outline-none placeholder:text-gray-400"
+                  className="ml-2 h-full w-full bg-transparent text-[16px] font-semibold tracking-wide text-black outline-none placeholder:text-gray-400"
                 />
 
                 {otpSent && (
