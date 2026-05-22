@@ -838,166 +838,738 @@ if (isMobile) {
   );
 }
 
-  return (
-    <div className="h-full flex flex-col p-4 bg-white">
-      <h2 className="text-2xl font-bold mb-4">Choose an Option</h2>
+return (
+  <div className="flex h-full flex-col overflow-hidden rounded-3xl bg-white">
 
-      <div className="space-y-4">
-        {deliveryOptions.filter((option) => option.id !== 'Standard').map((option: { id: string; icon: string; title: string; description: string; price: number; pickup: string }) => (
-          <div
-            key={option.id}
-            className={`flex items-center p-4 border rounded-lg cursor-pointer ${selectedOption && selectedOption.id === option.id ? 'border-blue-500 bg-blue-50' : 'border-gray-300'
-              }`}
-            onClick={() => setSelectedOption(option)}
-          >
-            <Image src={option.icon} alt={option.title} width={50} height={50} />
-            <div className="ml-4 flex-grow">
-              <h3 className="font-bold">{option.title}</h3>
-              <p className="text-sm text-gray-500" style={{ fontWeight: 500, fontSize: '16px', color: '#7B7777' }}>{option.description}</p>
-            </div>
-            <div className="text-right">
-              <p style={{ fontWeight: 500, fontSize: '26px' }}>₹ {option.price}</p>
-            </div>
-          </div>
-        ))}
+    {/* CONTENT */}
+    <div className="flex-1 overflow-y-auto px-1">
+
+      {/* HEADER */}
+      <div className="mb-6">
+        <h2 className="text-3xl font-bold text-black">
+          Choose an Option
+        </h2>
+
+        <p className="mt-1 text-sm text-gray-500">
+          Select your preferred delivery and payment method
+        </p>
       </div>
 
-      {/* <div className='flex gap-2 mt-1 mb-8 items-start'>
-        <Image src={Info} alt='info' />
-        <span style={{ fontWeight: 500, fontSize: '16px', color: '#8B8888' }}>Additional charges ₹ 49  will be added if the parcel need extra Carton box or tapes for safety.
-        </span>
-      </div> */}
+      {/* DELIVERY OPTIONS */}
+      <div className="space-y-4">
 
-      <div className="mt-auto pt-4">
-        {/* New Payment Method Selection UI */}
-        <div className="mb-4">
-          <h3 className="font-bold mb-2 text-lg">Payment Method</h3>
-          <div className="grid grid-cols-2 gap-4">
-            {/* Online Payment Option */}
-            <label
-              className={`flex items-center p-4 border rounded-lg cursor-pointer transition-all duration-300 ${paymentMethod === 'online' ? 'border-[#0d75eb80] bg-black-50 ' : 'border-gray-300 hover:border-gray-400'}`}
-            >
-              <input
-                type="radio"
-                name="paymentMethod"
-                value="online"
-                checked={paymentMethod === 'online'}
-                onChange={(e) => { setPaymentMethod('online'); setCashPaymentType(''); }}
-                className="hidden" // Hide default radio button
-              />
-              <div className="flex items-center flex-grow">
-                {/* <div className={`w-5 h-5 rounded-full border-2 mr-3 flex items-center justify-center transition-all duration-300 ${paymentMethod === 'online' ? 'border-[#0d75eb80] bg-black-600' : 'border-gray-400'}`}>
-                  {paymentMethod === 'online' && <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>}
-                </div> */}
-                <span className={`font-semibold ${paymentMethod === 'online' ? 'text-black-700' : 'text-gray-700'}`}>Online Payment</span>
-              </div>
-            </label>
+        {deliveryOptions
+          .filter(
+            (option) =>
+              option.id !==
+              "Standard"
+          )
+          .map(
+            (
+              option: {
+                id: string;
+                icon: string;
+                title: string;
+                description: string;
+                price: number;
+                pickup: string;
+              }
+            ) => (
+              <div
+                key={option.id}
+                className={`
+                  flex
+                  cursor-pointer
+                  items-center
 
-            {/* Cash Payment Option */}
-            <label
-              className={`flex items-center p-4 border rounded-lg cursor-pointer transition-all duration-300 ${paymentMethod === 'cash' ? 'border-[#0d75eb80] bg-black-50 ' : 'border-gray-300 hover:border-gray-400'}`}
-            >
-              <input
-                type="radio"
-                name="paymentMethod"
-                value="cash"
-                checked={paymentMethod === 'cash'}
-                onChange={(e) => { setPaymentMethod('cash'); setCashPaymentType(''); }}
-                className="hidden" // Hide default radio button
-              />
-              <div className="flex items-center flex-grow">
-                {/* <div className={`w-5 h-5 rounded-full border-2 mr-3 flex items-center justify-center transition-all duration-300 ${paymentMethod === 'cash' ? 'border-[#0d75eb80] bg-black-600' : 'border-gray-400'}`}>
-                  {paymentMethod === 'cash' && <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>}
-                </div> */}
-                <span className={`font-semibold ${paymentMethod === 'cash' ? 'text-black-700' : 'text-gray-700'}`}>Cash on Delivery/Pickup</span>
-              </div>
-            </label>
-          </div>
+                  rounded-2xl
+                  border
 
-          {paymentMethod === 'cash' && (
-            <div className="mt-4 p-4 border rounded-lg bg-gray-50 border-gray-200">
-              <h4 className="font-semibold mb-2 text-md">Payment Type:</h4>
-              <div className="grid grid-cols-2 gap-4">
-                {/* COD Option */}
-                <label
-                  className={`flex items-center p-3 border rounded-lg cursor-pointer transition-all duration-300 ${cashPaymentType === 'COD' ? 'border-[#0d75eb80] bg-black-50 ' : 'border-gray-300 hover:border-gray-400'}`}
-                >
-                  <input
-                    type="radio"
-                    name="cashPaymentType"
-                    value="COD"
-                    checked={cashPaymentType === 'COD'}
-                    onChange={(e) => setCashPaymentType('COD')}
-                    className="hidden"
+                  p-4
+
+                  transition-all
+                  duration-200
+
+                  hover:shadow-md
+
+                  ${
+                    selectedOption &&
+                    selectedOption.id ===
+                      option.id
+                      ? `
+                        border-black
+                        bg-gray-50
+                      `
+                      : `
+                        border-gray-200
+                        bg-white
+                      `
+                  }
+                `}
+                onClick={() =>
+                  setSelectedOption(
+                    option
+                  )
+                }
+              >
+                {/* ICON */}
+                <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl bg-[#F7F7F7]">
+                  <Image
+                    src={option.icon}
+                    alt={option.title}
+                    width={58}
+                    height={58}
                   />
-                  <div className="flex items-center flex-grow">
-                    {/* <div className={`w-5 h-5 rounded-full border-2 mr-3 flex items-center justify-center transition-all duration-300 ${cashPaymentType === 'COD' ? 'border-[#0d75eb80] bg-black-600' : 'border-gray-400'}`}>
-                      {cashPaymentType === 'COD' && <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>}
-                    </div> */}
-                    <span className={`font-semibold ${cashPaymentType === 'COD' ? 'text-black-700' : 'text-gray-700'}`}>COD</span>
-                  </div>
-                </label>
+                </div>
 
-                {/* COP Option */}
-                <label
-                  className={`flex items-center p-3 border rounded-lg cursor-pointer transition-all duration-300 ${cashPaymentType === 'COP' ? 'border-[#0d75eb80] bg-black-50 ' : 'border-gray-300 hover:border-gray-400'}`}
-                >
-                  <input
-                    type="radio"
-                    name="cashPaymentType"
-                    value="COP"
-                    checked={cashPaymentType === 'COP'}
-                    onChange={(e) => setCashPaymentType('COP')}
-                    className="hidden"
-                  />
-                  <div className="flex items-center flex-grow">
-                    {/* <div className={`w-5 h-5 rounded-full border-2 mr-3 flex items-center justify-center transition-all duration-300 ${cashPaymentType === 'COP' ? 'border-[#0d75eb80] bg-black-600' : 'border-gray-400'}`}>
-                      {cashPaymentType === 'COP' && <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>}
-                    </div> */}
-                    <span className={`font-semibold ${cashPaymentType === 'COP' ? 'text-black-700' : 'text-gray-700'}`}>COP</span>
+                {/* CONTENT */}
+                <div className="ml-5 flex-1">
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-2xl font-bold">
+                      {option.title}
+                    </h2>
+
+                    <Image
+                      src={SmallInfo}
+                      alt="info"
+                      width={14}
+                      height={14}
+                      className="cursor-pointer"
+                      onClick={(
+                        e
+                      ) => {
+                        e.stopPropagation();
+
+                        setClickedInfo(
+                          true
+                        );
+                      }}
+                    />
                   </div>
-                </label>
+
+                  <p className="mt-1 text-sm text-gray-500">
+                    {
+                      option.description
+                    }
+                  </p>
+                </div>
+
+                {/* PRICE */}
+                <div className="text-right">
+                  <p className="text-3xl font-bold">
+                    ₹
+                    {
+                      option.price
+                    }
+                  </p>
+                </div>
               </div>
-            </div>
+            )
           )}
-        </div>
-        {/* End New Payment Method Selection UI */}
-        <div className="mb-4 cursor-pointer" >
-          <label className="flex items-center justify-between">
-            <div className="flex items-center">
+      </div>
+
+      {/* NOTE */}
+      <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#F8F8F8] px-4 py-3">
+        <Image
+          src={InfoIcon}
+          alt="info"
+          width={14}
+          height={14}
+        />
+
+        <p className="text-sm text-gray-500">
+          Book before 3pm
+          for same day
+          pickup and
+          delivery.
+        </p>
+      </div>
+
+      {/* PREMIUM */}
+      {!isPremium && (
+        <div className="mt-5 rounded-2xl border border-gray-200 bg-white p-4">
+
+          <div className="flex items-start gap-4">
+
+            {/* CHECKBOX */}
+            <label className="relative mt-1 flex cursor-pointer items-center">
               <input
                 type="checkbox"
-                className="hidden"
-                checked={isSecured}
-                onChange={() => setIsSecured(!isSecured)}
+                className="peer sr-only"
+                checked={
+                  isSecured
+                }
+                onChange={() =>
+                  setIsSecured(
+                    !isSecured
+                  )
+                }
               />
-              <div className={`w-6 h-6 rounded-md border-2 flex items-center justify-center transition-all duration-300 ${isSecured ? 'border-blue' : 'border-gray-400'}`}>
-                {isSecured && <Image src={Tick} alt="checked" width={16} height={16} />}
+
+              <div
+                className="
+                  flex
+                  h-6
+                  w-6
+                  items-center
+                  justify-center
+                  rounded-md
+                  bg-gray-300
+                  transition-all
+
+                  peer-checked:bg-black
+                "
+              >
+                {isSecured && (
+                  <svg
+                    className="h-4 w-4 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                )}
               </div>
-              <span className="ml-3 text-lg font-bold">Secure your package for just ₹99</span>
-              <Image src={Info} alt="info" width={20} height={20} className="ml-2" />
+            </label>
+
+            {/* CONTENT */}
+            <div className="flex-1">
+              <div className="flex items-center gap-2">
+                <p className="text-lg font-bold">
+                  Add Premium
+                  Packaging at
+                  just ₹49
+                </p>
+
+                <Image
+                  src={SmallInfo}
+                  onClick={() =>
+                    setShowPremiumInfo(
+                      !showPremiumInfo
+                    )
+                  }
+                  alt="info"
+                  width={14}
+                  height={14}
+                  className="cursor-pointer"
+                />
+              </div>
+
+              <p className="mt-1 text-sm text-gray-500">
+                Extra protection
+                for fragile
+                packages
+              </p>
             </div>
-          </label>
-          <p className="text-sm text-gray-500 mt-1 ml-9" style={{ fontWeight: 500, fontSize: '16px', color: '#8B8888' }}>Claim upto ₹499 in case of loss or damage</p>
-        </div>
-        <div className="p-4 bg-gray-50 rounded-lg shadow-xl" style={{ border: '1px solid #D4D1D8' }}>
-          <div className="flex justify-between items-center">
-            <h3 className="font-bold">Total</h3>
-            <p className="text-lg font-bold">₹ {selectedOption ? selectedOption.price : 0}</p>
           </div>
-          <div className="flex justify-between items-center mt-2">
-            <a href="#" className="text-black-600 text-sm font-semibold">Apply Coupon Code &#x25BE;</a>
+        </div>
+      )}
+
+      {/* COUPON */}
+      <button
+        className="
+          mt-5
+          flex
+          w-full
+          items-center
+          gap-3
+
+          rounded-2xl
+
+          bg-[#F7F7F7]
+
+          p-4
+
+          font-semibold
+
+          transition-all
+
+          hover:bg-[#EFEFEF]
+        "
+        onClick={() =>
+          gotoPromo()
+        }
+      >
+        <Image
+          src={CouponIcon}
+          alt="coupon"
+          width={24}
+          height={24}
+        />
+
+        <span className="text-lg">
+          {promoCode
+            ? "Coupon Code Applied"
+            : "Apply Coupon Code"}
+        </span>
+
+        <ChevronRight className="ml-auto h-5 w-5" />
+      </button>
+    </div>
+
+    {/* FOOTER */}
+    <div className="mt-4 shrink-0 rounded-3xl border border-gray-200 bg-white p-5">
+
+      {/* TOTAL */}
+      <div className="mb-5 flex items-center justify-between">
+
+        <div className="flex items-center gap-2">
+          <h2 className="text-3xl font-bold">
+            Total
+          </h2>
+
+          <Image
+            src={SmallInfo}
+            alt="info"
+            width={14}
+            height={14}
+            className="cursor-pointer"
+            onClick={() =>
+              setShowTotalInfo(
+                true
+              )
+            }
+          />
+        </div>
+
+        <div className="flex items-end gap-2">
+          {promoCode &&
+            promoPrice >
+              0 && (
+              <div className="text-3xl font-bold">
+                ₹
+                {
+                  promoPrice
+                }
+              </div>
+            )}
+
+          <div
+            className={`text-3xl font-bold ${
+              promoCode
+                ? "text-gray-400 line-through"
+                : ""
+            }`}
+          >
+            ₹
+            {
+              unDiscountedPrice
+            }
+          </div>
+        </div>
+      </div>
+
+      {/* CASH OPTIONS */}
+      <div className="grid grid-cols-2 gap-4">
+
+        {/* PICKUP */}
+        <button
+          onClick={() => {
+            setCashPaymentType(
+              "COP"
+            );
+
+            handlePayment(
+              "cash",
+              "pickup"
+            );
+          }}
+          disabled={
+            paymentProgress
+          }
+          className="
+            flex
+            items-center
+            justify-center
+            gap-3
+
+            rounded-2xl
+
+            bg-black
+
+            py-5
+
+            text-xl
+            font-bold
+            text-white
+
+            transition-all
+
+            hover:bg-gray-800
+
+            disabled:opacity-60
+          "
+        >
+          {renderCashIcon()}
+
+          Pickup
+        </button>
+
+        {/* DELIVERY */}
+        <button
+          onClick={() => {
+            setCashPaymentType(
+              "COD"
+            );
+
+            handlePayment(
+              "cash",
+              "delivery"
+            );
+          }}
+          disabled={
+            paymentProgress
+          }
+          className="
+            flex
+            items-center
+            justify-center
+            gap-3
+
+            rounded-2xl
+
+            bg-black
+
+            py-5
+
+            text-xl
+            font-bold
+            text-white
+
+            transition-all
+
+            hover:bg-gray-800
+
+            disabled:opacity-60
+          "
+        >
+          {renderCashIcon()}
+
+          Delivery
+        </button>
+      </div>
+    </div>
+
+    {/* DELIVERY INFO MODAL */}
+    {clickedInfo && (
+      <div
+        className="
+          fixed
+          inset-0
+          z-50
+
+          flex
+          items-center
+          justify-center
+
+          bg-black/40
+          backdrop-blur-sm
+        "
+        onClick={() =>
+          setClickedInfo(false)
+        }
+      >
+        <div
+          className="
+            relative
+
+            w-full
+            max-w-[650px]
+
+            rounded-3xl
+
+            bg-white
+
+            p-6
+
+            shadow-2xl
+          "
+          onClick={(e) =>
+            e.stopPropagation()
+          }
+        >
+          {/* CLOSE */}
+          <button
+            onClick={() =>
+              setClickedInfo(false)
+            }
+            className="
+              absolute
+              right-5
+              top-5
+
+              flex
+              h-10
+              w-10
+              items-center
+              justify-center
+
+              rounded-full
+
+              bg-gray-100
+
+              text-xl
+              font-bold
+
+              transition-all
+
+              hover:bg-gray-200
+            "
+          >
+            ×
+          </button>
+
+          {/* TITLE */}
+          <h2 className="mb-5 text-2xl font-bold">
+            Package Information
+          </h2>
+
+          {/* CONTENT */}
+          <div className="max-h-[70vh] overflow-y-auto pr-2">
+
+            <Image
+              src={PackageDimesion}
+              alt="dimension"
+              className="mb-6 rounded-2xl"
+            />
+
+            <RestrictedItem />
+          </div>
+
+          {/* FOOTER */}
+          <div className="mt-6 flex justify-end">
             <button
-              onClick={() => handlePayment('cash', 'delivery')}
-              className="bg-black text-white px-8 py-3 rounded-lg hover:bg-gray-800 font-semibold"
+              onClick={() =>
+                setClickedInfo(false)
+              }
+              className="
+                rounded-2xl
+
+                bg-black
+
+                px-8
+                py-3
+
+                font-semibold
+                text-white
+
+                transition-all
+
+                hover:bg-gray-800
+              "
             >
-              Proceed to pay
+              Okay
             </button>
           </div>
         </div>
-        <p className="mt-2" style={{ fontWeight: 500, fontSize: '16px', color: '#8B8888' }}>*Delivery date is calculated after the date of pickup.</p>
       </div>
-      <LoginPopup isOpen={isLoginPopupOpen} onClose={() => setIsLoginPopupOpen(false)} />
-    </div>
-  );
+    )}
+
+    {/* TOTAL MODAL */}
+    {showTotalInfo && (
+      <div
+        className="
+          fixed
+          inset-0
+          z-50
+
+          flex
+          items-center
+          justify-center
+
+          bg-black/40
+          backdrop-blur-sm
+        "
+        onClick={() =>
+          setShowTotalInfo(false)
+        }
+      >
+        <div
+          className="
+            relative
+
+            w-full
+            max-w-[520px]
+
+            rounded-3xl
+
+            bg-white
+
+            p-6
+
+            shadow-2xl
+          "
+          onClick={(e) =>
+            e.stopPropagation()
+          }
+        >
+          {/* CLOSE */}
+          <button
+            onClick={() =>
+              setShowTotalInfo(false)
+            }
+            className="
+              absolute
+              right-5
+              top-5
+
+              flex
+              h-10
+              w-10
+              items-center
+              justify-center
+
+              rounded-full
+
+              bg-gray-100
+
+              text-xl
+              font-bold
+
+              transition-all
+
+              hover:bg-gray-200
+            "
+          >
+            ×
+          </button>
+
+          {/* TITLE */}
+          <h2 className="mb-6 text-2xl font-bold">
+            Price Breakdown
+          </h2>
+
+          {/* BREAKDOWN */}
+          <div className="space-y-4">
+
+            <div className="flex justify-between">
+              <span className="text-gray-600">
+                Delivery Amount
+              </span>
+
+              <span className="font-semibold">
+                ₹{ogPrice}
+              </span>
+            </div>
+
+            {isPremium && (
+              <div className="flex justify-between">
+                <span className="text-gray-600">
+                  Premium Package
+                </span>
+
+                <span className="font-semibold">
+                  + ₹49
+                </span>
+              </div>
+            )}
+
+            {needCover && (
+              <div className="flex justify-between">
+                <span className="text-gray-600">
+                  Added Cover
+                </span>
+
+                <span className="font-semibold">
+                  + ₹9
+                </span>
+              </div>
+            )}
+
+            {isSecured && (
+              <div className="flex justify-between">
+                <span className="text-gray-600">
+                  Package Protection
+                </span>
+
+                <span className="font-semibold">
+                  + ₹49
+                </span>
+              </div>
+            )}
+
+            {promoCode && (
+              <div className="flex justify-between text-green-600">
+                <span>
+                  Coupon Applied
+                </span>
+
+                <span className="font-semibold">
+                  - ₹
+                  {unDiscountedPrice -
+                    promoPrice}
+                </span>
+              </div>
+            )}
+
+            <div className="border-t pt-4">
+              <div className="flex justify-between text-2xl font-bold">
+                <span>Total</span>
+
+                <span>
+                  ₹{promoPrice}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* FOOTER */}
+          <div className="mt-8 flex justify-end">
+            <button
+              onClick={() =>
+                setShowTotalInfo(false)
+              }
+              className="
+                rounded-2xl
+
+                bg-black
+
+                px-8
+                py-3
+
+                font-semibold
+                text-white
+
+                transition-all
+
+                hover:bg-gray-800
+              "
+            >
+              Okay
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {/* MODALS */}
+    <PremiumInfoModal
+      isOpen={
+        showPremiumInfo
+      }
+      onClose={() =>
+        setShowPremiumInfo(
+          false
+        )
+      }
+    />
+
+    <LoginPopup
+      isOpen={
+        isLoginPopupOpen
+      }
+      onClose={() =>
+        setIsLoginPopupOpen(
+          false
+        )
+      }
+    />
+  </div>
+);
 }

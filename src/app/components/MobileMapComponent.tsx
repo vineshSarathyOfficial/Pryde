@@ -123,64 +123,176 @@ const MobileMapComponent: React.FC<MobileMapComponentProps> = ({ isOpen, onClose
 
   if (!isOpen) return null;
 
-  return (
-    <div className="fixed inset-0 bg-white flex flex-col z-50">
-      <Navbar />
-      <div className="relative flex-grow">
-        <div ref={mapRef} className="w-full h-full"></div>
-        {/* Close button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 left-4 p-2 bg-white rounded-full shadow-md z-10"
-        >
-          <X className="w-6 h-6" />
-        </button>
-        {/* Locate Me button */}
-        <button
-          onClick={() => {
-            if (navigator.geolocation) {
-              navigator.geolocation.getCurrentPosition(
-                async (position) => {
-                  const { latitude, longitude } = position.coords;
-                  const newLatLng = new google.maps.LatLng(latitude, longitude);
-                  if (map) {
-                    map.setCenter(newLatLng);
-                    map.setZoom(15); // Zoom in to the user's location
-                  }
-                  if (marker) {
-                    marker.position = newLatLng;
-                    setSelectedPosition(newLatLng);
-                  }
-                },
-                (error) => {
-                  console.error('Error getting current location:', error);
+return (
+  <div className="fixed inset-0 z-50 overflow-hidden bg-black">
+
+    {/* MAP */}
+    <div
+      ref={mapRef}
+      className="absolute inset-0"
+    />
+
+    {/* TOP CONTROLS */}
+    <div className="absolute left-4 right-4 top-4 z-20 flex items-center justify-between">
+
+      {/* CLOSE */}
+      <button
+        onClick={onClose}
+        className="
+          flex
+          h-12
+          w-12
+          items-center
+          justify-center
+
+          rounded-2xl
+
+          bg-white/90
+
+          shadow-xl
+
+          backdrop-blur-md
+        "
+      >
+        <X className="h-5 w-5 text-black" />
+      </button>
+
+      {/* LOCATE */}
+      <button
+        onClick={() => {
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              async (
+                position
+              ) => {
+                const {
+                  latitude,
+                  longitude,
+                } =
+                  position.coords;
+
+                const newLatLng =
+                  new google.maps.LatLng(
+                    latitude,
+                    longitude
+                  );
+
+                if (map) {
+                  map.setCenter(
+                    newLatLng
+                  );
+
+                  map.setZoom(
+                    15
+                  );
                 }
-              );
-            } else {
-              console.error('Geolocation is not supported by this browser.');
-            }
-          }}
-          className="absolute bottom-4 right-4 p-3 bg-white rounded-full shadow-md z-10"
-        >
-          <Locate className="w-6 h-6" />
-        </button>
-      </div>
-      <div className="bg-white p-4 shadow-lg">
-        <h2 className="text-xl font-bold mb-2">
-          {selectedAddress.split(',')[0] || 'Selected Location'}
-        </h2>
-        <p className="text-gray-600 text-sm mb-4">
-          {selectedAddress}
-        </p>
-        <button
-          onClick={handleConfirm}
-          className="w-full py-3 bg-black text-white rounded-lg text-lg font-semibold"
-        >
-          Confirm
-        </button>
-      </div>
+
+                if (marker) {
+                  marker.position =
+                    newLatLng;
+
+                  setSelectedPosition(
+                    newLatLng
+                  );
+                }
+              }
+            );
+          }
+        }}
+        className="
+          flex
+          h-12
+          w-12
+          items-center
+          justify-center
+
+          rounded-2xl
+
+          bg-black
+
+          text-white
+
+          shadow-2xl
+        "
+      >
+        <Locate className="h-5 w-5" />
+      </button>
     </div>
-  );
+
+    {/* BOTTOM SHEET */}
+    <div
+      className="
+        absolute
+        bottom-0
+        left-0
+        right-0
+
+        z-20
+
+        rounded-t-[32px]
+
+        bg-white
+
+        px-5
+        pb-8
+        pt-4
+
+        shadow-[0_-10px_40px_rgba(0,0,0,0.12)]
+      "
+    >
+      {/* HANDLE */}
+      <div className="mb-4 flex justify-center">
+        <div className="h-1.5 w-14 rounded-full bg-gray-300" />
+      </div>
+
+      {/* LABEL */}
+      <p className="text-xs font-semibold uppercase tracking-[1.5px] text-gray-400">
+        Selected Location
+      </p>
+
+      {/* TITLE */}
+      <h2 className="mt-2 line-clamp-1 text-[22px] font-bold leading-7 text-black">
+        {selectedAddress
+          .split(",")[0]
+          ?.trim() ||
+          "Selected Location"}
+      </h2>
+
+      {/* ADDRESS */}
+      <p className="mt-2 line-clamp-2 text-sm leading-6 text-gray-500">
+        {selectedAddress}
+      </p>
+
+      {/* CTA */}
+      <button
+        onClick={handleConfirm}
+        className="
+          mt-5
+
+          w-full
+
+          rounded-2xl
+
+          bg-black
+
+          py-4
+
+          text-base
+          font-semibold
+          text-white
+
+          shadow-lg
+
+          transition-all
+
+          active:scale-[0.98]
+        "
+      >
+        Confirm Location
+      </button>
+    </div>
+  </div>
+);
 };
 
 export default MobileMapComponent;

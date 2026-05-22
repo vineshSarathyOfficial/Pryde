@@ -51,138 +51,232 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
     }
     router.push('/delivery-details');
   };
-  return (
-    <div className="flex min-h-[calc(100dvh-80px)] flex-col bg-white p-4">
-      {/* SCROLLABLE CONTENT */}
-      <div className="flex-1 overflow-y-auto pb-4">
-        {/* HERO */}
-        <div className="mb-8 text-left">
-          <p
-            className="mt-8 text-gray-600"
-            style={{ fontSize: "18px" }}
-          >
-            Same-Day Intra-City
-          </p>
+return (
+  <div className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden bg-[#FAFAFA] px-4 pt-4">
 
-          <h1
-            className="text-black"
-            style={{
-              fontSize: "35px",
-              fontWeight: 700,
-            }}
-          >
-            Door to Door
-          </h1>
+    {/* HERO */}
+    <div className="rounded-[28px] bg-black px-5 py-6 text-white">
 
-          <h1
-            className="text-black"
-            style={{
-              fontSize: "35px",
-              fontWeight: 700,
-            }}
-          >
-            Courier Delivery
-          </h1>
-        </div>
+      <p className="text-xs font-medium tracking-[2px] text-gray-400">
+        SAME DAY DELIVERY
+      </p>
 
-        {/* TABS */}
-        <div className="mb-8 flex gap-4">
-          {/* SEND */}
-          <button
-            className={`flex w-1/2 items-center justify-center gap-2 rounded-2xl py-3 font-bold transition-all duration-300 ${activeTab === "send"
-                ? "bg-black text-white shadow-md"
-                : "border border-black bg-white text-black"
-              }`}
-            onClick={() =>
-              setActiveTab("send")
+      <h1 className="mt-2 text-[30px] font-bold leading-[36px]">
+        Door to Door
+        <br />
+        Courier Delivery
+      </h1>
+
+      <p className="mt-3 text-sm text-gray-300">
+        Fast, secure and affordable delivery.
+      </p>
+    </div>
+
+    {/* TABS */}
+    <div className="mt-4 rounded-2xl bg-white p-2 shadow-sm">
+
+      <div className="flex gap-2">
+
+        {/* SEND */}
+        <button
+          className={`
+            flex
+            flex-1
+            items-center
+            justify-center
+
+            gap-2
+
+            rounded-2xl
+
+            py-3
+
+            text-sm
+            font-semibold
+
+            transition-all
+
+            ${
+              activeTab ===
+              "send"
+                ? `
+                  bg-black
+                  text-white
+                `
+                : `
+                  text-gray-500
+                `
             }
-          >
-            <Image
-              src={
-                activeTab === "send"
-                  ? ScootSelected
-                  : Scoot
-              }
-              alt="Send Parcel"
-              width={24}
-              height={24}
-            />
-
-            <span>Send Parcel</span>
-          </button>
-
-          {/* TRACK */}
-          <button
-            className={`flex w-1/2 items-center justify-center gap-2 rounded-2xl py-3 font-bold transition-all duration-300 ${activeTab === "track"
-                ? "bg-black text-white shadow-md"
-                : "border border-black bg-white text-black"
-              }`}
-            onClick={() =>
-              setActiveTab("track")
+          `}
+          onClick={() =>
+            setActiveTab("send")
+          }
+        >
+          <Image
+            src={
+              activeTab ===
+              "send"
+                ? ScootSelected
+                : Scoot
             }
-          >
-            <Image
-              src={
-                activeTab === "track"
-                  ? PackSelected
-                  : Pack
+            alt="Send Parcel"
+            width={20}
+            height={20}
+          />
+
+          <span>Send</span>
+        </button>
+
+        {/* TRACK */}
+        <button
+          className={`
+            flex
+            flex-1
+            items-center
+            justify-center
+
+            gap-2
+
+            rounded-2xl
+
+            py-3
+
+            text-sm
+            font-semibold
+
+            transition-all
+
+            ${
+              activeTab ===
+              "track"
+                ? `
+                  bg-black
+                  text-white
+                `
+                : `
+                  text-gray-500
+                `
+            }
+          `}
+          onClick={() =>
+            setActiveTab("track")
+          }
+        >
+          <Image
+            src={
+              activeTab ===
+              "track"
+                ? PackSelected
+                : Pack
+            }
+            alt="Track Parcel"
+            width={20}
+            height={20}
+          />
+
+          <span>Track</span>
+        </button>
+      </div>
+    </div>
+
+    {/* MAIN CARD */}
+    <div className="mt-4 flex-1 rounded-[28px] bg-white p-4 shadow-sm">
+
+      {activeTab === "send" ? (
+        <div className="space-y-4">
+
+          {/* PICKUP */}
+          <div>
+            <p className="mb-2 text-sm font-semibold text-gray-700">
+              Pickup Location
+            </p>
+
+            <GoogleMapAutoSuggestion
+              apiKey={apiKey}
+              placeholder="Enter Pickup Location"
+              value={pickUpDetails}
+              onChange={
+                setPickUpDetails
               }
-              alt="Track Parcel"
-              width={24}
-              height={24}
+              onPinClick={() =>
+                setIsPickupMapOpen(
+                  true
+                )
+              }
+              iconColor="text-green-500"
+              isMobile={true}
             />
-
-            <span>Track Parcel</span>
-          </button>
-        </div>
-
-        {/* SEND TAB */}
-        {activeTab === "send" ? (
-          <div className="space-y-4">
-            {/* PICKUP */}
-            <div className="relative">
-              <GoogleMapAutoSuggestion
-                apiKey={apiKey}
-                placeholder="Enter Pickup Location"
-                value={pickUpDetails}
-                onChange={
-                  setPickUpDetails
-                }
-                onPinClick={() =>
-                  setIsPickupMapOpen(
-                    true
-                  )
-                }
-                iconColor="text-green-500"
-                isMobile={true}
-              />
-            </div>
-
-            {/* DROP */}
-            <div className="relative">
-              <GoogleMapAutoSuggestion
-                apiKey={apiKey}
-                placeholder="Enter Delivery Location"
-                value={dropDetails}
-                onChange={setDropDetails}
-                onPinClick={() =>
-                  setIsDropMapOpen(true)
-                }
-                iconColor="text-red-500"
-                isMobile={true}
-              />
-            </div>
           </div>
-        ) : (
-          /* TRACK TAB */
-          <div className="space-y-4">
+
+          {/* DROP */}
+          <div>
+            <p className="mb-2 text-sm font-semibold text-gray-700">
+              Delivery Location
+            </p>
+
+            <GoogleMapAutoSuggestion
+              apiKey={apiKey}
+              placeholder="Enter Delivery Location"
+              value={dropDetails}
+              onChange={
+                setDropDetails
+              }
+              onPinClick={() =>
+                setIsDropMapOpen(
+                  true
+                )
+              }
+              iconColor="text-red-500"
+              isMobile={true}
+            />
+          </div>
+
+          {/* SMALL INFO */}
+          {/* <div className="rounded-2xl bg-[#F7F7F7] p-3">
+            <p className="text-xs leading-5 text-gray-500">
+              Pickup within 30 mins after booking.
+            </p>
+          </div> */}
+        </div>
+      ) : (
+        <div className="space-y-4">
+
+          <div>
+            <p className="mb-2 text-sm font-semibold text-gray-700">
+              Tracking ID
+            </p>
+
             <div className="relative">
-              <Package className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 transform text-orange-500" />
+
+              <Package className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-orange-500" />
 
               <input
                 type="text"
                 placeholder="Enter Tracking ID"
-                className="h-[56px] w-full rounded-2xl border border-gray-200 bg-[#F3F3F3] py-3 pl-10 pr-4 text-gray-900 placeholder-gray-500 outline-none focus:border-black"
+                className="
+                  h-[56px]
+                  w-full
+
+                  rounded-2xl
+
+                  border
+                  border-gray-200
+
+                  bg-[#F7F7F7]
+
+                  py-3
+                  pl-12
+                  pr-4
+
+                  text-gray-900
+
+                  placeholder-gray-400
+
+                  outline-none
+
+                  focus:border-black
+                  focus:bg-white
+                "
                 onChange={(e) =>
                   setOrderId(
                     e.target.value
@@ -191,45 +285,88 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
                 value={orderId}
               />
             </div>
+          </div>
 
-            <p className="text-xs text-gray-400">
-              Enter last 7 characters
-              of tracking ID
+          <div className="rounded-2xl bg-[#F7F7F7] p-3">
+            <p className="text-xs leading-5 text-gray-500">
+              Enter last 7 characters of your tracking ID.
             </p>
           </div>
-        )}
-      </div>
-
-      {/* FIXED CTA */}
-      <div className="sticky bottom-0 bg-white pt-3">
-        {activeTab === "send" ? (
-          <button
-            onClick={() =>
-              handleNextClick()
-            }
-            className={`w-full rounded-2xl py-4 font-semibold text-white shadow-lg transition active:scale-[0.98] ${"bg-black"
-              }`}
-          >
-            Next
-          </button>
-        ) : (
-          <button
-            disabled={
-              orderId.length !== 7
-            }
-            onClick={() =>
-              router.push(
-                "/track-order?orderId=" +
-                orderId
-              )
-            }
-            className={`w-full rounded-2xl py-4 font-semibold text-white shadow-lg transition active:scale-[0.98] bg-black
-              `}
-          >
-            Track Order
-          </button>
-        )}
-      </div>
+        </div>
+      )}
     </div>
-  );
+
+    {/* CTA */}
+    <div className="pb-4 pt-4">
+
+      {activeTab === "send" ? (
+        <button
+          onClick={() =>
+            handleNextClick()
+          }
+          className="
+            w-full
+
+            rounded-2xl
+
+            bg-black
+
+            py-4
+
+            text-base
+            font-semibold
+            text-white
+
+            shadow-lg
+
+            transition-all
+
+            active:scale-[0.98]
+          "
+        >
+          Continue
+        </button>
+      ) : (
+        <button
+          onClick={() =>{
+            if(orderId.length !== 7){
+              showNotification({
+                message: "Please enter a valid tracking ID",
+                type: "error",
+              });
+              return;
+            }
+            router.push(
+              "/track-order?orderId=" +
+                orderId
+            )
+          }}
+          className="
+            w-full
+
+            rounded-2xl
+
+            bg-black
+
+            py-4
+
+            text-base
+            font-semibold
+            text-white
+
+            shadow-lg
+
+            transition-all
+
+            active:scale-[0.98]
+
+            disabled:opacity-50
+          "
+        >
+          Track Order
+        </button>
+      )}
+    </div>
+  </div>
+);
 };

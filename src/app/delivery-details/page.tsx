@@ -23,6 +23,9 @@ export default function DeliveryDetails() {
   const router = useRouter();
   const [senderEnableOTP, setSenderEnableOTP] = useState(false);
   const [receiverEnableOTP, setReceiverEnableOTP] = useState(false);
+    const [useYourSenderDetails, setUseYourSenderDetails] = useState(false);
+    const [useYourReceiverDetails, setUseYourReceiverDetails] = useState(false);
+    const { full_name, phone } = useProfileStore();
   const [otpTimer, setOtpTimer] = useState(0); // New state for OTP timer
   const [isPhoneVerified, setIsPhoneVerified] = useState(false); // New state for phone verification
   const [user, setUser] = useState<any>(null);
@@ -31,7 +34,6 @@ export default function DeliveryDetails() {
   //   setIsPhoneVerified(true)
   //   // showNotification({ message: 'Your mobile number is already verified', type: 'info' });
   // }), [isPhoneVerified]);
-  const { id, setProfile } = useProfileStore();
   const { pickUpDetails, dropDetails, setPickUpDetails, setDropDetails } = useLocationStore();
 
   //  useEffect(()=>{
@@ -111,166 +113,436 @@ export default function DeliveryDetails() {
       })
     }
   }
+
+      const handleUseYourSenderDetails = () => {
+        const newValue = !useYourSenderDetails;
+        setUseYourSenderDetails(newValue);
+        if (newValue) {
+            setPickUpDetails({
+                ...pickUpDetails,
+                name: full_name ?? '',
+                phone: phone ? phone : '',
+            })
+        } else {
+            setPickUpDetails({
+                ...pickUpDetails,
+                name: '',
+                phone: '',
+            })
+        }
+    }
+    const handleUseYourReceiverDetails = () => {
+        const newValue = !useYourReceiverDetails;
+        setUseYourReceiverDetails(newValue);
+        if (newValue) {
+            setDropDetails({
+                ...dropDetails,
+                name: full_name ?? '',
+                phone: phone ? phone : '',
+            })
+        } else {
+            setDropDetails({
+                ...dropDetails,
+                name: '',
+                phone: '',
+            })
+        }
+    }
   if (isMobile) {
     return <MobileSenderReceiverDetails />;
   }
 
-  return (
-    <WrapperComponent>
-      <button onClick={() => router.push('/')} className="mb-4 text-gray-600 hover:text-black">
-        <Image src={LeftArrow} alt="Left Arrow" />
-      </button>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className='delivery-details-sections'>
-          <h2 className="text-xl font-semibold mb-4">Enter Pickup Details</h2>
+return (
+  <WrapperComponent>
+    <button
+      onClick={() => router.push("/")}
+      className="mb-4 text-gray-600 hover:text-black"
+    >
+      <Image
+        src={LeftArrow}
+        alt="Left Arrow"
+      />
+    </button>
+
+    <div className="grid grid-cols-2 gap-6">
+
+      {/* PICKUP */}
+      <div className="rounded-3xl border border-gray-200 bg-white p-6">
+
+        <h2 className="mb-6 text-2xl font-bold">
+          Enter Sender's Details
+        </h2>
+
+        <div className="space-y-4">
+
           <InputBlock
-            icon={<User />}
-            placeholder="user name"
+            icon={<User size={20} />}
+            placeholder="Enter your name"
+            required
             value={pickUpDetails.name}
-            onChange={(e) => setPickUpDetails({ name: e.target.value })}
+            onChange={(e) =>
+              setPickUpDetails({
+                name: e.target.value,
+              })
+            }
           />
+
           <InputBlock
-            icon={<MapPin />}
+            icon={<MapPin size={20} />}
             isInput={false}
-            placeholder="W4G9+856, Railway Station Road, East Tambaram, Chennai..."
+            placeholder="Pickup Address"
             required
+            readOnly={true}
             value={pickUpDetails.address}
-            onChange={(e) => setPickUpDetails({ address: e.target.value })}
+            onChange={(e) =>
+              setPickUpDetails({
+                address:
+                  e.target.value,
+              })
+            }
           />
-          <div className="flex gap-4 relative">
-            <>
-              <InputBlock
-                icon={<Phone />}
-                type={'number'}
-                placeholder="+91 7904451578"
-                required
-                value={pickUpDetails.phone}
-                onChange={(e) => setPickUpDetails({ phone: e.target.value })}
-              />
-              {/* {otpTimer > 0 && <span className='text-sm text-gray-500 resend-btn'>{`Resend in ${otpTimer}s`}</span>} */}
-            </>
 
-            <InputBlock
-              icon={<Landmark />}
-              placeholder="Door Number"
-              required
-              value={pickUpDetails.doorNumber}
-              onChange={(e) => setPickUpDetails({ doorNumber: e.target.value })}
-            />
-          </div>
-          {/* <div className='flex'>
-            {isPhoneVerified ? <VerifiedIcon className='text-green-500 absolute right-[31px] top-[15px] z-10' size={20} /> : <button
-              onClick={handleSendOtp}
-              className='get-otp-btn disabled:opacity-50'
-              disabled={otpTimer > 0 || isPhoneVerified} // Disable button when timer is active or phone is verified
-            >
-              {otpTimer > 0 ? `Resend in ${otpTimer}s` : 'Get OTP'}
-            </button>}
-          </div> */}
-          <div className="flex gap-4">
-            <InputBlock
-              icon={<ClipboardList />}
-              placeholder="Instruction"
-              value={pickUpDetails.instruction}
-              onChange={(e) => setPickUpDetails({ instruction: e.target.value })}
-            />
-            {/* <InputBlock
-              icon={<CheckCircle />}
-              type={'number'}
-              placeholder={isPhoneVerified ? '****' : 'OTP'}
-              value={pickUpDetails.otp}
-              onChange={(e) => setPickUpDetails({ otp: e.target.value })}
-            /> */}
-            <div className="input-class-pryde rounded-lg flex items-center justify-center">
-              <label htmlFor="otp-toggle" className="relative flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  id="otp-toggle"
-                  className="sr-only peer"
-                  checked={senderEnableOTP}
-                  onChange={() => setSenderEnableOTP(!senderEnableOTP)}
-                />
-                <div className="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center peer-checked:bg-gray-600">
-                  {senderEnableOTP && (
-                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                    </svg>
-                  )}
-                </div>
-                <span className="ml-2 text-lg font-medium text-gray-900">OTP</span>
-              </label>
-            </div>
-
-          </div>
-        </div>
-        <div className='delivery-details-sections'>
-          <h2 className="text-xl font-semibold mb-4">Enter Drop Details</h2>
           <InputBlock
-            icon={<User />}
-            placeholder="user name"
-            value={dropDetails.name}
-            onChange={(e) => setDropDetails({ name: e.target.value })}
-          />
-          <InputBlock
-            icon={<MapPin />}
-            isInput={false}
-            placeholder="37QQ+JX5, Parry's Corner, George Town, Chennai..."
+            icon={<Phone size={20} />}
+            type="number"
+            placeholder="90000 00000"
             required
-            value={dropDetails.address}
-            onChange={(e) => setDropDetails({ address: e.target.value })}
+            value={pickUpDetails.phone}
+            onChange={(e) => {
+              const value =
+                e.target.value;
+
+              if (
+                value.length <= 10
+              ) {
+                setPickUpDetails({
+                  phone: value,
+                });
+              }
+            }}
+            maxLength={10}
+            pattern="[0-9]{10}"
           />
-          <div className="flex gap-4">
+
+          <div className="grid grid-cols-[3fr_1fr] gap-3">
+
             <InputBlock
-              icon={<Phone />}
-              type={'number'}
-              placeholder="+91 7904451578"
+              icon={
+                <Landmark size={20} />
+              }
+              placeholder="Door No"
               required
-              value={dropDetails.phone}
-              onChange={(e) => setDropDetails({ phone: e.target.value })}
+              value={
+                pickUpDetails.doorNumber
+              }
+              onChange={(e) =>
+                setPickUpDetails({
+                  doorNumber:
+                    e.target.value,
+                })
+              }
             />
-            <InputBlock
-              icon={<Landmark />}
-              placeholder="Door Number"
-              required
-              value={dropDetails.doorNumber}
-              onChange={(e) => setDropDetails({ doorNumber: e.target.value })}
-            />
-          </div>
-          <div className="flex gap-4">
-            <InputBlock
-              icon={<ClipboardList />}
-              placeholder="Instruction"
-              value={dropDetails.instruction}
-              onChange={(e) => setDropDetails({ instruction: e.target.value })}
-            />
-            <div className="input-class-pryde rounded-lg flex items-center justify-center">
-              <label htmlFor="otp-toggle-receiver" className="relative flex items-center cursor-pointer">
+
+            {/* OTP */}
+            <div className="input-class-pryde rounded-2xl border border-gray-200 bg-white flex items-center justify-center px-4">
+              <label className="relative flex items-center cursor-pointer">
                 <input
                   type="checkbox"
-                  id="otp-toggle-receiver"
                   className="sr-only peer"
-                  checked={receiverEnableOTP}
-                  onChange={() => setReceiverEnableOTP(!receiverEnableOTP)}
+                  checked={
+                    senderEnableOTP
+                  }
+                  onChange={() =>
+                    setSenderEnableOTP(
+                      !senderEnableOTP
+                    )
+                  }
                 />
-                <div className="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center peer-checked:bg-gray-600">
-                  {receiverEnableOTP && (
-                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+
+                <div className="w-6 h-6 bg-gray-300 rounded-full flex items-center justify-center peer-checked:bg-black transition-all">
+                  {senderEnableOTP && (
+                    <svg
+                      className="w-4 h-4 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M5 13l4 4L19 7"
+                      />
                     </svg>
                   )}
                 </div>
-                <span className="ml-2 text-lg font-medium text-gray-900">OTP</span>
+
+                <span className="ml-2 text-sm font-semibold">
+                  OTP
+                </span>
               </label>
             </div>
+          </div>
+
+          <InputBlock
+            icon={
+              <ClipboardList size={20} />
+            }
+            placeholder="Additional Instructions"
+            value={
+              pickUpDetails.instruction
+            }
+            onChange={(e) =>
+              setPickUpDetails({
+                instruction:
+                  e.target.value,
+              })
+            }
+          />
+
+          {/* USE MY CONTACT */}
+          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4">
+
+            <label className="flex cursor-pointer items-center">
+              <input
+                type="checkbox"
+                className="sr-only peer"
+                checked={
+                  useYourSenderDetails
+                }
+                onChange={() =>
+                  handleUseYourSenderDetails()
+                }
+              />
+
+              <div className="w-6 h-6 bg-gray-300 rounded-md flex items-center justify-center peer-checked:bg-black transition-all">
+                {useYourSenderDetails && (
+                  <svg
+                    className="w-4 h-4 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                )}
+              </div>
+
+              <span className="ml-3 text-sm font-semibold text-black">
+                Use My Contact
+              </span>
+            </label>
           </div>
         </div>
       </div>
 
-      <div className="flex justify-center mt-8" onClick={() => handleNextRoute()}>
-        <button className="pryde-btn-secondary bg-black text-white px-8 py-2 rounded-lg font-medium hover:bg-gray-800 transition">
-          Select Package
-        </button>
+      {/* DROP */}
+      <div className="rounded-3xl border border-gray-200 bg-white p-6">
+
+        <h2 className="mb-6 text-2xl font-bold">
+          Enter Receiver's Details
+        </h2>
+
+        <div className="space-y-4">
+
+          <InputBlock
+            icon={<User size={20} />}
+            placeholder="Enter your name"
+            required
+            value={dropDetails.name}
+            onChange={(e) =>
+              setDropDetails({
+                name: e.target.value,
+              })
+            }
+          />
+
+          <InputBlock
+            icon={<MapPin size={20} />}
+            isInput={false}
+            placeholder="Drop Address"
+            required
+            readOnly={true}
+            value={dropDetails.address}
+            onChange={(e) =>
+              setDropDetails({
+                address:
+                  e.target.value,
+              })
+            }
+          />
+
+          <InputBlock
+            icon={<Phone size={20} />}
+            type="number"
+            placeholder="90000 00000"
+            required
+            value={dropDetails.phone}
+            onChange={(e) => {
+              const value =
+                e.target.value;
+
+              if (
+                value.length <= 10
+              ) {
+                setDropDetails({
+                  phone: value,
+                });
+              }
+            }}
+            maxLength={10}
+            pattern="[0-9]{10}"
+          />
+
+          <div className="grid grid-cols-[3fr_1fr] gap-3">
+
+            <InputBlock
+              icon={
+                <Landmark size={20} />
+              }
+              placeholder="Door No"
+              required
+              value={
+                dropDetails.doorNumber
+              }
+              onChange={(e) =>
+                setDropDetails({
+                  doorNumber:
+                    e.target.value,
+                })
+              }
+            />
+
+            {/* OTP */}
+            <div className="input-class-pryde rounded-2xl border border-gray-200 bg-white flex items-center justify-center px-4">
+              <label className="relative flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  className="sr-only peer"
+                  checked={
+                    receiverEnableOTP
+                  }
+                  onChange={() =>
+                    setReceiverEnableOTP(
+                      !receiverEnableOTP
+                    )
+                  }
+                />
+
+                <div className="w-6 h-6 bg-gray-300 rounded-full flex items-center justify-center peer-checked:bg-black transition-all">
+                  {receiverEnableOTP && (
+                    <svg
+                      className="w-4 h-4 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  )}
+                </div>
+
+                <span className="ml-2 text-sm font-semibold">
+                  OTP
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <InputBlock
+            icon={
+              <ClipboardList size={20} />
+            }
+            placeholder="Additional Instructions"
+            value={
+              dropDetails.instruction
+            }
+            onChange={(e) =>
+              setDropDetails({
+                instruction:
+                  e.target.value,
+              })
+            }
+          />
+
+          {/* USE MY CONTACT */}
+          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4">
+
+            <label className="flex cursor-pointer items-center">
+              <input
+                type="checkbox"
+                className="sr-only peer"
+                checked={
+                  useYourReceiverDetails
+                }
+                onChange={() =>
+                  handleUseYourReceiverDetails()
+                }
+              />
+
+              <div className="w-6 h-6 bg-gray-300 rounded-md flex items-center justify-center peer-checked:bg-black transition-all">
+                {useYourReceiverDetails && (
+                  <svg
+                    className="w-4 h-4 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                )}
+              </div>
+
+              <span className="ml-3 text-sm font-semibold text-black">
+                Use My Contact
+              </span>
+            </label>
+          </div>
+        </div>
       </div>
-    </WrapperComponent>
-  );
+    </div>
+
+    {/* FOOTER */}
+    <div className="mt-8 flex justify-center">
+      <button
+        onClick={() =>
+          handleNextRoute()
+        }
+        className="
+          rounded-2xl
+
+          bg-black
+
+          px-10
+          py-4
+
+          text-lg
+          font-semibold
+          text-white
+
+          transition-all
+
+          hover:bg-gray-800
+        "
+      >
+        Select Package
+      </button>
+    </div>
+  </WrapperComponent>
+);
 }

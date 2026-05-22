@@ -1,59 +1,161 @@
 import { ReactElement } from "react";
 
 export default function InputBlock({
-    isInput = true,
-    icon,
-    placeholder,
-    required = false,
-    type = 'text',
-    value,
-    onChange,
-    readOnly = false, // New prop
-    className = '', // New prop for additional classes
-    maxLength, // Destructure maxLength prop
-    pattern, // Destructure pattern prop
-    disabled = false, // New prop
-    children = null
+  isInput = true,
+  icon,
+  placeholder,
+  required = false,
+  type = "text",
+  value,
+  onChange,
+  readOnly = false,
+  className = "",
+  maxLength,
+  pattern,
+  disabled = false,
+  children = null,
 }: {
-    isInput?: boolean;
-    icon?: React.ReactNode;
-    placeholder: string;
-    required?: boolean;
-    type?: string;
-    value?: string;
-    onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
-    readOnly?: boolean; // New prop type
-    className?: string; // New prop type
-    maxLength?: number; // Add maxLength prop type
-    pattern?: string; // Add pattern prop type
-    disabled?: boolean; // New prop type
-    children?:ReactElement | null
+  isInput?: boolean;
+  icon?: React.ReactNode;
+  placeholder: string;
+  required?: boolean;
+  type?: string;
+  value?: string;
+  onChange?: (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement
+    >
+  ) => void;
+  readOnly?: boolean;
+  className?: string;
+  maxLength?: number;
+  pattern?: string;
+  disabled?: boolean;
+  children?: ReactElement | null;
 }) {
-    return (
-        <div className={`${isInput ? 'input-class-pryde' : 'input-class-pryde-textarea'} flex items-center bg-gray-100 rounded-md px-4 py-3 w-full ${className}`}>
-            <div className="mr-3 text-gray-700">{icon}</div>
-            {isInput ? (
-                <input
-                    type={type}
-                    placeholder={placeholder}
-                    className="bg-transparent outline-none w-full"
-                    required={required}
-                    value={value}
-                    onChange={onChange}
-                    readOnly={readOnly} // Apply readOnly prop
-                    maxLength={maxLength || undefined} // Apply maxLength prop
-                    pattern={pattern} // Apply pattern prop
-                />) : (<textarea
-                    placeholder={placeholder}
-                    className="bg-transparent outline-none w-full"
-                    required={required}
-                    value={value}
-                    onChange={onChange}
-                    readOnly={readOnly} // Apply readOnly prop
-                />)}
+  return (
+    <div
+      className={`
+        ${
+          isInput
+            ? "min-h-[64px]"
+            : "min-h-[120px] items-start pt-4"
+        }
 
-            {required && <span className="text-red-500 ml-1 text-lg">*</span>}
-            {children}
+        flex
+        w-full
+        items-center
+
+        rounded-[24px]
+
+        bg-[#F5F5F5]
+
+        px-4
+
+        transition-all
+        duration-200
+
+        focus-within:bg-white
+        focus-within:shadow-md
+
+        ${className}
+      `}
+    >
+      {/* ICON */}
+      {icon && (
+        <div
+          className="
+            mr-3
+
+            flex
+            h-10
+            w-10
+            shrink-0
+            items-center
+            justify-center
+
+            rounded-full
+
+            bg-white
+
+            shadow-sm
+          "
+        >
+          <div className="text-gray-700">
+            {icon}
+          </div>
         </div>
-    );
+      )}
+
+      {/* INPUT / TEXTAREA */}
+      <div className="flex flex-1 items-center">
+
+        {isInput ? (
+          <input
+            type={type}
+            placeholder={placeholder}
+            className="
+              w-full
+
+              bg-transparent
+
+              text-[15px]
+              font-medium
+              text-black
+
+              outline-none
+
+              placeholder:font-normal
+              placeholder:text-gray-400
+            "
+            required={required}
+            value={value}
+            onChange={onChange}
+            readOnly={readOnly}
+            maxLength={
+              maxLength || undefined
+            }
+            pattern={pattern}
+            disabled={disabled}
+          />
+        ) : (
+          <textarea
+            placeholder={placeholder}
+            className="
+              min-h-[90px]
+              w-full
+              resize-none
+
+              bg-transparent
+
+              text-[15px]
+              font-medium
+              leading-6
+              text-black
+
+              outline-none
+
+              placeholder:font-normal
+              placeholder:text-gray-400
+            "
+            required={required}
+            value={value}
+            onChange={onChange}
+            readOnly={readOnly}
+            disabled={disabled}
+          />
+        )}
+
+        {/* REQUIRED */}
+        {required && (
+          <span className="ml-1 text-base font-semibold text-red-500">
+            *
+          </span>
+        )}
+
+        {/* EXTRA */}
+        {children}
+      </div>
+    </div>
+  );
 }

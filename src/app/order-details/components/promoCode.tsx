@@ -26,231 +26,346 @@ const couponList = [
     description: 'Get upto 25% discount on your shipping',
     discount: 25,
   }
-  // {
-  //   id: 2,
-  //   name: 'Newyear15',
-  //   description: 'Get 15% discount on your shipping',
-  //   discount: 15,
-  // },
 ]
-if (isMobile) {
-  return (
-    <div className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden bg-white">
-      {/* SCROLLABLE CONTENT */}
-      <div className="flex-1 overflow-y-auto overflow-x-hidden p-4">
-        {/* TITLE */}
-        <h2 className="mb-6 text-2xl font-bold">
-          Enter Promo Code
-        </h2>
+return (
+  <div
+    className={`${
+      isMobile
+        ? "flex h-[calc(100dvh-80px)] flex-col overflow-hidden bg-white"
+        : "flex h-full flex-col overflow-hidden bg-white"
+    }`}
+  >
+    {/* SCROLLABLE CONTENT */}
+    <div
+      className={`flex-1 overflow-y-auto overflow-x-hidden ${
+        isMobile
+          ? "p-4"
+          : ""
+      }`}
+    >
+      {/* TITLE */}
+      <h2
+        className={`${
+          isMobile
+            ? "mb-6 text-2xl"
+            : "mb-6 text-3xl"
+        } font-bold`}
+      >
+        Select Promo Code
+      </h2>
 
-        {/* INPUT */}
-        <div className="mb-8">
-          <div className="relative">
-            <input
-              type="text"
-              onChange={(e) =>
-                setPromoCode(
-                  e.target.value
-                )
+      {/* SUBTITLE */}
+      <p
+        className={`${
+          isMobile
+            ? "mb-6 text-sm"
+            : "mb-8 text-base"
+        } text-gray-500`}
+      >
+        Choose one of the available offers
+        below to save more on your delivery.
+      </p>
+
+      {/* COUPON LIST */}
+{/* COUPON LIST */}
+<div
+  className={`${
+    isMobile
+      ? "space-y-3 pb-4"
+      : "space-y-4"
+  }`}
+>
+  {couponList.map(
+    (coupon) => {
+      const isSelected =
+        promoCode ===
+        coupon.name;
+
+      return (
+        <button
+          key={coupon.id}
+          onClick={() =>
+            setPromoCode(
+              isSelected
+                ? ""
+                : coupon.name
+            )
+          }
+          className={`
+            relative
+
+            flex
+            w-full
+            items-center
+
+            gap-4
+
+            overflow-hidden
+
+            rounded-2xl
+
+            border
+
+            text-left
+
+            transition-all
+            duration-200
+
+            ${
+              isSelected
+                ? `
+                  border-black
+                  bg-gray-50
+                `
+                : `
+                  border-gray-200
+                  bg-white
+                `
+            }
+
+            ${
+              isMobile
+                ? "p-4"
+                : "p-5 hover:shadow-sm"
+            }
+          `}
+        >
+          {/* LEFT BAR */}
+          <div
+            className={`
+              absolute
+              left-0
+              top-0
+
+              h-full
+              w-1
+
+              ${
+                isSelected
+                  ? "bg-black"
+                  : "bg-transparent"
               }
-              value={promoCode}
-              placeholder="Enter Promo Code"
-              className="
-                h-[56px]
-                w-full
-                rounded-2xl
-                border
-                border-gray-200
-                bg-[#F7F7F7]
-                px-4
-                text-base
-                font-semibold
-                text-black
-                outline-none
-                transition-all
-                duration-200
+            `}
+          />
 
-                placeholder:text-gray-400
+          {/* ICON */}
+          <div
+            className={`
+              flex
+              shrink-0
+              items-center
+              justify-center
 
-                focus:border-black
-                focus:bg-white
-                focus:shadow-md
-              "
+              rounded-2xl
+
+              bg-[#F7F7F7]
+
+              ${
+                isMobile
+                  ? "h-12 w-12"
+                  : "h-14 w-14"
+              }
+            `}
+          >
+            <Image
+              src={Coupon}
+              alt="coupon"
+              width={
+                isMobile
+                  ? 22
+                  : 26
+              }
+              height={
+                isMobile
+                  ? 22
+                  : 26
+              }
             />
-
-            {promoCode && (
-              <button
-                onClick={() =>
-                  setPromoCode("")
-                }
-                className="
-                  absolute
-                  right-4
-                  top-1/2
-                  -translate-y-1/2
-                  text-sm
-                  font-semibold
-                  text-gray-400
-                "
-              >
-                Clear
-              </button>
-            )}
           </div>
-        </div>
 
-        {/* COUPONS */}
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-2xl font-bold">
-            Your Coupons
-          </h2>
+          {/* CONTENT */}
+          <div className="min-w-0 flex-1">
 
-          <span className="text-sm text-gray-400">
-            {
-              couponList.length
-            }{" "}
-            available
-          </span>
-        </div>
+            {/* TITLE */}
+            <div className="flex items-center gap-2">
 
-        {/* COUPON LIST */}
-        <div className="space-y-3 pb-4">
-          {couponList.map(
-            (coupon) => (
-              <button
-                key={coupon.id}
-                onClick={() =>
-                  setPromoCode(
-                    coupon.name
-                  )
-                }
+              <h3
                 className={`
-                  flex
-                  w-full
-                  items-center
-                  gap-3
-                  rounded-2xl
-                  border
-                  p-4
-                  text-left
-                  transition-all
-                  duration-200
-                  active:scale-[0.98]
+                  truncate
+                  font-bold
+                  text-black
 
                   ${
-                    promoCode ===
-                    coupon.name
-                      ? `
-                        border-black
-                        bg-gray-50
-                        shadow-sm
-                      `
-                      : `
-                        border-gray-200
-                        bg-white
-                      `
+                    isMobile
+                      ? "text-base"
+                      : "text-lg"
                   }
                 `}
               >
-                {/* ICON */}
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F7F7F7]">
-                  <Image
-                    src={Coupon}
-                    alt="coupon"
-                    width={24}
-                    height={24}
-                  />
-                </div>
+                {coupon.name}
+              </h3>
 
-                {/* CONTENT */}
-                <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-base font-bold text-black">
-                    {coupon.name}
-                  </h3>
+              <span
+                className="
+                  rounded-full
 
-                  <p className="mt-1 text-sm text-gray-500">
-                    {
-                      coupon.description
-                    }
-                  </p>
-                </div>
+                  bg-green-100
 
-                {/* APPLY */}
-                <div
-                  className={`
-                    text-sm
-                    font-bold
+                  px-2
+                  py-1
 
-                    ${
-                      promoCode ===
-                      coupon.name
-                        ? "text-black"
-                        : "text-gray-400"
-                    }
-                  `}
-                >
-                  {promoCode ===
-                  coupon.name
-                    ? "Applied"
-                    : "Apply"}
-                </div>
-              </button>
-            )
-          )}
-        </div>
-      </div>
+                  text-[10px]
+                  font-bold
 
-      {/* FIXED BUTTON */}
-      <div className="shrink-0 border-t border-gray-100 bg-white p-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
-        <button
-          onClick={handleNext}
-          className={`
-            w-full
-            rounded-2xl
-            bg-black
-            py-4
-            text-lg
-            font-semibold
-            text-white
-            transition-all
-            duration-200
-            active:scale-[0.98]
+                  text-green-700
+                "
+              >
+                {
+                  coupon.discount
+                }
+                % OFF
+              </span>
+            </div>
 
-            ${
-              promoCode
-                ? ""
-                : "cursor-not-allowed opacity-50"
-            }
-          `}
-          disabled={!promoCode}
-        >
-          Next
+            {/* DESCRIPTION */}
+            <p
+              className={`
+                mt-1
+                text-gray-500
+
+                ${
+                  isMobile
+                    ? "text-sm"
+                    : "text-[15px]"
+                }
+              `}
+            >
+              {
+                coupon.description
+              }
+            </p>
+          </div>
+
+          {/* CHECK */}
+          <div
+            className={`
+              flex
+              shrink-0
+              items-center
+              justify-center
+
+              rounded-full
+
+              transition-all
+
+              ${
+                isSelected
+                  ? `
+                    bg-black
+                    text-white
+                  `
+                  : `
+                    border
+                    border-gray-300
+                    bg-white
+                  `
+              }
+
+              ${
+                isMobile
+                  ? "h-6 w-6"
+                  : "h-7 w-7"
+              }
+            `}
+          >
+            {isSelected && (
+              <svg
+                className="h-3.5 w-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="3"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            )}
+          </div>
         </button>
-      </div>
+      );
+    }
+  )}
+</div>
     </div>
-  );
-}
 
-  return (
-    <div className="h-full flex flex-col">
-      <h2 className="text-xl font-semibold mb-4">Enter Promo Code</h2>
-      <div className="flex flex-wrap gap-4">
-        <input type="text" onChange={(e) => setPromoCode(e.target.value)} value={promoCode} placeholder='Enter Promo Code' className='pryde-other-input' />
-      </div>
-      <h2 className="text-xl font-semibold mb-4 mt-4">Other (Please Specify)</h2>
-      <div className='flex flex-wrap gap-4 mb-8 relative'>
+    {/* FOOTER */}
+    <div
+      className={`shrink-0 ${
+        isMobile
+          ? `
+            border-t
+            border-gray-100
+            bg-white
+            p-4
+            shadow-[0_-4px_12px_rgba(0,0,0,0.06)]
+          `
+          : `
+            mt-6
+            flex
+            justify-end
 
-      </div>
+            border-t
+            border-gray-100
 
+            pt-5
+          `
+      }`}
+    >
+      <button
+        onClick={handleNext}
+        className={`
+          bg-black
 
-      <div className="flex justify-end mt-auto pt-8 ">
-        <button
-          onClick={handleNext}
-          className={`pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${promoCode ? '' : 'hidden'}`}
-        >
-          Next
-        </button>
-      </div>
+          font-semibold
+          text-white
+
+          transition-all
+          duration-200
+
+          hover:bg-gray-800
+
+          ${
+            isMobile
+              ? `
+                w-full
+                rounded-2xl
+                py-4
+                text-lg
+
+                active:scale-[0.98]
+              `
+              : `
+                rounded-2xl
+                px-10
+                py-4
+                text-lg
+              `
+          }
+
+          ${
+            promoCode
+              ? ""
+              : "cursor-not-allowed opacity-50"
+          }
+        `}
+        disabled={!promoCode}
+      >
+        Continue
+      </button>
     </div>
-  );
+  </div>
+);
 };

@@ -152,41 +152,280 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
     setShowSuggestions(true); // Show suggestions when input changes
   };
 
-  return (
-    <div className="flex relative w-full" ref={containerRef}>
-      <MapPin className={`absolute left-3 top-[18px] z-10 w-5 h-5 ${iconColor}`} />
+return (
+  <div
+    className="relative w-full"
+    ref={containerRef}
+  >
+    {/* INPUT */}
+    <div
+      className={`
+        flex
+        items-center
+
+        rounded-[22px]
+
+        transition-all
+        duration-200
+
+        ${
+          showSuggestions
+            ? `
+              bg-white
+              shadow-lg
+            `
+            : `
+              bg-[#F7F7F7]
+            `
+        }
+
+        ${
+          isMobile
+            ? "h-[62px]"
+            : "h-[64px]"
+        }
+      `}
+    >
+      {/* ICON */}
+      <div className="pl-4">
+        <div
+          className={`
+            flex
+            h-9
+            w-9
+            items-center
+            justify-center
+
+            rounded-full
+
+            ${
+              iconColor?.includes(
+                "green"
+              )
+                ? "bg-green-100"
+                : "bg-red-100"
+            }
+          `}
+        >
+          <MapPin
+            className={`h-4 w-4 ${iconColor}`}
+          />
+        </div>
+      </div>
+
+      {/* INPUT */}
       <input
         type="text"
         placeholder={placeholder}
         value={input}
         onChange={handleInputChange}
-        onFocus={() => setShowSuggestions(true)} // Show suggestions on focus
-        className={`h-[56px] pl-10 pr-4 py-3 w-full rounded-lg bg-[#F3F3F3] border-none focus:outline-none text-gray-900 placeholder-black ${isMobile ? '' : 'new-map-section'}`}
+        onFocus={() =>
+          setShowSuggestions(
+            true
+          )
+        }
+        className="
+          h-full
+          w-full
+
+          bg-transparent
+
+          px-3
+          pr-2
+
+          text-[14px]
+          font-medium
+          text-black
+
+          outline-none
+
+          placeholder:font-medium
+          placeholder:text-gray-400
+        "
       />
-      {suggestions.length > 0 && showSuggestions && (
-        <ul className="absolute bg-white z-50 mt-1 w-full shadow border rounded-md max-h-60 overflow-y-auto top-full">
-          {suggestions
-            .filter((s) => s.placePrediction)
-            .map((s, i) => (
-              <li
-                key={i}
-                onClick={() => handleSelect(s)}
-                className="px-4 py-2 hover:bg-black hover:text-white cursor-pointer"
-              >
-                {s.placePrediction!.text.text}
-              </li>
-            ))}
-          <li
-            onClick={onPinClick}
-            className="px-4 py-2 text-sm text-gray-700 border-t hover:bg-orange-500 hover:text-white cursor-pointer"
-          >
-            <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4" />
-              <span>Pin Location on Map</span>
-            </div>
-          </li>
-        </ul>
+
+      {/* CLEAR */}
+      {input && (
+        <button
+          onClick={() => {
+            setInput("");
+            setSuggestions(
+              []
+            );
+          }}
+          className="
+            mr-4
+
+            text-sm
+            font-semibold
+
+            text-gray-400
+
+            transition-all
+
+            active:scale-95
+          "
+        >
+          Clear
+        </button>
       )}
     </div>
-  );
+
+{/* SUGGESTIONS */}
+{showSuggestions &&
+  suggestions.length > 0 && (
+    <div
+      className="
+        absolute
+        left-0
+        right-0
+        top-[calc(100%+10px)]
+
+        z-50
+
+        overflow-hidden
+
+        rounded-[28px]
+
+        bg-white
+
+        shadow-2xl
+      "
+    >
+      {/* SUGGESTION LIST */}
+      <div className="max-h-[260px] overflow-y-auto py-2">
+
+        {/* MAP OPTION */}
+        <button
+          onClick={onPinClick}
+          className="
+            flex
+            w-full
+            items-center
+
+            gap-3
+
+            border-b
+            border-gray-100
+
+            px-4
+            py-4
+
+            text-left
+
+            transition-all
+
+            active:bg-gray-100
+          "
+        >
+          {/* ICON */}
+          <div
+            className="
+              flex
+              h-10
+              w-10
+              shrink-0
+              items-center
+              justify-center
+
+              rounded-full
+
+              bg-black
+
+              text-white
+            "
+          >
+            <MapPin className="h-4 w-4" />
+          </div>
+
+          {/* TEXT */}
+          <div>
+            <p className="text-sm font-semibold text-black">
+              Choose on Map
+            </p>
+
+            <p className="mt-0.5 text-xs text-gray-400">
+              Pin exact pickup/drop location
+            </p>
+          </div>
+        </button>
+
+        {/* ADDRESS LIST */}
+        {suggestions
+          .filter(
+            (s) =>
+              s.placePrediction
+          )
+          .map((s, i) => (
+            <button
+              key={i}
+              onClick={() =>
+                handleSelect(
+                  s
+                )
+              }
+              className="
+                flex
+                w-full
+                items-start
+
+                gap-3
+
+                px-4
+                py-3
+
+                text-left
+
+                transition-all
+
+                active:bg-gray-100
+              "
+            >
+              {/* SMALL ICON */}
+              <div
+                className="
+                  mt-1
+
+                  flex
+                  h-8
+                  w-8
+                  shrink-0
+                  items-center
+                  justify-center
+
+                  rounded-full
+
+                  bg-[#F3F4F6]
+                "
+              >
+                <MapPin className="h-4 w-4 text-gray-500" />
+              </div>
+
+              {/* ADDRESS */}
+              <div className="min-w-0 flex-1">
+
+                <p
+                  className="
+                    line-clamp-2
+
+                    text-[14px]
+                    font-medium
+                    leading-5
+                    text-black
+                  "
+                >
+                  {
+                    s
+                      .placePrediction!
+                      .text.text
+                  }
+                </p>
+              </div>
+            </button>
+          ))}
+      </div>
+    </div>
+)}
+  </div>
+);
 };

@@ -380,8 +380,8 @@ h3 {
 }
 
 .package-image {
-  height: 115px;
-  width: 150px;
+  height: 100px;
+  width: 120px;
   cursor: pointer;
   border-radius: 10px;
 
@@ -437,7 +437,7 @@ h3 {
 }
 
 .package-title-text {
-  font-size: 20px;
+  font-size: px;
   font-weight: 600;
 }
 

@@ -208,7 +208,7 @@ const handleLogout = () => {
     <div className="relative z-50">
       {/* NAVBAR */}
       <nav
-        className="
+        className={`
           sticky
           top-0
           z-50
@@ -218,10 +218,10 @@ const handleLogout = () => {
           justify-between
           border-b
           border-gray-100
-          bg-black
+          ${isMobile ? "bg-black" : "bg-white"}
           px-4
           backdrop-blur-xl
-        "
+        `}
       >
         {/* LEFT */}
         <div className="flex items-center gap-2">

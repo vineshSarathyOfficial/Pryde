@@ -204,227 +204,660 @@ export default function MobileSenderReceiverDetails() {
         }
     }
 
-    return (
-        <>
-            <AnimatePresence mode="wait">
-                {isSender ? (
-                    <motion.div
-                        key="sender"
-                        initial="hidden"
-                        animate="visible"
-                        exit="exit"
-                        variants={slideVariants}
-                        transition={{ duration: 0.3 }}
-                        className="flex min-h-[calc(100dvh-80px)] flex-col bg-white p-4"
-                    >
-                        <div className='flex-1 overflow-y-auto pb-4'>
-                            <h2 className="text-2xl font-bold mb-2 mt-4">{`Enter Sender's Details`}</h2>
-                            <div className="space-y-4">
-                                <InputBlock
-                                    icon={<User size={20} />}
-                                    placeholder="Enter your name"
-                                    required
-                                    value={pickUpDetails.name}
-                                    onChange={(e) => setPickUpDetails({ name: e.target.value })}
-                                />
-                                <InputBlock
-                                    icon={<MapPin size={20} />}
-                                    isInput={false}
-                                    placeholder="W4G9+856, Railway Station Road, East Tambaram, Tambaram, Chennai, Tamil Nadu 600045"
-                                    required
-                                    readOnly={true}
-                                    value={pickUpDetails.address}
-                                    onChange={(e) => setPickUpDetails({ address: e.target.value })}
-                                />
-                                <InputBlock
-                                    icon={<Phone size={20} />}
-                                    type="number"
-                                    placeholder="90000 00000"
-                                    required
-                                    value={pickUpDetails.phone}
-                                    onChange={(e) => {
-                                        const value = e.target.value;
-                                        if (value.length <= 10) {
-                                            setPickUpDetails({ phone: value });
-                                        }
-                                    }}
-                                    maxLength={10}
-                                    pattern="[0-9]{10}"
-                                />
-                                <div className="flex gap-2 mb-0">
-                                    <InputBlock
-                                        icon={<Landmark size={20} />}
-                                        placeholder="Door No"
-                                        required
-                                        value={pickUpDetails.doorNumber}
-                                        onChange={(e) => setPickUpDetails({ doorNumber: e.target.value })}
-                                    />
-                                    <div className="input-class-pryde rounded-lg flex items-center justify-center p-2">
-                                        <label htmlFor="otp-toggle" className="relative flex items-center cursor-pointer">
-                                            <input
-                                                type="checkbox"
-                                                id="otp-toggle"
-                                                className="sr-only peer"
-                                                checked={senderEnableOTP}
-                                                onChange={() => setSenderEnableOTP(!senderEnableOTP)}
-                                            />
-                                            <div className="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center peer-checked:bg-gray-600">
-                                                {senderEnableOTP && (
-                                                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                                                    </svg>
-                                                )}
-                                            </div>
-                                            <span className="ml-2 text-lg font-medium text-gray-900">OTP</span>
-                                        </label>
-                                    </div>
+return (
+  <>
+    <AnimatePresence mode="wait">
+      {isSender ? (
+        <motion.div
+          key="sender"
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          variants={slideVariants}
+          transition={{ duration: 0.25 }}
+          className="
+            flex
+            h-[calc(100dvh-80px)]
+            flex-col
 
-                                </div>
-                                <InputBlock
-                                    icon={<ClipboardList size={20} />}
-                                    placeholder="Additional Instructions"
-                                    value={pickUpDetails.instruction}
-                                    onChange={(e) => setPickUpDetails({ instruction: e.target.value })}
-                                />
-                                <div className="rounded-lg flex p-2">
-                                    <label htmlFor="use-your-sender-details-toggle" className="relative flex items-center cursor-pointer">
-                                        <input
-                                            type="checkbox"
-                                            id="use-your-sender-details-toggle"
-                                            className="sr-only peer"
-                                            checked={useYourSenderDetails}
-                                            onChange={() => handleUseYourSenderDetails()}
-                                        />
-                                        <div className="w-6 h-6 bg-gray-400 flex items-center justify-center peer-checked:bg-gray-600" style={{ borderRadius: '5px' }}>
-                                            {useYourSenderDetails && (
-                                                <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                                                </svg>
-                                            )}
-                                        </div>
-                                        <span className="ml-2 text-lg font-medium text-gray-900">Use My Contact</span>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="sticky bottom-0 bg-white pt-3">
-                            <button
-                                onClick={handleNextPage}
-                                className="w-full rounded-2xl bg-black py-4 text-lg font-semibold text-white shadow-lg transition active:scale-[0.98]"
-                            >Next</button>
-                        </div>
+            overflow-hidden
 
-                    </motion.div>
-                ) : (
-                    <motion.div
-                        key="receiver"
-                        initial="hidden"
-                        animate="visible"
-                        exit="exit"
-                        variants={slideVariants}
-                        transition={{ duration: 0.3 }}
-                        className="flex min-h-[calc(100dvh-80px)] flex-col bg-white p-4"
-                    >
-                        <div className='flex-1 overflow-y-auto pb-4'>
-                            <h2 className="text-2xl font-bold  mb-2 mt-4">{`Enter Receiver's Details`}</h2>
-                            <div className="">
-                                <InputBlock
-                                    icon={<User size={20} />}
-                                    placeholder="Enter your name"
-                                    required
-                                    value={dropDetails.name}
-                                    onChange={(e) => setDropDetails({ name: e.target.value })}
-                                />
-                                <InputBlock
-                                    icon={<MapPin size={20} />}
-                                    isInput={false}
-                                    placeholder="37QQ+JX5, Parry's Corner, George Town, Chennai..."
-                                    required
-                                    value={dropDetails.address}
-                                    onChange={(e) => setDropDetails({ address: e.target.value })}
-                                    readOnly={true}
-                                />
-                                <InputBlock
-                                    icon={<Phone size={20} />}
-                                    type="number"
-                                    placeholder="00000 00000"
-                                    required
-                                    value={dropDetails.phone}
-                                    onChange={(e) => {
-                                        const value = e.target.value;
-                                        if (value.length <= 10) {
-                                            setDropDetails({ phone: value });
-                                        }
-                                    }}
-                                    maxLength={10}
-                                    pattern="[0-9]{10}"
-                                />
-                                <div className="grid grid-cols-[3fr_1fr] gap-2">
-                                    <InputBlock
-                                        icon={<Landmark size={20} />}
-                                        placeholder="Door No"
-                                        required
-                                        value={dropDetails.doorNumber}
-                                        onChange={(e) => setDropDetails({ doorNumber: e.target.value })}
-                                    />
-                                    <div className="input-class-pryde rounded-lg flex items-center justify-center">
-                                        <label htmlFor="otp-toggle" className="relative flex items-center cursor-pointer">
-                                            <input
-                                                type="checkbox"
-                                                id="otp-toggle"
-                                                className="sr-only peer"
-                                                checked={receiverEnableOTP}
-                                                onChange={() => setReceiverEnableOTP(!receiverEnableOTP)}
-                                            />
-                                            <div className="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center peer-checked:bg-gray-600">
-                                                {receiverEnableOTP && (
-                                                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                                                    </svg>
-                                                )}
-                                            </div>
-                                            <span className="ml-2 text-lg font-medium text-gray-900">OTP</span>
-                                        </label>
-                                    </div>
-                                </div>
+            bg-[#F7F7F7]
 
-                                <InputBlock
-                                    icon={<ClipboardList size={20} />}
-                                    placeholder="Additional Instructions"
-                                    value={dropDetails.instruction}
-                                    onChange={(e) => setDropDetails({ instruction: e.target.value })}
-                                />
-                                <div className="rounded-lg flex p-2">
-                                    <label htmlFor="use-your-receiver-details-toggle" className="relative flex items-center cursor-pointer">
-                                        <input
-                                            type="checkbox"
-                                            id="use-your-receiver-details-toggle"
-                                            className="sr-only peer"
-                                            checked={useYourReceiverDetails}
-                                            onChange={() => handleUseYourReceiverDetails()}
-                                        />
-                                        <div className="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center peer-checked:bg-gray-600" style={{ borderRadius: '5px' }}>
-                                            {useYourReceiverDetails && (
-                                                <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                                                </svg>
-                                            )}
-                                        </div>
-                                        <span className="ml-2 text-lg font-medium text-gray-900">Use My Contact</span>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="sticky bottom-0 bg-white pt-3">
-                            <button
-                                onClick={handleNextRoute}
-                                className="w-full rounded-2xl bg-black py-4 text-lg font-semibold text-white shadow-lg transition active:scale-[0.98]"
-                            >Select Package</button>
-                        </div>
+            p-4
+          "
+        >
+          {/* HEADER */}
+          <div className="mb-3 mt-1 shrink-0">
 
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </>
-    );
+            <p className="text-xs font-medium uppercase tracking-[1.2px] text-gray-400">
+              Pickup Information
+            </p>
+
+            <h2 className="mt-1 text-[24px] font-bold leading-[30px] text-black">
+              Enter Sender's Details
+            </h2>
+          </div>
+
+          {/* FORM CARD */}
+          <div
+            className="
+              flex-1
+
+              overflow-hidden
+
+              rounded-[28px]
+
+              bg-white
+
+              p-4
+
+              shadow-sm
+            "
+          >
+            <div className="space-y-3">
+
+              {/* NAME */}
+              <InputBlock
+                icon={<User size={16} />}
+                placeholder="Enter your name"
+                required
+                value={pickUpDetails.name}
+                onChange={(e) =>
+                  setPickUpDetails({
+                    name: e.target.value,
+                  })
+                }
+              />
+
+              {/* ADDRESS */}
+              <div
+                className="
+                  rounded-[20px]
+
+                  bg-[#F7F7F7]
+
+                  px-4
+                  py-3
+                "
+              >
+                <div className="flex items-start gap-3">
+
+                  <div
+                    className="
+                      flex
+                      h-8
+                      w-8
+                      shrink-0
+                      items-center
+                      justify-center
+
+                      rounded-full
+
+                      bg-white
+
+                      shadow-sm
+                    "
+                  >
+                    <MapPin size={16} />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+
+                    <p className="mb-1 text-[11px] font-semibold uppercase tracking-[1px] text-gray-400">
+                      Pickup Address
+                    </p>
+
+                    <p className="line-clamp-2 text-[14px] font-medium leading-5 text-black">
+                      {pickUpDetails.address ||
+                        "Select Pickup Location"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* PHONE */}
+              <InputBlock
+                icon={<Phone size={16} />}
+                type="number"
+                placeholder="90000 00000"
+                required
+                value={pickUpDetails.phone}
+                onChange={(e) => {
+                  const value =
+                    e.target.value;
+
+                  if (
+                    value.length <= 10
+                  ) {
+                    setPickUpDetails({
+                      phone: value,
+                    });
+                  }
+                }}
+                maxLength={10}
+                pattern="[0-9]{10}"
+              />
+
+              {/* DOOR + OTP */}
+              <div className="flex gap-3">
+
+                <div className="flex-1">
+                  <InputBlock
+                    icon={
+                      <Landmark size={16} />
+                    }
+                    placeholder="Door No"
+                    required
+                    value={
+                      pickUpDetails.doorNumber
+                    }
+                    onChange={(e) =>
+                      setPickUpDetails({
+                        doorNumber:
+                          e.target.value,
+                      })
+                    }
+                  />
+                </div>
+
+{/* OTP */}
+<button
+  onClick={() =>
+    setSenderEnableOTP(
+      !senderEnableOTP
+    )
+  }
+  className={`
+    flex
+    min-w-[82px]
+    items-center
+    justify-center
+
+    gap-1.5
+
+    rounded-[16px]
+
+    px-3
+
+    transition-all
+    duration-200
+
+    ${
+      senderEnableOTP
+        ? `
+          bg-black
+          text-white
+          shadow-md
+        `
+        : `
+          bg-[#F1F1F1]
+          text-gray-500
+        `
+    }
+  `}
+>
+  {/* DOT */}
+  <div
+    className={`
+      h-2
+      w-2
+
+      rounded-full
+
+      ${
+        senderEnableOTP
+          ? "bg-green-400"
+          : "bg-gray-300"
+      }
+    `}
+  />
+
+  <span className="text-[13px] font-semibold">
+    OTP
+  </span>
+</button>
+              </div>
+
+              {/* INSTRUCTION */}
+              <InputBlock
+                isInput={false}
+                icon={
+                  <ClipboardList size={16} />
+                }
+                placeholder="Additional Instructions"
+                value={
+                  pickUpDetails.instruction
+                }
+                onChange={(e) =>
+                  setPickUpDetails({
+                    instruction:
+                      e.target.value,
+                  })
+                }
+              />
+
+              {/* CONTACT */}
+              <button
+                onClick={() =>
+                  handleUseYourSenderDetails()
+                }
+                className="
+                  flex
+                  w-full
+                  items-center
+                  justify-between
+
+                  rounded-[20px]
+
+                  bg-[#F7F7F7]
+
+                  px-4
+                  py-3
+
+                  transition-all
+                "
+              >
+                <div className="flex items-center gap-3">
+
+                  <div
+                    className={`
+                      flex
+                      h-5
+                      w-5
+                      items-center
+                      justify-center
+
+                      rounded-md
+
+                      transition-all
+
+                      ${
+                        useYourSenderDetails
+                          ? `
+                            bg-black
+                            text-white
+                          `
+                          : `
+                            bg-gray-300
+                          `
+                      }
+                    `}
+                  >
+                    {useYourSenderDetails && (
+                      <CheckCircle
+                        size={12}
+                      />
+                    )}
+                  </div>
+
+                  <span className="text-[14px] font-medium text-black">
+                    Use My Contact
+                  </span>
+                </div>
+
+                {/* <VerifiedIcon
+                  size={16}
+                  className="text-gray-400"
+                /> */}
+              </button>
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div className="shrink-0 pt-3">
+
+            <button
+              onClick={handleNextPage}
+              className="
+                w-full
+
+                rounded-[24px]
+
+                bg-black
+
+                py-3.5
+
+                text-base
+                font-semibold
+                text-white
+
+                shadow-lg
+
+                transition-all
+
+                active:scale-[0.98]
+              "
+            >
+              Next
+            </button>
+          </div>
+        </motion.div>
+      ) : (
+        <motion.div
+          key="receiver"
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          variants={slideVariants}
+          transition={{ duration: 0.25 }}
+          className="
+            flex
+            h-[calc(100dvh-80px)]
+            flex-col
+
+            overflow-hidden
+
+            bg-[#F7F7F7]
+
+            p-4
+          "
+        >
+          {/* HEADER */}
+          <div className="mb-3 mt-1 shrink-0">
+
+            <p className="text-xs font-medium uppercase tracking-[1.2px] text-gray-400">
+              Delivery Information
+            </p>
+
+            <h2 className="mt-1 text-[24px] font-bold leading-[30px] text-black">
+              Enter Receiver's Details
+            </h2>
+          </div>
+
+          {/* FORM CARD */}
+          <div
+            className="
+              flex-1
+
+              overflow-hidden
+
+              rounded-[28px]
+
+              bg-white
+
+              p-4
+
+              shadow-sm
+            "
+          >
+            <div className="space-y-3">
+
+              {/* NAME */}
+              <InputBlock
+                icon={<User size={16} />}
+                placeholder="Enter your name"
+                required
+                value={dropDetails.name}
+                onChange={(e) =>
+                  setDropDetails({
+                    name: e.target.value,
+                  })
+                }
+              />
+
+              {/* ADDRESS */}
+              <div
+                className="
+                  rounded-[20px]
+
+                  bg-[#F7F7F7]
+
+                  px-4
+                  py-3
+                "
+              >
+                <div className="flex items-start gap-3">
+
+                  <div
+                    className="
+                      flex
+                      h-8
+                      w-8
+                      shrink-0
+                      items-center
+                      justify-center
+
+                      rounded-full
+
+                      bg-white
+
+                      shadow-sm
+                    "
+                  >
+                    <MapPin size={16} />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+
+                    <p className="mb-1 text-[11px] font-semibold uppercase tracking-[1px] text-gray-400">
+                      Delivery Address
+                    </p>
+
+                    <p className="line-clamp-2 text-[14px] font-medium leading-5 text-black">
+                      {dropDetails.address ||
+                        "Select Delivery Location"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* PHONE */}
+              <InputBlock
+                icon={<Phone size={16} />}
+                type="number"
+                placeholder="00000 00000"
+                required
+                value={dropDetails.phone}
+                onChange={(e) => {
+                  const value =
+                    e.target.value;
+
+                  if (
+                    value.length <= 10
+                  ) {
+                    setDropDetails({
+                      phone: value,
+                    });
+                  }
+                }}
+                maxLength={10}
+                pattern="[0-9]{10}"
+              />
+
+              {/* DOOR + OTP */}
+              <div className="flex gap-3">
+
+                <div className="flex-1">
+                  <InputBlock
+                    icon={
+                      <Landmark size={16} />
+                    }
+                    placeholder="Door No"
+                    required
+                    value={
+                      dropDetails.doorNumber
+                    }
+                    onChange={(e) =>
+                      setDropDetails({
+                        doorNumber:
+                          e.target.value,
+                      })
+                    }
+                  />
+                </div>
+
+{/* OTP */}
+<button
+  onClick={() =>
+    setReceiverEnableOTP(
+      !receiverEnableOTP
+    )
+  }
+  className={`
+    flex
+    min-w-[82px]
+    items-center
+    justify-center
+
+    gap-1.5
+
+    rounded-[16px]
+
+    px-3
+
+    transition-all
+    duration-200
+
+    ${
+      receiverEnableOTP
+        ? `
+          bg-black
+          text-white
+          shadow-md
+        `
+        : `
+          bg-[#F1F1F1]
+          text-gray-500
+        `
+    }
+  `}
+>
+  {/* DOT */}
+  <div
+    className={`
+      h-2
+      w-2
+
+      rounded-full
+
+      ${
+        receiverEnableOTP
+          ? "bg-green-400"
+          : "bg-gray-300"
+      }
+    `}
+  />
+
+  <span className="text-[13px] font-semibold">
+    OTP
+  </span>
+</button>
+              </div>
+
+              {/* INSTRUCTION */}
+              <InputBlock
+                isInput={false}
+                icon={
+                  <ClipboardList size={16} />
+                }
+                placeholder="Additional Instructions"
+                value={
+                  dropDetails.instruction
+                }
+                onChange={(e) =>
+                  setDropDetails({
+                    instruction:
+                      e.target.value,
+                  })
+                }
+              />
+
+              {/* CONTACT */}
+              <button
+                onClick={() =>
+                  handleUseYourReceiverDetails()
+                }
+                className="
+                  flex
+                  w-full
+                  items-center
+                  justify-between
+
+                  rounded-[20px]
+
+                  bg-[#F7F7F7]
+
+                  px-4
+                  py-3
+
+                  transition-all
+                "
+              >
+                <div className="flex items-center gap-3">
+
+                  <div
+                    className={`
+                      flex
+                      h-5
+                      w-5
+                      items-center
+                      justify-center
+
+                      rounded-md
+
+                      transition-all
+
+                      ${
+                        useYourReceiverDetails
+                          ? `
+                            bg-black
+                            text-white
+                          `
+                          : `
+                            bg-gray-300
+                          `
+                      }
+                    `}
+                  >
+                    {useYourReceiverDetails && (
+                      <CheckCircle
+                        size={12}
+                      />
+                    )}
+                  </div>
+
+                  <span className="text-[14px] font-medium text-black">
+                    Use My Contact
+                  </span>
+                </div>
+
+
+              </button>
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div className="shrink-0 pt-3">
+
+            <button
+              onClick={handleNextRoute}
+              className="
+                w-full
+
+                rounded-[24px]
+
+                bg-black
+
+                py-3.5
+
+                text-base
+                font-semibold
+                text-white
+
+                shadow-lg
+
+                transition-all
+
+                active:scale-[0.98]
+              "
+            >
+              Select Package
+            </button>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  </>
+);
 }

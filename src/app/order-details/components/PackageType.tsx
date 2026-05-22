@@ -135,7 +135,7 @@ export default function PackageTypeComponent({
         <h2 className={`${isMobile ? 'text-2xl' : 'text-xl'} font-bold mb-4 mt-4`}>Choose Package Weight</h2>
         {renderWeightOptions()}
         <div className="flex justify-center">
-         {selectedPackageWeightOption && <Image src={PackageDimesion} alt={'dimenstion'} /> } 
+         {selectedPackageWeightOption && <Image src={PackageDimesion} className={`${isMobile ? '' : 'w-[250px]'}`}  alt={'dimenstion'} /> } 
         </div>
       </div>
       {renderNextButton()}
