@@ -180,7 +180,7 @@ return (
     </div>
 
     {/* MAIN CARD */}
-    <div className="mt-4 flex-1 rounded-[28px] bg-white p-2 shadow-sm">
+    <div className="mt-4 flex-1 rounded-[28px] bg-white p-4 shadow-sm">
 
       {activeTab === "send" ? (
         <div className="space-y-4">

@@ -408,7 +408,7 @@ return (
                   className="
                     line-clamp-2
 
-                    text-[16px]
+                    text-[14px]
                     font-medium
                     leading-5
                     text-black
