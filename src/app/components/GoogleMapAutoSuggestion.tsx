@@ -215,15 +215,15 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
 
         transition-all
         duration-200
+        shadow-md
 
         ${
           showSuggestions
             ? `
               bg-white
-              shadow-lg
             `
             : `
-              bg-[#F7F7F7]
+              bg-white
             `
         }
 

@@ -109,7 +109,7 @@ const Calendar: React.FC<
                 px-3
                 py-3
 
-                text-left
+                text-center
 
                 transition-all
                 duration-200
@@ -130,7 +130,7 @@ const Calendar: React.FC<
               {/* DAY */}
               <p
                 className={`
-                  text-[9px]
+                  text-[11px]
                   font-bold
                   tracking-[1.2px]
 
@@ -183,7 +183,7 @@ const Calendar: React.FC<
               </p>
 
               {/* ACTIVE INDICATOR */}
-              {isSelected && (
+              {/* {isSelected && (
                 <div
                   className="
                     absolute
@@ -198,7 +198,7 @@ const Calendar: React.FC<
                     bg-[#4B6B9A]
                   "
                 />
-              )}
+              )} */}
             </button>
           );
         }

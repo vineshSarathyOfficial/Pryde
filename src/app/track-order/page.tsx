@@ -101,7 +101,7 @@ export default function TrackOrderPage() {
               Track Order
             </h1>
 
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-[16px] font-semibold text-gray-500">
               {orderId}
             </p>
 

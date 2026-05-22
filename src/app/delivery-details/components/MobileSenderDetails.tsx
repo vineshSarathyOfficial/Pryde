@@ -447,8 +447,6 @@ return (
 
                   rounded-[20px]
 
-                  bg-[#F7F7F7]
-
                   px-4
                   py-3
 
@@ -488,7 +486,7 @@ return (
                     )}
                   </div>
 
-                  <span className="text-[14px] font-medium text-black">
+                  <span className="text-[14px] font-semibold text-black">
                     Use My Contact
                   </span>
                 </div>
@@ -751,8 +749,6 @@ return (
 
                   rounded-[20px]
 
-                  bg-[#F7F7F7]
-
                   px-4
                   py-3
 
@@ -792,7 +788,7 @@ return (
                     )}
                   </div>
 
-                  <span className="text-[14px] font-medium text-black">
+                  <span className="text-[14px] font-semibold text-black">
                     Use My Contact
                   </span>
                 </div>
