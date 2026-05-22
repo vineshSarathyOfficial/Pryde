@@ -36,11 +36,7 @@ export default function InputBlock({
   return (
     <div
       className={`
-        ${
-          isInput
-            ? "min-h-[64px]"
-            : "min-h-[120px] items-start pt-4"
-        }
+        min-h-[64px]
 
         flex
         w-full
@@ -120,9 +116,9 @@ export default function InputBlock({
           />
         ) : (
           <textarea
+            rows={1}
             placeholder={placeholder}
             className="
-              min-h-[90px]
               w-full
               resize-none
 

@@ -230,9 +230,6 @@ return (
           {/* HEADER */}
           <div className="mb-3 mt-1 shrink-0">
 
-            <p className="text-xs font-medium uppercase tracking-[1.2px] text-gray-400">
-              Pickup Information
-            </p>
 
             <h2 className="mt-1 text-[24px] font-bold leading-[30px] text-black">
               Enter Sender's Details
@@ -509,25 +506,7 @@ return (
 
             <button
               onClick={handleNextPage}
-              className="
-                w-full
-
-                rounded-[24px]
-
-                bg-black
-
-                py-3.5
-
-                text-base
-                font-semibold
-                text-white
-
-                shadow-lg
-
-                transition-all
-
-                active:scale-[0.98]
-              "
+              className=" w-full  rounded-2xl  bg-black  py-4  text-base font-semibold text-white  shadow-lg  transition-all  active:scale-[0.98] "
             >
               Next
             </button>
@@ -555,10 +534,6 @@ return (
         >
           {/* HEADER */}
           <div className="mb-3 mt-1 shrink-0">
-
-            <p className="text-xs font-medium uppercase tracking-[1.2px] text-gray-400">
-              Delivery Information
-            </p>
 
             <h2 className="mt-1 text-[24px] font-bold leading-[30px] text-black">
               Enter Receiver's Details
@@ -832,25 +807,7 @@ return (
 
             <button
               onClick={handleNextRoute}
-              className="
-                w-full
-
-                rounded-[24px]
-
-                bg-black
-
-                py-3.5
-
-                text-base
-                font-semibold
-                text-white
-
-                shadow-lg
-
-                transition-all
-
-                active:scale-[0.98]
-              "
+              className=" w-full  rounded-2xl  bg-black  py-4  text-base font-semibold text-white  shadow-lg  transition-all  active:scale-[0.98] "
             >
               Select Package
             </button>

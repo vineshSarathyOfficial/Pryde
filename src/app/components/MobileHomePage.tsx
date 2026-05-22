@@ -55,25 +55,26 @@ return (
   <div className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden bg-[#FAFAFA] px-4 pt-4">
 
     {/* HERO */}
-    <div className="rounded-[28px] bg-black px-5 py-6 text-white">
+    {/* <div className="rounded-[28px] px-2 py-2 text-white"> */}
+      <div className="mb-4">
+              <div className="mb-4 inline-flex rounded-full bg-[#F5F5F5] px-4 py-2 text-sm font-semibold text-black">
+                SAME DAY DELIVERY
+              </div>
 
-      <p className="text-xs font-medium tracking-[2px] text-gray-400">
-        SAME DAY DELIVERY
-      </p>
-
-      <h1 className="mt-2 text-[30px] font-bold leading-[36px]">
-        Door to Door
+              <h1 className="text-3xl font-bold leading-tight text-black">
+       Door to Door
         <br />
         Courier Delivery
-      </h1>
+              </h1>
 
-      <p className="mt-3 text-sm text-gray-300">
-        Fast, secure and affordable delivery.
-      </p>
-    </div>
+              <p className="mt-4 text-base leading-7 text-[#6F6F6F]">
+Fast, secure and affordable delivery.
+              </p>
+            </div>
+    {/* </div> */}
 
     {/* TABS */}
-    <div className="mt-4 rounded-2xl bg-white p-2 shadow-sm">
+    <div className=" rounded-2xl bg-white p-2 shadow-sm">
 
       <div className="flex gap-2">
 
@@ -180,16 +181,16 @@ return (
     </div>
 
     {/* MAIN CARD */}
-    <div className="mt-4 flex-1 rounded-[28px] bg-white p-4 shadow-sm">
+    <div className="mt-4 flex-1  p-2 ">
 
       {activeTab === "send" ? (
         <div className="space-y-4">
 
           {/* PICKUP */}
           <div>
-            <p className="mb-2 text-sm font-semibold text-gray-700">
+            {/* <p className="mb-2 text-sm font-semibold text-gray-700">
               Pickup Location
-            </p>
+            </p> */}
 
             <GoogleMapAutoSuggestion
               apiKey={apiKey}
@@ -210,9 +211,9 @@ return (
 
           {/* DROP */}
           <div>
-            <p className="mb-2 text-sm font-semibold text-gray-700">
+            {/* <p className="mb-2 text-sm font-semibold text-gray-700">
               Delivery Location
-            </p>
+            </p> */}
 
             <GoogleMapAutoSuggestion
               apiKey={apiKey}

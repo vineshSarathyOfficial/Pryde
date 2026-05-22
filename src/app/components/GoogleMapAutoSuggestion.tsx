@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef, useState } from 'react';
-import { MapPin } from 'lucide-react';
-import { getGoogleMapsLoader } from '../services/googleMapsLoader';
-import { MapLocationDetails } from '../store/useMapLocationStore';
+import React, { useEffect, useRef, useState } from "react";
+import { MapPin } from "lucide-react";
+import { getGoogleMapsLoader } from "../services/googleMapsLoader";
+import { MapLocationDetails } from "../store/useMapLocationStore";
 
 interface Props {
   apiKey: string;
@@ -19,15 +19,17 @@ interface Props {
 export const GoogleMapAutoSuggestion: React.FC<Props> = ({
   apiKey,
   placeholder,
-  iconColor = 'text-gray-500',
+  iconColor = "text-gray-500",
   onChange,
   onPinClick,
   value,
   isMobile = false,
   allowedPincodes, // Destructure new prop
 }) => {
-  const [input, setInput] = useState(value?.label || '');
-  const [suggestions, setSuggestions] = useState<google.maps.places.AutocompleteSuggestion[]>([]);
+  const [input, setInput] = useState(value?.label || "");
+  const [suggestions, setSuggestions] = useState<
+    google.maps.places.AutocompleteSuggestion[]
+  >([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -39,14 +41,17 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
         setShowSuggestions(false);
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
 
@@ -63,15 +68,17 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
           input,
           locationBias: {
             radius: 50000,
-            center: { lat: 28.6139, lng: 77.2090 }, // default to Delhi
+            center: { lat: 28.6139, lng: 77.209 }, // default to Delhi
           },
         };
         try {
           const { suggestions: newSuggestions } =
-            await google.maps.places.AutocompleteSuggestion.fetchAutocompleteSuggestions(request);
+            await google.maps.places.AutocompleteSuggestion.fetchAutocompleteSuggestions(
+              request,
+            );
           setSuggestions(newSuggestions);
         } catch (error) {
-          console.error('Error fetching autocomplete suggestions:', error);
+          console.error("Error fetching autocomplete suggestions:", error);
           setSuggestions([]);
         }
       } else {
@@ -83,7 +90,9 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
     return () => clearTimeout(delay);
   }, [input]);
 
-  const handleSelect = async (suggestion: google.maps.places.AutocompleteSuggestion) => {
+  const handleSelect = async (
+    suggestion: google.maps.places.AutocompleteSuggestion,
+  ) => {
     const placePrediction = suggestion.placePrediction;
     if (!placePrediction || !placePrediction.placeId) return;
 
@@ -93,11 +102,18 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
     setShowSuggestions(false); // Hide suggestions after selection
 
     try {
-      const service = new google.maps.places.PlacesService(document.createElement('div'));
+      const service = new google.maps.places.PlacesService(
+        document.createElement("div"),
+      );
       service.getDetails(
         {
           placeId: placePrediction.placeId,
-          fields: ['geometry', 'formatted_address', 'url', 'address_components'], // Request address_components
+          fields: [
+            "geometry",
+            "formatted_address",
+            "url",
+            "address_components",
+          ], // Request address_components
         },
         (place, status) => {
           if (status === google.maps.places.PlacesServiceStatus.OK && place) {
@@ -108,19 +124,26 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
 
             // Extract postal code
             const postalCode = place.address_components?.find((component) =>
-              component.types.includes('postal_code')
+              component.types.includes("postal_code"),
             )?.long_name;
 
             // Pincode restriction logic
             if (allowedPincodes && allowedPincodes.length > 0) {
               if (!postalCode || !allowedPincodes.includes(postalCode)) {
-                console.warn(`Selected pincode ${postalCode || 'N/A'} is not in the allowed list.`);
+                console.warn(
+                  `Selected pincode ${postalCode || "N/A"} is not in the allowed list.`,
+                );
                 // Do not call onChange if pincode is not allowed
                 return;
               }
             }
 
-            if (latitude !== undefined && longitude !== undefined && address && locationLink) {
+            if (
+              latitude !== undefined &&
+              longitude !== undefined &&
+              address &&
+              locationLink
+            ) {
               onChange({
                 label: desc,
                 address: address,
@@ -132,18 +155,46 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
               });
               onPinClick(); // Call onPinClick after updating location details
             } else {
-              console.error('Missing place details:', { latitude, longitude, address, locationLink });
-              onChange({ label: desc, value: desc, address: '', latitude: 0, longitude: 0, locationLink: '', pincode: postalCode || '' }); // Fallback
+              console.error("Missing place details:", {
+                latitude,
+                longitude,
+                address,
+                locationLink,
+              });
+              onChange({
+                label: desc,
+                value: desc,
+                address: "",
+                latitude: 0,
+                longitude: 0,
+                locationLink: "",
+                pincode: postalCode || "",
+              }); // Fallback
             }
           } else {
-            console.error('PlacesService failed due to: ' + status);
-            onChange({ label: desc, value: desc, address: '', latitude: 0, longitude: 0, locationLink: '', pincode: '' }); // Fallback
+            console.error("PlacesService failed due to: " + status);
+            onChange({
+              label: desc,
+              value: desc,
+              address: "",
+              latitude: 0,
+              longitude: 0,
+              locationLink: "",
+              pincode: "",
+            }); // Fallback
           }
-        }
+        },
       );
     } catch (error) {
-      console.error('Error fetching place details:', error);
-      onChange({ label: desc, value: desc, address: '', latitude: 0, longitude: 0, locationLink: '' }); // Fallback
+      console.error("Error fetching place details:", error);
+      onChange({
+        label: desc,
+        value: desc,
+        address: "",
+        latitude: 0,
+        longitude: 0,
+        locationLink: "",
+      }); // Fallback
     }
   };
 
@@ -152,14 +203,11 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
     setShowSuggestions(true); // Show suggestions when input changes
   };
 
-return (
-  <div
-    className="relative w-full"
-    ref={containerRef}
-  >
-    {/* INPUT */}
-    <div
-      className={`
+  return (
+    <div className="relative w-full" ref={containerRef}>
+      {/* INPUT */}
+      <div
+        className={`
         flex
         items-center
 
@@ -179,17 +227,13 @@ return (
             `
         }
 
-        ${
-          isMobile
-            ? "h-[62px]"
-            : "h-[64px]"
-        }
+        ${isMobile ? "h-[62px]" : "h-[64px]"}
       `}
-    >
-      {/* ICON */}
-      <div className="pl-4">
-        <div
-          className={`
+      >
+        {/* ICON */}
+        <div className="pl-4">
+          <div
+            className={`
             flex
             h-9
             w-9
@@ -198,33 +242,21 @@ return (
 
             rounded-full
 
-            ${
-              iconColor?.includes(
-                "green"
-              )
-                ? "bg-green-100"
-                : "bg-red-100"
-            }
+            ${iconColor?.includes("green") ? "bg-green-100" : "bg-red-100"}
           `}
-        >
-          <MapPin
-            className={`h-4 w-4 ${iconColor}`}
-          />
+          >
+            <MapPin className={`h-4 w-4 ${iconColor}`} />
+          </div>
         </div>
-      </div>
 
-      {/* INPUT */}
-      <input
-        type="text"
-        placeholder={placeholder}
-        value={input}
-        onChange={handleInputChange}
-        onFocus={() =>
-          setShowSuggestions(
-            true
-          )
-        }
-        className="
+        {/* INPUT */}
+        <input
+          type="text"
+          placeholder={placeholder}
+          value={input}
+          onChange={handleInputChange}
+          onFocus={() => setShowSuggestions(true)}
+          className="
           h-full
           w-full
 
@@ -240,20 +272,18 @@ return (
           outline-none
 
           placeholder:font-medium
-          placeholder:text-gray-400
+          placeholder:text-black
         "
-      />
+        />
 
-      {/* CLEAR */}
-      {input && (
-        <button
-          onClick={() => {
-            setInput("");
-            setSuggestions(
-              []
-            );
-          }}
-          className="
+        {/* CLEAR */}
+        {input && (
+          <button
+            onClick={() => {
+              setInput("");
+              setSuggestions([]);
+            }}
+            className="
             mr-4
 
             text-sm
@@ -265,17 +295,16 @@ return (
 
             active:scale-95
           "
-        >
-          Clear
-        </button>
-      )}
-    </div>
+          >
+            Clear
+          </button>
+        )}
+      </div>
 
-{/* SUGGESTIONS */}
-{showSuggestions &&
-  suggestions.length > 0 && (
-    <div
-      className="
+      {/* SUGGESTIONS */}
+      {showSuggestions && suggestions.length > 0 && (
+        <div
+          className="
         absolute
         left-0
         right-0
@@ -291,14 +320,13 @@ return (
 
         shadow-2xl
       "
-    >
-      {/* SUGGESTION LIST */}
-      <div className="max-h-[260px] overflow-y-auto py-2">
-
-        {/* MAP OPTION */}
-        <button
-          onClick={onPinClick}
-          className="
+        >
+          {/* SUGGESTION LIST */}
+          <div className="max-h-[260px] overflow-y-auto py-2">
+            {/* MAP OPTION */}
+            <button
+              onClick={onPinClick}
+              className="
             flex
             w-full
             items-center
@@ -317,10 +345,10 @@ return (
 
             active:bg-gray-100
           "
-        >
-          {/* ICON */}
-          <div
-            className="
+            >
+              {/* ICON */}
+              <div
+                className="
               flex
               h-10
               w-10
@@ -334,37 +362,30 @@ return (
 
               text-white
             "
-          >
-            <MapPin className="h-4 w-4" />
-          </div>
+              >
+                <MapPin className="h-4 w-4" />
+              </div>
 
-          {/* TEXT */}
-          <div>
-            <p className="text-sm font-semibold text-black">
-              Choose on Map
-            </p>
+              {/* TEXT */}
+              <div>
+                <p className="text-sm font-semibold text-black">
+                  Choose on Map
+                </p>
 
-            <p className="mt-0.5 text-xs text-gray-400">
-              Pin exact pickup/drop location
-            </p>
-          </div>
-        </button>
+                <p className="mt-0.5 text-xs text-gray-400">
+                  Pin exact pickup/drop location
+                </p>
+              </div>
+            </button>
 
-        {/* ADDRESS LIST */}
-        {suggestions
-          .filter(
-            (s) =>
-              s.placePrediction
-          )
-          .map((s, i) => (
-            <button
-              key={i}
-              onClick={() =>
-                handleSelect(
-                  s
-                )
-              }
-              className="
+            {/* ADDRESS LIST */}
+            {suggestions
+              .filter((s) => s.placePrediction)
+              .map((s, i) => (
+                <button
+                  key={i}
+                  onClick={() => handleSelect(s)}
+                  className="
                 flex
                 w-full
                 items-start
@@ -380,10 +401,10 @@ return (
 
                 active:bg-gray-100
               "
-            >
-              {/* SMALL ICON */}
-              <div
-                className="
+                >
+                  {/* SMALL ICON */}
+                  <div
+                    className="
                   mt-1
 
                   flex
@@ -397,15 +418,14 @@ return (
 
                   bg-[#F3F4F6]
                 "
-              >
-                <MapPin className="h-4 w-4 text-gray-500" />
-              </div>
+                  >
+                    <MapPin className="h-4 w-4 text-gray-500" />
+                  </div>
 
-              {/* ADDRESS */}
-              <div className="min-w-0 flex-1">
-
-                <p
-                  className="
+                  {/* ADDRESS */}
+                  <div className="min-w-0 flex-1">
+                    <p
+                      className="
                     line-clamp-2
 
                     text-[14px]
@@ -413,19 +433,15 @@ return (
                     leading-5
                     text-black
                   "
-                >
-                  {
-                    s
-                      .placePrediction!
-                      .text.text
-                  }
-                </p>
-              </div>
-            </button>
-          ))}
-      </div>
+                    >
+                      {s.placePrediction!.text.text}
+                    </p>
+                  </div>
+                </button>
+              ))}
+          </div>
+        </div>
+      )}
     </div>
-)}
-  </div>
-);
+  );
 };
