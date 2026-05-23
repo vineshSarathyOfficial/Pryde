@@ -1,8 +1,15 @@
 import React from "react";
-import { Page, Text, View, Document, StyleSheet, PDFViewer, Image } from "@react-pdf/renderer";
+import {
+  Page,
+  Text,
+  View,
+  Document,
+  StyleSheet,
+  PDFViewer,
+  Image,
+} from "@react-pdf/renderer";
 import QRCode from "qrcode";
 // import PrydeLogo from "../../assests/logoPng.png";
-
 
 // Styles
 const styles = StyleSheet.create({
@@ -15,7 +22,7 @@ const styles = StyleSheet.create({
   pageContent: {
     border: "1px solid #000", // Apply border to the content wrapper
     flexGrow: 1, // Allow content to grow
-    margin:20
+    margin: 20,
   },
   headerSection: {
     flexDirection: "row",
@@ -124,8 +131,16 @@ const ShippingLabelPDF: React.FC<Props> = (props) => {
 
   React.useEffect(() => {
     const generateQR = async () => {
-      setSenderQR(await QRCode.toDataURL(`${props.sender.name}, ${props.sender.address}, ${props.sender.phone}`));
-      setReceiverQR(await QRCode.toDataURL(`${props.receiver.name}, ${props.receiver.address}, ${props.receiver.phone}`));
+      setSenderQR(
+        await QRCode.toDataURL(
+          `${props.sender.name}, ${props.sender.address}, ${props.sender.phone}`,
+        ),
+      );
+      setReceiverQR(
+        await QRCode.toDataURL(
+          `${props.receiver.name}, ${props.receiver.address}, ${props.receiver.phone}`,
+        ),
+      );
     };
     generateQR();
   }, [props]);
@@ -136,7 +151,9 @@ const ShippingLabelPDF: React.FC<Props> = (props) => {
     <PDFViewer width="100%" height={600}>
       <Document>
         <Page size="A4" style={styles.page}>
-          <View style={styles.pageContent}> {/* Wrap content with pageContent style */}
+          <View style={styles.pageContent}>
+            {" "}
+            {/* Wrap content with pageContent style */}
             {/* Header Section */}
             <View style={styles.headerSection}>
               <View style={styles.deliveredByBlock}>
@@ -148,17 +165,17 @@ const ShippingLabelPDF: React.FC<Props> = (props) => {
                 <Text>Phone No: 7904451578</Text>
               </View>
               <View style={styles.prydeLogoBlock}>
-                <Image style={styles.prydeLogo} src='/logoPng.png' />
+                <Image style={styles.prydeLogo} src="/logoPng.png" />
               </View>
             </View>
-
             {/* Order ID Section */}
             <View style={styles.orderIdSection}>
               <View style={styles.orderIdBox}>
-                <Text style={styles.orderIdText}>Order Id: {props.orderId}</Text>
+                <Text style={styles.orderIdText}>
+                  Order Id: {props.orderId}
+                </Text>
               </View>
             </View>
-
             {/* Sender Details Section */}
             <View style={styles.detailsSection}>
               <View style={styles.detailsBlock}>
@@ -169,18 +186,18 @@ const ShippingLabelPDF: React.FC<Props> = (props) => {
               </View>
               <Image style={styles.qr} src={senderQR} />
             </View>
-
             {/* Receiver Details Section */}
             <View style={styles.detailsSection}>
               <Image style={styles.qr} src={receiverQR} />
               <View style={[styles.detailsBlock, { alignItems: "flex-end" }]}>
                 <Text style={styles.detailsHeader}>Receiver Details:</Text>
                 <Text>{props.receiver.name}</Text>
-                <Text style={{ textAlign: 'right' }}>{props.receiver.address}</Text>
+                <Text style={{ textAlign: "right" }}>
+                  {props.receiver.address}
+                </Text>
                 <Text>Phone No: {props.receiver.phone}</Text>
               </View>
             </View>
-
             {/* Package Info Table */}
             <View style={styles.table}>
               <View style={styles.tableRow}>

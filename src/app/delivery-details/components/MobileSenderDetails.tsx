@@ -8,14 +8,12 @@ import {
   Landmark,
   ClipboardList,
   CheckCircle,
-  VerifiedIcon,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import InputBlock from "@/app/components/InputBlock";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useNavbar } from "@/app/context/NavbarContext";
 import { useLocationStore } from "@/app/store/useLocationStore";
-import { sendOtp, verifyOtp } from "@/app/services/otpService";
 import { showNotification } from "@/app/components/NotificationAlert";
 import { useProfileStore } from "@/app/store/useProfileStore";
 import { useOrderDetailsStore } from "@/app/store/useOrderDetailsStore";
@@ -233,39 +231,17 @@ export default function MobileSenderReceiverDetails() {
             exit="exit"
             variants={slideVariants}
             transition={{ duration: 0.25 }}
-            className="
-            flex
-            h-[calc(100dvh-80px)]
-            flex-col
-
-            overflow-hidden
-
-            bg-[#F7F7F7]
-
-            p-4
-          "
+            className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden bg-[#F7F7F7] p-4"
           >
             {/* HEADER */}
-            <div className="mb-3 mt-1 shrink-0">
-              <h1 className="mt-1 text-[24px] font-bold leading-[30px] text-black">
+            <div className="mt-1 mb-3 shrink-0">
+              <h1 className="mt-1 text-[24px] leading-[30px] font-bold text-black">
                 Enter Sender's Details
               </h1>
             </div>
-            <div className="flex-1 overflow-y-auto overflow-x-hidden">
+            <div className="flex-1 overflow-x-hidden overflow-y-auto">
               {/* FORM CARD */}
-              <div
-                className="
-    overflow-hidden
-
-    rounded-[28px]
-
-    bg-white
-
-    p-4
-
-    shadow-sm
-  "
-              >
+              <div className="overflow-hidden rounded-[28px] bg-white p-4 shadow-sm">
                 <div className="space-y-2.5">
                   {/* NAME */}
                   <InputBlock
@@ -281,42 +257,18 @@ export default function MobileSenderReceiverDetails() {
                   />
 
                   {/* ADDRESS */}
-                  <div
-                    className="
-                  rounded-[20px]
-
-                  bg-[#F7F7F7]
-
-                  px-4
-                  py-3
-                "
-                  >
+                  <div className="rounded-[20px] bg-[#F7F7F7] px-4 py-3">
                     <div className="flex items-start gap-3">
-                      <div
-                        className="
-                      flex
-                      h-8
-                      w-8
-                      shrink-0
-                      items-center
-                      justify-center
-
-                      rounded-full
-
-                      bg-white
-
-                      shadow-sm
-                    "
-                      >
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
                         <MapPin size={16} />
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="mb-1 text-[11px] font-semibold uppercase tracking-[1px] text-gray-400">
+                        <p className="mb-1 text-[11px] font-semibold tracking-[1px] text-gray-400 uppercase">
                           Pickup Address
                         </p>
 
-                        <p className="line-clamp-2 text-[14px] font-medium leading-5 text-black">
+                        <p className="line-clamp-2 text-[14px] leading-5 font-medium text-black">
                           {pickUpDetails.address || "Select Pickup Location"}
                         </p>
                       </div>
@@ -362,50 +314,16 @@ export default function MobileSenderReceiverDetails() {
                     {/* OTP */}
                     <button
                       onClick={() => setSenderEnableOTP(!senderEnableOTP)}
-                      className={`
-    flex
-    min-w-[82px]
-    items-center
-    justify-center
-
-    gap-1.5
-
-    rounded-[16px]
-
-    px-3
-
-    transition-all
-    duration-200
-
-    ${
-      senderEnableOTP
-        ? `
-          bg-black
-          text-white
-          shadow-md
-        `
-        : `
-          bg-[#F1F1F1]
-          text-gray-500
-        `
-    }
-  `}
+                      className={`flex min-w-[82px] items-center justify-center gap-1.5 rounded-[16px] px-3 transition-all duration-200 ${
+                        senderEnableOTP
+                          ? `bg-black text-white shadow-md`
+                          : `bg-[#F1F1F1] text-gray-500`
+                      } `}
                     >
                       {/* DOT */}
                       <div
-    className={`
-      h-3
-      w-3
-
-      rounded-full
-
-      ${
-        senderEnableOTP
-          ? "bg-green-400"
-          : "bg-gray-300"
-      }
-    `}
-  />
+                        className={`h-3 w-3 rounded-full ${senderEnableOTP ? "bg-green-400" : "bg-gray-300"} `}
+                      />
 
                       <span className="text-[13px] font-semibold">OTP</span>
                     </button>
@@ -427,44 +345,15 @@ export default function MobileSenderReceiverDetails() {
                   {/* CONTACT */}
                   <button
                     onClick={() => handleUseYourSenderDetails()}
-                    className="
-                  flex
-                  w-full
-                  items-center
-                  justify-between
-
-                  rounded-[20px]
-
-                  px-4
-                  py-3
-
-                  transition-all
-                "
+                    className="flex w-full items-center justify-between rounded-[20px] px-4 py-3 transition-all"
                   >
                     <div className="flex items-center gap-3">
                       <div
-                        className={`
-                      flex
-                      h-5
-                      w-5
-                      items-center
-                      justify-center
-
-                      rounded-md
-
-                      transition-all
-
-                      ${
-                        useYourSenderDetails
-                          ? `
-                            bg-black
-                            text-white
-                          `
-                          : `
-                            bg-gray-300
-                          `
-                      }
-                    `}
+                        className={`flex h-5 w-5 items-center justify-center rounded-md transition-all ${
+                          useYourSenderDetails
+                            ? `bg-black text-white`
+                            : `bg-gray-300`
+                        } `}
                       >
                         {useYourSenderDetails && <CheckCircle size={12} />}
                       </div>
@@ -486,7 +375,7 @@ export default function MobileSenderReceiverDetails() {
             <div className="shrink-0 pt-3">
               <button
                 onClick={handleNextPage}
-                className=" w-full  rounded-2xl  bg-black  py-4  text-base font-semibold text-white  shadow-lg  transition-all  active:scale-[0.98] "
+                className="w-full rounded-2xl bg-black py-4 text-base font-semibold text-white shadow-lg transition-all active:scale-[0.98]"
               >
                 Next
               </button>
@@ -500,40 +389,18 @@ export default function MobileSenderReceiverDetails() {
             exit="exit"
             variants={slideVariants}
             transition={{ duration: 0.25 }}
-            className="
-            flex
-            h-[calc(100dvh-80px)]
-            flex-col
-
-            overflow-hidden
-
-            bg-[#F7F7F7]
-
-            p-4
-          "
+            className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden bg-[#F7F7F7] p-4"
           >
             {/* HEADER */}
-            <div className="mb-3 mt-1 shrink-0">
-              <h1 className="mt-1 text-[24px] font-bold leading-[30px] text-black">
+            <div className="mt-1 mb-3 shrink-0">
+              <h1 className="mt-1 text-[24px] leading-[30px] font-bold text-black">
                 Enter Receiver's Details
               </h1>
             </div>
 
-            <div className="flex-1 overflow-y-auto overflow-x-hidden">
+            <div className="flex-1 overflow-x-hidden overflow-y-auto">
               {/* FORM CARD */}
-              <div
-                className="
-    overflow-hidden
-
-    rounded-[28px]
-
-    bg-white
-
-    p-4
-
-    shadow-sm
-  "
-              >
+              <div className="overflow-hidden rounded-[28px] bg-white p-4 shadow-sm">
                 <div className="space-y-2.5">
                   {/* NAME */}
                   <InputBlock
@@ -549,42 +416,18 @@ export default function MobileSenderReceiverDetails() {
                   />
 
                   {/* ADDRESS */}
-                  <div
-                    className="
-                  rounded-[20px]
-
-                  bg-[#F7F7F7]
-
-                  px-4
-                  py-3
-                "
-                  >
+                  <div className="rounded-[20px] bg-[#F7F7F7] px-4 py-3">
                     <div className="flex items-start gap-3">
-                      <div
-                        className="
-                      flex
-                      h-8
-                      w-8
-                      shrink-0
-                      items-center
-                      justify-center
-
-                      rounded-full
-
-                      bg-white
-
-                      shadow-sm
-                    "
-                      >
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
                         <MapPin size={16} />
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="mb-1 text-[11px] font-semibold uppercase tracking-[1px] text-gray-400">
+                        <p className="mb-1 text-[11px] font-semibold tracking-[1px] text-gray-400 uppercase">
                           Delivery Address
                         </p>
 
-                        <p className="line-clamp-2 text-[14px] font-medium leading-5 text-black">
+                        <p className="line-clamp-2 text-[14px] leading-5 font-medium text-black">
                           {dropDetails.address || "Select Delivery Location"}
                         </p>
                       </div>
@@ -630,45 +473,15 @@ export default function MobileSenderReceiverDetails() {
                     {/* OTP */}
                     <button
                       onClick={() => setReceiverEnableOTP(!receiverEnableOTP)}
-                      className={`
-    flex
-    min-w-[82px]
-    items-center
-    justify-center
-
-    gap-1.5
-
-    rounded-[16px]
-
-    px-3
-
-    transition-all
-    duration-200
-
-    ${
-      receiverEnableOTP
-        ? `
-          bg-black
-          text-white
-          shadow-md
-        `
-        : `
-          bg-[#F1F1F1]
-          text-gray-500
-        `
-    }
-  `}
+                      className={`flex min-w-[82px] items-center justify-center gap-1.5 rounded-[16px] px-3 transition-all duration-200 ${
+                        receiverEnableOTP
+                          ? `bg-black text-white shadow-md`
+                          : `bg-[#F1F1F1] text-gray-500`
+                      } `}
                     >
                       {/* DOT */}
                       <div
-                        className={`
-      h-3
-      w-3
-
-      rounded-full
-
-      ${receiverEnableOTP ? "bg-green-400" : "bg-gray-300"}
-    `}
+                        className={`h-3 w-3 rounded-full ${receiverEnableOTP ? "bg-green-400" : "bg-gray-300"} `}
                       />
 
                       <span className="text-[13px] font-semibold">OTP</span>
@@ -691,44 +504,15 @@ export default function MobileSenderReceiverDetails() {
                   {/* CONTACT */}
                   <button
                     onClick={() => handleUseYourReceiverDetails()}
-                    className="
-                  flex
-                  w-full
-                  items-center
-                  justify-between
-
-                  rounded-[20px]
-
-                  px-4
-                  py-3
-
-                  transition-all
-                "
+                    className="flex w-full items-center justify-between rounded-[20px] px-4 py-3 transition-all"
                   >
                     <div className="flex items-center gap-3">
                       <div
-                        className={`
-                      flex
-                      h-5
-                      w-5
-                      items-center
-                      justify-center
-
-                      rounded-md
-
-                      transition-all
-
-                      ${
-                        useYourReceiverDetails
-                          ? `
-                            bg-black
-                            text-white
-                          `
-                          : `
-                            bg-gray-300
-                          `
-                      }
-                    `}
+                        className={`flex h-5 w-5 items-center justify-center rounded-md transition-all ${
+                          useYourReceiverDetails
+                            ? `bg-black text-white`
+                            : `bg-gray-300`
+                        } `}
                       >
                         {useYourReceiverDetails && <CheckCircle size={12} />}
                       </div>
@@ -746,7 +530,7 @@ export default function MobileSenderReceiverDetails() {
             <div className="shrink-0 pt-3">
               <button
                 onClick={handleNextRoute}
-                className=" w-full  rounded-2xl  bg-black  py-4  text-base font-semibold text-white  shadow-lg  transition-all  active:scale-[0.98] "
+                className="w-full rounded-2xl bg-black py-4 text-base font-semibold text-white shadow-lg transition-all active:scale-[0.98]"
               >
                 Select Package
               </button>

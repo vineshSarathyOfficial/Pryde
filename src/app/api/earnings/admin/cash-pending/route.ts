@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
       if (!date) {
         return NextResponse.json(
           { error: "Invalid date. Use YYYY-MM-DD format." },
-          { status: 400 }
+          { status: 400 },
         );
       }
       const end = new Date(date);
@@ -105,8 +105,7 @@ export async function GET(req: NextRequest) {
   } catch (err: any) {
     return NextResponse.json(
       { error: err.message || "Failed to fetch pending driver cash" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-

@@ -33,7 +33,9 @@ export async function fetchAdminCashPending() {
     },
   });
 
-  const data = (await response.json().catch(() => null)) as AdminCashPendingResponse | any;
+  const data = (await response.json().catch(() => null)) as
+    | AdminCashPendingResponse
+    | any;
 
   if (!response.ok) {
     return {
@@ -54,12 +56,15 @@ export async function transferCashTransaction(transactionId: string) {
     return { success: false, error: { message: "Unauthorized" } };
   }
 
-  const response = await fetch(`/api/cash-transactions/${transactionId}/transfer`, {
-    method: "PATCH",
-    headers: {
-      Authorization: `Bearer ${token}`,
+  const response = await fetch(
+    `/api/cash-transactions/${transactionId}/transfer`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     },
-  });
+  );
 
   const data = await response.json().catch(() => null);
 

@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
         console.log("Invalid date format");
         return NextResponse.json(
           { error: "Invalid date. Use YYYY-MM-DD format." },
-          { status: 400 }
+          { status: 400 },
         );
       }
       const end = new Date(date);
@@ -98,7 +98,7 @@ export async function GET(req: NextRequest) {
     console.error("Error in /api/admin/cash-received:", err);
     return NextResponse.json(
       { error: err.message || "Failed to fetch cash received" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

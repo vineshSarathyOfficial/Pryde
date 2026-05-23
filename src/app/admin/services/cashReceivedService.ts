@@ -39,10 +39,12 @@ export async function fetchAdminCashReceived(date?: string) {
       headers: {
         Authorization: `Bearer ${token}`,
       },
-    }
+    },
   );
 
-  const data = (await response.json().catch(() => null)) as AdminCashReceivedResponse | any;
+  const data = (await response.json().catch(() => null)) as
+    | AdminCashReceivedResponse
+    | any;
 
   if (!response.ok) {
     return {
@@ -53,4 +55,3 @@ export async function fetchAdminCashReceived(date?: string) {
 
   return { success: true, data: data as AdminCashReceivedResponse };
 }
-

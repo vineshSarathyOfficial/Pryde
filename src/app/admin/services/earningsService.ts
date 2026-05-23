@@ -13,7 +13,11 @@ function getToken() {
   return window.localStorage.getItem("token");
 }
 
-export async function fetchAdminEarnings(params: { partnerId: string; from: string; to: string }) {
+export async function fetchAdminEarnings(params: {
+  partnerId: string;
+  from: string;
+  to: string;
+}) {
   const token = getToken();
   if (!token) {
     return { success: false, error: { message: "Unauthorized" } };
@@ -24,19 +28,26 @@ export async function fetchAdminEarnings(params: { partnerId: string; from: stri
   searchParams.set("from", params.from);
   searchParams.set("to", params.to);
 
-  const response = await fetch(`/api/admin/earnings?${searchParams.toString()}`, {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${token}`,
+  const response = await fetch(
+    `/api/admin/earnings?${searchParams.toString()}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     },
-  });
+  );
 
-  const data = (await response.json().catch(() => null)) as AdminEarningsResponse | any;
+  const data = (await response.json().catch(() => null)) as
+    | AdminEarningsResponse
+    | any;
 
   if (!response.ok) {
-    return { success: false, error: { message: data?.error || "Failed to fetch earnings" } };
+    return {
+      success: false,
+      error: { message: data?.error || "Failed to fetch earnings" },
+    };
   }
 
   return { success: true, data: data as AdminEarningsResponse };
 }
-

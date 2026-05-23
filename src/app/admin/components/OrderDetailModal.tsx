@@ -7,9 +7,7 @@ interface OrderDetailModalProps {
   order: OrderData | null;
 }
 
-const OrderDetailModal: React.FC<
-  OrderDetailModalProps
-> = ({
+const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
   isOpen,
   onClose,
   order,
@@ -24,7 +22,7 @@ const OrderDetailModal: React.FC<
         <div className="sticky top-0 z-10 border-b border-gray-100 bg-white px-5 py-4">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+              <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                 Order Details
               </p>
 
@@ -36,13 +34,11 @@ const OrderDetailModal: React.FC<
             {/* Status */}
             <div
               className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                order.status ===
-                "delivered"
+                order.status === "delivered"
                   ? "bg-emerald-50 text-emerald-700"
-                  : order.status ===
-                    "cancelled"
-                  ? "bg-red-50 text-red-700"
-                  : "bg-yellow-50 text-yellow-700"
+                  : order.status === "cancelled"
+                    ? "bg-red-50 text-red-700"
+                    : "bg-yellow-50 text-yellow-700"
               }`}
             >
               {order.status}
@@ -56,9 +52,7 @@ const OrderDetailModal: React.FC<
             {/* Sender */}
             <div className="rounded-3xl border border-gray-200 bg-white p-4 shadow-sm">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold text-black">
-                  Sender
-                </h3>
+                <h3 className="text-lg font-bold text-black">Sender</h3>
 
                 <div className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
                   Pickup
@@ -67,7 +61,7 @@ const OrderDetailModal: React.FC<
 
               <div className="mt-4 space-y-3">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                     Name
                   </p>
 
@@ -77,7 +71,7 @@ const OrderDetailModal: React.FC<
                 </div>
 
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                     Phone
                   </p>
 
@@ -90,7 +84,7 @@ const OrderDetailModal: React.FC<
                 </div>
 
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                     Address
                   </p>
 
@@ -104,9 +98,7 @@ const OrderDetailModal: React.FC<
             {/* Receiver */}
             <div className="rounded-3xl border border-gray-200 bg-white p-4 shadow-sm">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold text-black">
-                  Receiver
-                </h3>
+                <h3 className="text-lg font-bold text-black">Receiver</h3>
 
                 <div className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
                   Delivery
@@ -115,7 +107,7 @@ const OrderDetailModal: React.FC<
 
               <div className="mt-4 space-y-3">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                     Name
                   </p>
 
@@ -125,7 +117,7 @@ const OrderDetailModal: React.FC<
                 </div>
 
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                     Phone
                   </p>
 
@@ -138,7 +130,7 @@ const OrderDetailModal: React.FC<
                 </div>
 
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                     Address
                   </p>
 
@@ -157,7 +149,7 @@ const OrderDetailModal: React.FC<
 
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <div className="rounded-2xl bg-gray-50 p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                     Type
                   </p>
 
@@ -167,7 +159,7 @@ const OrderDetailModal: React.FC<
                 </div>
 
                 <div className="rounded-2xl bg-gray-50 p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                     Value
                   </p>
 
@@ -177,7 +169,7 @@ const OrderDetailModal: React.FC<
                 </div>
 
                 <div className="col-span-2 rounded-2xl bg-gray-50 p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                     Package Content
                   </p>
 
@@ -190,20 +182,15 @@ const OrderDetailModal: React.FC<
 
             {/* Delivery Partner */}
             <div className="rounded-3xl border border-gray-200 bg-white p-4 shadow-sm">
-              <h3 className="text-lg font-bold text-black">
-                Delivery Partner
-              </h3>
+              <h3 className="text-lg font-bold text-black">Delivery Partner</h3>
 
               <div className="mt-4 flex items-center justify-between rounded-2xl bg-gray-50 p-4">
                 <div>
                   <p className="text-sm font-semibold text-black">
-                    {order.deliveryPartner ||
-                      "Unassigned"}
+                    {order.deliveryPartner || "Unassigned"}
                   </p>
 
-                  <p className="mt-1 text-xs text-gray-500">
-                    Assigned Partner
-                  </p>
+                  <p className="mt-1 text-xs text-gray-500">Assigned Partner</p>
                 </div>
 
                 <div className="rounded-full bg-black px-3 py-1 text-xs font-semibold text-white">

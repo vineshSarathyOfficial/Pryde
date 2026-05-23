@@ -1,5 +1,5 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 export interface MapLocationDetails {
   label: string;
@@ -20,13 +20,13 @@ interface MapLocationState {
 }
 
 const InitialMapLocationDetails: MapLocationDetails = {
-  label: '',
-  address: '',
+  label: "",
+  address: "",
   latitude: 0,
   longitude: 0,
-  locationLink: '',
-  value: '',
-  pincode: '', // Initialize pincode
+  locationLink: "",
+  value: "",
+  pincode: "", // Initialize pincode
 };
 
 export const useMapLocationStore = create<MapLocationState>()(
@@ -35,13 +35,19 @@ export const useMapLocationStore = create<MapLocationState>()(
       pickUpDetails: InitialMapLocationDetails,
       dropDetails: InitialMapLocationDetails,
       setPickUpDetails: (details) =>
-        set((state) => ({ pickUpDetails: { ...state.pickUpDetails, ...details } })),
+        set((state) => ({
+          pickUpDetails: { ...state.pickUpDetails, ...details },
+        })),
       setDropDetails: (details) =>
         set((state) => ({ dropDetails: { ...state.dropDetails, ...details } })),
-      reset: () => set({ pickUpDetails: InitialMapLocationDetails, dropDetails: InitialMapLocationDetails }),
+      reset: () =>
+        set({
+          pickUpDetails: InitialMapLocationDetails,
+          dropDetails: InitialMapLocationDetails,
+        }),
     }),
     {
-      name: 'map-location-storage', // unique name
-    }
-  )
+      name: "map-location-storage", // unique name
+    },
+  ),
 );

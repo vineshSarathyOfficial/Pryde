@@ -1,5 +1,5 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 interface ProfileState {
   id: string | null;
@@ -26,10 +26,19 @@ export const useProfileStore = create<ProfileState>()(
       mobile: null,
       authenticated: false,
       setProfile: (profile) => set((state) => ({ ...state, ...profile })),
-      resetProfile: () => set({ id: null, created_at: null, full_name: null, avatar_url: null, role: null, mobile: null, authenticated: false }),
+      resetProfile: () =>
+        set({
+          id: null,
+          created_at: null,
+          full_name: null,
+          avatar_url: null,
+          role: null,
+          mobile: null,
+          authenticated: false,
+        }),
     }),
     {
-      name: 'profile-storage', // unique name for localStorage
-    }
-  )
+      name: "profile-storage", // unique name for localStorage
+    },
+  ),
 );

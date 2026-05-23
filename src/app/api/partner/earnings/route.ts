@@ -79,13 +79,16 @@ export async function GET(req: NextRequest) {
     const decoded: any = jwt.verify(token, process.env.NEXT_PUBLIC_JWT_SECRET!);
 
     if (!decoded?.uuid) {
-      return NextResponse.json({ error: "Invalid token: uuid missing" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid token: uuid missing" },
+        { status: 400 },
+      );
     }
 
     if (decoded.role !== "delivery_partner" && decoded.role !== "admin") {
       return NextResponse.json(
         { error: "Forbidden: insufficient permissions" },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
@@ -96,7 +99,7 @@ export async function GET(req: NextRequest) {
     if (!fromParam || !toParam) {
       return NextResponse.json(
         { error: "Both from and to dates are required." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -106,14 +109,14 @@ export async function GET(req: NextRequest) {
     if (!fromDate || !toDate) {
       return NextResponse.json(
         { error: "Invalid date range. Use YYYY-MM-DD format." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (fromDate > toDate) {
       return NextResponse.json(
         { error: "`from` date cannot be after `to` date." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -136,10 +139,7 @@ export async function GET(req: NextRequest) {
           gte: rangeStart,
           lte: rangeEnd,
         },
-        OR: [
-          { pickupPartnerID: partnerId },
-          { deliveryPartnerID: partnerId },
-        ],
+        OR: [{ pickupPartnerID: partnerId }, { deliveryPartnerID: partnerId }],
       },
     });
 
@@ -165,8 +165,12 @@ export async function GET(req: NextRequest) {
     const deliveryToday = createEmptyBucket();
     const deliveryTotal = createEmptyBucket();
 
-    const trendByDate: Record<string, { pickup: number; delivery: number }> = {};
-    const ordersByRole: { pickup: EarningsOrderEntry[]; delivery: EarningsOrderEntry[] } = {
+    const trendByDate: Record<string, { pickup: number; delivery: number }> =
+      {};
+    const ordersByRole: {
+      pickup: EarningsOrderEntry[];
+      delivery: EarningsOrderEntry[];
+    } = {
       pickup: [],
       delivery: [],
     };
@@ -264,7 +268,7 @@ export async function GET(req: NextRequest) {
   } catch (err: any) {
     return NextResponse.json(
       { error: err.message || "Failed to fetch earnings data" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -397,244 +401,171 @@ export async function GET(req: NextRequest) {
 // /api/partner/earnings
 // ================================
 
-export async function POST(
-  req: NextRequest
-) {
+export async function POST(req: NextRequest) {
   try {
-    const authHeader =
-      req.headers.get(
-        "authorization"
-      );
+    const authHeader = req.headers.get("authorization");
 
-    if (
-      !authHeader?.startsWith(
-        "Bearer "
-      )
-    ) {
-      return NextResponse.json(
-        { error: "Unauthorized" },
-        { status: 401 }
-      );
+    if (!authHeader?.startsWith("Bearer ")) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const token =
-      authHeader.split(" ")[1];
+    const token = authHeader.split(" ")[1];
 
-    const decoded: any =
-      jwt.verify(
-        token,
-        process.env.NEXT_PUBLIC_JWT_SECRET!
-      );
+    const decoded: any = jwt.verify(token, process.env.NEXT_PUBLIC_JWT_SECRET!);
 
     if (!decoded?.uuid) {
       return NextResponse.json(
         {
-          error:
-            "Invalid token: uuid missing",
+          error: "Invalid token: uuid missing",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
-    if (
-      decoded.role !==
-        "delivery_partner" &&
-      decoded.role !== "admin"
-    ) {
+    if (decoded.role !== "delivery_partner" && decoded.role !== "admin") {
       return NextResponse.json(
         {
-          error:
-            "Forbidden: insufficient permissions",
+          error: "Forbidden: insufficient permissions",
         },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
-    const body =
-      await req.json();
+    const body = await req.json();
 
-    const {
-      orderId,
-      role,
-    } = body as {
+    const { orderId, role } = body as {
       orderId?: string;
       role?: RoleKey;
     };
 
-    if (
-      !orderId ||
-      (role !== "pickup" &&
-        role !== "delivery")
-    ) {
+    if (!orderId || (role !== "pickup" && role !== "delivery")) {
       return NextResponse.json(
         {
-          error:
-            "orderId and valid role are required.",
+          error: "orderId and valid role are required.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
-    const partnerId =
-      decoded.uuid as string;
+    const partnerId = decoded.uuid as string;
 
-    const order =
-      await prisma.orders.findUnique(
-        {
-          where: {
-            id: orderId,
-          },
-        }
-      );
+    const order = await prisma.orders.findUnique({
+      where: {
+        id: orderId,
+      },
+    });
 
     if (!order) {
       return NextResponse.json(
         {
           error: "Order not found",
         },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
-    if (
-      role === "pickup" &&
-      order.pickupPartnerID !==
-        partnerId
-    ) {
+    if (role === "pickup" && order.pickupPartnerID !== partnerId) {
       return NextResponse.json(
         {
-          error:
-            "You are not the pickup partner for this order",
+          error: "You are not the pickup partner for this order",
         },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
-    if (
-      role === "delivery" &&
-      order.deliveryPartnerID !==
-        partnerId
-    ) {
+    if (role === "delivery" && order.deliveryPartnerID !== partnerId) {
       return NextResponse.json(
         {
-          error:
-            "You are not the delivery partner for this order",
+          error: "You are not the delivery partner for this order",
         },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
-    if (
-      order.payment_method !==
-      "Cash"
-    ) {
+    if (order.payment_method !== "Cash") {
       return NextResponse.json(
         {
-          error:
-            "Only cash payments can be marked as received",
+          error: "Only cash payments can be marked as received",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
-    if (
-      order.cash_collected
-    ) {
+    if (order.cash_collected) {
       return NextResponse.json(
         {
-          error:
-            "Cash already collected",
+          error: "Cash already collected",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
-    const amount =
-      order.amount
-        ? Number(order.amount)
-        : 0;
+    const amount = order.amount ? Number(order.amount) : 0;
 
     if (amount <= 0) {
       return NextResponse.json(
         {
-          error:
-            "Order amount must be greater than zero",
+          error: "Order amount must be greater than zero",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     const statusKey =
-      role === "pickup"
-        ? "pickupCashReceived"
-        : "deliveryCashReceived";
+      role === "pickup" ? "pickupCashReceived" : "deliveryCashReceived";
 
-    const existing =
-      await prisma.orderstatus.findFirst(
-        {
-          where: {
-            order_id: orderId,
-            status: statusKey,
-          },
-        }
-      );
+    const existing = await prisma.orderstatus.findFirst({
+      where: {
+        order_id: orderId,
+        status: statusKey,
+      },
+    });
 
     if (existing) {
       return NextResponse.json(
         {
-          error:
-            "Amount already recorded for this order and role",
+          error: "Amount already recorded for this order and role",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
-    const statusEntry =
-      await prisma.orderstatus.create(
-        {
-          data: {
-            order_id: orderId,
+    const statusEntry = await prisma.orderstatus.create({
+      data: {
+        order_id: orderId,
 
-            status: statusKey,
+        status: statusKey,
 
-            description:
-              role === "pickup"
-                ? `Pickup partner received cash amount: ${amount}`
-                : `Delivery partner received cash amount: ${amount}`,
-          },
-        }
-      );
+        description:
+          role === "pickup"
+            ? `Pickup partner received cash amount: ${amount}`
+            : `Delivery partner received cash amount: ${amount}`,
+      },
+    });
 
     // ====================================
     // IMPORTANT COP / COD LOGIC
     // ====================================
 
-    let updatedPaymentType =
-      order.cash_payment_type;
+    let updatedPaymentType = order.cash_payment_type;
 
     // COD + PICKUP RECEIVED
     // → SWITCH TO COP
-    if (
-      role === "pickup" &&
-      order.cash_payment_type ===
-        "COD"
-    ) {
+    if (role === "pickup" && order.cash_payment_type === "COD") {
       updatedPaymentType = "COP";
     }
 
-    const updatedOrder =
-      await prisma.orders.update({
-        where: {
-          id: orderId,
-        },
+    const updatedOrder = await prisma.orders.update({
+      where: {
+        id: orderId,
+      },
 
-        data: {
-          cash_collected: true,
+      data: {
+        cash_collected: true,
 
-          cash_payment_type:
-            updatedPaymentType,
-        },
-      });
+        cash_payment_type: updatedPaymentType,
+      },
+    });
 
     return NextResponse.json({
       success: true,
@@ -650,13 +581,9 @@ export async function POST(
   } catch (err: any) {
     return NextResponse.json(
       {
-        error:
-          err.message ||
-          "Failed to record earnings transaction",
+        error: err.message || "Failed to record earnings transaction",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-
-

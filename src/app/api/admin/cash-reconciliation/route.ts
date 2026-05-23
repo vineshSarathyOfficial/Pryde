@@ -29,15 +29,21 @@ export async function GET(req: NextRequest) {
     const toParam = searchParams.get("to");
     const driverId = searchParams.get("driverId");
     const page = Math.max(1, Number(searchParams.get("page") || "1"));
-    const pageSize = Math.min(100, Math.max(1, Number(searchParams.get("pageSize") || "50")));
+    const pageSize = Math.min(
+      100,
+      Math.max(1, Number(searchParams.get("pageSize") || "50")),
+    );
 
-    const fromDate = parseDateOnly(fromParam) || parseDateOnly(toParam) || parseDateOnly(new Date().toISOString().slice(0, 10));
+    const fromDate =
+      parseDateOnly(fromParam) ||
+      parseDateOnly(toParam) ||
+      parseDateOnly(new Date().toISOString().slice(0, 10));
     const toDate = parseDateOnly(toParam) || fromDate;
 
     if (!fromDate || !toDate) {
       return NextResponse.json(
         { error: "Invalid date. Use YYYY-MM-DD format." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -85,8 +91,14 @@ export async function GET(req: NextRequest) {
       }),
     ]);
 
-    const totalCollected = allForRange.reduce((sum, row) => sum + Number(row.amount), 0);
-    const pendingTotal = pendingTransactions.reduce((sum, tx) => sum + Number(tx.amount), 0);
+    const totalCollected = allForRange.reduce(
+      (sum, row) => sum + Number(row.amount),
+      0,
+    );
+    const pendingTotal = pendingTransactions.reduce(
+      (sum, tx) => sum + Number(tx.amount),
+      0,
+    );
 
     return NextResponse.json({
       range: {
@@ -127,7 +139,7 @@ export async function GET(req: NextRequest) {
   } catch (err: any) {
     return NextResponse.json(
       { error: err.message || "Failed to fetch cash reconciliation" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

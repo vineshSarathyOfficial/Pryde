@@ -78,7 +78,7 @@ export default function PackageComponent({
       className={`${
         isMobile
           ? "grid grid-cols-3 gap-2 rounded-[24px] bg-white p-3 shadow-sm"
-          : "grid grid-cols-4 gap-2 max-w-5xl p-4"
+          : "grid max-w-5xl grid-cols-4 gap-2 p-4"
       }`}
     >
       {packageType.map((item) => (
@@ -99,9 +99,7 @@ export default function PackageComponent({
   const renderNextButton = () => (
     <div
       className={`${
-        isMobile
-          ? "sticky bottom-0 pt-3 pb-2"
-          : "flex justify-end mt-auto pt-8"
+        isMobile ? "sticky bottom-0 pt-3 pb-2" : "mt-auto flex justify-end pt-8"
       }`}
     >
       <button
@@ -134,7 +132,9 @@ export default function PackageComponent({
   return (
     <div
       className={`${
-        isMobile ? "min-h-[calc(100dvh-80px)] p-4 bg-[#F6F7F9]" : "h-full px-6 py-5"
+        isMobile
+          ? "min-h-[calc(100dvh-80px)] bg-[#F6F7F9] p-4"
+          : "h-full px-6 py-5"
       } flex flex-col overflow-hidden`}
     >
       {/* CONTENT */}

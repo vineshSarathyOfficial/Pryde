@@ -8,7 +8,7 @@ export async function POST(req: Request) {
     if (!mobile) {
       return NextResponse.json(
         { error: "mobile is required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -27,12 +27,12 @@ export async function POST(req: Request) {
         message: `${profile.role || "user"} created successfully`,
         success: true,
       },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (error: any) {
     return NextResponse.json(
       { error: error?.message || "Failed to create user" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -49,7 +49,7 @@ export async function GET() {
   } catch (error: any) {
     return NextResponse.json(
       { error: error?.message || "Failed to fetch users" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

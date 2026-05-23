@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 
 svg,
@@ -137,7 +137,7 @@ img {
 body {
   background: var(--foreground);
   color: black;
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
 button {
@@ -164,11 +164,10 @@ input[type="number"] {
 
 /* Hero Section */
 .hero-section-main {
-  background: linear-gradient(90deg, #E8B005 0%, #F4CD10 50.73%, #E5A800 100%);
+  background: linear-gradient(90deg, #e8b005 0%, #f4cd10 50.73%, #e5a800 100%);
   padding-bottom: 80px;
   max-height: 600px;
 }
-
 
 .sub-text {
   font-size: 32px;
@@ -276,7 +275,7 @@ input[type="number"] {
   height: 56px;
   margin-right: 20px;
   border-radius: 10px;
-  background: #F3F3F3;
+  background: #f3f3f3;
   color: black;
   cursor: pointer;
 
@@ -300,7 +299,7 @@ input[type="number"] {
 
 .input-map-field {
   /* max-width: 19.557vw; */
-  background: #F3F3F3;
+  background: #f3f3f3;
   /* min-width: 230px; */
 }
 
@@ -309,7 +308,6 @@ input[type="number"] {
   margin-bottom: 10px;
   border-radius: 10px;
   font-size: 20px;
-
 }
 
 .input-class-pryde-textarea {
@@ -344,7 +342,6 @@ input[type="number"] {
 }
 
 @keyframes float {
-
   0%,
   100% {
     transform: translateY(0px);
@@ -408,7 +405,7 @@ h3 {
     inset: 0;
     padding: 2px; /* border thickness */
     border-radius: 10px;
-    background: linear-gradient(135deg, #B4957A, #FCCA9E);
+    background: linear-gradient(135deg, #b4957a, #fcca9e);
 
     /* Punch the center out so only the border remains */
     -webkit-mask:
@@ -427,13 +424,13 @@ h3 {
 
   /* Premium selected background should be #FCE4C3 */
   &.premium-border.selected {
-    background: #FCE4C3;
+    background: #fce4c3;
   }
 
   /* Non-premium selected state */
   &.selected:not(.premium-border) {
-    background: #EEF4FF;
-    border: 2px solid #B7D4FF;
+    background: #eef4ff;
+    border: 2px solid #b7d4ff;
   }
 
   /* Non-premium not-selected state */
@@ -455,7 +452,7 @@ h3 {
 .pryde-option-btn {
   width: 298px;
   height: 72px;
-  background: #F5F5F5;
+  background: #f5f5f5;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -467,9 +464,8 @@ h3 {
   background: #f5f5f5;
 
   &.selected {
-    background: #EEF4FF;
-    border: 2px solid #B7D4FF;
-
+    background: #eef4ff;
+    border: 2px solid #b7d4ff;
   }
 
   .headers {
@@ -486,7 +482,7 @@ h3 {
   }
 
   .subheaders {
-    color: #8B8888;
+    color: #8b8888;
     font-size: 26px;
     font-weight: 600;
 
@@ -504,9 +500,9 @@ h3 {
 
 .pryde-dim-input {
   width: 177px;
-  background-color: #F3F3F3;
+  background-color: #f3f3f3;
   height: 72px;
-  border: 1px solid #C5C3C3;
+  border: 1px solid #c5c3c3;
   border-radius: 10px;
   text-align: center;
   font-size: 26px;
@@ -518,16 +514,16 @@ h3 {
   font-weight: 600;
 
   &.selected {
-    color: #8B8888;
+    color: #8b8888;
   }
 }
 
 .pryde-weight-input {
   width: 250px;
-  background-color: #F3F3F3;
+  background-color: #f3f3f3;
   border-top-left-radius: 10px;
   border-bottom-left-radius: 10px;
-  border: 1px solid #C5C3C3;
+  border: 1px solid #c5c3c3;
   font-size: 26px;
   height: 72px;
   padding-left: 20px;
@@ -535,9 +531,9 @@ h3 {
 }
 
 .pryde-other-input {
-  background-color: #F3F3F3;
+  background-color: #f3f3f3;
   border-radius: 10px;
-  border: 1px solid #C5C3C3;
+  border: 1px solid #c5c3c3;
   font-size: 26px;
   height: 72px;
   padding-left: 10px;
@@ -548,18 +544,17 @@ h3 {
 
 .pryde-other-input:focus,
 .pryde-other-input:active {
-  border: 2px solid #0D75EB80;
+  border: 2px solid #0d75eb80;
   outline: none;
   /* Remove default outline */
 }
 
-
 .pryde-weight-btn {
   width: 100;
   height: 72px;
-  background-color: #D2D2D5;
+  background-color: #d2d2d5;
   border-radius: 10px;
-  border: 1px solid #C5C3C3;
+  border: 1px solid #c5c3c3;
   font-size: 26px;
   font-weight: 600;
   position: relative;
@@ -568,9 +563,9 @@ h3 {
 
 .pryde-value-input {
   width: 250px;
-  background-color: #F3F3F3;
+  background-color: #f3f3f3;
   border-radius: 10px;
-  border: 1px solid #C5C3C3;
+  border: 1px solid #c5c3c3;
   font-size: 26px;
   height: 72px;
   font-weight: 600;
@@ -580,9 +575,9 @@ h3 {
 .pryde-option-btn-varient-beta {
   width: 100%;
   height: 72px;
-  background: #F3F3F3;
+  background: #f3f3f3;
   border-radius: 10px;
-  border: 1px solid #C5C3C3;
+  border: 1px solid #c5c3c3;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -591,12 +586,12 @@ h3 {
   gap: 10px;
 
   &.selected {
-    background: #EDF6FC;
-    border: 2px solid #0D75EB80;
+    background: #edf6fc;
+    border: 2px solid #0d75eb80;
   }
 
   .subheaders {
-    color: #8B8888;
+    color: #8b8888;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -612,25 +607,23 @@ h3 {
 
     .short-note {
       font-size: 16px;
-
     }
   }
   .options-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 
-  .cover-label-note {
-    font-size: 20px;
-  }
+    .cover-label-note {
+      font-size: 20px;
+    }
 
-  .cover-short-note {
-    font-size: 16px;
+    .cover-short-note {
+      font-size: 16px;
+    }
   }
 }
-}
-
 
 .order-id {
   font-size: 26px;
@@ -645,7 +638,7 @@ h3 {
 .tracking-order-sub-heading {
   font-weight: 500;
   font-size: 15px;
-  color: #8B8888;
+  color: #8b8888;
 }
 
 .get-otp-btn {
@@ -721,13 +714,12 @@ h3 {
     font-weight: 600;
   }
 
-
   .input-class-pryde {
     min-height: 45px;
     margin-bottom: 10px;
     border-radius: 10px;
     font-size: 18px;
-    background-color: #E9E9E9;
+    background-color: #e9e9e9;
   }
 
   .input-class-pryde-textarea {
@@ -735,8 +727,7 @@ h3 {
     margin-bottom: 10px;
     border-radius: 10px;
     font-size: 18px;
-    background-color: #E9E9E9;
-
+    background-color: #e9e9e9;
   }
 
   .nav-class-pryde {
@@ -770,8 +761,6 @@ h3 {
     }
   }
 
-
-
   .pryde-dim-input {
     border-radius: 5px;
     width: 80px;
@@ -799,7 +788,6 @@ h3 {
     font-weight: 500;
     padding-left: 5px;
     padding-right: 5px;
-
   }
 
   .pryde-weight-btn {
@@ -834,28 +822,26 @@ h3 {
       }
     }
     .options-center {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
 
-    .cover-label-note {
-      font-size: 10px;
-      font-weight: 600;
-    }
+      .cover-label-note {
+        font-size: 10px;
+        font-weight: 600;
+      }
 
-    .cover-short-note {
-      font-size: 10px;
-      font-weight: 600;
+      .cover-short-note {
+        font-size: 10px;
+        font-weight: 600;
+      }
     }
-  }
   }
 
   .pryde-option-btn-varient-beta.small {
     height: 56px;
   }
-
-
 
   .get-otp-btn {
     height: 38px;
@@ -939,17 +925,17 @@ h3 {
 
 .premium-info {
   position: absolute;
-    top: -11px;
-    right: -11px;
+  top: -11px;
+  right: -11px;
 }
 
 .premium-stars {
-    z-index: 9;
-    height: 20px;
-    width: 20px;
-    right: 8px;
-    top: 8px;
-    position: absolute;
+  z-index: 9;
+  height: 20px;
+  width: 20px;
+  right: 8px;
+  top: 8px;
+  position: absolute;
 }
 
 .api-loader-overlay {
@@ -978,8 +964,16 @@ h3 {
   height: 220px;
   border-radius: 24px;
   background:
-    radial-gradient(circle at top left, rgba(120, 120, 120, 0.12), transparent 45%),
-    radial-gradient(circle at bottom right, rgba(70, 70, 70, 0.14), transparent 50%),
+    radial-gradient(
+      circle at top left,
+      rgba(120, 120, 120, 0.12),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(70, 70, 70, 0.14),
+      transparent 50%
+    ),
     linear-gradient(145deg, rgba(8, 8, 8, 0.96), rgba(18, 18, 18, 0.92));
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.06),
@@ -1032,7 +1026,12 @@ h3 {
   width: 78px;
   height: 78px;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(120, 120, 120, 0.22) 0%, rgba(50, 50, 50, 0.08) 65%, transparent 100%);
+  background: radial-gradient(
+    circle,
+    rgba(120, 120, 120, 0.22) 0%,
+    rgba(50, 50, 50, 0.08) 65%,
+    transparent 100%
+  );
   filter: blur(2px);
   animation: api-loader-halo 1.8s ease-in-out infinite;
 }
@@ -1072,7 +1071,6 @@ h3 {
   }
 }
 
-
 /* Media Queries */
 /* Small Mobile */
 @media (max-width: 375px) {
@@ -1084,29 +1082,28 @@ h3 {
 
 /* Medium Mobile */
 @media (min-width: 376px) and (max-width: 430px) {
-.premium-stars {
+  .premium-stars {
     z-index: 9;
     width: 20px;
     height: 20px;
     position: absolute;
     top: 8px;
     right: 17px;
-}
+  }
 
-.premium-info {
+  .premium-info {
     position: absolute;
     top: -11px;
     right: -3px;
-}
+  }
 }
 
 /* Large Mobile */
 @media (min-width: 431px) and (max-width: 768px) {
-    .premium-stars {
-
-        right: 30px;
-    }
-    .premium-info {
+  .premium-stars {
+    right: 30px;
+  }
+  .premium-info {
     right: 11px;
-}
+  }
 }

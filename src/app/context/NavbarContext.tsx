@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { createContext, useState, useContext, ReactNode } from 'react';
+import React, { createContext, useState, useContext, ReactNode } from "react";
 
 type NavbarContextType = {
   handleBack: (() => void) | null;
@@ -22,7 +22,7 @@ export const NavbarProvider = ({ children }: { children: ReactNode }) => {
 export const useNavbar = () => {
   const context = useContext(NavbarContext);
   if (context === undefined) {
-    throw new Error('useNavbar must be used within a NavbarProvider');
+    throw new Error("useNavbar must be used within a NavbarProvider");
   }
   return context;
 };

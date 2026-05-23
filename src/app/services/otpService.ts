@@ -29,7 +29,6 @@
 //   return data;
 // }
 
-
 // // Generate random 6-digit OTP
 // export function generateOTP() {
 //   return Math.floor(100000 + Math.random() * 900000).toString();
@@ -72,12 +71,11 @@
 //     .eq("phone", phone.toString())
 //     .single();
 
-  
 //   if (error || !data) return { success: false, message: "OTP not found" };
 //   if (data.code !== otp.toString()) return { success: false, message: "Invalid OTP" };
 //   if (new Date(data.expires_at) < new Date()) return { success: false, message: "OTP expired" };
 
-//   await supabase.auth.signInAnonymously().then(async res => { 
+//   await supabase.auth.signInAnonymously().then(async res => {
 //     console.log(res)
 //     if(res.data.user?.id){
 //       await supabase
@@ -86,18 +84,17 @@
 //         phone: phone.toString(),
 //       })
 //       .eq('id', res.data.user.id);
-      
+
 //     }
 //   });
 //   // return { data };
- 
 
 //   return { success: true };
 // }
 
 export const sendOtp = async (
   phone: string,
-  options?: { suppressAlert?: boolean }
+  options?: { suppressAlert?: boolean },
 ) => {
   try {
     const res = await fetch("/api/auth/send-otp", {
@@ -118,23 +115,33 @@ export const sendOtp = async (
   }
 };
 
-export const verifyOtp = async (phone:number,otp:number,name:string,normalVerification:boolean = false) => {
+export const verifyOtp = async (
+  phone: number,
+  otp: number,
+  name: string,
+  normalVerification: boolean = false,
+) => {
   // debugger
-    try {
-      const res = await fetch("/api/auth/verify-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone:phone.toString(), otp, name, normalVerification }),
-      });
+  try {
+    const res = await fetch("/api/auth/verify-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        phone: phone.toString(),
+        otp,
+        name,
+        normalVerification,
+      }),
+    });
 
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to verify OTP");
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Failed to verify OTP");
 
-      if(!normalVerification){
-        localStorage.setItem("token", data.token);
-      }
-      return {success:true,data};
-    } catch (err: any) {
-      alert(err.message);
-    } 
-  };
+    if (!normalVerification) {
+      localStorage.setItem("token", data.token);
+    }
+    return { success: true, data };
+  } catch (err: any) {
+    alert(err.message);
+  }
+};

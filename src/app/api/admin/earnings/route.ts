@@ -42,7 +42,7 @@ export async function GET(req: NextRequest) {
     if (!partnerId || !fromParam || !toParam) {
       return NextResponse.json(
         { error: "partnerId, from, and to are required." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -52,14 +52,14 @@ export async function GET(req: NextRequest) {
     if (!fromDate || !toDate) {
       return NextResponse.json(
         { error: "Invalid date range. Use YYYY-MM-DD format." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (fromDate > toDate) {
       return NextResponse.json(
         { error: "`from` date cannot be after `to` date." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -75,10 +75,7 @@ export async function GET(req: NextRequest) {
           gte: rangeStart,
           lte: rangeEnd,
         },
-        OR: [
-          { pickupPartnerID: partnerId },
-          { deliveryPartnerID: partnerId },
-        ],
+        OR: [{ pickupPartnerID: partnerId }, { deliveryPartnerID: partnerId }],
       },
     });
 
@@ -120,8 +117,7 @@ export async function GET(req: NextRequest) {
   } catch (err: any) {
     return NextResponse.json(
       { error: err.message || "Failed to fetch earnings" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-

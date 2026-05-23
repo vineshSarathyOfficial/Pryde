@@ -27,7 +27,12 @@ export function createEmptyBucket(): EarningsBucket {
   };
 }
 
-export function addToBucket(bucket: EarningsBucket, fee: number, commission: number, tips: number) {
+export function addToBucket(
+  bucket: EarningsBucket,
+  fee: number,
+  commission: number,
+  tips: number,
+) {
   bucket.orderCount += 1;
   bucket.deliveryFees += fee;
   bucket.commission += commission;
@@ -45,7 +50,7 @@ export function computeEarningsForOrders(
   partnerId: string,
   ordersList: orders[],
   todayStart: Date,
-  todayEnd: Date
+  todayEnd: Date,
 ) {
   const pickupToday = createEmptyBucket();
   const pickupTotal = createEmptyBucket();
@@ -92,7 +97,12 @@ export function computeEarningsForOrders(
     if (order.deliveryPartnerID === partnerId) {
       addToBucket(deliveryTotal, deliveryFee, deliveryCommission, deliveryTips);
       if (isToday) {
-        addToBucket(deliveryToday, deliveryFee, deliveryCommission, deliveryTips);
+        addToBucket(
+          deliveryToday,
+          deliveryFee,
+          deliveryCommission,
+          deliveryTips,
+        );
       }
 
       if (!trendByDate[dateKey]) {

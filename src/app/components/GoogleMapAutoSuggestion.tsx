@@ -207,43 +207,14 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
     <div className="relative w-full" ref={containerRef}>
       {/* INPUT */}
       <div
-        className={`
-        flex
-        items-center
-
-        rounded-[22px]
-
-        transition-all
-        duration-200
-        shadow-sm
-
-        ${
-          showSuggestions
-            ? `
-              bg-white
-            `
-            : `
-              bg-white
-            `
-        }
-
-        ${isMobile ? "h-[62px]" : "h-[64px]"}
-      `}
+        className={`flex items-center rounded-[22px] shadow-sm transition-all duration-200 ${
+          showSuggestions ? `bg-white` : `bg-white`
+        } ${isMobile ? "h-[62px]" : "h-[64px]"} `}
       >
         {/* ICON */}
         <div className="pl-4">
           <div
-            className={`
-            flex
-            h-9
-            w-9
-            items-center
-            justify-center
-
-            rounded-full
-
-            ${iconColor?.includes("green") ? "bg-green-100" : "bg-red-100"}
-          `}
+            className={`flex h-9 w-9 items-center justify-center rounded-full ${iconColor?.includes("green") ? "bg-green-100" : "bg-red-100"} `}
           >
             <MapPin className={`h-4 w-4 ${iconColor}`} />
           </div>
@@ -256,25 +227,7 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
           value={input}
           onChange={handleInputChange}
           onFocus={() => setShowSuggestions(true)}
-          className="
-          h-full
-          w-full
-
-          bg-transparent
-
-          px-3
-          pr-2
-
-          text-[16px]
-          font-medium
-          text-black
-
-          outline-none
-
-            placeholder:font-semibold
-              placeholder:text-gray-500
-              placeholder:text-[14px]
-        "
+          className="h-full w-full bg-transparent px-3 pr-2 text-[16px] font-medium text-black outline-none placeholder:text-[14px] placeholder:font-semibold placeholder:text-gray-500"
         />
 
         {/* CLEAR */}
@@ -284,18 +237,7 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
               setInput("");
               setSuggestions([]);
             }}
-            className="
-            mr-4
-
-            text-sm
-            font-semibold
-
-            text-gray-400
-
-            transition-all
-
-            active:scale-95
-          "
+            className="mr-4 text-sm font-semibold text-gray-400 transition-all active:scale-95"
           >
             Clear
           </button>
@@ -304,66 +246,16 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
 
       {/* SUGGESTIONS */}
       {showSuggestions && suggestions.length > 0 && (
-        <div
-          className="
-        absolute
-        left-0
-        right-0
-        top-[calc(100%+10px)]
-
-        z-50
-
-        overflow-hidden
-
-        rounded-[28px]
-
-        bg-white
-
-        shadow-2xl
-      "
-        >
+        <div className="absolute top-[calc(100%+10px)] right-0 left-0 z-50 overflow-hidden rounded-[28px] bg-white shadow-2xl">
           {/* SUGGESTION LIST */}
           <div className="max-h-[260px] overflow-y-auto py-2">
             {/* MAP OPTION */}
             <button
               onClick={onPinClick}
-              className="
-            flex
-            w-full
-            items-center
-
-            gap-3
-
-            border-b
-            border-gray-100
-
-            px-4
-            py-4
-
-            text-left
-
-            transition-all
-
-            active:bg-gray-100
-          "
+              className="flex w-full items-center gap-3 border-b border-gray-100 px-4 py-4 text-left transition-all active:bg-gray-100"
             >
               {/* ICON */}
-              <div
-                className="
-              flex
-              h-10
-              w-10
-              shrink-0
-              items-center
-              justify-center
-
-              rounded-full
-
-              bg-black
-
-              text-white
-            "
-              >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black text-white">
                 <MapPin className="h-4 w-4" />
               </div>
 
@@ -386,55 +278,16 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
                 <button
                   key={i}
                   onClick={() => handleSelect(s)}
-                  className="
-                flex
-                w-full
-                items-start
-
-                gap-3
-
-                px-4
-                py-3
-
-                text-left
-
-                transition-all
-
-                active:bg-gray-100
-              "
+                  className="flex w-full items-start gap-3 px-4 py-3 text-left transition-all active:bg-gray-100"
                 >
                   {/* SMALL ICON */}
-                  <div
-                    className="
-                  mt-1
-
-                  flex
-                  h-8
-                  w-8
-                  shrink-0
-                  items-center
-                  justify-center
-
-                  rounded-full
-
-                  bg-[#F3F4F6]
-                "
-                  >
+                  <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F3F4F6]">
                     <MapPin className="h-4 w-4 text-gray-500" />
                   </div>
 
                   {/* ADDRESS */}
                   <div className="min-w-0 flex-1">
-                    <p
-                      className="
-                    line-clamp-2
-
-                    text-[14px]
-                    font-medium
-                    leading-5
-                    text-black
-                  "
-                    >
+                    <p className="line-clamp-2 text-[14px] leading-5 font-medium text-black">
                       {s.placePrediction!.text.text}
                     </p>
                   </div>

@@ -7,27 +7,14 @@ interface OTPInputProps {
   onResend?: () => Promise<void>;
 }
 
-const OTPInput: React.FC<OTPInputProps> = ({
-  onVerify,
-  onResend,
-}) => {
-  const [otp, setOtp] = useState([
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-  ]);
+const OTPInput: React.FC<OTPInputProps> = ({ onVerify, onResend }) => {
+  const [otp, setOtp] = useState(["", "", "", "", "", ""]);
 
-  const [isVerifying, setIsVerifying] =
-    useState(false);
+  const [isVerifying, setIsVerifying] = useState(false);
 
-  const [isResending, setIsResending] =
-    useState(false);
+  const [isResending, setIsResending] = useState(false);
 
-  const [resendCooldown, setResendCooldown] =
-    useState(0);
+  const [resendCooldown, setResendCooldown] = useState(0);
 
   const [error, setError] = useState("");
 
@@ -35,21 +22,14 @@ const OTPInput: React.FC<OTPInputProps> = ({
     if (resendCooldown <= 0) return;
 
     const t = window.setTimeout(() => {
-      setResendCooldown((c) =>
-        c <= 1 ? 0 : c - 1
-      );
+      setResendCooldown((c) => (c <= 1 ? 0 : c - 1));
     }, 1000);
 
     return () => window.clearTimeout(t);
   }, [resendCooldown]);
 
-  const handleOtpChange = (
-    index: number,
-    value: string
-  ) => {
-    const digit = value
-      .replace(/\D/g, "")
-      .slice(0, 1);
+  const handleOtpChange = (index: number, value: string) => {
+    const digit = value.replace(/\D/g, "").slice(0, 1);
 
     const newOtp = [...otp];
 
@@ -60,9 +40,7 @@ const OTPInput: React.FC<OTPInputProps> = ({
 
     // Auto focus next
     if (digit && index < 5) {
-      const nextInput = document.getElementById(
-        `otp-input-${index + 1}`
-      );
+      const nextInput = document.getElementById(`otp-input-${index + 1}`);
 
       if (nextInput) {
         (nextInput as HTMLInputElement).focus();
@@ -72,17 +50,11 @@ const OTPInput: React.FC<OTPInputProps> = ({
 
   const handleKeyDown = (
     e: React.KeyboardEvent<HTMLInputElement>,
-    index: number
+    index: number,
   ) => {
     // Backspace previous
-    if (
-      e.key === "Backspace" &&
-      !otp[index] &&
-      index > 0
-    ) {
-      const prevInput = document.getElementById(
-        `otp-input-${index - 1}`
-      );
+    if (e.key === "Backspace" && !otp[index] && index > 0) {
+      const prevInput = document.getElementById(`otp-input-${index - 1}`);
 
       if (prevInput) {
         (prevInput as HTMLInputElement).focus();
@@ -99,11 +71,7 @@ const OTPInput: React.FC<OTPInputProps> = ({
 
       setOtp(["", "", "", "", "", ""]);
     } catch (err: unknown) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Verification failed"
-      );
+      setError(err instanceof Error ? err.message : "Verification failed");
 
       setOtp(["", "", "", "", "", ""]);
     } finally {
@@ -112,13 +80,7 @@ const OTPInput: React.FC<OTPInputProps> = ({
   };
 
   const handleResend = async () => {
-    if (
-      !onResend ||
-      isResending ||
-      isVerifying ||
-      resendCooldown > 0
-    )
-      return;
+    if (!onResend || isResending || isVerifying || resendCooldown > 0) return;
 
     try {
       setIsResending(true);
@@ -126,17 +88,11 @@ const OTPInput: React.FC<OTPInputProps> = ({
 
       await onResend();
 
-      setResendCooldown(
-        RESEND_COOLDOWN_SEC
-      );
+      setResendCooldown(RESEND_COOLDOWN_SEC);
 
       setOtp(["", "", "", "", "", ""]);
     } catch (err: unknown) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Could not resend OTP"
-      );
+      setError(err instanceof Error ? err.message : "Could not resend OTP");
     } finally {
       setIsResending(false);
     }
@@ -146,9 +102,7 @@ const OTPInput: React.FC<OTPInputProps> = ({
     <div className="space-y-4 rounded-3xl border border-gray-200 bg-white p-4 shadow-sm">
       {/* Header */}
       <div className="text-center">
-        <p className="text-lg font-bold text-gray-900">
-          OTP Verification
-        </p>
+        <p className="text-lg font-bold text-gray-900">OTP Verification</p>
 
         <p className="mt-1 text-sm text-gray-500">
           Enter the 6-digit verification code
@@ -164,23 +118,16 @@ const OTPInput: React.FC<OTPInputProps> = ({
             type="text"
             inputMode="numeric"
             pattern="[0-9]*"
-            autoComplete={
-              index === 0
-                ? "one-time-code"
-                : "off"
-            }
+            autoComplete={index === 0 ? "one-time-code" : "off"}
             maxLength={1}
             value={digit}
-            onKeyDown={(e) =>
-              handleKeyDown(e, index)
-            }
-            onChange={(e) =>
-              handleOtpChange(index, e.target.value)
-            }
-            className={`h-12 w-10 sm:h-14 sm:w-12 rounded-2xl border text-center text-lg sm:text-xl font-bold transition outline-none ${digit
+            onKeyDown={(e) => handleKeyDown(e, index)}
+            onChange={(e) => handleOtpChange(index, e.target.value)}
+            className={`h-12 w-10 rounded-2xl border text-center text-lg font-bold transition outline-none sm:h-14 sm:w-12 sm:text-xl ${
+              digit
                 ? "border-black bg-black text-white"
                 : "border-gray-200 bg-gray-50 text-black"
-              } focus:border-black focus:ring-2 focus:ring-black/10`}
+            } focus:border-black focus:ring-2 focus:ring-black/10`}
           />
         ))}
       </div>
@@ -188,9 +135,7 @@ const OTPInput: React.FC<OTPInputProps> = ({
       {/* Error */}
       {error && (
         <div className="rounded-2xl border border-red-100 bg-red-50 px-3 py-2">
-          <p className="text-sm font-medium text-red-600">
-            {error}
-          </p>
+          <p className="text-sm font-medium text-red-600">{error}</p>
         </div>
       )}
 
@@ -198,42 +143,32 @@ const OTPInput: React.FC<OTPInputProps> = ({
       <div className="flex items-center gap-2">
         {/* Verify */}
         <button
-          disabled={
-            isVerifying ||
-            !otp.every((d) => d)
-          }
-          className={`flex-1 rounded-2xl py-3 text-base font-semibold text-white shadow-sm transition active:scale-[0.98] ${isVerifying ||
-              !otp.every((d) => d)
+          disabled={isVerifying || !otp.every((d) => d)}
+          className={`flex-1 rounded-2xl py-3 text-base font-semibold text-white shadow-sm transition active:scale-[0.98] ${
+            isVerifying || !otp.every((d) => d)
               ? "cursor-not-allowed bg-gray-300"
               : "bg-black"
-            }`}
+          }`}
           onClick={handleVerify}
         >
-          {isVerifying
-            ? "Verifying..."
-            : "Continue"}
+          {isVerifying ? "Verifying..." : "Continue"}
         </button>
 
         {/* Resend */}
         {onResend && (
           <button
             type="button"
-            disabled={
-              isVerifying ||
-              isResending ||
-              resendCooldown > 0
-            }
+            disabled={isVerifying || isResending || resendCooldown > 0}
             title={
               resendCooldown > 0
                 ? `Resend available in ${resendCooldown}s`
                 : "Send OTP again"
             }
-            className={`rounded-2xl px-4 py-3 text-sm font-semibold transition active:scale-[0.98] ${isVerifying ||
-                isResending ||
-                resendCooldown > 0
+            className={`rounded-2xl px-4 py-3 text-sm font-semibold transition active:scale-[0.98] ${
+              isVerifying || isResending || resendCooldown > 0
                 ? "cursor-not-allowed bg-gray-100 text-gray-400"
                 : "bg-blue-600 text-white shadow-sm"
-              }`}
+            }`}
             onClick={handleResend}
           >
             {isResending

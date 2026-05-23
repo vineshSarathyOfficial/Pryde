@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef, useState } from 'react';
-import { X, Locate } from 'lucide-react';
-import { getGoogleMapsLoader } from '../services/googleMapsLoader';
-import { useMobileCheck } from '../hooks/useMobileCheck';
-import MobileMapComponent from './MobileMapComponent';
+import React, { useEffect, useRef, useState } from "react";
+import { X, Locate } from "lucide-react";
+import { getGoogleMapsLoader } from "../services/googleMapsLoader";
+import { useMobileCheck } from "../hooks/useMobileCheck";
+import MobileMapComponent from "./MobileMapComponent";
 
 interface MapPopupProps {
   isOpen: boolean;
@@ -16,12 +16,22 @@ interface MapPopupProps {
   lng?: number;
 }
 
-const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, apiKey, polygons,lat,lng }) => {
+const MapPopup: React.FC<MapPopupProps> = ({
+  isOpen,
+  onClose,
+  onLocationSelect,
+  apiKey,
+  polygons,
+  lat,
+  lng,
+}) => {
   const mapRef = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<google.maps.Map | null>(null);
-  const [marker, setMarker] = useState<google.maps.marker.AdvancedMarkerElement | null>(null);
-  const [selectedPosition, setSelectedPosition] = useState<google.maps.LatLng | null>(null);
-  const [selectedAddress, setSelectedAddress] = useState<string>('');
+  const [marker, setMarker] =
+    useState<google.maps.marker.AdvancedMarkerElement | null>(null);
+  const [selectedPosition, setSelectedPosition] =
+    useState<google.maps.LatLng | null>(null);
+  const [selectedAddress, setSelectedAddress] = useState<string>("");
   const isMobile = useMobileCheck();
   const polygonInstances = useRef<google.maps.Polygon[]>([]); // To store polygon instances
 
@@ -35,9 +45,11 @@ const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, 
 
       try {
         await loader.load();
-        const { Map } = (await google.maps.importLibrary('maps')) as google.maps.MapsLibrary;
+        const { Map } = (await google.maps.importLibrary(
+          "maps",
+        )) as google.maps.MapsLibrary;
         const { AdvancedMarkerElement } = (await google.maps.importLibrary(
-          'marker',
+          "marker",
         )) as google.maps.MarkerLibrary;
 
         const defaultLocation = { lat: lat || 13.0827, lng: lng || 80.2707 }; // Chennai default
@@ -48,7 +60,7 @@ const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, 
         const mapInstance = new Map(mapRef.current, {
           center: defaultLocation,
           zoom: zoomLevel,
-          mapId: 'DEMO_MAP_ID',
+          mapId: "DEMO_MAP_ID",
         });
 
         const markerInstance = new AdvancedMarkerElement({
@@ -57,7 +69,7 @@ const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, 
           gmpDraggable: true,
         });
 
-        mapInstance.addListener('click', (e: google.maps.MapMouseEvent) => {
+        mapInstance.addListener("click", (e: google.maps.MapMouseEvent) => {
           if (e.latLng && markerInstance) {
             markerInstance.position = e.latLng;
             setSelectedPosition(e.latLng);
@@ -66,26 +78,27 @@ const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, 
 
         setMap(mapInstance);
         setMarker(markerInstance);
-        setSelectedPosition(new google.maps.LatLng(defaultLocation.lat, defaultLocation.lng));
+        setSelectedPosition(
+          new google.maps.LatLng(defaultLocation.lat, defaultLocation.lng),
+        );
 
         // Draw polygons if provided
         if (polygons && polygons.length > 0) {
           polygons.forEach((polygonCoords) => {
             const polygon = new google.maps.Polygon({
               paths: polygonCoords,
-              strokeColor: '#FF0000', // Example color, can be made configurable
+              strokeColor: "#FF0000", // Example color, can be made configurable
               strokeOpacity: 0.8,
               strokeWeight: 2,
-              fillColor: '#FF0000', // Example color, can be made configurable
+              fillColor: "#FF0000", // Example color, can be made configurable
               fillOpacity: 0.15,
               map: mapInstance,
             });
             polygonInstances.current.push(polygon);
           });
         }
-
       } catch (error) {
-        console.error('Failed to load Google Maps', error);
+        console.error("Failed to load Google Maps", error);
       }
     };
 
@@ -96,14 +109,14 @@ const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, 
       setMap(null);
       setMarker(null);
       // Clean up polygons
-      polygonInstances.current.forEach(polygon => polygon.setMap(null));
+      polygonInstances.current.forEach((polygon) => polygon.setMap(null));
       polygonInstances.current = [];
     };
   }, [isOpen, apiKey, polygons]); // Added polygons to dependency array
 
   useEffect(() => {
     if (marker) {
-      const listener = marker.addListener('dragend', () => {
+      const listener = marker.addListener("dragend", () => {
         if (marker.position) {
           const newPosition = new google.maps.LatLng(
             (marker.position as google.maps.LatLngLiteral).lat,
@@ -120,15 +133,15 @@ const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, 
     if (selectedPosition) {
       const geocoder = new google.maps.Geocoder();
       geocoder.geocode({ location: selectedPosition }, (results, status) => {
-        if (status === 'OK') {
+        if (status === "OK") {
           if (results && results[0]) {
             setSelectedAddress(results[0].formatted_address);
           } else {
-            setSelectedAddress('Address not found.');
+            setSelectedAddress("Address not found.");
           }
         } else {
-          console.error('Geocoder failed due to: ' + status);
-          setSelectedAddress('Could not retrieve address.');
+          console.error("Geocoder failed due to: " + status);
+          setSelectedAddress("Could not retrieve address.");
         }
       });
     }
@@ -136,7 +149,11 @@ const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, 
 
   const handleConfirm = () => {
     if (selectedPosition && selectedAddress) {
-      onLocationSelect(selectedAddress, selectedPosition.lat(), selectedPosition.lng());
+      onLocationSelect(
+        selectedAddress,
+        selectedPosition.lat(),
+        selectedPosition.lng(),
+      );
       onClose();
     }
   };
@@ -157,30 +174,35 @@ const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, 
   }
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-xl p-4 w-full max-w-3xl max-h-[80vh] flex flex-col">
-        <div className="flex justify-between items-center mb-4">
+    <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black">
+      <div className="flex max-h-[80vh] w-full max-w-3xl flex-col rounded-xl bg-white p-4">
+        <div className="mb-4 flex items-center justify-between">
           <h2 className="text-xl font-semibold">Select Location</h2>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            className="rounded-full p-2 transition-colors hover:bg-gray-100"
           >
-            <X className="w-6 h-6" />
+            <X className="h-6 w-6" />
           </button>
         </div>
-        <div ref={mapRef} className="w-full h-[400px] rounded-lg mb-4"></div>
+        <div ref={mapRef} className="mb-4 h-[400px] w-full rounded-lg"></div>
         <div className="mb-4">
           <p className="font-semibold text-gray-700">Selected Address:</p>
-          <p className="text-gray-600">{selectedAddress || 'Move the marker to select an address...'}</p>
+          <p className="text-gray-600">
+            {selectedAddress || "Move the marker to select an address..."}
+          </p>
         </div>
-        <div className="flex justify-between items-center mb-4">
+        <div className="mb-4 flex items-center justify-between">
           <button
             onClick={() => {
               if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
                   async (position) => {
                     const { latitude, longitude } = position.coords;
-                    const newLatLng = new google.maps.LatLng(latitude, longitude);
+                    const newLatLng = new google.maps.LatLng(
+                      latitude,
+                      longitude,
+                    );
                     if (map) {
                       map.setCenter(newLatLng);
                       map.setZoom(15); // Zoom in to the user's location
@@ -191,28 +213,28 @@ const MapPopup: React.FC<MapPopupProps> = ({ isOpen, onClose, onLocationSelect, 
                     }
                   },
                   (error) => {
-                    console.error('Error getting current location:', error);
-                  }
+                    console.error("Error getting current location:", error);
+                  },
                 );
               } else {
-                console.error('Geolocation is not supported by this browser.');
+                console.error("Geolocation is not supported by this browser.");
               }
             }}
-            className="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-100 transition-colors flex items-center gap-2"
+            className="flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 transition-colors hover:bg-gray-100"
           >
-            <Locate className="w-5 h-5" />
+            <Locate className="h-5 w-5" />
             Locate Me
           </button>
           <div className="flex gap-4">
             <button
               onClick={onClose}
-              className="px-6 py-2 rounded-lg border border-gray-300 hover:bg-gray-100 transition-colors"
+              className="rounded-lg border border-gray-300 px-6 py-2 transition-colors hover:bg-gray-100"
             >
               Cancel
             </button>
             <button
               onClick={handleConfirm}
-              className="px-6 py-2 rounded-lg bg-orange-500 text-white hover:bg-orange-600 transition-colors"
+              className="rounded-lg bg-orange-500 px-6 py-2 text-white transition-colors hover:bg-orange-600"
             >
               Confirm Location
             </button>

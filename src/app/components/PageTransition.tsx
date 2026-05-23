@@ -1,9 +1,9 @@
-'use client';
-import { motion, AnimatePresence } from 'framer-motion';
-import { usePathname } from 'next/navigation';
-import { useMobileCheck } from '../hooks/useMobileCheck';
-import PageLoader from './PageLoader';
-import { useEffect, useState } from 'react';
+"use client";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { useMobileCheck } from "../hooks/useMobileCheck";
+import PageLoader from "./PageLoader";
+import { useEffect, useState } from "react";
 
 const PageTransition = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
@@ -36,7 +36,7 @@ const PageTransition = ({ children }: { children: React.ReactNode }) => {
         initial="hidden"
         animate="enter"
         exit="exit"
-        transition={{ type: 'tween', ease: 'linear', duration: 0.3 }}
+        transition={{ type: "tween", ease: "linear", duration: 0.3 }}
       >
         {children}
       </motion.div>

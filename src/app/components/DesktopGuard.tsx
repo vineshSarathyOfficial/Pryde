@@ -12,22 +12,16 @@ type DesktopGuardProps = {
 
 export default function DesktopGuard({ children }: DesktopGuardProps) {
   const isMobile = useMobileCheck();
-  const {  role } = useProfileStore();
+  const { role } = useProfileStore();
   const pathname = usePathname();
-const allowedPaths = [
-  "/login",
-  "/delivery-partner",
-  "/admin",
-];
+  const allowedPaths = ["/login", "/delivery-partner", "/admin"];
 
-const isAllowedPath = allowedPaths.some(
-  (path) => pathname.startsWith(path)
-);
+  const isAllowedPath = allowedPaths.some((path) => pathname.startsWith(path));
 
-if (isAllowedPath) {
-  return <>{children}</>;
-}
-  if (role === 'admin') {
+  if (isAllowedPath) {
+    return <>{children}</>;
+  }
+  if (role === "admin") {
     return <>{children}</>;
   }
   if (!isMobile) {
