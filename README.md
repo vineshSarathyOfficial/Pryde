@@ -1,36 +1,233 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pryde
 
-## Getting Started
+Modern courier & package delivery application built with Next.js, Tailwind CSS, Prisma, and TypeScript.
 
-First, run the development server:
+---
+
+# Features
+
+- Mobile-first courier booking flow
+- Pickup & drop location selection
+- Google Maps integration
+- Address autocomplete
+- Choose on map support
+- Package category selection
+- Premium package flow
+- OTP-enabled delivery confirmation
+- Delivery scheduling
+- Envelope cover options
+- Promo code selection flow
+- Responsive mobile UI
+- Modern bottom sheet modals
+- Prisma database integration
+- Type-safe codebase using TypeScript
+
+---
+
+# Tech Stack
+
+## Frontend
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Lucide Icons
+
+## Backend / Database
+
+- Prisma ORM
+- PostgreSQL / MySQL (configurable)
+
+## Maps & Location
+
+- Google Maps API
+- Google Places Autocomplete API
+
+---
+
+# Project Structure
+
+```bash
+src/
+ ├── app/
+ ├── components/
+ ├── lib/
+ ├── hooks/
+ ├── utils/
+ ├── services/
+ └── styles/
+
+prisma/
+public/
+```
+
+---
+
+# Getting Started
+
+## 1. Clone Repository
+
+```bash
+git clone <your-repository-url>
+cd pryde
+```
+
+---
+
+## 2. Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+## 3. Setup Environment Variables
+
+Create a `.env` file in the root directory.
+
+Example:
+
+```env
+DATABASE_URL="your_database_url"
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY="your_google_maps_key"
+```
+
+---
+
+# Prisma Setup
+
+## Generate Prisma Client
+
+```bash
+npx prisma generate
+```
+
+## Run Migrations
+
+```bash
+npx prisma migrate dev
+```
+
+---
+
+# Running the App
+
+## Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```txt
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Production Build
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Start Production Server
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run start
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# ESLint & Formatting
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Run ESLint
+
+```bash
+npm run lint
+```
+
+## Run Prettier
+
+```bash
+npm run format
+```
+
+---
+
+# Recommended VS Code Extensions
+
+- ESLint
+- Prettier
+- Tailwind CSS IntelliSense
+
+---
+
+# Mobile UI Notes
+
+- Uses `100dvh` for better mobile viewport handling
+- Mobile-first responsive design
+- Optimized bottom-sheet modals
+- Fixed CTA layouts
+- Compact delivery flow screens
+
+---
+
+# Scripts
+
+```json
+{
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "eslint .",
+  "format": "prettier . --write --ignore-unknown"
+}
+```
+
+---
+
+# Deployment
+
+Recommended platforms:
+
+- Vercel
+- Railway
+- VPS (Production)
+
+---
+
+# Environment Variables
+
+| Variable                        | Description                |
+| ------------------------------- | -------------------------- |
+| DATABASE_URL                    | Prisma database connection |
+| NEXT_PUBLIC_GOOGLE_MAPS_API_KEY | Google Maps API key        |
+
+---
+
+# Future Improvements
+
+- Real-time rider tracking
+- Payment gateway integration
+- Admin dashboard
+- Rider application
+- Push notifications
+- Delivery history
+- Wallet system
+- Referral system
+
+---
+
+# License
+
+Private Project — All Rights Reserved.
+
+---
+
+# Author
+
+Built by Vine.
