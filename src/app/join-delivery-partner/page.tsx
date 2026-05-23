@@ -84,7 +84,7 @@ export default function JoinDeliveryPartner() {
                         </div>
 
                         {/* BENEFITS */}
-                        <div className="mb-8 rounded-[28px] bg-[#F7F7F7] p-5">
+                        {/* <div className="mb-8 rounded-[28px] bg-[#F7F7F7] p-5">
                             <h2 className="mb-4 text-xl font-bold">
                                 Why Join Pryde?
                             </h2>
@@ -100,7 +100,7 @@ export default function JoinDeliveryPartner() {
                                         opportunities
                                     </p>
                                 </div>
-{/* 
+
                                 <div className="flex items-start gap-3">
                                     <span className="mt-1">
                                         ⏰
@@ -110,7 +110,7 @@ export default function JoinDeliveryPartner() {
                                         Flexible working
                                         hours
                                     </p>
-                                </div> */}
+                                </div>
 
                                 <div className="flex items-start gap-3">
                                     <span className="mt-1">
@@ -135,7 +135,7 @@ export default function JoinDeliveryPartner() {
                                     </p>
                                 </div>
                             </div>
-                        </div>
+                        </div> */}
 
                         {/* CONTACT OPTIONS */}
                         <div className="space-y-4 pb-8">

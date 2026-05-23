@@ -37,29 +37,43 @@ export async function POST(req: Request) {
     // ------------------------------
     //  UI LABEL MAPPING
     // ------------------------------
-    const statusLabelMap: any = {
+    const statusLabelMap: Record<string, string> = {
       "Order Confirmed": "Order Confirmed",
       'yetToPickUp': "Order Confirmed",
       "pickingUp": "Pickup Started",
       "pickedUp": "Picked Up",
+      "inTransit": "In Transit",
       "handoffCompleted": "Received at Hub",
       "outForDelivery": "Out for Delivery",
       "delivered": "Delivered",
     };
 
-    const trackingSteps = order.orderstatus.map((entry, index) => {
+    const allowedStatusKeys = new Set(Object.keys(statusLabelMap));
+// console.log(order.orderstatus)
+    const allowedStatuses = order.orderstatus.filter(
+      (entry) => allowedStatusKeys.has(entry.status)
+    );
+
+    const normalizedStatuses = allowedStatuses.filter((entry, index, arr) => {
+      const currentLabel = statusLabelMap[entry.status] ?? entry.status;
+      const previousLabel =
+        index === 0
+          ? null
+          : statusLabelMap[arr[index - 1].status] ?? arr[index - 1].status;
+
+      return currentLabel !== previousLabel;
+    });
+
+    const trackingSteps = normalizedStatuses.map((entry, index) => {
       const statusKey = entry.status;
-      const prettyLabel = statusLabelMap[statusKey] || statusKey;
-
+      const prettyLabel = statusLabelMap[statusKey] ?? statusKey;
       const formattedDate = formatDate(entry?.created_at);
-
-      const isDelivered = statusKey === "delivered";
 
       return {
         id: index + 1,
         stepLabel: prettyLabel,
         stepDescription: formattedDate,
-        completed: isDelivered || index < order.orderstatus.length - 1
+        completed: statusKey === "delivered" || index < normalizedStatuses.length - 1,
       };
     });
 
@@ -73,4 +87,3 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
-

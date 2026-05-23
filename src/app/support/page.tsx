@@ -104,16 +104,6 @@ export default function Support() {
                   </p>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <span className="mt-1">
-                    💳
-                  </span>
-
-                  <p>
-                    Payment and
-                    refund support
-                  </p>
-                </div>
 
                 <div className="flex items-start gap-3">
                   <span className="mt-1">

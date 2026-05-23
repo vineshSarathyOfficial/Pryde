@@ -15,6 +15,8 @@ export const PackageImageComponent = ({
   text,
   selectedPackage,
   infoIcon = false,
+  width= '',
+  selectedDefault = false
 }: {
   src: any;
   alt: string;
@@ -24,9 +26,12 @@ export const PackageImageComponent = ({
     alt: string;
   } | null;
   infoIcon?: boolean;
+  width?: string;
+  selectedDefault?: boolean;
 }) => {
   const [isPremiumInfoOpen, setIsPremiumInfoOpen] = useState(false);
   const isMobile = useMobileCheck();
+
   return (
     <div className="relative flex max-w-[150px] flex-col items-center">
       {/* INFO ICON */}
@@ -71,10 +76,13 @@ export const PackageImageComponent = ({
             hover:scale-[1.03]
             hover:shadow-md
             active:scale-[0.96]
+            border-transparent
+            bg-[#F5F5F5]
             ${
-              alt === selectedPackage?.alt
+              alt === selectedPackage?.alt || selectedDefault
                 ? `
                   selected
+                  
                   shadow-lg
                 `
                 : `
@@ -85,13 +93,16 @@ export const PackageImageComponent = ({
         onClick={onClick}
       >
         <Image
+        style={{width:width?width+'%':''}}
           className={`
             ${isMobile ? "" : "max-w-[90px] max-h-[100px] object-contain"}
+              
               pryde-product-image
               transition-transform
               duration-200
               pointer-events-none
-
+              
+              
               group-hover:scale-105
             `}
           src={src}

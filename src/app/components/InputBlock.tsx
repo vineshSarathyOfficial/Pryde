@@ -101,8 +101,9 @@ export default function InputBlock({
 
               outline-none
 
-              placeholder:font-normal
-              placeholder:text-gray-400
+              placeholder:font-semibold
+              placeholder:text-gray-500
+              placeholder:text-[14px]
             "
             required={required}
             value={value}
@@ -131,8 +132,9 @@ export default function InputBlock({
 
               outline-none
 
-              placeholder:font-normal
-              placeholder:text-gray-400
+              placeholder:font-semibold
+              placeholder:text-gray-500
+              placeholder:text-[14px]
             "
             required={required}
             value={value}

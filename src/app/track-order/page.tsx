@@ -98,12 +98,8 @@ export default function TrackOrderPage() {
           {/* TOP */}
           <div className="px-5 pt-5">
             <h1 className="text-[30px] font-bold text-black">
-              Track Order
+              Track Order - {orderId}
             </h1>
-
-            <p className="mt-1 text-[16px] font-semibold text-gray-500">
-              {orderId}
-            </p>
 
             {/* ACTIVE STATUS */}
             <div
@@ -144,7 +140,7 @@ export default function TrackOrderPage() {
                 <h2 className="mt-1 text-[18px] font-bold text-black">
                   {currentStep
                     ?.stepLabel ||
-                    "Order Placed"}
+                    "Loading..."}
                 </h2>
               </div>
             </div>
@@ -197,11 +193,17 @@ export default function TrackOrderPage() {
                           font-bold
 
                           ${
-                            step.completed
+                            step.stepLabel ===
+                            "Delivered"
                               ? `
-                                bg-black
+                                bg-green-600
                                 text-white
                               `
+                              : step.completed
+                                ? `
+                                  bg-black
+                                  text-white
+                                `
                               : `
                                 border
                                 border-gray-300
@@ -227,7 +229,10 @@ export default function TrackOrderPage() {
 
                             ${
                               step.completed
-                                ? "bg-black"
+                                ? step.stepLabel ===
+                                  "Delivered"
+                                  ? "bg-green-600"
+                                  : "bg-black"
                                 : "bg-gray-200"
                             }
                           `}

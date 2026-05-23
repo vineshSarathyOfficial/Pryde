@@ -132,92 +132,96 @@ return (
       className="absolute inset-0"
     />
 
-    {/* TOP CONTROLS */}
-    <div className="absolute left-4 right-4 top-4 z-20 flex items-center justify-between">
+  {/* CLOSE */}
+<div className="absolute left-4 top-4 z-20">
 
-      {/* CLOSE */}
-      <button
-        onClick={onClose}
-        className="
-          flex
-          h-12
-          w-12
-          items-center
-          justify-center
+  <button
+    onClick={onClose}
+    className="
+      flex
+      h-12
+      w-12
+      items-center
+      justify-center
 
-          rounded-2xl
+      rounded-2xl
 
-          bg-white/90
+      bg-white/90
 
-          shadow-xl
+      shadow-xl
 
-          backdrop-blur-md
-        "
-      >
-        <X className="h-5 w-5 text-black" />
-      </button>
+      backdrop-blur-md
+    "
+  >
+    <X className="h-5 w-5 text-black" />
+  </button>
+</div>
 
-      {/* LOCATE */}
-      <button
-        onClick={() => {
-          if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-              async (
-                position
-              ) => {
-                const {
-                  latitude,
-                  longitude,
-                } =
-                  position.coords;
+{/* FLOATING LOCATE BUTTON */}
+<div className="absolute bottom-72 right-4 z-30">
 
-                const newLatLng =
-                  new google.maps.LatLng(
-                    latitude,
-                    longitude
-                  );
+  <button
+    onClick={() => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          async (
+            position
+          ) => {
+            const {
+              latitude,
+              longitude,
+            } =
+              position.coords;
 
-                if (map) {
-                  map.setCenter(
-                    newLatLng
-                  );
+            const newLatLng =
+              new google.maps.LatLng(
+                latitude,
+                longitude
+              );
 
-                  map.setZoom(
-                    15
-                  );
-                }
+            if (map) {
+              map.setCenter(
+                newLatLng
+              );
 
-                if (marker) {
-                  marker.position =
-                    newLatLng;
+              map.setZoom(15);
+            }
 
-                  setSelectedPosition(
-                    newLatLng
-                  );
-                }
-              }
-            );
+            if (marker) {
+              marker.position =
+                newLatLng;
+
+              setSelectedPosition(
+                newLatLng
+              );
+            }
           }
-        }}
-        className="
-          flex
-          h-12
-          w-12
-          items-center
-          justify-center
+        );
+      }
+    }}
+    className="
+      flex
+      h-14
+      w-14
+      items-center
+      justify-center
 
-          rounded-2xl
+      rounded-2xl
 
-          bg-black
+      bg-black
 
-          text-white
+      text-white
 
-          shadow-2xl
-        "
-      >
-        <Locate className="h-5 w-5" />
-      </button>
-    </div>
+      shadow-2xl
+
+      transition-all
+
+      active:scale-[0.96]
+    "
+  >
+    <Locate className="h-5 w-5" />
+  </button>
+</div>
 
     {/* BOTTOM SHEET */}
     <div
@@ -226,6 +230,8 @@ return (
         bottom-0
         left-0
         right-0
+
+        max-h-[275px]
 
         z-20
 
@@ -259,7 +265,7 @@ return (
       </h2>
 
       {/* ADDRESS */}
-      <p className="mt-2 line-clamp-2 text-sm leading-6 text-gray-500">
+      <p className="mt-2 line-clamp-3 text-sm leading-6 text-gray-500">
         {selectedAddress}
       </p>
 

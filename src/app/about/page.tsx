@@ -126,7 +126,7 @@ export default function About() {
                     Optional courier
                     covers &
                     eco-friendly
-                    packaging at
+                    packing start's at
                     just ₹9
                   </p>
                 </div>
@@ -153,10 +153,10 @@ export default function About() {
 
               <div className="space-y-4">
                 {[
-                  "Book your delivery through our website",
-                  "Choose add-ons if needed",
-                  "Pickup from your doorstep",
-                  "Track parcel in real-time",
+                  "Book before 3pm for same-day pickup & delivery",
+                  "Add premium option for high-value packages",
+                  "Schedule your pickup date according to your convenience",
+                  "Track parcel",
                   "Safe & timely delivery",
                 ].map(
                   (
@@ -256,6 +256,18 @@ export default function About() {
                   experience
                 </div>
               </div>
+            </div>
+              <div className="mb-8 rounded-[28px] bg-black p-5 text-white">
+              <h2 className="mb-4 text-2xl font-bold">
+                Registered Office
+              </h2>
+
+              <p className="text-[15px] leading-7 text-gray-300">
+               <span className="font-bold text-white">F2L LOGISTICS PRIVATE LIMITED</span> <br />
+
+Registered Address : No.45/3, 4th Cros St, Sasthiri Colony, Tiruneermalai, Kanchipuram, Tambaram, Tamil Nadu, India, 600044. <br/> <br/>
+CIN : U53200TN2025PTC184381 
+              </p>
             </div>
           </div>
 

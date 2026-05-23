@@ -25,6 +25,7 @@ import UPI from '@/app/assests/upi.png';
 import Cash from '@/app/assests/cash.png';
 import RestrictedItem from './RestrictedItem';
 import PackageDimesion from '../../assests/package-type/dimension.png';
+import PackageDimesionNew from '../../assests/package-type/dimenstionNew.png';
 import { useRouter } from 'next/navigation';
 import PremiumInfoModal from '@/app/components/PremiumInfoModal';
 
@@ -199,8 +200,8 @@ if (isMobile) {
         <Image
           src={NewRider}
           alt="delivery"
-          width={300}
-          height={200}
+          width={200}
+          height={150}
           className="mx-auto"
         />
 
@@ -302,7 +303,7 @@ if (isMobile) {
                 </div>
 
                 {/* PRICE */}
-                <div className="text-right">
+                {/* <div className="text-right">
                   <p
                     className="whitespace-nowrap text-xl font-semibold"
                     style={{
@@ -315,14 +316,14 @@ if (isMobile) {
                       option.price
                     }
                   </p>
-                </div>
+                </div> */}
               </div>
             )
           )}
         </div>
 
         {/* NOTE */}
-        <div className="mt-3 flex items-center justify-center gap-1 px-2 text-center">
+        <div className="mt-3 flex items-center justify-center gap-1">
           <Image
             src={InfoIcon}
             alt="info"
@@ -1333,11 +1334,18 @@ return (
           {/* CONTENT */}
           <div className="max-h-[70vh] overflow-y-auto pr-2">
 
-            <Image
-              src={PackageDimesion}
-              alt="dimension"
-              className="mb-6 rounded-2xl"
-            />
+            <div className="flex flex-col items-center">
+              <Image
+                src={PackageDimesionNew}
+                className={`${isMobile ? "w-[80%]" : "w-[250px]"}`}
+                alt={"dimenstion"}
+              />
+              <span className="text-center text-[15px] text-[#808080]">
+                Package should not exceed selected <br />
+                weight, Maximum package dimensions allowed <br />L 40 x W 40 x H
+                40 cm only.
+              </span>
+            </div>
 
             <RestrictedItem />
           </div>

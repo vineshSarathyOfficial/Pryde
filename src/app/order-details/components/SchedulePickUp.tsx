@@ -44,11 +44,6 @@ if (isMobile) {
 
       {/* HEADER */}
       <div className="mb-3">
-
-        <p className="text-[10px] font-semibold uppercase tracking-[1.5px] text-gray-400">
-          Pickup Schedule
-        </p>
-
         <h1 className="mt-1 text-[24px] font-bold leading-[30px] text-black">
           Schedule your Pickup
         </h1>
@@ -66,12 +61,8 @@ if (isMobile) {
       {/* SECTION */}
       <div className="mt-4">
 
-        <p className="text-[10px] font-semibold uppercase tracking-[1.5px] text-gray-400">
-          Additional Option
-        </p>
-
         <h2 className="mt-1 text-[20px] font-bold text-black">
-          Add Envelope Cover
+          Additional Option
         </h2>
       </div>
 

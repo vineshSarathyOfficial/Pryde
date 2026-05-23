@@ -100,7 +100,7 @@ if (isMobile) {
       </div>
 
       {/* FIXED BUTTON */}
-      <div className="shrink-0 border-t border-gray-100 bg-white pt-3 pb-2">
+      <div className="shrink-0 border-t border-gray-100 pt-3 pb-2">
 
         <button
           onClick={handleNext}

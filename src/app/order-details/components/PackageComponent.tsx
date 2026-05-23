@@ -77,7 +77,7 @@ export default function PackageComponent({
     <div
       className={`${
         isMobile
-          ? "grid grid-cols-3 gap-2"
+          ? "grid grid-cols-3 gap-2 rounded-[24px] bg-white p-3 shadow-sm"
           : "grid grid-cols-4 gap-2 max-w-5xl p-4"
       }`}
     >
@@ -89,6 +89,7 @@ export default function PackageComponent({
           text={item.text}
           selectedPackage={selectedPackage}
           onClick={() => setSelectedPackage(item)}
+          width="95"
         />
       ))}
     </div>
@@ -99,7 +100,7 @@ export default function PackageComponent({
     <div
       className={`${
         isMobile
-          ? "sticky bottom-0 bg-white pt-3 pb-2"
+          ? "sticky bottom-0 pt-3 pb-2"
           : "flex justify-end mt-auto pt-8"
       }`}
     >
@@ -133,7 +134,7 @@ export default function PackageComponent({
   return (
     <div
       className={`${
-        isMobile ? "min-h-[calc(100dvh-80px)] p-4" : "h-full px-6 py-5"
+        isMobile ? "min-h-[calc(100dvh-80px)] p-4 bg-[#F6F7F9]" : "h-full px-6 py-5"
       } flex flex-col overflow-hidden`}
     >
       {/* CONTENT */}
@@ -144,13 +145,13 @@ export default function PackageComponent({
       >
         {/* TITLE */}
         <div className={`${isMobile ? "mb-4" : "mb-8"}`}>
-          <h2
+          <h1
             className={`${
               isMobile ? "text-2xl" : "text-3xl"
             } font-bold text-black`}
           >
             Select Packaging Type
-          </h2>
+          </h1>
 
           {!isMobile && (
             <p className="mt-2 text-sm text-gray-500">

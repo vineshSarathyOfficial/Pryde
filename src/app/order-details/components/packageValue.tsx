@@ -34,7 +34,7 @@ export default function PackageValueComponent({
   // MOBILE
   if (isMobile) {
     return (
-      <div className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden p-4">
+      <div className="flex h-[calc(100dvh-80px)] flex-col bg-[#F6F7F9] overflow-hidden p-4">
         {/* ONLY THIS SCROLLS */}
         <div className="flex-1 overflow-y-auto overflow-x-hidden">
           <h2 className="mb-6 text-2xl font-bold">
@@ -68,10 +68,10 @@ export default function PackageValueComponent({
                   selectedContent
                 )
               }
+              selectedDefault={true}
               infoIcon={
                 selectedContent?.[0]
-                  ?.alt ===
-                "Premium"
+                  ?.alt === "Premium"
               }
             />
           </div>
@@ -83,7 +83,7 @@ export default function PackageValueComponent({
           {/* INPUT */}
           <div className="relative mb-8">
             {/* RUPEE */}
-            <div className="absolute left-4 top-1/2 z-10 -translate-y-1/2 text-lg font-semibold text-gray-500">
+            <div className="absolute left-4 top-1/2 z-10 -translate-y-1/2 text-lg font-semibold text-black">
               ₹
             </div>
 
@@ -107,7 +107,7 @@ export default function PackageValueComponent({
                 rounded-2xl
                 border
                 border-gray-200
-                bg-[#F7F7F7]
+                bg-white
                 pl-11
                 pr-4
                 text-lg
@@ -133,7 +133,7 @@ export default function PackageValueComponent({
         </div>
 
         {/* FIXED BUTTON */}
-        <div className="shrink-0 border-t border-gray-100 bg-white pt-3 pb-2">
+        <div className="shrink-0 border-t border-gray-100 pt-3 pb-2">
           <button
             onClick={() => {
               if (
@@ -192,6 +192,9 @@ export default function PackageValueComponent({
               selectedContent
             )
           }
+          selectedDefault={true}
+          infoIcon={selectedContent?.[0]
+              ?.alt === 'Premium'}
         />
       </div>
 

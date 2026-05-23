@@ -215,7 +215,7 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
 
         transition-all
         duration-200
-        shadow-md
+        shadow-sm
 
         ${
           showSuggestions
@@ -271,8 +271,9 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
 
           outline-none
 
-          placeholder:font-medium
-          placeholder:text-black
+            placeholder:font-semibold
+              placeholder:text-gray-500
+              placeholder:text-[14px]
         "
         />
 
