@@ -16,7 +16,7 @@ function parseDateOnly(value: string | null): Date | null {
 
 export async function GET(
   req: NextRequest,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> },
 ) {
   console.log("GET /api/earnings/drivers/[id] called");
   try {
@@ -33,14 +33,24 @@ export async function GET(
 
     if (!decoded?.uuid) {
       console.log("Invalid token: uuid missing");
-      return NextResponse.json({ error: "Invalid token: uuid missing" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid token: uuid missing" },
+        { status: 400 },
+      );
     }
 
     const { id: driverId } = await context.params;
     const { searchParams } = new URL(req.url);
     const type = searchParams.get("type") || "pending";
     const dateParam = searchParams.get("date");
-    console.log("Driver ID:", driverId, "Type:", type, "Date Param:", dateParam);
+    console.log(
+      "Driver ID:",
+      driverId,
+      "Type:",
+      type,
+      "Date Param:",
+      dateParam,
+    );
 
     const whereClause: any = {
       driverId,
@@ -58,7 +68,7 @@ export async function GET(
         console.log("Invalid date format");
         return NextResponse.json(
           { error: "Invalid date. Use YYYY-MM-DD format." },
-          { status: 400 }
+          { status: 400 },
         );
       }
       const end = new Date(date);
@@ -118,7 +128,7 @@ export async function GET(
     console.error("Error in /api/earnings/drivers/[id]:", err);
     return NextResponse.json(
       { error: err.message || "Failed to fetch driver cash earnings" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

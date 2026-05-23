@@ -8,7 +8,7 @@ export async function POST(req: Request) {
     if (!orderId || !partnerId) {
       return NextResponse.json(
         { error: "orderId and partnerId required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -24,15 +24,15 @@ export async function POST(req: Request) {
     if (order.deliveryPartnerID !== partnerId) {
       return NextResponse.json(
         { error: "You are not the delivery partner for this order" },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
     // Ensure status is valid
-    if (!["handoffCompleted",'inTransit'].includes(order.status)) {
+    if (!["handoffCompleted", "inTransit"].includes(order.status)) {
       return NextResponse.json(
         { error: `Cannot start delivery. Current status: ${order.status}` },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -56,7 +56,6 @@ export async function POST(req: Request) {
       message: "Delivery started",
       order: updatedOrder,
     });
-
   } catch (err: any) {
     console.error("Start Delivery Error:", err);
     return NextResponse.json({ error: err.message }, { status: 500 });

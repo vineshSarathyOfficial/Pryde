@@ -9,7 +9,7 @@ export async function POST(req: Request) {
     if (!orderId || !partnerId) {
       return NextResponse.json(
         { error: "orderId and partnerId are required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     if (order.deliveryPartnerID !== partnerId) {
       return NextResponse.json(
         { error: "You are not the assigned delivery partner for this order" },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
@@ -42,7 +42,7 @@ export async function POST(req: Request) {
         {
           error: `Cannot complete delivery. Current status: ${order.status}`,
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -55,14 +55,18 @@ export async function POST(req: Request) {
 
     if (order.payment_method === "Cash") {
       // updateData.cash_collected = true;
-      console.log(`Order ${orderId}: Setting cash_collected to true for cash payment.`);
+      console.log(
+        `Order ${orderId}: Setting cash_collected to true for cash payment.`,
+      );
     }
 
     const updatedOrder = await prisma.orders.update({
       where: { id: orderId },
       data: updateData,
     });
-    console.log(`Order ${orderId} updated. New status: ${updatedOrder.status}, cash_collected: ${updatedOrder.cash_collected}`);
+    console.log(
+      `Order ${orderId} updated. New status: ${updatedOrder.status}, cash_collected: ${updatedOrder.cash_collected}`,
+    );
 
     // -----------------------------------
     // Create status history entry
@@ -79,7 +83,10 @@ export async function POST(req: Request) {
     // CREATE CASH TRANSACTION IF APPLICABLE
     // -----------------------------------
     if (order.payment_method === "Cash" && order.deliveryPartnerID) {
-      await CashTransactionService.handleOrderStatusChange(orderId, "delivered");
+      await CashTransactionService.handleOrderStatusChange(
+        orderId,
+        "delivered",
+      );
     }
 
     return NextResponse.json({
@@ -87,12 +94,8 @@ export async function POST(req: Request) {
       message: "Order marked as delivered",
       order: updatedOrder,
     });
-
   } catch (err: any) {
     console.error("Complete Delivery Error:", err);
-    return NextResponse.json(
-      { error: err.message },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }

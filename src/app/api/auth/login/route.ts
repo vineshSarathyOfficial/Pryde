@@ -9,10 +9,7 @@ export async function POST(req: Request) {
 
   const data = await prisma.profiles.findFirst({
     where: {
-      OR: [
-        { phone: username },
-        { full_name: username },
-      ],
+      OR: [{ phone: username }, { full_name: username }],
     },
   });
 
@@ -20,16 +17,16 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
   }
 
-  const isPasswordValid = (password === data.password);
+  const isPasswordValid = password === data.password;
 
   if (!isPasswordValid) {
     return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
   }
 
- const token = jwt.sign(
+  const token = jwt.sign(
     { uuid: data.id, phone: data.phone, role: data.role },
     JWT_SECRET!,
-    { expiresIn: "7d" }
+    { expiresIn: "7d" },
   );
 
   return NextResponse.json({ token, uuid: data.id, data }, { status: 200 });

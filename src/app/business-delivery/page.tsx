@@ -2,12 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import React from "react";
-import {
-  Building2,
-  Phone,
-  Mail,
-  Briefcase,
-} from "lucide-react";
+import { Building2, Phone, Mail, Briefcase } from "lucide-react";
 
 export default function BusinessDelivery() {
   const slideVariants = {
@@ -39,51 +34,23 @@ export default function BusinessDelivery() {
           transition={{
             duration: 0.3,
           }}
-          className="
-            flex
-            h-[calc(100dvh-80px)]
-            flex-col
-            overflow-hidden
-            bg-white
-          "
+          className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden bg-white"
         >
           {/* SCROLLABLE CONTENT */}
-          <div className="flex-1 overflow-y-auto overflow-x-hidden px-4 pt-4">
+          <div className="flex-1 overflow-x-hidden overflow-y-auto px-4 pt-4">
             {/* HERO */}
             <div className="mb-8 text-center">
-              <div
-                className="
-                  mx-auto
-                  mb-5
-                  flex
-                  h-20
-                  w-20
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-black
-                "
-              >
-                <Building2
-                  className="text-white"
-                  size={38}
-                />
+              <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-black">
+                <Building2 className="text-white" size={38} />
               </div>
 
-              <h1 className="text-3xl font-bold leading-tight text-black">
-                Business
-                Delivery
-                Solutions
+              <h1 className="text-3xl leading-tight font-bold text-black">
+                Business Delivery Solutions
               </h1>
 
               <p className="mt-4 text-base leading-7 text-[#6F6F6F]">
-                Reliable and
-                scalable delivery
-                solutions for
-                businesses,
-                retailers, and
-                enterprises across
-                the city.
+                Reliable and scalable delivery solutions for businesses,
+                retailers, and enterprises across the city.
               </p>
             </div>
 
@@ -223,47 +190,17 @@ export default function BusinessDelivery() {
               {/* CALL */}
               <a
                 href="tel:+919000090000"
-                className="
-                  flex
-                  items-center
-                  gap-4
-                  rounded-[28px]
-                  border
-                  border-gray-200
-                  bg-white
-                  p-5
-                  shadow-sm
-                  transition-all
-                  duration-200
-                  active:scale-[0.98]
-                "
+                className="flex items-center gap-4 rounded-[28px] border border-gray-200 bg-white p-5 shadow-sm transition-all duration-200 active:scale-[0.98]"
               >
-                <div
-                  className="
-                    flex
-                    h-14
-                    w-14
-                    shrink-0
-                    items-center
-                    justify-center
-                    rounded-2xl
-                    bg-black
-                  "
-                >
-                  <Phone
-                    className="text-white"
-                    size={24}
-                  />
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-black">
+                  <Phone className="text-white" size={24} />
                 </div>
 
                 <div className="flex-1">
-                  <p className="text-sm font-medium text-gray-500">
-                    Call Us
-                  </p>
+                  <p className="text-sm font-medium text-gray-500">Call Us</p>
 
                   <h3 className="mt-1 text-lg font-bold text-black">
-                    +91 90000
-                    90000
+                    +91 90000 90000
                   </h3>
                 </div>
               </a>
@@ -271,43 +208,14 @@ export default function BusinessDelivery() {
               {/* EMAIL */}
               <a
                 href="mailto:business@pryde.co.in"
-                className="
-                  flex
-                  items-center
-                  gap-4
-                  rounded-[28px]
-                  border
-                  border-gray-200
-                  bg-white
-                  p-5
-                  shadow-sm
-                  transition-all
-                  duration-200
-                  active:scale-[0.98]
-                "
+                className="flex items-center gap-4 rounded-[28px] border border-gray-200 bg-white p-5 shadow-sm transition-all duration-200 active:scale-[0.98]"
               >
-                <div
-                  className="
-                    flex
-                    h-14
-                    w-14
-                    shrink-0
-                    items-center
-                    justify-center
-                    rounded-2xl
-                    bg-black
-                  "
-                >
-                  <Mail
-                    className="text-white"
-                    size={24}
-                  />
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-black">
+                  <Mail className="text-white" size={24} />
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-gray-500">
-                    Mail Us
-                  </p>
+                  <p className="text-sm font-medium text-gray-500">Mail Us</p>
 
                   <h3 className="mt-1 truncate text-lg font-bold text-black">
                     business@pryde.co.in
@@ -320,14 +228,9 @@ export default function BusinessDelivery() {
           {/* FIXED FOOTER */}
           <div className="shrink-0 border-t border-gray-100 bg-white p-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
             <div className="flex items-center justify-center gap-2 text-sm text-gray-500">
-              <Briefcase
-                size={16}
-              />
+              <Briefcase size={16} />
 
-              <span>
-                Pryde Business
-                Delivery Program
-              </span>
+              <span>Pryde Business Delivery Program</span>
             </div>
           </div>
         </motion.div>

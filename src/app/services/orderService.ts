@@ -1,5 +1,4 @@
-import { UUID } from 'crypto';
-import { getSupabaseClient } from '../../../lib/supabase';
+import { UUID } from "crypto";
 
 export interface OrderData {
   id: string;
@@ -20,7 +19,7 @@ export interface OrderData {
     height: number;
     weight: number;
   };
-    package_dimension_ft: {
+  package_dimension_ft: {
     feet: number;
     inch: number;
     weight: number;
@@ -29,17 +28,17 @@ export interface OrderData {
   package_contains: string;
   package_value: number;
   schedule_pickup_date: Date;
-  schedule_pickup_option: 'Immediate' | 'Standard';
-  delivery_option: 'Express' | 'Standard';
+  schedule_pickup_option: "Immediate" | "Standard";
+  delivery_option: "Express" | "Standard";
   payment_method: string;
   transaction_id: string | undefined;
-  status: 'yetToPickUp' | 'pickedUp' | 'delivered' | 'cancelled';
+  status: "yetToPickUp" | "pickedUp" | "delivered" | "cancelled";
   user_id: string | null;
   deliveryPartner?: string; // Changed worker to deliveryPartner
-  deliveryPartnerID?:UUID;
+  deliveryPartnerID?: UUID;
   amount?: number;
-  cash_payment_type?: 'COD' | 'COP';
-  otp?: Record<'pickup' | 'delivery', boolean>;
+  cash_payment_type?: "COD" | "COP";
+  otp?: Record<"pickup" | "delivery", boolean>;
   need_cover?: boolean;
   cover_options?: string | null;
   isSecured?: boolean;
@@ -96,119 +95,118 @@ export interface OrderData {
 //   return data;
 // }
 export const saveOrderDeatils = async (orderData: OrderData) => {
-    const token = localStorage.getItem('token'); // Get token from local storage
-    // alert(token)
-    if (!token) {
-      console.error('No authentication token found.');
-      return { success: false, error: { message: 'Unauthorized' } };
-    }
-
-    try {
-      const response = await fetch('/api/orders', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
-        },
-        body: JSON.stringify(orderData),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        console.error('Error saving order via API:', result.error);
-        return { success: false, error: result.error };
-      }
-
-      return { success: true, data: result.order };
-    } catch (error: any) {
-      console.error('Network error saving order:', error);
-      return { success: false, error: { message: error.message } };
-    }
-  };
-
-export const getOrderList = async () => {
-  const token = localStorage.getItem('token'); // Get token from local storage
+  const token = localStorage.getItem("token"); // Get token from local storage
+  // alert(token)
   if (!token) {
-    console.error('No authentication token found.');
-    return { success: false, error: { message: 'Unauthorized' } };
+    console.error("No authentication token found.");
+    return { success: false, error: { message: "Unauthorized" } };
   }
 
   try {
-    const response = await fetch('/api/orders', {
-      method: 'GET',
+    const response = await fetch("/api/orders", {
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`,
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(orderData),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      console.error("Error saving order via API:", result.error);
+      return { success: false, error: result.error };
+    }
+
+    return { success: true, data: result.order };
+  } catch (error: any) {
+    console.error("Network error saving order:", error);
+    return { success: false, error: { message: error.message } };
+  }
+};
+
+export const getOrderList = async () => {
+  const token = localStorage.getItem("token"); // Get token from local storage
+  if (!token) {
+    console.error("No authentication token found.");
+    return { success: false, error: { message: "Unauthorized" } };
+  }
+
+  try {
+    const response = await fetch("/api/orders", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
       },
     });
 
     const result = await response.json();
 
     if (!response.ok) {
-      console.error('Error fetching order list via API:', result.error);
+      console.error("Error fetching order list via API:", result.error);
       return { success: false, error: result.error };
     }
 
     return { success: true, data: result.orders };
   } catch (error: any) {
-    console.error('Network error fetching order list:', error);
+    console.error("Network error fetching order list:", error);
     return { success: false, error: { message: error.message } };
   }
 };
 
-export const updateOrderSetails =  async (orderStatusDetails:any) => {
-    const token = localStorage.getItem('token'); // Get token from local storage
-    if (!token) {
-      console.error('No authentication token found.');
-      return { success: false, error: { message: 'Unauthorized' } };
+export const updateOrderSetails = async (orderStatusDetails: any) => {
+  const token = localStorage.getItem("token"); // Get token from local storage
+  if (!token) {
+    console.error("No authentication token found.");
+    return { success: false, error: { message: "Unauthorized" } };
+  }
+
+  try {
+    const response = await fetch("/api/orders", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(orderStatusDetails),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      console.error("Error saving order via API:", result.error);
+      return { success: false, error: result.error };
     }
 
-    try {
-      const response = await fetch('/api/orders', {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
-        },
-        body: JSON.stringify(orderStatusDetails),
-      });
+    return { success: true, data: result.order };
+  } catch (error: any) {
+    console.error("Network error saving order:", error);
+    return { success: false, error: { message: error.message } };
+  }
+};
 
-      const result = await response.json();
+export const getOrderTracking = async (orderId: string) => {
+  try {
+    const response = await fetch("/api/track-order", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ orderId }),
+    });
 
-      if (!response.ok) {
-        console.error('Error saving order via API:', result.error);
-        return { success: false, error: result.error };
-      }
+    const result = await response.json();
 
-      return { success: true, data: result.order };
-    } catch (error: any) {
-      console.error('Network error saving order:', error);
-      return { success: false, error: { message: error.message } };
+    if (!response.ok) {
+      console.error("Error fetching order tracking via API:", result.error);
+      return { success: false, error: result.error };
     }
-  };
 
-  export const getOrderTracking = async (orderId: string) => {
-
-    try {
-      const response = await fetch('/api/track-order', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ orderId }),
-      });
-  
-      const result = await response.json();
-  
-      if (!response.ok) {
-        console.error('Error fetching order tracking via API:', result.error);
-        return { success: false, error: result.error };
-      }
-  
-      return { success: true, data: result };
-    } catch (error: any) {
-      console.error('Network error fetching order tracking:', error);
-      return { success: false, error: { message: error.message } };
-    }
-  };
+    return { success: true, data: result };
+  } catch (error: any) {
+    console.error("Network error fetching order tracking:", error);
+    return { success: false, error: { message: error.message } };
+  }
+};

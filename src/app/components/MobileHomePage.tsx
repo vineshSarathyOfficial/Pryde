@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { MapPin, Package } from "lucide-react";
+import { Package } from "lucide-react";
 import Scoot from "../assests/scoot.png";
 import Pack from "../assests/packl.png";
 import ScootSelected from "../assests/scoot-selected.png";
@@ -60,7 +60,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
           SAME-DAY INTRA-CITY
         </div>
 
-        <h1 className="text-[35px] font-bold leading-tight text-black">
+        <h1 className="text-[35px] leading-tight font-bold text-black">
           Door to Door
           <br />
           Courier Delivery
@@ -69,38 +69,13 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
       {/* </div> */}
 
       {/* TABS */}
-      <div className=" rounded-2xl bg-white p-2 shadow-sm">
+      <div className="rounded-2xl bg-white p-2 shadow-sm">
         <div className="flex gap-2">
           {/* SEND */}
           <button
-            className={`
-            flex
-            flex-1
-            items-center
-            justify-center
-
-            gap-2
-
-            rounded-2xl
-
-            py-3
-
-            text-sm
-            font-semibold
-
-            transition-all
-
-            ${
-              activeTab === "send"
-                ? `
-                  bg-black
-                  text-white
-                `
-                : `
-                  text-gray-500
-                `
-            }
-          `}
+            className={`flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 text-sm font-semibold transition-all ${
+              activeTab === "send" ? `bg-black text-white` : `text-gray-500`
+            } `}
             onClick={() => setActiveTab("send")}
           >
             <Image
@@ -115,34 +90,9 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
 
           {/* TRACK */}
           <button
-            className={`
-            flex
-            flex-1
-            items-center
-            justify-center
-
-            gap-2
-
-            rounded-2xl
-
-            py-3
-
-            text-sm
-            font-semibold
-
-            transition-all
-
-            ${
-              activeTab === "track"
-                ? `
-                  bg-black
-                  text-white
-                `
-                : `
-                  text-gray-500
-                `
-            }
-          `}
+            className={`flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 text-sm font-semibold transition-all ${
+              activeTab === "track" ? `bg-black text-white` : `text-gray-500`
+            } `}
             onClick={() => setActiveTab("track")}
           >
             <Image
@@ -158,7 +108,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
       </div>
 
       {/* MAIN CARD */}
-      <div className="mt-4 flex-1  p-2 ">
+      <div className="mt-4 flex-1 p-2">
         {activeTab === "send" ? (
           <div className="space-y-4">
             {/* PICKUP */}
@@ -210,35 +160,12 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
               </p>
 
               <div className="relative">
-                <Package className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-orange-500" />
+                <Package className="absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-orange-500" />
 
                 <input
                   type="text"
                   placeholder="Enter Tracking ID"
-                  className="
-                  h-[56px]
-                  w-full
-
-                  rounded-2xl
-
-                  border
-                  border-gray-200
-
-                  bg-[#F7F7F7]
-
-                  py-3
-                  pl-12
-                  pr-4
-
-                  text-gray-900
-
-                  placeholder-gray-400
-
-                  outline-none
-
-                  focus:border-black
-                  focus:bg-white
-                "
+                  className="h-[56px] w-full rounded-2xl border border-gray-200 bg-[#F7F7F7] py-3 pr-4 pl-12 text-gray-900 placeholder-gray-400 outline-none focus:border-black focus:bg-white"
                   onChange={(e) => setOrderId(e.target.value)}
                   value={orderId}
                 />
@@ -255,29 +182,11 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
       </div>
 
       {/* CTA */}
-      <div className="pb-4 pt-4">
+      <div className="pt-4 pb-4">
         {activeTab === "send" ? (
           <button
             onClick={() => handleNextClick()}
-            className="
-            w-full
-
-            rounded-2xl
-
-            bg-black
-
-            py-4
-
-            text-base
-            font-semibold
-            text-white
-
-            shadow-lg
-
-            transition-all
-
-            active:scale-[0.98]
-          "
+            className="w-full rounded-2xl bg-black py-4 text-base font-semibold text-white shadow-lg transition-all active:scale-[0.98]"
           >
             Next
           </button>
@@ -293,27 +202,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
               }
               router.push("/track-order?orderId=" + orderId);
             }}
-            className="
-            w-full
-
-            rounded-2xl
-
-            bg-black
-
-            py-4
-
-            text-base
-            font-semibold
-            text-white
-
-            shadow-lg
-
-            transition-all
-
-            active:scale-[0.98]
-
-            disabled:opacity-50
-          "
+            className="w-full rounded-2xl bg-black py-4 text-base font-semibold text-white shadow-lg transition-all active:scale-[0.98] disabled:opacity-50"
           >
             Track Order
           </button>

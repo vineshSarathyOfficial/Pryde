@@ -1,9 +1,6 @@
 "use client";
 
-import React, {
-  useEffect,
-  useState,
-} from "react";
+import React, { useEffect, useState } from "react";
 
 import { useRouter } from "next/navigation";
 
@@ -12,68 +9,45 @@ import axios from "axios";
 import { useProfileStore } from "../store/useProfileStore";
 
 const LoginPage = () => {
-  const [username, setUsername] =
-    useState("");
+  const [username, setUsername] = useState("");
 
-  const [password, setPassword] =
-    useState("");
+  const [password, setPassword] = useState("");
 
-  const [error, setError] =
-    useState("");
+  const [error, setError] = useState("");
 
-  const [loading, setLoading] =
-    useState(false);
+  const [loading, setLoading] = useState(false);
 
   const router = useRouter();
 
-  const {
-    setProfile,
-    role,
-  } = useProfileStore();
+  const { setProfile, role } = useProfileStore();
 
   useEffect(() => {
     if (role === "admin") {
       router.push("/admin");
-    } else if (
-      role === "delivery_partner"
-    ) {
-      router.push(
-        "/delivery-partner"
-      );
+    } else if (role === "delivery_partner") {
+      router.push("/delivery-partner");
     }
   }, [role]);
 
-  const handleLogin = async (
-    e: React.FormEvent
-  ) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
 
     try {
       setLoading(true);
       setError("");
 
-      const response =
-        await axios.post(
-          "/api/auth/login",
-          {
-            username,
-            password,
-          }
-        );
+      const response = await axios.post("/api/auth/login", {
+        username,
+        password,
+      });
 
       if (
-        response.data.data.role ===
-          "admin" ||
-        response.data.data.role ===
-          "delivery_partner"
+        response.data.data.role === "admin" ||
+        response.data.data.role === "delivery_partner"
       ) {
-        localStorage.setItem(
-          "token",
-          response.data.token
-        );
+        localStorage.setItem("token", response.data.token);
 
-        const profile =
-          response?.data.data;
+        const profile = response?.data.data;
 
         setProfile({
           ...profile,
@@ -81,18 +55,13 @@ const LoginPage = () => {
         });
 
         router.push(
-          response.data.data.role ===
-            "admin"
-            ? "/admin"
-            : "/delivery-partner"
+          response.data.data.role === "admin" ? "/admin" : "/delivery-partner",
         );
       } else {
         router.push("/");
       }
     } catch (err) {
-      setError(
-        "Invalid username or password"
-      );
+      setError("Invalid username or password");
     } finally {
       setLoading(false);
     }
@@ -102,9 +71,9 @@ const LoginPage = () => {
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gray-50 px-4 py-10">
       {/* BACKGROUND */}
       <div className="absolute inset-0">
-        <div className="absolute left-[-100px] top-[-100px] h-[250px] w-[250px] rounded-full bg-blue-100 blur-3xl" />
+        <div className="absolute top-[-100px] left-[-100px] h-[250px] w-[250px] rounded-full bg-blue-100 blur-3xl" />
 
-        <div className="absolute bottom-[-100px] right-[-100px] h-[250px] w-[250px] rounded-full bg-emerald-100 blur-3xl" />
+        <div className="absolute right-[-100px] bottom-[-100px] h-[250px] w-[250px] rounded-full bg-emerald-100 blur-3xl" />
       </div>
 
       {/* CARD */}
@@ -116,22 +85,16 @@ const LoginPage = () => {
             🚚
           </div>
 
-          <h1 className="mt-5 text-3xl font-bold text-black">
-            Welcome Back
-          </h1>
+          <h1 className="mt-5 text-3xl font-bold text-black">Welcome Back</h1>
 
           <p className="mt-2 text-sm text-gray-500">
-            Login to continue to
-            dashboard
+            Login to continue to dashboard
           </p>
         </div>
 
         {/* FORM */}
         <div className="p-8">
-          <form
-            onSubmit={handleLogin}
-            className="space-y-5"
-          >
+          <form onSubmit={handleLogin} className="space-y-5">
             {/* USERNAME */}
             <div>
               <label
@@ -145,13 +108,9 @@ const LoginPage = () => {
                 id="username"
                 type="text"
                 value={username}
-                onChange={(e) =>
-                  setUsername(
-                    e.target.value
-                  )
-                }
+                onChange={(e) => setUsername(e.target.value)}
                 placeholder="Enter username or mobile"
-                className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-4 text-sm font-medium text-black outline-none transition placeholder:text-gray-400 focus:border-black focus:bg-white"
+                className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-4 text-sm font-medium text-black transition outline-none placeholder:text-gray-400 focus:border-black focus:bg-white"
                 required
               />
             </div>
@@ -169,13 +128,9 @@ const LoginPage = () => {
                 id="password"
                 type="password"
                 value={password}
-                onChange={(e) =>
-                  setPassword(
-                    e.target.value
-                  )
-                }
+                onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-4 text-sm font-medium text-black outline-none transition placeholder:text-gray-400 focus:border-black focus:bg-white"
+                className="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-4 text-sm font-medium text-black transition outline-none placeholder:text-gray-400 focus:border-black focus:bg-white"
                 required
               />
             </div>
@@ -183,9 +138,7 @@ const LoginPage = () => {
             {/* ERROR */}
             {error && (
               <div className="rounded-2xl border border-red-100 bg-red-50 px-4 py-3">
-                <p className="text-sm font-medium text-red-600">
-                  {error}
-                </p>
+                <p className="text-sm font-medium text-red-600">{error}</p>
               </div>
             )}
 
@@ -195,19 +148,14 @@ const LoginPage = () => {
               disabled={loading}
               className="w-full rounded-2xl bg-black py-4 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {loading
-                ? "Signing In..."
-                : "Sign In"}
+              {loading ? "Signing In..." : "Sign In"}
             </button>
           </form>
         </div>
 
         {/* FOOTER */}
         <div className="border-t border-gray-100 bg-gray-50 px-6 py-4 text-center">
-          <p className="text-xs text-gray-400">
-            Secure logistics admin
-            access
-          </p>
+          <p className="text-xs text-gray-400">Secure logistics admin access</p>
         </div>
       </div>
     </div>

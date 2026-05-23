@@ -1,5 +1,5 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 interface LocationState {
   address: string;
@@ -19,12 +19,12 @@ interface LocationStore {
 }
 
 const InitialLocationState: LocationState = {
-  address: '',
-  name: '',
-  phone: '',
-  doorNumber: '',
-  instruction: '',
-  otp: '',
+  address: "",
+  name: "",
+  phone: "",
+  doorNumber: "",
+  instruction: "",
+  otp: "",
 };
 
 export const useLocationStore = create<LocationStore>()(
@@ -33,13 +33,19 @@ export const useLocationStore = create<LocationStore>()(
       pickUpDetails: InitialLocationState,
       dropDetails: InitialLocationState,
       setPickUpDetails: (details) =>
-        set((state) => ({ pickUpDetails: { ...state.pickUpDetails, ...details } })),
+        set((state) => ({
+          pickUpDetails: { ...state.pickUpDetails, ...details },
+        })),
       setDropDetails: (details) =>
         set((state) => ({ dropDetails: { ...state.dropDetails, ...details } })),
-      reset: () => set({ pickUpDetails: InitialLocationState, dropDetails: InitialLocationState }),
+      reset: () =>
+        set({
+          pickUpDetails: InitialLocationState,
+          dropDetails: InitialLocationState,
+        }),
     }),
     {
-      name: 'location-storage', // unique name
-    }
-  )
+      name: "location-storage", // unique name
+    },
+  ),
 );

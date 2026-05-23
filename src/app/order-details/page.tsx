@@ -1,50 +1,51 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import WrapperComponent from '../components/WrapperComponent';
-import Image from 'next/image';
-import Rider from '../assests/rider.svg';
-import RightArrow from '../assests/right.svg';
-import LeftArrow from '../assests/left.svg';
-import { generatePrydeID } from '../utils/utils';
-import PackageComponent from './components/PackageComponent';
-import PackageTypeComponent from './components/PackageType';
-import { packageTypeContent } from './components/PackageType';
-import PromoCodeComponent from './components/promoCode';
-import PackageContentComponent from './components/PackageContent';
-import PackageValueComponent from './components/packageValue';
-import OtherPackageContent from './components/OtherPackageContent';
-import SchedulePickUpComponent from './components/SchedulePickUp';
-import PaymentOptionComponent from './components/PaymentOption';
-import OrderSuccessComponent from './components/OrderSuccess';
-import { useMobileCheck } from '../hooks/useMobileCheck';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useNavbar } from '../context/NavbarContext';
-import { useEffect } from 'react';
-import { DeliveryOption, useOrderDetailsStore } from '../store/useOrderDetailsStore';
-import { useOrderStore } from '../store/useOrderStore';
-import { saveOrderDeatils, type OrderData } from '../services/orderService'; // Keep OrderData interface
-import { useLocationStore } from '../store/useLocationStore';
-import { useMapLocationStore } from '../store/useMapLocationStore';
-import { useProfileStore } from '../store/useProfileStore';
-import { orderPlacedMessage } from '../services/messageServices';
-import { useResetStores } from '../hooks/useResetStores';
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import WrapperComponent from "../components/WrapperComponent";
+import Image from "next/image";
+import Rider from "../assests/rider.svg";
+import RightArrow from "../assests/right.svg";
+import LeftArrow from "../assests/left.svg";
+import { generatePrydeID } from "../utils/utils";
+import PackageComponent from "./components/PackageComponent";
+import PackageTypeComponent from "./components/PackageType";
+import { packageTypeContent } from "./components/PackageType";
+import PromoCodeComponent from "./components/promoCode";
+import PackageContentComponent from "./components/PackageContent";
+import PackageValueComponent from "./components/packageValue";
+import OtherPackageContent from "./components/OtherPackageContent";
+import SchedulePickUpComponent from "./components/SchedulePickUp";
+import PaymentOptionComponent from "./components/PaymentOption";
+import OrderSuccessComponent from "./components/OrderSuccess";
+import { useMobileCheck } from "../hooks/useMobileCheck";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useNavbar } from "../context/NavbarContext";
+import { useEffect } from "react";
+import { useOrderDetailsStore } from "../store/useOrderDetailsStore";
+import { useOrderStore } from "../store/useOrderStore";
+import { saveOrderDeatils, type OrderData } from "../services/orderService"; // Keep OrderData interface
+import { useLocationStore } from "../store/useLocationStore";
+import { useMapLocationStore } from "../store/useMapLocationStore";
+import { useProfileStore } from "../store/useProfileStore";
+import { orderPlacedMessage } from "../services/messageServices";
+import { useResetStores } from "../hooks/useResetStores";
 
 export default function OrderDetails() {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1); // 1 for next, -1 for back
-  const [proceedToPay, setProceedToPay] = useState(false)
+  const [proceedToPay, setProceedToPay] = useState(false);
   const isMobile = useMobileCheck();
   const router = useRouter();
   const pathname = usePathname();
   const { setHandleBack } = useNavbar();
   const { order } = useOrderStore();
-  const { pickUpDetails, dropDetails, setPickUpDetails, setDropDetails } = useLocationStore();
+  const { pickUpDetails, dropDetails, setPickUpDetails, setDropDetails } =
+    useLocationStore();
   const mapData = useMapLocationStore();
   const { id, full_name, mobile } = useProfileStore();
   const searchParams = useSearchParams();
-  const stepParam = searchParams.get('step');
+  const stepParam = searchParams.get("step");
   const [paymentProgress, setPaymentProgress] = useState(false);
   const resetAllStores = useResetStores();
 
@@ -60,7 +61,7 @@ export default function OrderDetails() {
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
-    const currentStep = params.get('step');
+    const currentStep = params.get("step");
     if (currentStep !== null) {
       const parsedCurrentStep = Number(currentStep);
       if (!Number.isNaN(parsedCurrentStep) && parsedCurrentStep !== step) {
@@ -71,7 +72,7 @@ export default function OrderDetails() {
     if (currentStep === stepAsString) {
       return;
     }
-    params.set('step', stepAsString);
+    params.set("step", stepAsString);
     router.replace(`${pathname}?${params.toString()}`);
   }, [pathname, router, searchParams, step]);
   const {
@@ -106,16 +107,16 @@ export default function OrderDetails() {
   useEffect(() => {
     // testOrderPlacedMessage()
     const handleBack = () => {
-      if(proceedToPay){
-        router.push('/');
+      if (proceedToPay) {
+        router.push("/");
         return;
       }
       if (step > 0) {
         setDirection(-1);
         setStep((s) => s - 1);
-        setProceedToPay(false)
+        setProceedToPay(false);
       } else {
-        router.push('/delivery-details?view=receiver');
+        router.push("/delivery-details?view=receiver");
       }
     };
     setHandleBack(() => handleBack);
@@ -125,7 +126,6 @@ export default function OrderDetails() {
       setHandleBack(null);
     };
   }, [step, router, setHandleBack, setProceedToPay]);
-
 
   // Test function for orderPlacedMessage
   // const testOrderPlacedMessage = async () => {
@@ -154,131 +154,221 @@ export default function OrderDetails() {
   //   }
   // }, [order.paymentDetails]);
 
-
   const handleNext = () => {
     setDirection(1);
     setStep((s) => s + 1);
   };
 
-  const handleBack =() =>{
-     setDirection(-1);
+  const handleBack = () => {
+    setDirection(-1);
     setStep((s) => s - 1);
-  }
+  };
 
   // const [promoCode, setPromoCode] = useState('');
-  
+
   const getEstimatedDeliveryTime = () => {
     const now = new Date();
     const currentHour = now.getHours();
-    return currentHour < 14 ? 'by today' : 'tomorrow between 12pm';
+    return currentHour < 14 ? "by today" : "tomorrow between 12pm";
   };
-// console.log(order)
+  // console.log(order)
 
-// important note
-//  for now we are not accepting online payment method, so in this below payload im setting default cash methods
-  const handleProceedToPay = async(type: 'pickup' | 'delivery') => {
+  // important note
+  //  for now we are not accepting online payment method, so in this below payload im setting default cash methods
+  const handleProceedToPay = async (type: "pickup" | "delivery") => {
     // console.log(transactionID)
     setPaymentProgress(true);
-   const orderID = generatePrydeID().toString();
-   const orderPayload : OrderData = {
-    id: orderID,
-    pickup_location: mapData.pickUpDetails.locationLink,
-    delivery_location: mapData.dropDetails.locationLink,
-    sender_name: pickUpDetails.name,
-    sender_phone: pickUpDetails.phone,
-    sender_address: pickUpDetails.doorNumber + ', ' + pickUpDetails.address + ', ' + pickUpDetails.instruction,
-    receiver_name: dropDetails.name,
-    receiver_phone: dropDetails.phone,
-    receiver_address: dropDetails.doorNumber + ', ' + dropDetails.address + ', ' + dropDetails.instruction,
-    package_type: packageType.alt,
-    package_weight_category: packageTypeContent[selectedPackageWeightOption as keyof typeof packageTypeContent]?.content,
-    package_weight: packageDimensionLWH.weight || 0,
-    package_dimension_lwh: {
-      length: packageDimensionLWH.length || 0,
-      width: packageDimensionLWH.width || 0,
-      height: packageDimensionLWH.height || 0,
-      weight: packageDimensionLWH.weight || 0
-    },
-    package_dimension_ft: {
-      feet: packageDimensionFT.feet || 0,
-      inch: packageDimensionFT.inch || 0,
-      weight: packageDimensionFT.weight || 0
-    },
-    package_measure_unit: measurementUnit === 'cm' ? 'cm' : 'ft',
-    package_contains: packageContent[0]?.text,
-    package_value: packageValue,
-    schedule_pickup_date: new Date(pickupSchedule.date),
-    schedule_pickup_option: "Immediate",
-    delivery_option: "Express",
-    payment_method: "Cash",
-    cash_payment_type: type === 'pickup' ? "COP" : "COD",
-    transaction_id: `${orderID}_Cash`,
-    status: 'yetToPickUp',
-    user_id: id,
-    amount: promoPrice > 0 ? promoPrice : (selectedOption?.price || 0),
-    otp:otpNeeded,
-    need_cover: needCover,
-    cover_options: coverOptions[0]?.label || null,
-    isSecured,
-  }
-  // console.log(orderPayload)
-  // if(!orderPayload.transaction_id && paymentMethod === 'online') return;
-   const response = await saveOrderDeatils(orderPayload);
-   if(response.success) {
-  
-    await orderPlacedMessage({
-      name: pickUpDetails.name,
-      orderId: orderID,
-      phone: pickUpDetails.phone,
-      pickupLocation: pickUpDetails.address,
-      estimatedPickupTime: pickupSchedule.date,
-      deliveryLocation: dropDetails.address,
-      estimatedDeliveryTime: getEstimatedDeliveryTime(),
-      pickupOtp: 'will receive shortly'
-    });
-    setPaymentProgress(false);
-    setProceedToPay(true)
-    resetAllStores();
-    const successStep = otherPackage ? 8 : 7;
-    setStep(successStep);
-   }
-  }
+    const orderID = generatePrydeID().toString();
+    const orderPayload: OrderData = {
+      id: orderID,
+      pickup_location: mapData.pickUpDetails.locationLink,
+      delivery_location: mapData.dropDetails.locationLink,
+      sender_name: pickUpDetails.name,
+      sender_phone: pickUpDetails.phone,
+      sender_address:
+        pickUpDetails.doorNumber +
+        ", " +
+        pickUpDetails.address +
+        ", " +
+        pickUpDetails.instruction,
+      receiver_name: dropDetails.name,
+      receiver_phone: dropDetails.phone,
+      receiver_address:
+        dropDetails.doorNumber +
+        ", " +
+        dropDetails.address +
+        ", " +
+        dropDetails.instruction,
+      package_type: packageType.alt,
+      package_weight_category:
+        packageTypeContent[
+          selectedPackageWeightOption as keyof typeof packageTypeContent
+        ]?.content,
+      package_weight: packageDimensionLWH.weight || 0,
+      package_dimension_lwh: {
+        length: packageDimensionLWH.length || 0,
+        width: packageDimensionLWH.width || 0,
+        height: packageDimensionLWH.height || 0,
+        weight: packageDimensionLWH.weight || 0,
+      },
+      package_dimension_ft: {
+        feet: packageDimensionFT.feet || 0,
+        inch: packageDimensionFT.inch || 0,
+        weight: packageDimensionFT.weight || 0,
+      },
+      package_measure_unit: measurementUnit === "cm" ? "cm" : "ft",
+      package_contains: packageContent[0]?.text,
+      package_value: packageValue,
+      schedule_pickup_date: new Date(pickupSchedule.date),
+      schedule_pickup_option: "Immediate",
+      delivery_option: "Express",
+      payment_method: "Cash",
+      cash_payment_type: type === "pickup" ? "COP" : "COD",
+      transaction_id: `${orderID}_Cash`,
+      status: "yetToPickUp",
+      user_id: id,
+      amount: promoPrice > 0 ? promoPrice : selectedOption?.price || 0,
+      otp: otpNeeded,
+      need_cover: needCover,
+      cover_options: coverOptions[0]?.label || null,
+      isSecured,
+    };
+    // console.log(orderPayload)
+    // if(!orderPayload.transaction_id && paymentMethod === 'online') return;
+    const response = await saveOrderDeatils(orderPayload);
+    if (response.success) {
+      await orderPlacedMessage({
+        name: pickUpDetails.name,
+        orderId: orderID,
+        phone: pickUpDetails.phone,
+        pickupLocation: pickUpDetails.address,
+        estimatedPickupTime: pickupSchedule.date,
+        deliveryLocation: dropDetails.address,
+        estimatedDeliveryTime: getEstimatedDeliveryTime(),
+        pickupOtp: "will receive shortly",
+      });
+      setPaymentProgress(false);
+      setProceedToPay(true);
+      resetAllStores();
+      const successStep = otherPackage ? 8 : 7;
+      setStep(successStep);
+    }
+  };
 
-  const restrictedItem = (step === 1 && packageType.alt === 'Restricted')
-  const otherPackage = packageType.alt === 'Others';
-  const isEnvelope = packageType.alt === 'Envelope';
+  const restrictedItem = step === 1 && packageType.alt === "Restricted";
+  const otherPackage = packageType.alt === "Others";
+  const isEnvelope = packageType.alt === "Envelope";
 
   const steps = [
     <PackageComponent
       key="step-0"
       onNext={handleNext}
       selectedPackage={{
-        src: packageType?.src || '',
-        alt: packageType?.alt || '',
-        text: packageType?.text || ''
+        src: packageType?.src || "",
+        alt: packageType?.alt || "",
+        text: packageType?.text || "",
       }}
       setSelectedPackage={setPackageType}
     />,
-    ...(otherPackage ? [<OtherPackageContent
-      key="step-1"
+    ...(otherPackage
+      ? [
+          <OtherPackageContent
+            key="step-1"
+            onNext={handleNext}
+            selectedContent={{
+              src: packageType.src,
+              alt: packageType.alt,
+              text: packageType.text,
+            }}
+            setSelectedContent={setPackageType}
+          />,
+        ]
+      : []),
+    <PackageTypeComponent
+      key={otherPackage ? "step-2" : "step-1"}
       onNext={handleNext}
-      selectedContent={{src:packageType.src,alt:packageType.alt,text:packageType.text}}
-      setSelectedContent={setPackageType}
-    />] : []),
-    <PackageTypeComponent key={otherPackage ? "step-2" : "step-1"} onNext={handleNext} selectedPackage={packageType} setSelectedPackage={setPackageType} />,
+      selectedPackage={packageType}
+      setSelectedPackage={setPackageType}
+    />,
     // ...(!isEnvelope ? [<PackageDimensionComponent key={otherPackage ? "step-3" : "step-2"} onNext={handleNext} />] : []),
     <PackageContentComponent
-      key={otherPackage ? (isEnvelope ? "step-3" : "step-4") : (isEnvelope ? "step-2" : "step-3")}
+      key={
+        otherPackage
+          ? isEnvelope
+            ? "step-3"
+            : "step-4"
+          : isEnvelope
+            ? "step-2"
+            : "step-3"
+      }
       onNext={handleNext}
-      selectedContent={packageContent[0] || { src: '', alt: '', text: '' }}
-      setSelectedContent={(content: { src: string; alt: string; text: string; }) => setPackageContent([content])}
+      selectedContent={packageContent[0] || { src: "", alt: "", text: "" }}
+      setSelectedContent={(content: {
+        src: string;
+        alt: string;
+        text: string;
+      }) => setPackageContent([content])}
     />,
-    <PackageValueComponent key={otherPackage ? (isEnvelope ? "step-4" : "step-5") : (isEnvelope ? "step-3" : "step-4")} onNext={handleNext} selectedContent={packageContent} setSelectedContent={setPackageContent} />,
-    <SchedulePickUpComponent key={otherPackage ? (isEnvelope ? "step-5" : "step-6") : (isEnvelope ? "step-4" : "step-5")} onNext={handleNext} needCover={needCover} setNeedCover={setNeedCover}
-      selectedDate={new Date(pickupSchedule.date)} setSelectedDate={(date: Date) => setPickupSchedule({ ...pickupSchedule, date: date.toISOString().split('T')[0] })} />,
-    <PaymentOptionComponent key={otherPackage ? (isEnvelope ? "step-6" : "step-7") : (isEnvelope ? "step-5" : "step-6")} step={step}  gotoPromo={handleNext} onNext={handleProceedToPay} selectedOption={selectedOption}
-      setSelectedOption={setSelectedOption} promoCode={promoCode} setPaymentProgress={setPaymentProgress} paymentProgress={paymentProgress} />,
-      <PromoCodeComponent key={'step-10'} onNext={handleBack} promoCode={promoCode} setPromoCode={setPromoCode} />,
+    <PackageValueComponent
+      key={
+        otherPackage
+          ? isEnvelope
+            ? "step-4"
+            : "step-5"
+          : isEnvelope
+            ? "step-3"
+            : "step-4"
+      }
+      onNext={handleNext}
+      selectedContent={packageContent}
+      setSelectedContent={setPackageContent}
+    />,
+    <SchedulePickUpComponent
+      key={
+        otherPackage
+          ? isEnvelope
+            ? "step-5"
+            : "step-6"
+          : isEnvelope
+            ? "step-4"
+            : "step-5"
+      }
+      onNext={handleNext}
+      needCover={needCover}
+      setNeedCover={setNeedCover}
+      selectedDate={new Date(pickupSchedule.date)}
+      setSelectedDate={(date: Date) =>
+        setPickupSchedule({
+          ...pickupSchedule,
+          date: date.toISOString().split("T")[0],
+        })
+      }
+    />,
+    <PaymentOptionComponent
+      key={
+        otherPackage
+          ? isEnvelope
+            ? "step-6"
+            : "step-7"
+          : isEnvelope
+            ? "step-5"
+            : "step-6"
+      }
+      step={step}
+      gotoPromo={handleNext}
+      onNext={handleProceedToPay}
+      selectedOption={selectedOption}
+      setSelectedOption={setSelectedOption}
+      promoCode={promoCode}
+      setPaymentProgress={setPaymentProgress}
+      paymentProgress={paymentProgress}
+    />,
+    <PromoCodeComponent
+      key={"step-10"}
+      onNext={handleBack}
+      promoCode={promoCode}
+      setPromoCode={setPromoCode}
+    />,
     // <RestrictedItem key={otherPackage ? (isEnvelope ? "step-7" : "step-8") : (isEnvelope ? "step-6" : "step-7")} />,
   ];
 
@@ -293,27 +383,39 @@ export default function OrderDetails() {
         </button> */}
       {!isMobile && (
         <>
-          <button onClick={() => {
-            if (step > 0) {
-              setDirection(-1);
-              setStep((s) => s - 1);
-              setProceedToPay(false)
-            } else {
-              router.push('/delivery-details?view=receiver');
-            }
-          }} className={`cursor-pointer mb-4 text-gray-600 hover:text-black px-2 py-2`}>
+          <button
+            onClick={() => {
+              if (step > 0) {
+                setDirection(-1);
+                setStep((s) => s - 1);
+                setProceedToPay(false);
+              } else {
+                router.push("/delivery-details?view=receiver");
+              }
+            }}
+            className={`mb-4 cursor-pointer px-2 py-2 text-gray-600 hover:text-black`}
+          >
             <Image src={LeftArrow} alt="Left Arrow" />
           </button>
-          {!proceedToPay && !restrictedItem && <button onClick={handleNext} className={`cursor-pointer mb-4 text-gray-600 hover:text-black px-2 py-2`}>
-            <Image src={RightArrow} alt="Right Arrow" />
-          </button>}
+          {!proceedToPay && !restrictedItem && (
+            <button
+              onClick={handleNext}
+              className={`mb-4 cursor-pointer px-2 py-2 text-gray-600 hover:text-black`}
+            >
+              <Image src={RightArrow} alt="Right Arrow" />
+            </button>
+          )}
         </>
       )}
-      <div className={`${proceedToPay||restrictedItem ? '' : 'grid grid-cols-1 md:grid-cols-5 m-h-[550px]'} ${!isMobile ? 'overflow-hidden' : ''}`}>
-        {proceedToPay || restrictedItem ? null :   <div className="col-span-2 hidden lg:flex md:flex items-center justify-center bg-white">
-          <Image src={Rider} alt="Rider" className="max-h-[80%]" />
-        </div>}
-        <div className="col-span-3 relative p-1 overflow-hidden">
+      <div
+        className={`${proceedToPay || restrictedItem ? "" : "m-h-[550px] grid grid-cols-1 md:grid-cols-5"} ${!isMobile ? "overflow-hidden" : ""}`}
+      >
+        {proceedToPay || restrictedItem ? null : (
+          <div className="col-span-2 hidden items-center justify-center bg-white md:flex lg:flex">
+            <Image src={Rider} alt="Rider" className="max-h-[80%]" />
+          </div>
+        )}
+        <div className="relative col-span-3 overflow-hidden p-1">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={step}
@@ -321,7 +423,7 @@ export default function OrderDetails() {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: direction > 0 ? -300 : 300, opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className=" relative"
+              className="relative"
             >
               {proceedToPay ? <OrderSuccessComponent /> : steps[step]}
             </motion.div>

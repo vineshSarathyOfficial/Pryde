@@ -5,7 +5,6 @@ import "./globals.css";
 import Loader from "./components/Loader";
 import PageTransition from "./components/PageTransition";
 import Navbar from "./components/Navbar";
-import DesktopGuard from "./components/DesktopGuard";
 import { NavbarProvider } from "./context/NavbarContext";
 import { NotificationAlert } from "./components/NotificationAlert";
 import ApiLoaderProvider from "./components/ApiLoaderProvider";
@@ -68,7 +67,7 @@ export const metadata: Metadata = {
     //   },
     // ],
     type: "website",
-  }
+  },
 };
 export const viewport: Viewport = {
   width: "device-width",

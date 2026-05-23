@@ -1,26 +1,29 @@
 import { NextResponse } from "next/server";
 import prisma from "../../../../lib/prisma";
-import dayjs from 'dayjs';
-import utc from 'dayjs/plugin/utc';
-import timezone from 'dayjs/plugin/timezone';
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-
 function formatDate(dateString: any): string {
-  if (!dateString) return '';
+  if (!dateString) return "";
 
-  return dayjs.utc(dateString)
-    .tz('Asia/Kolkata')
-    .format('ddd, D MMM YY - h:mm A');
+  return dayjs
+    .utc(dateString)
+    .tz("Asia/Kolkata")
+    .format("ddd, D MMM YY - h:mm A");
 }
 export async function POST(req: Request) {
   try {
     const { orderId } = await req.json();
 
     if (!orderId) {
-      return NextResponse.json({ error: "orderId is required" }, { status: 400 });
+      return NextResponse.json(
+        { error: "orderId is required" },
+        { status: 400 },
+      );
     }
 
     const order = await prisma.orders.findUnique({
@@ -39,19 +42,19 @@ export async function POST(req: Request) {
     // ------------------------------
     const statusLabelMap: Record<string, string> = {
       "Order Confirmed": "Order Confirmed",
-      'yetToPickUp': "Order Confirmed",
-      "pickingUp": "Pickup Started",
-      "pickedUp": "Picked Up",
-      "inTransit": "In Transit",
-      "handoffCompleted": "Received at Hub",
-      "outForDelivery": "Out for Delivery",
-      "delivered": "Delivered",
+      yetToPickUp: "Order Confirmed",
+      pickingUp: "Pickup Started",
+      pickedUp: "Picked Up",
+      inTransit: "In Transit",
+      handoffCompleted: "Received at Hub",
+      outForDelivery: "Out for Delivery",
+      delivered: "Delivered",
     };
 
     const allowedStatusKeys = new Set(Object.keys(statusLabelMap));
-// console.log(order.orderstatus)
-    const allowedStatuses = order.orderstatus.filter(
-      (entry) => allowedStatusKeys.has(entry.status)
+    // console.log(order.orderstatus)
+    const allowedStatuses = order.orderstatus.filter((entry) =>
+      allowedStatusKeys.has(entry.status),
     );
 
     const normalizedStatuses = allowedStatuses.filter((entry, index, arr) => {
@@ -59,7 +62,7 @@ export async function POST(req: Request) {
       const previousLabel =
         index === 0
           ? null
-          : statusLabelMap[arr[index - 1].status] ?? arr[index - 1].status;
+          : (statusLabelMap[arr[index - 1].status] ?? arr[index - 1].status);
 
       return currentLabel !== previousLabel;
     });
@@ -73,7 +76,8 @@ export async function POST(req: Request) {
         id: index + 1,
         stepLabel: prettyLabel,
         stepDescription: formattedDate,
-        completed: statusKey === "delivered" || index < normalizedStatuses.length - 1,
+        completed:
+          statusKey === "delivered" || index < normalizedStatuses.length - 1,
       };
     });
 
@@ -81,7 +85,6 @@ export async function POST(req: Request) {
       success: true,
       data: { steps: trackingSteps },
     });
-
   } catch (err: any) {
     console.error("Track steps error:", err);
     return NextResponse.json({ error: err.message }, { status: 500 });

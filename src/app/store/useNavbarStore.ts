@@ -1,5 +1,5 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 type NavbarState = {
   handleBack: (() => void) | null;
@@ -15,7 +15,7 @@ export const useNavbarStore = create<NavbarState>()(
       reset: () => set({ handleBack: null }),
     }),
     {
-      name: 'navbar-storage', // unique name
-    }
-  )
+      name: "navbar-storage", // unique name
+    },
+  ),
 );

@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import axios from 'axios';
-import { useApiLoaderStore } from '../store/useApiLoaderStore';
+import { useEffect } from "react";
+import axios from "axios";
+import { useApiLoaderStore } from "../store/useApiLoaderStore";
 
 const shouldTrackRequest = (requestUrl?: string) => {
   if (!requestUrl) {
     return false;
   }
 
-  return requestUrl.includes('/api/');
+  return requestUrl.includes("/api/");
 };
 
 const ApiLoaderProvider = () => {
@@ -21,7 +21,7 @@ const ApiLoaderProvider = () => {
     window.fetch = async (...args) => {
       const requestInfo = args[0];
       const requestUrl =
-        typeof requestInfo === 'string'
+        typeof requestInfo === "string"
           ? requestInfo
           : requestInfo instanceof URL
             ? requestInfo.toString()
@@ -52,7 +52,7 @@ const ApiLoaderProvider = () => {
       },
       (error) => {
         return Promise.reject(error);
-      }
+      },
     );
 
     const axiosResponseInterceptor = axios.interceptors.response.use(
@@ -67,7 +67,7 @@ const ApiLoaderProvider = () => {
           finishRequest();
         }
         return Promise.reject(error);
-      }
+      },
     );
 
     return () => {

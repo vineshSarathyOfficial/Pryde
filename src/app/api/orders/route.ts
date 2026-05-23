@@ -12,9 +12,7 @@ function extractPincode(address: string | undefined): string | null {
     return null;
   }
 
-  const beforeIndia = address.match(
-    /\b([1-9]\d{5})\b\s*,?\s*India\b/i
-  );
+  const beforeIndia = address.match(/\b([1-9]\d{5})\b\s*,?\s*India\b/i);
   if (beforeIndia) {
     return beforeIndia[1];
   }
@@ -30,78 +28,50 @@ function extractPincode(address: string | undefined): string | null {
 
 export async function GET(req: NextRequest) {
   try {
-    const authHeader =
-      req.headers.get(
-        "authorization"
-      );
+    const authHeader = req.headers.get("authorization");
 
-    if (
-      !authHeader?.startsWith(
-        "Bearer "
-      )
-    ) {
-      return NextResponse.json(
-        { error: "Unauthorized" },
-        { status: 401 }
-      );
+    if (!authHeader?.startsWith("Bearer ")) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const token =
-      authHeader.split(" ")[1];
+    const token = authHeader.split(" ")[1];
 
-    const decoded: any =
-      jwt.verify(
-        token,
-        process.env.NEXT_PUBLIC_JWT_SECRET!
-      );
+    const decoded: any = jwt.verify(token, process.env.NEXT_PUBLIC_JWT_SECRET!);
 
     let orders;
 
-    if (
-      decoded.role !== "admin"
-    ) {
-      orders =
-        await prisma.orders.findMany(
-          {
-            where: {
-              user_id:
-                decoded.uuid,
-            },
+    if (decoded.role !== "admin") {
+      orders = await prisma.orders.findMany({
+        where: {
+          user_id: decoded.uuid,
+        },
 
-            include: {
-              orderstatus: {
-                orderBy: {
-                  created_at:
-                    "asc",
-                },
-              },
-            },
-
+        include: {
+          orderstatus: {
             orderBy: {
-              created_at:
-                "desc",
+              created_at: "asc",
             },
-          }
-        );
+          },
+        },
+
+        orderBy: {
+          created_at: "desc",
+        },
+      });
     } else {
-      orders =
-        await prisma.orders.findMany(
-          {
-            include: {
-              orderstatus: {
-                orderBy: {
-                  created_at:
-                    "asc",
-                },
-              },
-            },
-
+      orders = await prisma.orders.findMany({
+        include: {
+          orderstatus: {
             orderBy: {
-              created_at:
-                "desc",
+              created_at: "asc",
             },
-          }
-        );
+          },
+        },
+
+        orderBy: {
+          created_at: "desc",
+        },
+      });
     }
 
     return NextResponse.json({
@@ -110,10 +80,9 @@ export async function GET(req: NextRequest) {
   } catch (err: any) {
     return NextResponse.json(
       {
-        error:
-          err.message,
+        error: err.message,
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -181,8 +150,8 @@ function normalizeOrderInput(body: any) {
     ...(typeof isSecured === "boolean"
       ? { isSecured }
       : typeof is_secured === "boolean"
-      ? { isSecured: is_secured }
-      : {}),
+        ? { isSecured: is_secured }
+        : {}),
   };
 }
 
@@ -202,7 +171,10 @@ export async function POST(req: NextRequest) {
     console.log("Decoded uuid:", decoded.uuid); // Log the uuid
 
     if (!decoded?.uuid) {
-      return NextResponse.json({ error: "Invalid token: uuid missing" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid token: uuid missing" },
+        { status: 400 },
+      );
     }
 
     const body = await req.json();
@@ -211,14 +183,12 @@ export async function POST(req: NextRequest) {
     // 2. EXTRACT PINCODES
     // -------------------------------------
     const pickup_pincode = extractPincode(body.sender_address as string);
-    const delivery_pincode = extractPincode(
-      body.receiver_address as string
-    );
+    const delivery_pincode = extractPincode(body.receiver_address as string);
 
     if (!pickup_pincode || !delivery_pincode) {
       return NextResponse.json(
         { error: "Could not extract pincode from sender or receiver address" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -238,18 +208,18 @@ export async function POST(req: NextRequest) {
     if (!pickupPin || !deliveryPin) {
       return NextResponse.json(
         { error: "Invalid pincode(s)" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     // -------------------------------------
     // 4. DETERMINE PARTNER NAMES
     // -------------------------------------
-    const pickupPartner = pickupPin.zone.partner;    
-    let deliveryPartner = deliveryPin.zone.partner; 
+    const pickupPartner = pickupPin.zone.partner;
+    let deliveryPartner = deliveryPin.zone.partner;
 
     if (pickupPartner === deliveryPartner) {
-      deliveryPartner = pickupPartner;  // same-zone delivery
+      deliveryPartner = pickupPartner; // same-zone delivery
     }
 
     // -------------------------------------
@@ -262,12 +232,17 @@ export async function POST(req: NextRequest) {
     const deliveryPartnerProfile = await prisma.profiles.findFirst({
       where: { full_name: deliveryPartner },
     });
-    console.log(pickupPartnerProfile, deliveryPartnerProfile,pickupPartner,deliveryPartner)
+    console.log(
+      pickupPartnerProfile,
+      deliveryPartnerProfile,
+      pickupPartner,
+      deliveryPartner,
+    );
 
     if (!pickupPartnerProfile || !deliveryPartnerProfile) {
       return NextResponse.json(
         { error: "Partner profiles not found. Seed partners first." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -310,15 +285,11 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({ order: newOrder }, { status: 201 });
-
-
   } catch (err: any) {
     console.error("Error in POST /api/orders:", err);
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
-
-
 
 // ✅ Update order status
 export async function PUT(req: NextRequest) {
@@ -335,9 +306,12 @@ export async function PUT(req: NextRequest) {
     const { orderId, status, deliveryPartner, deliveryPartnerID } = body;
 
     if (!orderId) {
-      return NextResponse.json({ error: "Order ID is required" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Order ID is required" },
+        { status: 400 },
+      );
     }
-    const toUpdate:any = {}
+    const toUpdate: any = {};
     if (status) {
       toUpdate.status = status;
     }
@@ -356,7 +330,7 @@ export async function PUT(req: NextRequest) {
 
     return NextResponse.json({ order: updatedOrder });
   } catch (err: any) {
-    console.error('Error in PUT /api/orders:', err);
+    console.error("Error in PUT /api/orders:", err);
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }

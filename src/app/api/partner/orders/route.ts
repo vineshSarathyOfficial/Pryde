@@ -22,12 +22,13 @@ const ORDER_CLIENT_ONLY_KEYS = new Set([
 ]);
 
 function toOrdersUncheckedUpdateData(
-  order: Record<string, unknown>
+  order: Record<string, unknown>,
 ): Prisma.ordersUncheckedUpdateInput {
   const data: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(order)) {
     if (key === "id") continue;
-    if (ORDER_RELATION_KEYS.has(key) || ORDER_CLIENT_ONLY_KEYS.has(key)) continue;
+    if (ORDER_RELATION_KEYS.has(key) || ORDER_CLIENT_ONLY_KEYS.has(key))
+      continue;
     data[key] = value;
   }
   return data as Prisma.ordersUncheckedUpdateInput;
@@ -40,7 +41,7 @@ export async function POST(req: Request) {
     if (!partnerId) {
       return NextResponse.json(
         { error: "partnerId is required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -52,10 +53,7 @@ export async function POST(req: Request) {
     });
 
     if (!partner) {
-      return NextResponse.json(
-        { error: "Partner not found" },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: "Partner not found" }, { status: 404 });
     }
 
     // ---------------------------------------------------------
@@ -80,12 +78,12 @@ export async function POST(req: Request) {
         deliveryPartnerID: partnerId,
         status: {
           in: [
-            "pickedUp",          // waiting for handoff
-            "handoffCompleted",  // received parcel
-            "inTransit",         // delivery started
-            "delivering",        // going to receiver
+            "pickedUp", // waiting for handoff
+            "handoffCompleted", // received parcel
+            "inTransit", // delivery started
+            "delivering", // going to receiver
             // "delivered",         // completed (optional)
-            "outForDelivery",    // delivery partner has left
+            "outForDelivery", // delivery partner has left
           ],
         },
       },
@@ -98,13 +96,11 @@ export async function POST(req: Request) {
       totalPickup: pickupJobs.length,
       totalDelivery: deliveryJobs.length,
     });
-
   } catch (err: any) {
     console.log("Fetch partner orders error:", err);
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
-
 
 // put method for updating all fields of an order
 export async function PUT(req: Request) {
@@ -116,10 +112,7 @@ export async function PUT(req: Request) {
     });
 
     if (!orderToUpdate) {
-      return NextResponse.json(
-        { error: "Order not found" },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
     const updatedOrder = await prisma.orders.update({
@@ -134,10 +127,7 @@ export async function PUT(req: Request) {
     });
   } catch (err: any) {
     console.log(err);
-    return NextResponse.json(
-      { error: err.message },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
 
@@ -147,12 +137,11 @@ export async function PUT(req: Request) {
 export async function DELETE(req: Request) {
   try {
     const { orderId, reason } = await req.json();
-    
 
     if (!orderId || !reason) {
       return NextResponse.json(
         { error: "orderId and reason are required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -165,7 +154,7 @@ export async function DELETE(req: Request) {
         status: "cancelled",
       },
     });
-    
+
     // ------------------------------------------
     // CREATE CANCELLED ORDER REASON
     // ------------------------------------------
@@ -186,9 +175,6 @@ export async function DELETE(req: Request) {
     });
   } catch (err: any) {
     console.log(err);
-    return NextResponse.json(
-      { error: err.message },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }

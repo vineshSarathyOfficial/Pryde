@@ -1,23 +1,23 @@
-"use client"
+"use client";
 
-import React, { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
-import OrderList from './components/OrderList';
-import UserList from './components/UserList';
-import EarningsPanel from './components/EarningsPanel';
-import { useProfileStore } from '../store/useProfileStore';
-import { useRouter } from 'next/navigation';
-import { getUsers, UserProfile } from '../services/userService';
-import { getOrderList, OrderData } from '../services/orderService';
+import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import OrderList from "./components/OrderList";
+import UserList from "./components/UserList";
+import EarningsPanel from "./components/EarningsPanel";
+import { useProfileStore } from "../store/useProfileStore";
+import { useRouter } from "next/navigation";
+import { getUsers, UserProfile } from "../services/userService";
+import { getOrderList, OrderData } from "../services/orderService";
 
-type AdminTab = 'overview' | 'orders' | 'users' | 'partners' | 'earnings';
-type ThemeMode = 'light' | 'dark';
+type AdminTab = "overview" | "orders" | "users" | "partners" | "earnings";
+type ThemeMode = "light" | "dark";
 
 const AdminDashboardPage = () => {
   const { authenticated, role, full_name, resetProfile } = useProfileStore();
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<AdminTab>('overview');
-  const [theme, setTheme] = useState<ThemeMode>('light');
+  const [activeTab, setActiveTab] = useState<AdminTab>("overview");
+  const [theme, setTheme] = useState<ThemeMode>("light");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [usersLoading, setUsersLoading] = useState(true);
@@ -25,29 +25,32 @@ const AdminDashboardPage = () => {
   const [orders, setOrders] = useState<OrderData[]>([]);
   const [ordersLoading, setOrdersLoading] = useState(true);
   const [ordersError, setOrdersError] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [showNotifications, setShowNotifications] = useState(false);
 
   useEffect(() => {
-    const storedTheme = typeof window !== 'undefined' ? window.localStorage.getItem('admin-theme') : null;
-    if (storedTheme === 'dark' || storedTheme === 'light') {
+    const storedTheme =
+      typeof window !== "undefined"
+        ? window.localStorage.getItem("admin-theme")
+        : null;
+    if (storedTheme === "dark" || storedTheme === "light") {
       setTheme(storedTheme);
     }
   }, []);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem('admin-theme', theme);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("admin-theme", theme);
     }
   }, [theme]);
 
   useEffect(() => {
     if (!authenticated) {
-      router.push('/login');
+      router.push("/login");
       return;
     }
-    if (role !== 'admin') {
-      router.push('/');
+    if (role !== "admin") {
+      router.push("/");
       return;
     }
 
@@ -59,10 +62,10 @@ const AdminDashboardPage = () => {
         if (result.data) {
           setUsers(result.data);
         } else {
-          setUsersError(result.error?.message || 'Failed to fetch users');
+          setUsersError(result.error?.message || "Failed to fetch users");
         }
       } catch (err: any) {
-        setUsersError(err.message || 'An unexpected error occurred');
+        setUsersError(err.message || "An unexpected error occurred");
       } finally {
         setUsersLoading(false);
       }
@@ -79,14 +82,14 @@ const AdminDashboardPage = () => {
             customer: order.sender_name,
             amount: order.amount,
             packageValue: order.package_value,
-            deliveryPartner: order.deliveryPartner || 'Unassigned',
+            deliveryPartner: order.deliveryPartner || "Unassigned",
           }));
           setOrders(formattedOrders);
         } else {
-          setOrdersError(result.error?.message || 'Failed to fetch orders');
+          setOrdersError(result.error?.message || "Failed to fetch orders");
         }
       } catch (err: any) {
-        setOrdersError(err.message || 'An unexpected error occurred');
+        setOrdersError(err.message || "An unexpected error occurred");
       } finally {
         setOrdersLoading(false);
       }
@@ -98,21 +101,21 @@ const AdminDashboardPage = () => {
 
   const totalOrders = orders.length;
   const completedOrders = useMemo(
-    () => orders.filter((order) => order.status === 'delivered').length,
-    [orders]
+    () => orders.filter((order) => order.status === "delivered").length,
+    [orders],
   );
   const pendingOrders = totalOrders - completedOrders;
 
   const deliveryPartners = useMemo(
-    () => users.filter((user) => user.role === 'delivery_partner'),
-    [users]
+    () => users.filter((user) => user.role === "delivery_partner"),
+    [users],
   );
 
   if (!authenticated) {
     return null;
   }
 
-  const isDark = theme === 'dark';
+  const isDark = theme === "dark";
   const handleSelectTab = (tab: AdminTab) => {
     setActiveTab(tab);
     setMobileMenuOpen(false);
@@ -120,12 +123,18 @@ const AdminDashboardPage = () => {
 
   const handleLogout = () => {
     resetProfile();
-    localStorage.removeItem('token');
-    router.push('/');
+    localStorage.removeItem("token");
+    router.push("/");
   };
 
   return (
-    <div className={isDark ? 'min-h-screen bg-slate-950 text-slate-50' : 'min-h-screen bg-slate-50 text-slate-900'}>
+    <div
+      className={
+        isDark
+          ? "min-h-screen bg-slate-950 text-slate-50"
+          : "min-h-screen bg-slate-50 text-slate-900"
+      }
+    >
       <div className="flex min-h-screen">
         {mobileMenuOpen && (
           <div className="fixed inset-0 z-50 md:hidden">
@@ -137,8 +146,8 @@ const AdminDashboardPage = () => {
             <aside
               className={
                 isDark
-                  ? 'absolute left-0 top-0 h-full w-72 border-r border-slate-800 bg-slate-900 px-4 py-6'
-                  : 'absolute left-0 top-0 h-full w-72 border-r border-slate-200 bg-white px-4 py-6'
+                  ? "absolute top-0 left-0 h-full w-72 border-r border-slate-800 bg-slate-900 px-4 py-6"
+                  : "absolute top-0 left-0 h-full w-72 border-r border-slate-200 bg-white px-4 py-6"
               }
             >
               <div className="flex items-center justify-between">
@@ -147,13 +156,19 @@ const AdminDashboardPage = () => {
                     ADM
                   </div>
                   <div>
-                    <p className="text-sm font-semibold leading-tight">Admin Console</p>
+                    <p className="text-sm leading-tight font-semibold">
+                      Admin Console
+                    </p>
                     <p className="text-xs text-slate-400">Pryde Delivery</p>
                   </div>
                 </div>
                 <button
                   type="button"
-                  className={isDark ? 'rounded-lg bg-slate-800 px-2 py-1 text-xs text-slate-200' : 'rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-700'}
+                  className={
+                    isDark
+                      ? "rounded-lg bg-slate-800 px-2 py-1 text-xs text-slate-200"
+                      : "rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-700"
+                  }
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Close
@@ -162,33 +177,33 @@ const AdminDashboardPage = () => {
               <nav className="mt-6 space-y-1 text-sm">
                 <button
                   type="button"
-                  onClick={() => handleSelectTab('overview')}
+                  onClick={() => handleSelectTab("overview")}
                   className={
-                    activeTab === 'overview'
-                      ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
-                      : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+                    activeTab === "overview"
+                      ? "flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white"
+                      : "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40"
                   }
                 >
                   <span>Overview</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleSelectTab('orders')}
+                  onClick={() => handleSelectTab("orders")}
                   className={
-                    activeTab === 'orders'
-                      ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
-                      : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+                    activeTab === "orders"
+                      ? "flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white"
+                      : "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40"
                   }
                 >
                   <span>Orders</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleSelectTab('users')}
+                  onClick={() => handleSelectTab("users")}
                   className={
-                    activeTab === 'users'
-                      ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
-                      : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+                    activeTab === "users"
+                      ? "flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white"
+                      : "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40"
                   }
                 >
                   <span>Users</span>
@@ -206,11 +221,11 @@ const AdminDashboardPage = () => {
                 </button> */}
                 <button
                   type="button"
-                  onClick={() => handleSelectTab('earnings')}
+                  onClick={() => handleSelectTab("earnings")}
                   className={
-                    activeTab === 'earnings'
-                      ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
-                      : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+                    activeTab === "earnings"
+                      ? "flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white"
+                      : "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40"
                   }
                 >
                   <span>Earnings</span>
@@ -218,7 +233,9 @@ const AdminDashboardPage = () => {
               </nav>
               <div className="mt-6 space-y-2 text-xs text-slate-400">
                 <p>Logged in as</p>
-                <p className="text-sm font-semibold text-slate-200 truncate">{full_name || 'Admin'}</p>
+                <p className="truncate text-sm font-semibold text-slate-200">
+                  {full_name || "Admin"}
+                </p>
               </div>
             </aside>
           </div>
@@ -226,8 +243,8 @@ const AdminDashboardPage = () => {
         <aside
           className={
             isDark
-              ? 'hidden border-r border-slate-800 bg-slate-900/80 px-4 py-6 md:flex md:w-64 md:flex-col md:space-y-6'
-              : 'hidden border-r border-slate-200 bg-white/90 px-4 py-6 md:flex md:w-64 md:flex-col md:space-y-6'
+              ? "hidden border-r border-slate-800 bg-slate-900/80 px-4 py-6 md:flex md:w-64 md:flex-col md:space-y-6"
+              : "hidden border-r border-slate-200 bg-white/90 px-4 py-6 md:flex md:w-64 md:flex-col md:space-y-6"
           }
         >
           <div className="flex items-center justify-between">
@@ -236,7 +253,9 @@ const AdminDashboardPage = () => {
                 ADM
               </div>
               <div>
-                <p className="text-sm font-semibold leading-tight">Admin Console</p>
+                <p className="text-sm leading-tight font-semibold">
+                  Admin Console
+                </p>
                 <p className="text-xs text-slate-400">Pryde Delivery</p>
               </div>
             </div>
@@ -244,33 +263,33 @@ const AdminDashboardPage = () => {
           <nav className="mt-4 space-y-1 text-sm">
             <button
               type="button"
-              onClick={() => handleSelectTab('overview')}
+              onClick={() => handleSelectTab("overview")}
               className={
-                activeTab === 'overview'
-                  ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
-                  : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+                activeTab === "overview"
+                  ? "flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white"
+                  : "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40"
               }
             >
               <span>Overview</span>
             </button>
             <button
               type="button"
-              onClick={() => handleSelectTab('orders')}
+              onClick={() => handleSelectTab("orders")}
               className={
-                activeTab === 'orders'
-                  ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
-                  : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+                activeTab === "orders"
+                  ? "flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white"
+                  : "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40"
               }
             >
               <span>Orders</span>
             </button>
             <button
               type="button"
-              onClick={() => handleSelectTab('users')}
+              onClick={() => handleSelectTab("users")}
               className={
-                activeTab === 'users'
-                  ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
-                  : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+                activeTab === "users"
+                  ? "flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white"
+                  : "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40"
               }
             >
               <span>Users</span>
@@ -288,11 +307,11 @@ const AdminDashboardPage = () => {
             </button> */}
             <button
               type="button"
-              onClick={() => handleSelectTab('earnings')}
+              onClick={() => handleSelectTab("earnings")}
               className={
-                activeTab === 'earnings'
-                  ? 'flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white'
-                  : 'flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40'
+                activeTab === "earnings"
+                  ? "flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white"
+                  : "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40"
               }
             >
               <span>Earnings</span>
@@ -300,7 +319,9 @@ const AdminDashboardPage = () => {
           </nav>
           <div className="mt-auto space-y-2 text-xs text-slate-400">
             <p>Logged in as</p>
-            <p className="text-sm font-semibold text-slate-200 truncate">{full_name || 'Admin'}</p>
+            <p className="truncate text-sm font-semibold text-slate-200">
+              {full_name || "Admin"}
+            </p>
           </div>
         </aside>
 
@@ -308,8 +329,8 @@ const AdminDashboardPage = () => {
           <header
             className={
               isDark
-                ? 'flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-4 py-3 md:px-6'
-                : 'flex items-center justify-between border-b border-slate-200 bg-white/90 px-4 py-3 md:px-6'
+                ? "flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-4 py-3 md:px-6"
+                : "flex items-center justify-between border-b border-slate-200 bg-white/90 px-4 py-3 md:px-6"
             }
           >
             <div className="flex items-center gap-3">
@@ -321,13 +342,15 @@ const AdminDashboardPage = () => {
                 ☰
               </button>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Admin</p>
-                <h1 className="text-lg font-semibold leading-tight">
-                  {activeTab === 'overview' && 'Dashboard Overview'}
-                  {activeTab === 'orders' && 'Orders Management'}
-                  {activeTab === 'users' && 'Users Management'}
-                  {activeTab === 'partners' && 'Delivery Partners'}
-                  {activeTab === 'earnings' && 'Earnings & Collections'}
+                <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
+                  Admin
+                </p>
+                <h1 className="text-lg leading-tight font-semibold">
+                  {activeTab === "overview" && "Dashboard Overview"}
+                  {activeTab === "orders" && "Orders Management"}
+                  {activeTab === "users" && "Users Management"}
+                  {activeTab === "partners" && "Delivery Partners"}
+                  {activeTab === "earnings" && "Earnings & Collections"}
                 </h1>
               </div>
             </div>
@@ -335,16 +358,16 @@ const AdminDashboardPage = () => {
               <div
                 className={
                   isDark
-                    ? 'hidden items-center gap-1 rounded-full bg-slate-800 px-3 py-1.5 text-xs text-slate-300 sm:flex'
-                    : 'hidden items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-xs text-slate-600 sm:flex'
+                    ? "hidden items-center gap-1 rounded-full bg-slate-800 px-3 py-1.5 text-xs text-slate-300 sm:flex"
+                    : "hidden items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-xs text-slate-600 sm:flex"
                 }
               >
                 <span>Search</span>
                 <input
                   className={
                     isDark
-                      ? 'ml-1 w-40 bg-transparent text-xs text-slate-50 placeholder:text-slate-500 focus:outline-none'
-                      : 'ml-1 w-40 bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none'
+                      ? "ml-1 w-40 bg-transparent text-xs text-slate-50 placeholder:text-slate-500 focus:outline-none"
+                      : "ml-1 w-40 bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none"
                   }
                   placeholder="Orders, users..."
                   value={searchQuery}
@@ -355,19 +378,19 @@ const AdminDashboardPage = () => {
                 type="button"
                 className={
                   isDark
-                    ? 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-xs text-slate-200'
-                    : 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-xs text-slate-700'
+                    ? "inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-xs text-slate-200"
+                    : "inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-xs text-slate-700"
                 }
-                onClick={() => setTheme(isDark ? 'light' : 'dark')}
+                onClick={() => setTheme(isDark ? "light" : "dark")}
               >
-                {isDark ? '☀' : '☾'}
+                {isDark ? "☀" : "☾"}
               </button>
               <button
                 type="button"
                 className={
                   isDark
-                    ? 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-xs text-slate-200'
-                    : 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-xs text-slate-700'
+                    ? "inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-xs text-slate-200"
+                    : "inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-xs text-slate-700"
                 }
                 onClick={() => setShowNotifications(true)}
               >
@@ -377,8 +400,8 @@ const AdminDashboardPage = () => {
                 type="button"
                 className={
                   isDark
-                    ? 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-xs text-slate-200'
-                    : 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-xs text-slate-700'
+                    ? "inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-xs text-slate-200"
+                    : "inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-xs text-slate-700"
                 }
                 onClick={handleLogout}
               >
@@ -388,17 +411,19 @@ const AdminDashboardPage = () => {
           </header>
 
           <main className="flex-1 px-4 py-4 md:px-6 md:py-6">
-            {activeTab === 'overview' && (
+            {activeTab === "overview" && (
               <div className="space-y-6">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                   <div
                     className={
                       isDark
-                        ? 'rounded-2xl bg-gradient-to-tr from-indigo-500 to-sky-500 p-4 text-white shadow-lg'
-                        : 'rounded-2xl bg-gradient-to-tr from-indigo-500 to-sky-500 p-4 text-white shadow-lg'
+                        ? "rounded-2xl bg-gradient-to-tr from-indigo-500 to-sky-500 p-4 text-white shadow-lg"
+                        : "rounded-2xl bg-gradient-to-tr from-indigo-500 to-sky-500 p-4 text-white shadow-lg"
                     }
                   >
-                    <p className="text-xs uppercase tracking-wide">Total Orders</p>
+                    <p className="text-xs tracking-wide uppercase">
+                      Total Orders
+                    </p>
                     <p className="mt-2 text-3xl font-bold">{totalOrders}</p>
                     <p className="mt-1 text-xs text-indigo-100">
                       Completed {completedOrders} · Pending {pendingOrders}
@@ -407,11 +432,13 @@ const AdminDashboardPage = () => {
                   <div
                     className={
                       isDark
-                        ? 'rounded-2xl bg-slate-900 p-4 shadow-lg'
-                        : 'rounded-2xl bg-white p-4 shadow-lg'
+                        ? "rounded-2xl bg-slate-900 p-4 shadow-lg"
+                        : "rounded-2xl bg-white p-4 shadow-lg"
                     }
                   >
-                    <p className="text-xs uppercase tracking-wide text-slate-400">Registered Users</p>
+                    <p className="text-xs tracking-wide text-slate-400 uppercase">
+                      Registered Users
+                    </p>
                     <p className="mt-2 text-3xl font-bold">{users.length}</p>
                     <p className="mt-1 text-xs text-slate-400">
                       Delivery partners {deliveryPartners.length}
@@ -420,11 +447,13 @@ const AdminDashboardPage = () => {
                   <div
                     className={
                       isDark
-                        ? 'rounded-2xl bg-slate-900 p-4 shadow-lg'
-                        : 'rounded-2xl bg-white p-4 shadow-lg'
+                        ? "rounded-2xl bg-slate-900 p-4 shadow-lg"
+                        : "rounded-2xl bg-white p-4 shadow-lg"
                     }
                   >
-                    <p className="text-xs uppercase tracking-wide text-slate-400">Quick Actions</p>
+                    <p className="text-xs tracking-wide text-slate-400 uppercase">
+                      Quick Actions
+                    </p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       <Link href="/admin/create-order">
                         <button className="rounded-full bg-indigo-500 px-3 py-1 text-xs font-semibold text-white hover:bg-indigo-600">
@@ -442,7 +471,7 @@ const AdminDashboardPage = () => {
               </div>
             )}
 
-            {activeTab === 'orders' && (
+            {activeTab === "orders" && (
               <OrderList
                 orders={orders}
                 loading={ordersLoading}
@@ -452,7 +481,7 @@ const AdminDashboardPage = () => {
               />
             )}
 
-            {activeTab === 'users' && (
+            {activeTab === "users" && (
               <UserList
                 users={users}
                 loading={usersLoading}
@@ -461,7 +490,7 @@ const AdminDashboardPage = () => {
               />
             )}
 
-            {activeTab === 'partners' && (
+            {activeTab === "partners" && (
               <UserList
                 users={deliveryPartners}
                 loading={usersLoading}
@@ -470,7 +499,7 @@ const AdminDashboardPage = () => {
               />
             )}
 
-            {activeTab === 'earnings' && (
+            {activeTab === "earnings" && (
               <EarningsPanel partners={deliveryPartners} />
             )}
           </main>
@@ -482,8 +511,8 @@ const AdminDashboardPage = () => {
           <div
             className={
               isDark
-                ? 'w-full max-w-sm rounded-2xl bg-slate-900 p-4 shadow-2xl'
-                : 'w-full max-w-sm rounded-2xl bg-white p-4 shadow-2xl'
+                ? "w-full max-w-sm rounded-2xl bg-slate-900 p-4 shadow-2xl"
+                : "w-full max-w-sm rounded-2xl bg-white p-4 shadow-2xl"
             }
           >
             <div className="mb-2 flex items-center justify-between">
@@ -500,8 +529,8 @@ const AdminDashboardPage = () => {
               <div
                 className={
                   isDark
-                    ? 'rounded-xl bg-slate-800 px-3 py-2 text-slate-200'
-                    : 'rounded-xl bg-slate-100 px-3 py-2 text-slate-800'
+                    ? "rounded-xl bg-slate-800 px-3 py-2 text-slate-200"
+                    : "rounded-xl bg-slate-100 px-3 py-2 text-slate-800"
                 }
               >
                 <p className="font-semibold">System ready</p>

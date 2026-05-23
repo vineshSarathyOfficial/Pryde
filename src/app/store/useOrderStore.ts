@@ -1,5 +1,5 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 interface OrderData {
   pickupLocation: string;
@@ -39,11 +39,12 @@ export const useOrderStore = create<OrderState>()(
   persist(
     (set) => ({
       order: {},
-      setOrder: (newOrder) => set((state) => ({ order: { ...state.order, ...newOrder } })),
+      setOrder: (newOrder) =>
+        set((state) => ({ order: { ...state.order, ...newOrder } })),
       resetOrder: () => set({ order: {} }),
     }),
     {
-      name: 'order-storage', // unique name
-    }
-  )
+      name: "order-storage", // unique name
+    },
+  ),
 );

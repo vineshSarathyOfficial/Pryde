@@ -4,8 +4,7 @@ import { useCallback } from "react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { saveAs } from "file-saver";
-import LOGO_PATH from '../assests/newLogo.png';
-import { ArrowRight } from "lucide-react";
+import LOGO_PATH from "../assests/newLogo.png";
 
 export function useLabelPdf() {
   const generatePdf = useCallback(async (data: any) => {
@@ -14,7 +13,8 @@ export function useLabelPdf() {
     tempContainer.style.left = "-10000px";
     tempContainer.style.top = "0";
 
-    const logoUrl = typeof LOGO_PATH === 'string' ? LOGO_PATH : (LOGO_PATH as any).src;
+    const logoUrl =
+      typeof LOGO_PATH === "string" ? LOGO_PATH : (LOGO_PATH as any).src;
 
     // EXACT LAYOUT LOGIC
     tempContainer.innerHTML = `
@@ -92,12 +92,15 @@ export function useLabelPdf() {
       pdf.addImage(imgData, "JPEG", 0, 0, 4.5, 2.5);
       // pdf.save(`label_${data.orderId}.pdf`); // Commented out PDF save for now
 
-      canvas.toBlob((blob) => {
-        if (blob) {
-          saveAs(blob, `label_${data.orderId}.jpeg`);
-        }
-      }, "image/jpeg", 0.9);
-
+      canvas.toBlob(
+        (blob) => {
+          if (blob) {
+            saveAs(blob, `label_${data.orderId}.jpeg`);
+          }
+        },
+        "image/jpeg",
+        0.9,
+      );
     } finally {
       document.body.removeChild(tempContainer);
     }

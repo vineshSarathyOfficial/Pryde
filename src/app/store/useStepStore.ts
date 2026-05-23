@@ -1,6 +1,5 @@
-
-import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 interface StepState {
   step: any;
@@ -18,7 +17,7 @@ export const useStepStore = create<StepState>()(
       setDirection: (direction) => set({ direction }),
     }),
     {
-      name: 'order-details-step-storage'
-    }
-  )
+      name: "order-details-step-storage",
+    },
+  ),
 );

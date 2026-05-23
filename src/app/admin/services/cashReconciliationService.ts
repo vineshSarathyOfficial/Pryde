@@ -16,7 +16,12 @@ export interface AdminCashReconciliationResponse {
   range: { from: string; to: string };
   filter: { driverId: string | null };
   summary: { totalCollected: number; pendingTotal: number };
-  pending: { totalCount: number; page: number; pageSize: number; rows: AdminCashReconciliationPendingRow[] };
+  pending: {
+    totalCount: number;
+    page: number;
+    pageSize: number;
+    rows: AdminCashReconciliationPendingRow[];
+  };
 }
 
 export async function fetchAdminCashReconciliation(params: {
@@ -41,12 +46,17 @@ export async function fetchAdminCashReconciliation(params: {
   if (params.page) searchParams.set("page", String(params.page));
   if (params.pageSize) searchParams.set("pageSize", String(params.pageSize));
 
-  const response = await fetch(`/api/admin/cash-reconciliation?${searchParams.toString()}`, {
-    method: "GET",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const response = await fetch(
+    `/api/admin/cash-reconciliation?${searchParams.toString()}`,
+    {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
 
-  const data = (await response.json().catch(() => null)) as AdminCashReconciliationResponse | any;
+  const data = (await response.json().catch(() => null)) as
+    | AdminCashReconciliationResponse
+    | any;
   if (!response.ok) {
     return {
       success: false,
@@ -56,4 +66,3 @@ export async function fetchAdminCashReconciliation(params: {
 
   return { success: true, data: data as AdminCashReconciliationResponse };
 }
-

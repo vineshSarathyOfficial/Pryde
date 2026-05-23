@@ -1,9 +1,9 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 export interface Dimension {
   value: number;
-  unit: 'cm' | 'in';
+  unit: "cm" | "in";
 }
 
 interface PackageDimension {
@@ -36,7 +36,7 @@ interface OrderDetailsState {
   // paymentOption: string; // Removed from here, will be managed by paymentMethod
   pickupSchedule: PickupSchedule;
   packageDimensionFT: PackageDimension;
-  measurementUnit: 'cm' | 'in';
+  measurementUnit: "cm" | "in";
   setPackageType: (type: PackageDetails) => void; // Changed to accept PackageDetails
   setPackageContent: (content: PackageDetails[]) => void;
   setOtherPackageContent: (content: string) => void;
@@ -48,8 +48,8 @@ interface OrderDetailsState {
   setMeasurementUnit: (unit: string) => void;
   selectedPackageWeightOption: string;
   setSelectedPackageWeightOption: (option: string) => void;
-  selectedDeliveryOption: 'Immediate' | 'Standard';
-  setSelectedDeliveryOption: (option: 'Immediate' | 'Standard') => void;
+  selectedDeliveryOption: "Immediate" | "Standard";
+  setSelectedDeliveryOption: (option: "Immediate" | "Standard") => void;
   selectedOption: DeliveryOption;
   setSelectedOption: (option: DeliveryOption) => void;
   deliveryOptions: DeliveryOption[];
@@ -58,10 +58,10 @@ interface OrderDetailsState {
   setNeedCover: (needCover: boolean) => void;
 
   // New state for payment method
-  paymentMethod: 'online' | 'cash';
-  cashPaymentType: '' | 'COD' | 'COP';
-  setPaymentMethod: (method: 'online' | 'cash') => void;
-  setCashPaymentType: (type: '' | 'COD' | 'COP') => void;
+  paymentMethod: "online" | "cash";
+  cashPaymentType: "" | "COD" | "COP";
+  setPaymentMethod: (method: "online" | "cash") => void;
+  setCashPaymentType: (type: "" | "COD" | "COP") => void;
   otpNeeded: Record<string, boolean>;
   setOtpNeeded: (otpNeeded: Record<string, boolean>) => void;
   promoPrice: number;
@@ -71,7 +71,9 @@ interface OrderDetailsState {
   isSecured: boolean;
   setIsSecured: (secured: boolean) => void;
   coverOptions: { label: string; subLabel: string; selected: boolean }[];
-  setCoverOptions: (options: { label: string; subLabel: string; selected: boolean }[]) => void;
+  setCoverOptions: (
+    options: { label: string; subLabel: string; selected: boolean }[],
+  ) => void;
 
   resetOrderDetails: () => void;
 }
@@ -85,18 +87,20 @@ export interface DeliveryOption {
   pickup: string;
 }
 
-import ExpressTruck from '@/app/assests/expressTruck.png';
-import StandardTruck from '@/app/assests/standardTruck.svg';
+import ExpressTruck from "@/app/assests/expressTruck.png";
 
 const deliveryOptions: DeliveryOption[] = [
   {
-    id: 'Express',
+    id: "Express",
     icon: ExpressTruck.src,
-    title: 'Express Delivery',
-    description: new Date().getHours() >= 15 ? 'Delivery within today 6pm to 10pm': 'Delivery by tomorrow 12pm to 3pm',
+    title: "Express Delivery",
+    description:
+      new Date().getHours() >= 15
+        ? "Delivery within today 6pm to 10pm"
+        : "Delivery by tomorrow 12pm to 3pm",
     price: 280,
-    pickup: 'Pickup in 15 Min',
-  }
+    pickup: "Pickup in 15 Min",
+  },
 ];
 
 const initialPackageDimensionLWH: PackageDimension = {
@@ -112,31 +116,31 @@ const initialPackageDimensionFT: PackageDimension = {
 };
 
 const initialPickupSchedule: PickupSchedule = {
-  date: '',
-  time: '',
+  date: "",
+  time: "",
 };
 
 // Define initial values for new payment states
-const initialPaymentMethod: 'online' | 'cash' | '' = 'online';
-const initialCashPaymentType: '' | 'COD' | 'COP' = '';
-const initialSelectedDeliveryOption: 'Immediate' | 'Standard' = 'Standard'; // Add initial value for selectedDeliveryOption
+const initialPaymentMethod: "online" | "cash" | "" = "online";
+const initialCashPaymentType: "" | "COD" | "COP" = "";
+const initialSelectedDeliveryOption: "Immediate" | "Standard" = "Standard"; // Add initial value for selectedDeliveryOption
 
 // Define initial package type as an empty object matching PackageDetails
-const initialPackageType: PackageDetails = { src: '', alt: '', text: '' };
+const initialPackageType: PackageDetails = { src: "", alt: "", text: "" };
 
 const initialCoverOptions = [
   {
-    label: 'Office Envelope',
+    label: "Office Envelope",
     subLabel: `W 28 x H 12.5 cm`,
     selected: true,
   },
   {
-    label: 'A4 Envelop',
+    label: "A4 Envelop",
     subLabel: `W 21 x H 31 cm`,
     selected: false,
   },
   {
-    label: 'Paper Bag',
+    label: "Paper Bag",
     subLabel: `W 35 x H 40 cm`,
     selected: false,
   },
@@ -147,31 +151,36 @@ export const useOrderDetailsStore = create<OrderDetailsState>()(
     (set) => ({
       packageType: initialPackageType, // Set initial value to empty object
       packageContent: [],
-      otherPackageContent: '',
+      otherPackageContent: "",
       packageDimensionLWH: initialPackageDimensionLWH,
       packageValue: 0,
       // paymentOption: '', // Removed from here
       pickupSchedule: initialPickupSchedule,
       packageDimensionFT: initialPackageDimensionFT,
-      measurementUnit: 'cm',
+      measurementUnit: "cm",
       setPackageType: (type) => set({ packageType: type }), // Accepts PackageDetails
       setPackageContent: (content) => set({ packageContent: content }),
-      setOtherPackageContent: (content) => set({ otherPackageContent: content }),
-      setPackageDimensionLWH: (dimension) => set({ packageDimensionLWH: dimension }),
-      setPackageDimensionFT: (dimension) => set({ packageDimensionFT: dimension }),
+      setOtherPackageContent: (content) =>
+        set({ otherPackageContent: content }),
+      setPackageDimensionLWH: (dimension) =>
+        set({ packageDimensionLWH: dimension }),
+      setPackageDimensionFT: (dimension) =>
+        set({ packageDimensionFT: dimension }),
       setPackageValue: (value) => set({ packageValue: value }),
       // setPaymentOption: (option) => set({ paymentOption: option }), // Removed
       setPickupSchedule: (schedule) => set({ pickupSchedule: schedule }),
-      selectedPackageWeightOption: '',
-      setSelectedPackageWeightOption: (option) => set({ selectedPackageWeightOption: option }),
+      selectedPackageWeightOption: "",
+      setSelectedPackageWeightOption: (option) =>
+        set({ selectedPackageWeightOption: option }),
       selectedDeliveryOption: initialSelectedDeliveryOption, // Set initial value
-      setSelectedDeliveryOption: (option) => set({ selectedDeliveryOption: option }),
+      setSelectedDeliveryOption: (option) =>
+        set({ selectedDeliveryOption: option }),
       selectedOption: deliveryOptions[0], // Initialize with the first option
       setSelectedOption: (option) => set({ selectedOption: option }),
       deliveryOptions: deliveryOptions,
       setDeliveryOptions: (options) => set({ deliveryOptions: options }),
       setMeasurementUnit: (unit: string) => {
-        if (unit === 'cm' || unit === 'in') {
+        if (unit === "cm" || unit === "in") {
           set({ measurementUnit: unit });
         }
       },
@@ -183,11 +192,11 @@ export const useOrderDetailsStore = create<OrderDetailsState>()(
       setCashPaymentType: (type) => set({ cashPaymentType: type }),
       needCover: false,
       setNeedCover: (needCover) => set({ needCover }),
-      otpNeeded: {"pickup":false,"delivery":false},
+      otpNeeded: { pickup: false, delivery: false },
       setOtpNeeded: (otpNeeded) => set({ otpNeeded }),
       promoPrice: 0,
       setPromoPrice: (price) => set({ promoPrice: price }),
-      promoCode: '',
+      promoCode: "",
       setPromoCode: (code) => set({ promoCode: code }),
       isSecured: false,
       setIsSecured: (secured) => set({ isSecured: secured }),
@@ -197,12 +206,12 @@ export const useOrderDetailsStore = create<OrderDetailsState>()(
         set({
           packageType: initialPackageType, // Reset to empty object
           packageContent: [],
-          otherPackageContent: '',
+          otherPackageContent: "",
           packageDimensionLWH: initialPackageDimensionLWH,
           packageValue: 0,
           // paymentOption: '', // Removed from here
           pickupSchedule: initialPickupSchedule,
-          selectedPackageWeightOption: '',
+          selectedPackageWeightOption: "",
           selectedDeliveryOption: initialSelectedDeliveryOption, // Reset to initial value
           packageDimensionFT: initialPackageDimensionFT,
           selectedOption: deliveryOptions[0], // Reset to initial option
@@ -211,18 +220,18 @@ export const useOrderDetailsStore = create<OrderDetailsState>()(
           paymentMethod: initialPaymentMethod,
           cashPaymentType: initialCashPaymentType,
           needCover: false,
-          otpNeeded: {"pickup":false,"delivery":false},
+          otpNeeded: { pickup: false, delivery: false },
           setOtpNeeded: (otpNeeded) => set({ otpNeeded }),
           promoPrice: 0,
           setPromoPrice: (price) => set({ promoPrice: price }),
-          promoCode: '',
+          promoCode: "",
           setPromoCode: (code) => set({ promoCode: code }),
           isSecured: false,
           coverOptions: initialCoverOptions,
         }),
     }),
     {
-      name: 'order-details-storage', // unique name
-    }
-  )
+      name: "order-details-storage", // unique name
+    },
+  ),
 );

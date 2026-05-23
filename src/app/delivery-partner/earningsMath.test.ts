@@ -54,7 +54,11 @@ function createOrder(partial: Partial<orders>): orders {
   return { ...base, ...partial } as orders;
 }
 
-function assertApproximatelyEqual(actual: number, expected: number, tolerance = 0.0001) {
+function assertApproximatelyEqual(
+  actual: number,
+  expected: number,
+  tolerance = 0.0001,
+) {
   if (Math.abs(actual - expected) > tolerance) {
     throw new Error(`Expected ${expected}, received ${actual}`);
   }
@@ -102,10 +106,20 @@ function runIntegrationTests() {
     }),
   ];
 
-  const result = computeEarningsForOrders(partnerId, ordersList, todayStart, todayEnd);
+  const result = computeEarningsForOrders(
+    partnerId,
+    ordersList,
+    todayStart,
+    todayEnd,
+  );
 
-  if (result.pickupToday.orderCount !== 1 || result.deliveryToday.orderCount !== 1) {
-    throw new Error("Today order counts for pickup and delivery should both be 1");
+  if (
+    result.pickupToday.orderCount !== 1 ||
+    result.deliveryToday.orderCount !== 1
+  ) {
+    throw new Error(
+      "Today order counts for pickup and delivery should both be 1",
+    );
   }
 
   const pickupBase = 100 * 0.4;

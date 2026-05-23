@@ -1,15 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  Package,
-  MapPin,
-  CheckCircle,
-  Menu,
-  X,
-  User,
-  Bell,
-} from "lucide-react";
+import { Package } from "lucide-react";
 import Rider from "./assests/left-rider.svg";
 import Lady from "./assests/right-lady.svg";
 import Tick from "./assests/tick.svg";
@@ -27,9 +19,7 @@ import { useMapLocationStore } from "./store/useMapLocationStore";
 import { MapLocationDetails } from "./store/useMapLocationStore";
 import { useProfileStore } from "./store/useProfileStore";
 import { checkPincode, extractPostcodeFromString } from "./utils/utils";
-import { toast } from "react-toastify";
 import { showNotification } from "./components/NotificationAlert";
-import { getSupabaseClient } from "../../lib/supabase";
 import { chennaiCoords } from "./constant";
 // import { getSupabaseClient } from '../../lib/supabase';
 
@@ -93,7 +83,7 @@ export default function Home() {
     lat: number,
     lng: number,
     setLocationDetails: (details: Partial<MapLocationDetails>) => void,
-    type: string
+    type: string,
   ) => {
     const locationLink = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}&query_place_id=`; // Generic link for map pin
     const pincode = extractPostcodeFromString(address);
@@ -138,17 +128,17 @@ export default function Home() {
           <div className="hero-section-main overflow-hidden">
             <div className="container mx-auto px-6 py-8">
               {/* Hero Section */}
-              <div className="hero-container text-center mb-12 animate-fade-in ">
+              <div className="hero-container animate-fade-in mb-12 text-center">
                 <Image
                   src={Rider}
                   alt="Rider"
-                  className="rider-image w-full h-auto hidden lg:block"
+                  className="rider-image hidden h-auto w-full lg:block"
                 />
                 <div className="hero-text">
-                  <h2 className="text-lg text-black mb-2 sub-text">
+                  <h2 className="sub-text mb-2 text-lg text-black">
                     RELIABLE INTER-CITY
                   </h2>
-                  <h1 className="text-4xl text-black main-text mb-8 leading-tight">
+                  <h1 className="main-text mb-8 text-4xl leading-tight text-black">
                     DOOR TO DOOR
                     <br />
                     DELIVERY
@@ -177,24 +167,24 @@ export default function Home() {
                 <Image
                   src={Lady}
                   alt="Lady"
-                  className="lady-image w-full h-auto hidden lg:block"
+                  className="lady-image hidden h-auto w-full lg:block"
                   priority
                   sizes="(max-width: 768px) 0vw, (max-width: 1200px) 35vw, 430px"
                 />
               </div>
 
               {/* Decorative Elements */}
-              <div className="absolute top-20 left-10 w-20 h-20 bg-orange-300 rounded-full opacity-20 animate-float"></div>
+              <div className="animate-float absolute top-20 left-10 h-20 w-20 rounded-full bg-orange-300 opacity-20"></div>
               <div
-                className="absolute top-40 right-20 w-16 h-16 bg-yellow-300 rounded-full opacity-20 animate-float"
+                className="animate-float absolute top-40 right-20 h-16 w-16 rounded-full bg-yellow-300 opacity-20"
                 style={{ animationDelay: "1s" }}
               ></div>
               <div
-                className="absolute bottom-20 left-20 w-12 h-12 bg-orange-400 rounded-full opacity-20 animate-float"
+                className="animate-float absolute bottom-20 left-20 h-12 w-12 rounded-full bg-orange-400 opacity-20"
                 style={{ animationDelay: "2s" }}
               ></div>
               <div
-                className="absolute bottom-40 right-10 w-24 h-24 bg-yellow-400 rounded-full opacity-20 animate-float"
+                className="animate-float absolute right-10 bottom-40 h-24 w-24 rounded-full bg-yellow-400 opacity-20"
                 style={{ animationDelay: "0.5s" }}
               ></div>
             </div>
@@ -202,9 +192,9 @@ export default function Home() {
           <div className="sample-bottom">
             {/* Service Tabs and Form */}
             <div className="service-form">
-              <div className="service-div bg-white/95 rounded-2xl shadow-2xl animate-slide-up">
+              <div className="service-div animate-slide-up rounded-2xl bg-white/95 shadow-2xl">
                 {/* Tab Navigation */}
-                <div className="flex mb-6 p-1 flex-wrap">
+                <div className="mb-6 flex flex-wrap p-1">
                   <button
                     className={`pryde-button transition-all duration-300 ${
                       activeTab === "send" ? "active" : ""
@@ -236,7 +226,7 @@ export default function Home() {
                 {/* Form Content */}
                 {activeTab === "send" ? (
                   <div className="space-y-6">
-                    <div className="flex relative w-full">
+                    <div className="relative flex w-full">
                       {GOOGLE_MAPS_API_KEY ? (
                         <>
                           <GoogleMapAutoSuggestion
@@ -265,7 +255,7 @@ export default function Home() {
                       <button
                         disabled={!pickUpDetails.value || !dropDetails.value}
                         onClick={() => router.push("/delivery-details")}
-                        className="booking-btn disabled:opacity-50 disabled:pointer-events-none"
+                        className="booking-btn disabled:pointer-events-none disabled:opacity-50"
                       >
                         Confirm
                       </button>
@@ -273,12 +263,12 @@ export default function Home() {
                   </div>
                 ) : (
                   <div className="space-y-6">
-                    <div className="flex relative w-full">
-                      <Package className="absolute left-3 top-1/2 transform -translate-y-1/2 text-orange-500 w-5 h-5" />
+                    <div className="relative flex w-full">
+                      <Package className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 transform text-orange-500" />
                       <input
                         type="text"
                         placeholder={"Enter Tracking ID"}
-                        className="h-[56px] pl-10 pr-4 py-3 w-full rounded-md bg-[#F3F3F3] border-none focus:outline-none text-gray-900 placeholder-gray-500"
+                        className="h-[56px] w-full rounded-md border-none bg-[#F3F3F3] py-3 pr-4 pl-10 text-gray-900 placeholder-gray-500 focus:outline-none"
                       />
 
                       <button className="booking-btn">Confirm</button>
@@ -302,7 +292,7 @@ export default function Home() {
                 lat,
                 lng,
                 setPickUpDetails,
-                "pickUp"
+                "pickUp",
               )
             }
             apiKey={GOOGLE_MAPS_API_KEY}

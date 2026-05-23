@@ -1,6 +1,6 @@
-import React from 'react';
+import React from "react";
 import QRCode from "qrcode";
-import Image from 'next/image';
+import Image from "next/image";
 
 interface DesktopViewProps {
   order: {
@@ -12,19 +12,23 @@ interface DesktopViewProps {
 }
 
 const DesktopView: React.FC<DesktopViewProps> = ({ order }) => {
-    const [senderQR, setSenderQR] = React.useState<string | null>(null);
+  const [senderQR, setSenderQR] = React.useState<string | null>(null);
   const [receiverQR, setReceiverQR] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     const generateQR = async () => {
-      setSenderQR(await QRCode.toDataURL(`${order.customerName}, ${order.phone}`));
-      setReceiverQR(await QRCode.toDataURL(`${order.customerName}, ${order.phone}`));
+      setSenderQR(
+        await QRCode.toDataURL(`${order.customerName}, ${order.phone}`),
+      );
+      setReceiverQR(
+        await QRCode.toDataURL(`${order.customerName}, ${order.phone}`),
+      );
     };
     generateQR();
   }, [order]);
   return (
-    <div className="hidden md:block border p-4 rounded-lg">
-      <div className="flex justify-between items-start mb-4">
+    <div className="hidden rounded-lg border p-4 md:block">
+      <div className="mb-4 flex items-start justify-between">
         <div>
           <p className="font-bold">Delivered By:</p>
           <p>PRYDE DELIVERY</p>
@@ -35,10 +39,10 @@ const DesktopView: React.FC<DesktopViewProps> = ({ order }) => {
         </div>
         <img src="/logoPng.png" alt="Pryde Logo" className="w-24" />
       </div>
-      <div className="text-center border-y py-2 my-4">
-        <p className="font-bold text-lg">Order Id: {order.orderId}</p>
+      <div className="my-4 border-y py-2 text-center">
+        <p className="text-lg font-bold">Order Id: {order.orderId}</p>
       </div>
-      <div className="flex justify-between mb-4">
+      <div className="mb-4 flex justify-between">
         <div>
           <p className="font-bold">Sender Details:</p>
           <p>{order.customerName}</p>
@@ -46,13 +50,22 @@ const DesktopView: React.FC<DesktopViewProps> = ({ order }) => {
           <p>chromepet, chennai - 600 044.</p>
           <p>Phone No: {order.phone}</p>
         </div>
-        <div className="w-24 h-24 bg-gray-200 flex items-center justify-center">
-          {senderQR && <Image src={senderQR} alt="Sender QR Code" width={96} height={96} />}
+        <div className="flex h-24 w-24 items-center justify-center bg-gray-200">
+          {senderQR && (
+            <Image src={senderQR} alt="Sender QR Code" width={96} height={96} />
+          )}
         </div>
       </div>
       <div className="flex justify-between">
-        <div className="w-24 h-24 bg-gray-200 flex items-center justify-center">
-          {receiverQR && <Image src={receiverQR} alt="Receiver QR Code" width={96} height={96} />}
+        <div className="flex h-24 w-24 items-center justify-center bg-gray-200">
+          {receiverQR && (
+            <Image
+              src={receiverQR}
+              alt="Receiver QR Code"
+              width={96}
+              height={96}
+            />
+          )}
         </div>
         <div>
           <p className="font-bold">Receiver Details:</p>
@@ -62,12 +75,12 @@ const DesktopView: React.FC<DesktopViewProps> = ({ order }) => {
           <p>Phone No: {order.phone}</p>
         </div>
       </div>
-      <div className="grid grid-cols-3 border-y mt-4">
-        <div className="p-2 border-r">
+      <div className="mt-4 grid grid-cols-3 border-y">
+        <div className="border-r p-2">
           <p className="font-bold">Package Type</p>
           <p>Envelop/Pouch</p>
         </div>
-        <div className="p-2 border-r">
+        <div className="border-r p-2">
           <p className="font-bold">Package Content</p>
           <p>Document</p>
         </div>
@@ -75,27 +88,27 @@ const DesktopView: React.FC<DesktopViewProps> = ({ order }) => {
           <p className="font-bold">Order Value</p>
           <p>500</p>
         </div>
-        <div className="p-2 border-r border-t">
+        <div className="border-t border-r p-2">
           <p className="font-bold">Dimensions</p>
           <p>--</p>
         </div>
-        <div className="p-2 border-r border-t">
+        <div className="border-t border-r p-2">
           <p className="font-bold">Weight</p>
           <p>2 Kg</p>
         </div>
-        <div className="p-2 border-t">
+        <div className="border-t p-2">
           <p className="font-bold">Amount</p>
           <p>{order.payment}</p>
         </div>
       </div>
-            <div className="mt-4 space-y-2">
-        <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg">
+      <div className="mt-4 space-y-2">
+        <button className="w-full rounded-lg bg-black py-3 text-lg font-bold text-white">
           ₹ 110 Received
         </button>
-        <button className="w-full bg-black text-white py-3 rounded-lg font-bold text-lg">
+        <button className="w-full rounded-lg bg-black py-3 text-lg font-bold text-white">
           Enter OTP
         </button>
-        <button className="w-full bg-red-600 text-white py-3 rounded-lg font-bold text-lg">
+        <button className="w-full rounded-lg bg-red-600 py-3 text-lg font-bold text-white">
           Cancel Order
         </button>
       </div>

@@ -79,7 +79,7 @@ const MANAGED_ZONES_BY_USER: Record<string, string[]> = {
 
 const getManagedZoneIdsForUser = (
   phone?: string | null,
-  mobile?: number | null
+  mobile?: number | null,
 ) => {
   const possibleKeys = [
     phone,
@@ -157,7 +157,7 @@ const getDistanceKm = (source: Coordinates, destination: Coordinates) => {
 
 const compareOrdersByNearestThenCreated = (
   leftOrder: LocationAwareOrder,
-  rightOrder: LocationAwareOrder
+  rightOrder: LocationAwareOrder,
 ) => {
   if (
     leftOrder.durationMinutes !== null &&
@@ -210,7 +210,7 @@ const DeliveryPartnerPage = () => {
   const [dateFilter, setDateFilter] = useState<DateFilter>("today");
   const [sortMode, setSortMode] = useState<SortMode>("nearest");
   const [partnerLocation, setPartnerLocation] = useState<Coordinates | null>(
-    null
+    null,
   );
   const [locationStatus, setLocationStatus] = useState<
     "loading" | "ready" | "unsupported" | "denied" | "error"
@@ -241,17 +241,17 @@ const DeliveryPartnerPage = () => {
             return String(a.pickupZoneId).localeCompare(String(b.pickupZoneId));
           }
           return 0;
-        })
+        }),
       );
       setDeliveryOrders(
         (data.delivery || []).sort((a: order, b: order) => {
           if (a.deliveryZoneId && b.deliveryZoneId) {
             return String(a.deliveryZoneId).localeCompare(
-              String(b.deliveryZoneId)
+              String(b.deliveryZoneId),
             );
           }
           return 0;
-        })
+        }),
       );
     }
   };
@@ -299,7 +299,7 @@ const DeliveryPartnerPage = () => {
         enableHighAccuracy: true,
         maximumAge: 30000,
         timeout: 10000,
-      }
+      },
     );
 
     return () => navigator.geolocation.clearWatch(watchId);
@@ -312,7 +312,7 @@ const DeliveryPartnerPage = () => {
   const ordersToDisplay = pickUpTab ? sourcePickupOrders : sourceDeliveryOrders;
   const managedZoneIds = useMemo(
     () => getManagedZoneIdsForUser(phone, mobile),
-    [mobile, phone]
+    [mobile, phone],
   );
   const currentDayKey = new Date().toDateString();
   const { today, tomorrow, dayAfterTomorrow } = useMemo(() => {
@@ -356,7 +356,7 @@ const DeliveryPartnerPage = () => {
 
         return isSameDay(orderDate, dayAfterTomorrow);
       }),
-    [dateFilter, dayAfterTomorrow, ordersToDisplay, today, tomorrow]
+    [dateFilter, dayAfterTomorrow, ordersToDisplay, today, tomorrow],
   );
 
   const filterOptions: { value: DateFilter; label: string }[] = [
@@ -390,12 +390,12 @@ const DeliveryPartnerPage = () => {
       .map((order) => ({
         id: order.id,
         coordinates: extractCoordinates(
-          pickUpTab ? order.pickup_location : order.delivery_location
+          pickUpTab ? order.pickup_location : order.delivery_location,
         ),
       }))
       .filter(
         (target): target is { id: string; coordinates: Coordinates } =>
-          target.coordinates !== null
+          target.coordinates !== null,
       );
 
     if (routeTargets.length === 0) {
@@ -431,15 +431,15 @@ const DeliveryPartnerPage = () => {
                     origins: [
                       new google.maps.LatLng(
                         partnerLocation.lat,
-                        partnerLocation.lng
+                        partnerLocation.lng,
                       ),
                     ],
                     destinations: chunk.map(
                       (target) =>
                         new google.maps.LatLng(
                           target.coordinates.lat,
-                          target.coordinates.lng
-                        )
+                          target.coordinates.lng,
+                        ),
                     ),
                     travelMode: google.maps.TravelMode.DRIVING,
                     unitSystem: google.maps.UnitSystem.METRIC,
@@ -455,9 +455,9 @@ const DeliveryPartnerPage = () => {
                     }
 
                     reject(new Error(`Distance Matrix failed: ${status}`));
-                  }
+                  },
                 );
-              }
+              },
             );
 
           const elements = response.rows[0]?.elements || [];
@@ -473,8 +473,8 @@ const DeliveryPartnerPage = () => {
               durationMinutes: element.duration_in_traffic
                 ? Math.round(element.duration_in_traffic.value / 60)
                 : element.duration
-                ? Math.round(element.duration.value / 60)
-                : null,
+                  ? Math.round(element.duration.value / 60)
+                  : null,
               distanceText: element.distance?.text || null,
               durationText:
                 element.duration_in_traffic?.text ||
@@ -487,7 +487,7 @@ const DeliveryPartnerPage = () => {
         if (!cancelled) {
           setTravelMetrics(nextMetrics);
           setTravelMetricsStatus(
-            Object.keys(nextMetrics).length > 0 ? "ready" : "error"
+            Object.keys(nextMetrics).length > 0 ? "ready" : "error",
           );
         }
       } catch (error) {
@@ -515,7 +515,7 @@ const DeliveryPartnerPage = () => {
   const locationAwareOrders = useMemo<LocationAwareOrder[]>(() => {
     const augmentedOrders = filteredOrders.map((order) => {
       const targetCoordinates = extractCoordinates(
-        pickUpTab ? order.pickup_location : order.delivery_location
+        pickUpTab ? order.pickup_location : order.delivery_location,
       );
 
       const distanceKm =
@@ -568,17 +568,17 @@ const DeliveryPartnerPage = () => {
       new Set(
         ordersToDisplay
           .map((order) => getOrderZoneId(order, pickUpTab))
-          .filter((zoneId): zoneId is string => zoneId !== null)
-      )
+          .filter((zoneId): zoneId is string => zoneId !== null),
+      ),
     );
 
     const zoneIds = Array.from(
-      new Set([...managedZoneIds, ...zoneIdsFromOrders])
+      new Set([...managedZoneIds, ...zoneIdsFromOrders]),
     ).sort((leftZone, rightZone) =>
       leftZone.localeCompare(rightZone, undefined, {
         numeric: true,
         sensitivity: "base",
-      })
+      }),
     );
 
     const ordersByZone = locationAwareOrders.reduce<
@@ -653,11 +653,11 @@ const DeliveryPartnerPage = () => {
   const selectedOrder = useMemo(
     () =>
       locationAwareOrders.find((order) => order.id === selectedOrderId) ?? null,
-    [locationAwareOrders, selectedOrderId]
+    [locationAwareOrders, selectedOrderId],
   );
   const recommendedOrder = useMemo(
     () => locationAwareOrders.find((order) => order.isRecommended) ?? null,
-    [locationAwareOrders]
+    [locationAwareOrders],
   );
 
   const handleOpenBestRoute = () => {
@@ -675,13 +675,13 @@ const DeliveryPartnerPage = () => {
   };
 
   return (
-    <div className="p-4 font-sans bg-gray-50 min-h-screen">
+    <div className="min-h-screen bg-gray-50 p-4 font-sans">
       <div className="container mx-auto">
-        <div className="md:flex md:justify-between md:items-center mb-6">
-          <h1 className="text-2xl font-bold mb-4 md:mb-0">Orders</h1>
+        <div className="mb-6 md:flex md:items-center md:justify-between">
+          <h1 className="mb-4 text-2xl font-bold md:mb-0">Orders</h1>
           <div className="relative inline-flex w-full rounded-2xl border border-gray-200 bg-white p-1 shadow-sm md:w-auto">
             <span
-              className={`pointer-events-none absolute bottom-1 top-1 w-[calc(50%-0.25rem)] rounded-xl bg-black shadow-sm transition-transform duration-300 ease-out ${
+              className={`pointer-events-none absolute top-1 bottom-1 w-[calc(50%-0.25rem)] rounded-xl bg-black shadow-sm transition-transform duration-300 ease-out ${
                 pickUpTab ? "translate-x-0" : "translate-x-full"
               }`}
             />
@@ -699,7 +699,7 @@ const DeliveryPartnerPage = () => {
               >
                 Pickup
               </p>
-              <p className="text-2xl font-bold leading-tight">
+              <p className="text-2xl leading-tight font-bold">
                 {sourcePickupOrders.length}
               </p>
             </button>
@@ -718,7 +718,7 @@ const DeliveryPartnerPage = () => {
               >
                 Delivery
               </p>
-              <p className="text-2xl font-bold leading-tight">
+              <p className="text-2xl leading-tight font-bold">
                 {sourceDeliveryOrders.length}
               </p>
             </button>
@@ -734,7 +734,7 @@ const DeliveryPartnerPage = () => {
                   key={option.value}
                   type="button"
                   onClick={() => setDateFilter(option.value)}
-                  className={`flex-1 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
+                  className={`flex-1 rounded-xl px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive
                       ? "bg-black text-white shadow-sm"
                       : "text-gray-700 hover:bg-white/70"

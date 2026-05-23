@@ -197,18 +197,16 @@ const OrderCard: React.FC<
   };
   return (
     <div
-      className={`mb-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all 
-    ${
-      isEnable
-        ? "cursor-pointer hover:-translate-y-0.5 hover:shadow-lg"
-        : "cursor-not-allowed opacity-60"
-    }
-  `}
+      className={`mb-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all ${
+        isEnable
+          ? "cursor-pointer hover:-translate-y-0.5 hover:shadow-lg"
+          : "cursor-not-allowed opacity-60"
+      } `}
       onClick={isEnable ? onClick : () => {}}
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+          <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
             Order ID
           </p>
           <p className="text-sm font-semibold text-gray-700">{orderId}</p>
@@ -266,18 +264,18 @@ const OrderCard: React.FC<
 
           <div className="mb-3 rounded-xl bg-gray-50 p-3">
             <div className="mb-2 flex items-start">
-              <span className="mr-2 mt-1 text-green-500">●</span>
+              <span className="mt-1 mr-2 text-green-500">●</span>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                   Pickup Address
                 </p>
                 <p className="text-sm text-gray-700">{sender_address}</p>
               </div>
             </div>
             <div className="flex items-start">
-              <span className="mr-2 mt-1 text-red-500">●</span>
+              <span className="mt-1 mr-2 text-red-500">●</span>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                   Delivery Address
                 </p>
                 <p className="text-sm text-gray-700">{receiver_address}</p>
@@ -287,7 +285,7 @@ const OrderCard: React.FC<
 
           <div className="mb-4 grid grid-cols-2 gap-3">
             <div className="rounded-xl border border-gray-100 bg-white p-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+              <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                 Scheduled
               </p>
               <p className="mt-1 text-sm font-semibold text-gray-800">
@@ -295,7 +293,7 @@ const OrderCard: React.FC<
               </p>
             </div>
             <div className="rounded-xl border border-gray-100 bg-white p-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+              <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                 Distance
               </p>
               <p className="mt-1 text-sm font-semibold text-gray-800">
@@ -303,7 +301,7 @@ const OrderCard: React.FC<
               </p>
             </div>
             <div className="rounded-xl border border-gray-100 bg-white p-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+              <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                 ETA
               </p>
               <p className="mt-1 text-sm font-semibold text-gray-800">
@@ -319,7 +317,7 @@ const OrderCard: React.FC<
               <p className={`mt-1 text-sm font-semibold ${paymentColor || 'text-gray-800'}`}>{payment || payment_method || 'Pending'}</p>
             </div> */}
             <div className="rounded-xl border border-gray-100 bg-white p-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+              <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                 Contact
               </p>
               <a
@@ -333,7 +331,7 @@ const OrderCard: React.FC<
           </div>
 
           {order.status === "delivered" ? (
-            <button className="w-full bg-green-600 text-white py-3 rounded-lg font-bold text-lg">
+            <button className="w-full rounded-lg bg-green-600 py-3 text-lg font-bold text-white">
               Delivered
             </button>
           ) : (
@@ -349,15 +347,15 @@ const OrderCard: React.FC<
                 }
               }}
               disabled={loading}
-              className="w-full bg-red-600 text-white py-3 rounded-lg font-bold text-lg disabled:opacity-50"
+              className="w-full rounded-lg bg-red-600 py-3 text-lg font-bold text-white disabled:opacity-50"
             >
               {loading
                 ? "Loading..."
                 : type === "pickup"
-                ? "Start Pickup"
-                : order.status === "pickedUp"
-                ? "Collect order"
-                : "Start Delivery"}
+                  ? "Start Pickup"
+                  : order.status === "pickedUp"
+                    ? "Collect order"
+                    : "Start Delivery"}
             </button>
           )}
         </div>

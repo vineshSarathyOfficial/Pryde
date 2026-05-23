@@ -72,7 +72,6 @@ export async function getOrderListbyPartnerId(partnerId: string) {
 }
 
 export async function updateOrderStatus(order: any) {
-
   const response = await fetch("/api/partner/orders", {
     method: "PUT",
     body: JSON.stringify(order),
@@ -128,8 +127,12 @@ export async function cancelOrder(orderId: string, reason: string) {
   return response.json();
 }
 
-export async function getPartnerEarnings(from?: string, to?: string): Promise<PartnerEarningsResponse> {
-  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+export async function getPartnerEarnings(
+  from?: string,
+  to?: string,
+): Promise<PartnerEarningsResponse> {
+  const token =
+    typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
   const searchParams = new URLSearchParams();
   if (from) {
@@ -141,13 +144,16 @@ export async function getPartnerEarnings(from?: string, to?: string): Promise<Pa
 
   const queryString = searchParams.toString();
 
-  const response = await fetch(`/api/partner/earnings${queryString ? `?${queryString}` : ""}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  const response = await fetch(
+    `/api/partner/earnings${queryString ? `?${queryString}` : ""}`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
     },
-  });
+  );
 
   if (!response.ok) {
     const errorBody = await response.json().catch(() => null);
@@ -158,8 +164,12 @@ export async function getPartnerEarnings(from?: string, to?: string): Promise<Pa
   return response.json();
 }
 
-export async function getDriverPendingCash(driverId: string, date?: string): Promise<DriverCashEarningsResponse> {
-  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+export async function getDriverPendingCash(
+  driverId: string,
+  date?: string,
+): Promise<DriverCashEarningsResponse> {
+  const token =
+    typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
   if (!token) {
     throw new Error("Not authenticated");
@@ -171,13 +181,16 @@ export async function getDriverPendingCash(driverId: string, date?: string): Pro
     searchParams.set("date", date);
   }
 
-  const response = await fetch(`/api/earnings/drivers/${driverId}?${searchParams.toString()}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
+  const response = await fetch(
+    `/api/earnings/drivers/${driverId}?${searchParams.toString()}`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
     },
-  });
+  );
 
   if (!response.ok) {
     const errorBody = await response.json().catch(() => null);
@@ -188,8 +201,12 @@ export async function getDriverPendingCash(driverId: string, date?: string): Pro
   return response.json();
 }
 
-export async function recordPartnerEarning(orderId: string, role: "pickup" | "delivery") {
-  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+export async function recordPartnerEarning(
+  orderId: string,
+  role: "pickup" | "delivery",
+) {
+  const token =
+    typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
   if (!token) {
     throw new Error("Not authenticated");

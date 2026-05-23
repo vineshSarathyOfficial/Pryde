@@ -15,8 +15,8 @@ export const PackageImageComponent = ({
   text,
   selectedPackage,
   infoIcon = false,
-  width= '',
-  selectedDefault = false
+  width = "",
+  selectedDefault = false,
 }: {
   src: any;
   alt: string;
@@ -62,49 +62,16 @@ export const PackageImageComponent = ({
 
       {/* CARD */}
       <div
-        className={`
-            ${infoIcon ? "premium-border" : ""}
-            package-image
-            rounded
-            flex
-            items-center
-            justify-center
-            cursor-pointer
-            transition-all
-            duration-200
-            select-none
-            hover:scale-[1.03]
-            hover:shadow-md
-            active:scale-[0.96]
-            border-transparent
-            bg-[#F5F5F5]
-            ${
-              alt === selectedPackage?.alt || selectedDefault
-                ? `
-                  selected
-                  
-                  shadow-lg
-                `
-                : `
-                  not-selected
-                `
-            }
-          `}
+        className={` ${infoIcon ? "premium-border" : ""} package-image flex cursor-pointer items-center justify-center rounded border-transparent bg-[#F5F5F5] transition-all duration-200 select-none hover:scale-[1.03] hover:shadow-md active:scale-[0.96] ${
+          alt === selectedPackage?.alt || selectedDefault
+            ? `selected shadow-lg`
+            : `not-selected`
+        } `}
         onClick={onClick}
       >
         <Image
-        style={{width:width?width+'%':''}}
-          className={`
-            ${isMobile ? "" : "max-w-[90px] max-h-[100px] object-contain"}
-              
-              pryde-product-image
-              transition-transform
-              duration-200
-              pointer-events-none
-              
-              
-              group-hover:scale-105
-            `}
+          style={{ width: width ? width + "%" : "" }}
+          className={` ${isMobile ? "" : "max-h-[100px] max-w-[90px] object-contain"} pryde-product-image pointer-events-none transition-transform duration-200 group-hover:scale-105`}
           src={src}
           alt={alt}
           unoptimized

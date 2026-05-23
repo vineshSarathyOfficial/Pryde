@@ -9,7 +9,7 @@ export async function POST(req: Request) {
     if (!orderId || !partnerId) {
       return NextResponse.json(
         { error: "orderId and partnerId are required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -21,10 +21,7 @@ export async function POST(req: Request) {
     });
 
     if (!order) {
-      return NextResponse.json(
-        { error: "Order not found" },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
     // ---------------------------------------------------
@@ -33,7 +30,7 @@ export async function POST(req: Request) {
     if (order.pickupPartnerID !== partnerId) {
       return NextResponse.json(
         { error: "You are not assigned as the pickup partner" },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
@@ -43,15 +40,14 @@ export async function POST(req: Request) {
     if (order.status !== "pickingUp") {
       return NextResponse.json(
         { error: "Pickup has not been started yet" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     // ---------------------------------------------------
     // 4. DETERMINE HANDOFF (Critical)
     // ---------------------------------------------------
-    const requiresHandoff =
-      order.pickupPartnerID !== order.deliveryPartnerID;
+    const requiresHandoff = order.pickupPartnerID !== order.deliveryPartnerID;
 
     // ---------------------------------------------------
     // 5. UPDATE ORDER → pickedUp
@@ -62,14 +58,18 @@ export async function POST(req: Request) {
 
     if (order.payment_method === "Cash" && order.cash_payment_type === "COP") {
       // updateData.cash_collected = true;
-      console.log(`Order ${orderId}: Setting cash_collected to true for COP cash payment.`);
+      console.log(
+        `Order ${orderId}: Setting cash_collected to true for COP cash payment.`,
+      );
     }
 
     const updatedOrder = await prisma.orders.update({
       where: { id: orderId },
       data: updateData,
     });
-    console.log(`Order ${orderId} updated. New status: ${updatedOrder.status}, cash_collected: ${updatedOrder.cash_collected}`);
+    console.log(
+      `Order ${orderId} updated. New status: ${updatedOrder.status}, cash_collected: ${updatedOrder.cash_collected}`,
+    );
 
     // ---------------------------------------------------
     // 6. RECORD HISTORY ENTRY
@@ -87,7 +87,10 @@ export async function POST(req: Request) {
     // ---------------------------------------------------
     // 7. CREATE CASH TRANSACTION IF APPLICABLE
     // ---------------------------------------------------
-    if (order.payment_method === "Cash" && (order.pickupPartnerID || order.deliveryPartnerID)) {
+    if (
+      order.payment_method === "Cash" &&
+      (order.pickupPartnerID || order.deliveryPartnerID)
+    ) {
       await CashTransactionService.handleOrderStatusChange(orderId, "pickedUp");
     }
 
@@ -99,12 +102,8 @@ export async function POST(req: Request) {
       requiresHandoff,
       order: updatedOrder,
     });
-
   } catch (err: any) {
     console.error("Pickup Complete Error:", err);
-    return NextResponse.json(
-      { error: err.message },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }

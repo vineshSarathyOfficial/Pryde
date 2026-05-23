@@ -31,8 +31,7 @@ const MobileView = ({
   const [orderCollectLoading, setOrderCollectLoading] = useState(false);
   const [showCancelOptions, setShowCancelOptions] = useState(false);
   const [showAddOnOptions, setShowAddOnOptions] = useState(false);
-  const [hidePaymentSection, setHidePaymentSection] =
-  useState(false);
+  const [hidePaymentSection, setHidePaymentSection] = useState(false);
   const [additionalAmount, setAdditionalAmount] = useState(0);
   const [updatingAddOns, setUpdatingAddOns] = useState(false);
 
@@ -64,7 +63,7 @@ const MobileView = ({
           Number(order.sender_phone),
           Number(otp),
           order.sender_name,
-          true
+          true,
         ).then(async (res) => {
           if (res?.success) {
             showNotification({
@@ -87,7 +86,7 @@ const MobileView = ({
           Number(order.receiver_phone),
           Number(otp),
           order.receiver_name,
-          true
+          true,
         ).then(async (res) => {
           if (res?.success) {
             showNotification({
@@ -168,9 +167,9 @@ const MobileView = ({
     try {
       const updatedOrder = {
         ...order,
-        amount: (
-          Number(order.amount) + Number(additionalAmount || 0)
-        ).toFixed(2),
+        amount: (Number(order.amount) + Number(additionalAmount || 0)).toFixed(
+          2,
+        ),
       };
 
       const res = await updateOrderStatus(updatedOrder);
@@ -187,8 +186,7 @@ const MobileView = ({
       }
     } catch (error: any) {
       showNotification({
-        message:
-          error?.message || "Failed to update amount",
+        message: error?.message || "Failed to update amount",
         type: "error",
       });
     } finally {
@@ -196,49 +194,47 @@ const MobileView = ({
     }
   };
 
-const handleNotReceived = async () => {
-  try {
-    let updatedType = order.cash_payment_type;
+  const handleNotReceived = async () => {
+    try {
+      let updatedType = order.cash_payment_type;
 
-    // COP -> COD
-    if (order.cash_payment_type === "COP") {
-      updatedType = "COD";
-    }
+      // COP -> COD
+      if (order.cash_payment_type === "COP") {
+        updatedType = "COD";
+      }
 
-    const updatedOrder = {
-      ...order,
+      const updatedOrder = {
+        ...order,
 
-      cash_payment_type: updatedType,
+        cash_payment_type: updatedType,
 
-      cash_collected: false,
-    };
+        cash_collected: false,
+      };
 
-    const res = await updateOrderStatus(updatedOrder);
+      const res = await updateOrderStatus(updatedOrder);
 
-    if (res?.success) {
+      if (res?.success) {
+        showNotification({
+          message:
+            updatedType === "COD"
+              ? "Payment moved to delivery collection"
+              : "Payment updated",
+
+          type: "success",
+        });
+
+        refetch();
+
+        setHidePaymentSection(true);
+      }
+    } catch (error: any) {
       showNotification({
-        message:
-          updatedType === "COD"
-            ? "Payment moved to delivery collection"
-            : "Payment updated",
+        message: error?.message || "Failed to update payment flow",
 
-        type: "success",
+        type: "error",
       });
-
-      refetch();
-
-      setHidePaymentSection(true);
     }
-  } catch (error: any) {
-    showNotification({
-      message:
-        error?.message ||
-        "Failed to update payment flow",
-
-      type: "error",
-    });
-  }
-};
+  };
 
   // const getCoverPrice = () => {
   //   const coverAlreadyAdded = order?.need_cover;
@@ -257,8 +253,8 @@ const handleNotReceived = async () => {
 
   return (
     <div className="md:hidden">
-      <div className="border p-4 rounded-lg" id="pdf-content">
-        <div className="flex justify-between items-start mb-4">
+      <div className="rounded-lg border p-4" id="pdf-content">
+        <div className="mb-4 flex items-start justify-between">
           <div>
             <p className="font-bold">Delivered By:</p>
             <p>PRYDE DELIVERY</p>
@@ -269,37 +265,37 @@ const handleNotReceived = async () => {
           </div>
           <img src="/logoPng.png" alt="Pryde Logo" className="w-24" />
         </div>
-        <div className="text-center border-y py-2 my-4">
-          <p className="font-bold text-lg">Order Id: {order.id}</p>
+        <div className="my-4 border-y py-2 text-center">
+          <p className="text-lg font-bold">Order Id: {order.id}</p>
         </div>
-        <div className="flex justify-between mb-4">
+        <div className="mb-4 flex justify-between">
           <div>
             <p className="font-bold">Sender Details:</p>
             <p>{order.sender_name}</p>
-            <p className="text-sm w-[200px]">{order.sender_address}</p>
+            <p className="w-[200px] text-sm">{order.sender_address}</p>
             <p className="text-sm">Phone No: {order.sender_phone}</p>
           </div>
-          <div className="w-24 h-24 bg-gray-200 flex items-center justify-center">
+          <div className="flex h-24 w-24 items-center justify-center bg-gray-200">
             Zone {order.pickupZoneId}
           </div>
         </div>
         <div className="flex justify-between">
-          <div className="w-24 h-24 bg-gray-200 flex items-center justify-center">
+          <div className="flex h-24 w-24 items-center justify-center bg-gray-200">
             Zone {order.deliveryZoneId}
           </div>
           <div>
             <p className="font-bold">Receiver Details:</p>
             <p>{order.receiver_name}</p>
-            <p className="text-sm w-[200px]">{order.receiver_address}</p>
+            <p className="w-[200px] text-sm">{order.receiver_address}</p>
             <p className="text-sm">Phone No: {order.receiver_phone}</p>
           </div>
         </div>
-        <div className="grid grid-cols-3 border-y mt-4">
-          <div className="p-2 border-r">
+        <div className="mt-4 grid grid-cols-3 border-y">
+          <div className="border-r p-2">
             <p className="font-bold">Package Type</p>
             <p className="text-sm">{order.package_type}</p>
           </div>
-          <div className="p-2 border-r">
+          <div className="border-r p-2">
             <p className="font-bold">Package Content</p>
             <p className="text-sm">
               {order.package_contains} {order.isSecured && "(Premium)"}
@@ -309,15 +305,15 @@ const handleNotReceived = async () => {
             <p className="font-bold">Order Value</p>
             <p className="text-sm">{order.package_value}</p>
           </div>
-          <div className="p-2 border-r border-t">
+          <div className="border-t border-r p-2">
             <p className="font-bold">Cover</p>
             <p>{order?.need_cover ? order?.cover_options : "No"}</p>
           </div>
-          <div className="p-2 border-r border-t">
+          <div className="border-t border-r p-2">
             <p className="font-bold">Weight</p>
             <p className="text-sm">{order.package_weight_category}</p>
           </div>
-          <div className="p-2 border-t">
+          <div className="border-t p-2">
             <p className="font-bold">Amount</p>
             <p className="text-sm">₹ {order.amount}</p>
           </div>
@@ -325,44 +321,40 @@ const handleNotReceived = async () => {
       </div>
       <div className="mt-4 space-y-3">
         {/* Payment Button */}
-{/* Payment Section */}
-{!hidePaymentSection && (
-  <>
-    {order?.cash_collected ? (
-      <button
-        disabled
-        className="w-full rounded-2xl bg-emerald-600 py-3 text-base font-semibold text-white opacity-70"
-      >
-        Payment Received
-      </button>
-    ) : (
-      <div className="flex items-center gap-2">
-        {/* Receive */}
-        <button
-          className="flex-1 rounded-2xl bg-black py-3 text-base font-semibold text-white shadow-sm transition active:scale-[0.98]"
-          onClick={handleStatusChange}
-          disabled={loading}
-        >
-          {loading
-            ? "Loading..."
-            : `Receive ₹ ${order.amount}`}
-        </button>
+        {/* Payment Section */}
+        {!hidePaymentSection && (
+          <>
+            {order?.cash_collected ? (
+              <button
+                disabled
+                className="w-full rounded-2xl bg-emerald-600 py-3 text-base font-semibold text-white opacity-70"
+              >
+                Payment Received
+              </button>
+            ) : (
+              <div className="flex items-center gap-2">
+                {/* Receive */}
+                <button
+                  className="flex-1 rounded-2xl bg-black py-3 text-base font-semibold text-white shadow-sm transition active:scale-[0.98]"
+                  onClick={handleStatusChange}
+                  disabled={loading}
+                >
+                  {loading ? "Loading..." : `Receive ₹ ${order.amount}`}
+                </button>
 
-        {/* Show only for pickup */}
-        {type === "pickup" && (
-          <button
-            className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-600 transition active:scale-[0.98]"
-            onClick={() =>
-              handleNotReceived()
-            }
-          >
-            Not Received
-          </button>
+                {/* Show only for pickup */}
+                {type === "pickup" && (
+                  <button
+                    className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-600 transition active:scale-[0.98]"
+                    onClick={() => handleNotReceived()}
+                  >
+                    Not Received
+                  </button>
+                )}
+              </div>
+            )}
+          </>
         )}
-      </div>
-    )}
-  </>
-)}
 
         {/* OTP Section */}
         {showOtpInput ? (
@@ -372,9 +364,7 @@ const handleNotReceived = async () => {
             }}
             onResend={async () => {
               const phone =
-                type === "pickup"
-                  ? order.sender_phone
-                  : order.receiver_phone;
+                type === "pickup" ? order.sender_phone : order.receiver_phone;
 
               await sendOtp(phone, { suppressAlert: true });
 
@@ -393,10 +383,8 @@ const handleNotReceived = async () => {
                 setShowOtpInput(true);
 
                 void sendOtp(
-                  type === "pickup"
-                    ? order.sender_phone
-                    : order.receiver_phone
-                ).catch(() => { });
+                  type === "pickup" ? order.sender_phone : order.receiver_phone,
+                ).catch(() => {});
               }}
             >
               Enter OTP
@@ -418,18 +406,14 @@ const handleNotReceived = async () => {
             {/* Input */}
             <div className="space-y-2">
               <div className="flex items-center rounded-2xl border border-gray-200 bg-gray-50 px-4">
-                <span className="text-lg font-semibold text-gray-500">
-                  ₹
-                </span>
+                <span className="text-lg font-semibold text-gray-500">₹</span>
 
                 <input
                   type="number"
                   min="0"
                   placeholder="Enter amount"
                   value={additionalAmount || ""}
-                  onChange={(e) =>
-                    setAdditionalAmount(Number(e.target.value))
-                  }
+                  onChange={(e) => setAdditionalAmount(Number(e.target.value))}
                   className="w-full bg-transparent px-3 py-4 text-lg font-semibold text-black outline-none"
                 />
               </div>
@@ -451,15 +435,12 @@ const handleNotReceived = async () => {
 
               <div className="border-t border-gray-200 pt-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-gray-900">
-                    New Total
-                  </span>
+                  <span className="font-semibold text-gray-900">New Total</span>
 
                   <span className="text-2xl font-bold text-black">
                     ₹
                     {(
-                      Number(order.amount) +
-                      Number(additionalAmount || 0)
+                      Number(order.amount) + Number(additionalAmount || 0)
                     ).toFixed(2)}
                   </span>
                 </div>
@@ -472,9 +453,7 @@ const handleNotReceived = async () => {
               onClick={updateAddOns}
               disabled={updatingAddOns}
             >
-              {updatingAddOns
-                ? "Updating..."
-                : "Save Amount"}
+              {updatingAddOns ? "Updating..." : "Save Amount"}
             </button>
           </div>
         )}
@@ -492,13 +471,12 @@ const handleNotReceived = async () => {
 
             {type === "pickup" && (
               <button
-              className="rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98]"
-              onClick={() =>
-                setShowAddOnOptions(!showAddOnOptions)
-              }
-            >
-              {showAddOnOptions ? "Close" : "More"}
-            </button>)}
+                className="rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98]"
+                onClick={() => setShowAddOnOptions(!showAddOnOptions)}
+              >
+                {showAddOnOptions ? "Close" : "More"}
+              </button>
+            )}
           </div>
         )}
 
@@ -518,9 +496,7 @@ const handleNotReceived = async () => {
           <div className="overflow-hidden rounded-3xl border border-red-100 bg-white shadow-sm">
             {/* Header */}
             <div className="border-b border-gray-100 px-4 py-4">
-              <p className="font-semibold text-gray-900">
-                Cancel Order
-              </p>
+              <p className="font-semibold text-gray-900">Cancel Order</p>
 
               <p className="mt-1 text-sm text-gray-500">
                 Select a reason below

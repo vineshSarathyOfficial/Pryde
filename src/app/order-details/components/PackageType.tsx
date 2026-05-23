@@ -6,8 +6,6 @@ import { PackageImageComponent } from "../../components/PackageImageComponent";
 import { useMobileCheck } from "../../hooks/useMobileCheck";
 import { useOrderDetailsStore } from "../../store/useOrderDetailsStore";
 import RestrictedItem from "./RestrictedItem";
-import OtherPackageContent from "./OtherPackageContent";
-import PackageDimesion from "../../assests/package-type/dimension.png";
 import PackageDimesionNew from "../../assests/package-type/dimenstionNew.png";
 import { showNotification } from "@/app/components/NotificationAlert";
 
@@ -54,7 +52,7 @@ export default function PackageTypeComponent({
   }, [selectedPackage]);
 
   const renderWeightOptions = () => (
-    <div className="flex text-center flex-wrap gap-4 mb-8 rounded-[24px] bg-white p-3 shadow-sm">
+    <div className="mb-8 flex flex-wrap gap-4 rounded-[24px] bg-white p-3 text-center shadow-sm">
       {optionAvailable.map((key) => {
         const { heading, content } =
           packageTypeContent[key as keyof typeof packageTypeContent];
@@ -68,7 +66,7 @@ export default function PackageTypeComponent({
                   packageTypeContent[key as keyof typeof packageTypeContent];
                 setSelectedPackageWeightOption(option.heading);
               }}
-              className={`flex justify-center pryde-option-btn  rounded ${isSelected ? "selected" : ""}`}
+              className={`pryde-option-btn flex justify-center rounded ${isSelected ? "selected" : ""}`}
             >
               {/* <span className="headers">{heading}</span> */}
               <span className={`subheaders ${isSelected ? "selected" : ""}`}>
@@ -85,9 +83,7 @@ export default function PackageTypeComponent({
   const renderNextButton = () => (
     <div
       className={`${
-        isMobile
-          ? "sticky bottom-0 pt-3 pb-2"
-          : "flex justify-end mt-auto pt-8"
+        isMobile ? "sticky bottom-0 pt-3 pb-2" : "mt-auto flex justify-end pt-8"
       }`}
     >
       <button
@@ -105,7 +101,7 @@ export default function PackageTypeComponent({
         className={`${
           isMobile
             ? "w-full rounded-2xl bg-black py-4 text-lg font-semibold text-white shadow-lg transition active:scale-[0.98]"
-            : `pryde-next-btn bg-black text-white px-6 py-2 rounded-lg hover:bg-gray-800 ${selectedPackageWeightOption ? "" : "hidden"}`
+            : `pryde-next-btn rounded-lg bg-black px-6 py-2 text-white hover:bg-gray-800 ${selectedPackageWeightOption ? "" : "hidden"}`
         }`}
       >
         Next
@@ -121,11 +117,11 @@ export default function PackageTypeComponent({
   return (
     <div
       className={`${
-        isMobile ? "min-h-[calc(100dvh-80px)] p-4 bg-[#F7F7F7]" : "h-full"
+        isMobile ? "min-h-[calc(100dvh-80px)] bg-[#F7F7F7] p-4" : "h-full"
       } flex flex-col overflow-hidden`}
     >
       <div className="flex-1 overflow-x-hidden overflow-y-auto">
-        <h1 className={`${isMobile ? "text-2xl" : "text-xl"} font-bold mb-4`}>
+        <h1 className={`${isMobile ? "text-2xl" : "text-xl"} mb-4 font-bold`}>
           {isMobile ? "Packaging Type" : "Your Package type"}
         </h1>
 
@@ -141,7 +137,7 @@ export default function PackageTypeComponent({
         </div>
 
         <h2
-          className={`${isMobile ? "text-2xl" : "text-xl"} font-bold mb-4 mt-4`}
+          className={`${isMobile ? "text-2xl" : "text-xl"} mt-4 mb-4 font-bold`}
         >
           Choose Package Weight
         </h2>

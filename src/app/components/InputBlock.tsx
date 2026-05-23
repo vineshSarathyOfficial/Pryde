@@ -22,9 +22,7 @@ export default function InputBlock({
   type?: string;
   value?: string;
   onChange?: (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement
-    >
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => void;
   readOnly?: boolean;
   className?: string;
@@ -35,83 +33,27 @@ export default function InputBlock({
 }) {
   return (
     <div
-      className={`
-        min-h-[64px]
-
-        flex
-        w-full
-        items-center
-
-        rounded-[24px]
-
-        bg-[#F5F5F5]
-
-        px-4
-
-        transition-all
-        duration-200
-
-        focus-within:bg-white
-        focus-within:shadow-md
-
-        ${className}
-      `}
+      className={`flex min-h-[64px] w-full items-center rounded-[24px] bg-[#F5F5F5] px-4 transition-all duration-200 focus-within:bg-white focus-within:shadow-md ${className} `}
     >
       {/* ICON */}
       {icon && (
-        <div
-          className="
-            mr-3
-
-            flex
-            h-10
-            w-10
-            shrink-0
-            items-center
-            justify-center
-
-            rounded-full
-
-            bg-white
-
-            shadow-sm
-          "
-        >
-          <div className="text-gray-700">
-            {icon}
-          </div>
+        <div className="mr-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
+          <div className="text-gray-700">{icon}</div>
         </div>
       )}
 
       {/* INPUT / TEXTAREA */}
       <div className="flex flex-1 items-center">
-
         {isInput ? (
           <input
             type={type}
             placeholder={placeholder}
-            className="
-              w-full
-
-              bg-transparent
-
-              text-[16px]
-              font-medium
-              text-black
-
-              outline-none
-
-              placeholder:font-semibold
-              placeholder:text-gray-500
-              placeholder:text-[14px]
-            "
+            className="w-full bg-transparent text-[16px] font-medium text-black outline-none placeholder:text-[14px] placeholder:font-semibold placeholder:text-gray-500"
             required={required}
             value={value}
             onChange={onChange}
             readOnly={readOnly}
-            maxLength={
-              maxLength || undefined
-            }
+            maxLength={maxLength || undefined}
             pattern={pattern}
             disabled={disabled}
           />
@@ -119,23 +61,7 @@ export default function InputBlock({
           <textarea
             rows={1}
             placeholder={placeholder}
-            className="
-              w-full
-              resize-none
-
-              bg-transparent
-
-              text-[16px]
-              font-medium
-              leading-6
-              text-black
-
-              outline-none
-
-              placeholder:font-semibold
-              placeholder:text-gray-500
-              placeholder:text-[14px]
-            "
+            className="w-full resize-none bg-transparent text-[16px] leading-6 font-medium text-black outline-none placeholder:text-[14px] placeholder:font-semibold placeholder:text-gray-500"
             required={required}
             value={value}
             onChange={onChange}
@@ -146,9 +72,7 @@ export default function InputBlock({
 
         {/* REQUIRED */}
         {required && (
-          <span className="ml-1 text-base font-semibold text-red-500">
-            *
-          </span>
+          <span className="ml-1 text-base font-semibold text-red-500">*</span>
         )}
 
         {/* EXTRA */}

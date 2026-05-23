@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useApiLoaderStore } from '../store/useApiLoaderStore';
+import { useEffect, useState } from "react";
+import { useApiLoaderStore } from "../store/useApiLoaderStore";
 
 const ApiLoaderOverlay = () => {
   const { isVisible } = useApiLoaderStore();
   const [mounted, setMounted] = useState(false);
-  
-useEffect(() => {
-  if (isVisible) {
-    setMounted(true);
-    return;
-  }
 
-  const timer = setTimeout(() => {
-    setMounted(false);
-  }, 180);
+  useEffect(() => {
+    if (isVisible) {
+      setMounted(true);
+      return;
+    }
 
-  return () => clearTimeout(timer);
-}, [isVisible]);
+    const timer = setTimeout(() => {
+      setMounted(false);
+    }, 180);
+
+    return () => clearTimeout(timer);
+  }, [isVisible]);
 
   if (!mounted && !isVisible) {
     return null;
@@ -26,7 +26,7 @@ useEffect(() => {
 
   return (
     <div
-      className={`api-loader-overlay ${isVisible ? 'api-loader-overlay-enter' : 'api-loader-overlay-exit'}`}
+      className={`api-loader-overlay ${isVisible ? "api-loader-overlay-enter" : "api-loader-overlay-exit"}`}
       aria-live="polite"
       aria-busy={isVisible}
     >

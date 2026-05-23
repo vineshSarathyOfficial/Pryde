@@ -1,15 +1,14 @@
-import prisma from '../../../lib/prisma';
+import prisma from "../../../lib/prisma";
 
 export interface CashTransactionData {
   orderId: string;
   driverId: string;
   amount: number;
-  status: 'held_by_driver' | 'transferred_to_admin' | 'cancelled' | 'refunded';
+  status: "held_by_driver" | "transferred_to_admin" | "cancelled" | "refunded";
   paymentTime?: Date;
 }
 
 export class CashTransactionService {
-  
   /**
    * Create a new cash transaction record
    */
@@ -42,11 +41,11 @@ export class CashTransactionService {
           },
         },
       });
-      
+
       return cashTransaction;
     } catch (error) {
-      console.error('Error creating cash transaction:', error);
-      throw new Error('Failed to create cash transaction');
+      console.error("Error creating cash transaction:", error);
+      throw new Error("Failed to create cash transaction");
     }
   }
 
@@ -56,7 +55,9 @@ export class CashTransactionService {
    */
   static async handleOrderStatusChange(orderId: string, newStatus: string) {
     try {
-      console.log(`handleOrderStatusChange called for order ${orderId} with status ${newStatus}`);
+      console.log(
+        `handleOrderStatusChange called for order ${orderId} with status ${newStatus}`,
+      );
       const order = await prisma.orders.findUnique({
         where: { id: orderId },
         include: {
@@ -66,7 +67,7 @@ export class CashTransactionService {
 
       if (!order) {
         console.warn(`Order ${orderId} not found.`);
-        throw new Error('Order not found');
+        throw new Error("Order not found");
       }
 
       console.log(`Order details for ${orderId}:`, {
@@ -79,7 +80,7 @@ export class CashTransactionService {
       });
 
       // Check if this is a cash payment order
-      if (order.payment_method !== 'Cash') {
+      if (order.payment_method !== "Cash") {
         console.log(`Order ${orderId} is not a cash payment order.`);
         return null;
       }
@@ -88,7 +89,9 @@ export class CashTransactionService {
       // This check might need to be refined based on COP/COD
       // For COP, pickupPartnerID is relevant, for COD, deliveryPartnerID is relevant
       if (!order.pickupPartnerID && !order.deliveryPartnerID) {
-        console.warn(`Order ${orderId} has no pickup or delivery partner assigned.`);
+        console.warn(
+          `Order ${orderId} has no pickup or delivery partner assigned.`,
+        );
         return null;
       }
 
@@ -100,30 +103,43 @@ export class CashTransactionService {
 
       // Check if cash transaction already exists for this order
       const existingTransaction = order.cashTransactions.find(
-        (tx) => tx.status !== 'cancelled' && tx.status !== 'refunded'
+        (tx) => tx.status !== "cancelled" && tx.status !== "refunded",
       );
 
       if (existingTransaction) {
-        console.log(`Existing cash transaction found for order ${order.id}: ${existingTransaction.id}`);
+        console.log(
+          `Existing cash transaction found for order ${order.id}: ${existingTransaction.id}`,
+        );
         return existingTransaction;
       }
 
       // Create cash transaction for pickedUp or delivered status
-      if (newStatus === 'pickedUp' || newStatus === 'delivered') {
+      if (newStatus === "pickedUp" || newStatus === "delivered") {
         let responsibleDriverId: string | null = null;
 
-        if (order.cash_payment_type === 'COP' && order.pickupPartnerID) {
+        if (order.cash_payment_type === "COP" && order.pickupPartnerID) {
           responsibleDriverId = order.pickupPartnerID;
-          console.log(`Determined responsible driver for COP order ${order.id}: ${responsibleDriverId} (pickup partner)`);
-        } else if (order.cash_payment_type === 'COD' && order.deliveryPartnerID) {
+          console.log(
+            `Determined responsible driver for COP order ${order.id}: ${responsibleDriverId} (pickup partner)`,
+          );
+        } else if (
+          order.cash_payment_type === "COD" &&
+          order.deliveryPartnerID
+        ) {
           responsibleDriverId = order.deliveryPartnerID;
-          console.log(`Determined responsible driver for COD order ${order.id}: ${responsibleDriverId} (delivery partner)`);
+          console.log(
+            `Determined responsible driver for COD order ${order.id}: ${responsibleDriverId} (delivery partner)`,
+          );
         } else {
-          console.warn(`Could not determine responsible driver for order ${order.id}. cash_payment_type: ${order.cash_payment_type}, pickupPartnerID: ${order.pickupPartnerID}, deliveryPartnerID: ${order.deliveryPartnerID}`);
+          console.warn(
+            `Could not determine responsible driver for order ${order.id}. cash_payment_type: ${order.cash_payment_type}, pickupPartnerID: ${order.pickupPartnerID}, deliveryPartnerID: ${order.deliveryPartnerID}`,
+          );
         }
 
         if (!responsibleDriverId) {
-          console.warn(`No responsible driver found for cash transaction for order ${order.id} with cash_payment_type ${order.cash_payment_type}`);
+          console.warn(
+            `No responsible driver found for cash transaction for order ${order.id} with cash_payment_type ${order.cash_payment_type}`,
+          );
           return null;
         }
 
@@ -131,17 +147,21 @@ export class CashTransactionService {
           orderId: order.id,
           driverId: responsibleDriverId,
           amount: Number(order.amount),
-          status: 'held_by_driver',
+          status: "held_by_driver",
           paymentTime: new Date(),
         });
-        console.log(`Created new cash transaction ${cashTransaction.id} for order ${order.id}, driver ${responsibleDriverId}`);
+        console.log(
+          `Created new cash transaction ${cashTransaction.id} for order ${order.id}, driver ${responsibleDriverId}`,
+        );
         return cashTransaction;
       }
 
-      console.log(`No cash transaction created for order ${order.id} with status ${newStatus}.`);
+      console.log(
+        `No cash transaction created for order ${order.id} with status ${newStatus}.`,
+      );
       return null;
     } catch (error) {
-      console.error('Error handling order status change:', error);
+      console.error("Error handling order status change:", error);
       return null;
     }
   }
@@ -151,8 +171,12 @@ export class CashTransactionService {
    */
   static async updateCashTransactionStatus(
     transactionId: string,
-    newStatus: 'held_by_driver' | 'transferred_to_admin' | 'cancelled' | 'refunded',
-    transferTime?: Date
+    newStatus:
+      | "held_by_driver"
+      | "transferred_to_admin"
+      | "cancelled"
+      | "refunded",
+    transferTime?: Date,
   ) {
     try {
       const updateData: any = {
@@ -160,7 +184,7 @@ export class CashTransactionService {
         updated_at: new Date(),
       };
 
-      if (newStatus === 'transferred_to_admin' && transferTime) {
+      if (newStatus === "transferred_to_admin" && transferTime) {
         updateData.transferTime = transferTime;
       }
 
@@ -186,8 +210,8 @@ export class CashTransactionService {
 
       return cashTransaction;
     } catch (error) {
-      console.error('Error updating cash transaction:', error);
-      throw new Error('Failed to update cash transaction');
+      console.error("Error updating cash transaction:", error);
+      throw new Error("Failed to update cash transaction");
     }
   }
 
@@ -196,8 +220,12 @@ export class CashTransactionService {
    */
   static async getCashTransactionsByDriver(
     driverId: string,
-    status?: 'held_by_driver' | 'transferred_to_admin' | 'cancelled' | 'refunded',
-    date?: string
+    status?:
+      | "held_by_driver"
+      | "transferred_to_admin"
+      | "cancelled"
+      | "refunded",
+    date?: string,
   ) {
     try {
       const whereClause: any = {
@@ -211,7 +239,7 @@ export class CashTransactionService {
       if (date) {
         const startDate = new Date(date);
         startDate.setHours(0, 0, 0, 0);
-        
+
         const endDate = new Date(date);
         endDate.setHours(23, 59, 59, 999);
 
@@ -236,14 +264,14 @@ export class CashTransactionService {
           },
         },
         orderBy: {
-          created_at: 'desc',
+          created_at: "desc",
         },
       });
 
       return cashTransactions;
     } catch (error) {
-      console.error('Error fetching cash transactions by driver:', error);
-      throw new Error('Failed to fetch cash transactions');
+      console.error("Error fetching cash transactions by driver:", error);
+      throw new Error("Failed to fetch cash transactions");
     }
   }
 
@@ -253,13 +281,13 @@ export class CashTransactionService {
   static async getAllPendingCashTransactions(date?: string) {
     try {
       const whereClause: any = {
-        status: 'held_by_driver',
+        status: "held_by_driver",
       };
 
       if (date) {
         const startDate = new Date(date);
         startDate.setHours(0, 0, 0, 0);
-        
+
         const endDate = new Date(date);
         endDate.setHours(23, 59, 59, 999);
 
@@ -290,14 +318,14 @@ export class CashTransactionService {
           },
         },
         orderBy: {
-          created_at: 'desc',
+          created_at: "desc",
         },
       });
 
       return cashTransactions;
     } catch (error) {
-      console.error('Error fetching pending cash transactions:', error);
-      throw new Error('Failed to fetch pending cash transactions');
+      console.error("Error fetching pending cash transactions:", error);
+      throw new Error("Failed to fetch pending cash transactions");
     }
   }
 
@@ -327,8 +355,8 @@ export class CashTransactionService {
 
       return cashTransaction;
     } catch (error) {
-      console.error('Error fetching cash transaction by order ID:', error);
-      throw new Error('Failed to fetch cash transaction');
+      console.error("Error fetching cash transaction by order ID:", error);
+      throw new Error("Failed to fetch cash transaction");
     }
   }
 
@@ -338,22 +366,19 @@ export class CashTransactionService {
   static async handleOrderCancellation(orderId: string) {
     try {
       const cashTransaction = await prisma.cashTransaction.findFirst({
-        where: { 
+        where: {
           orderId,
-          status: 'held_by_driver',
+          status: "held_by_driver",
         },
       });
 
       if (cashTransaction) {
-        await this.updateCashTransactionStatus(
-          cashTransaction.id,
-          'cancelled'
-        );
+        await this.updateCashTransactionStatus(cashTransaction.id, "cancelled");
       }
 
       return cashTransaction;
     } catch (error) {
-      console.error('Error handling order cancellation:', error);
+      console.error("Error handling order cancellation:", error);
       return null;
     }
   }

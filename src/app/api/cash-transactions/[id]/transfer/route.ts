@@ -4,7 +4,7 @@ import prisma from "../../../../../../lib/prisma";
 
 export async function PATCH(
   req: NextRequest,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> },
 ) {
   try {
     const { id: transactionId } = await context.params;
@@ -25,7 +25,10 @@ export async function PATCH(
     });
 
     if (!transaction) {
-      return NextResponse.json({ error: "Cash transaction not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "Cash transaction not found" },
+        { status: 404 },
+      );
     }
 
     if (transaction.status === "transferred_to_admin") {
@@ -38,7 +41,7 @@ export async function PATCH(
     if (transaction.status !== "held_by_driver") {
       return NextResponse.json(
         { error: "Only transactions held by driver can be transferred" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -62,7 +65,7 @@ export async function PATCH(
   } catch (err: any) {
     return NextResponse.json(
       { error: err.message || "Failed to transfer cash transaction" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

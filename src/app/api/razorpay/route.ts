@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
-import Razorpay from 'razorpay';
-import { nanoid } from 'nanoid';
+import { NextResponse } from "next/server";
+import Razorpay from "razorpay";
+import { nanoid } from "nanoid";
 
 const razorpay = new Razorpay({
   key_id: process.env.NEXT_PUBLIC_RZP_KEY,
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
 
   const options = {
     amount,
-    currency: 'INR',
+    currency: "INR",
     receipt: nanoid(),
   };
 
@@ -25,6 +25,9 @@ export async function POST(req: Request) {
     });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: 'Failed to create order' }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to create order" },
+      { status: 500 },
+    );
   }
 }

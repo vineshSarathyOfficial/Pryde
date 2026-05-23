@@ -8,7 +8,7 @@ export async function POST(req: Request) {
     if (!orderId || !partnerId) {
       return NextResponse.json(
         { error: "orderId and partnerId are required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -20,10 +20,7 @@ export async function POST(req: Request) {
     });
 
     if (!order) {
-      return NextResponse.json(
-        { error: "Order not found" },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
     // ---------------------------------------------------
@@ -42,7 +39,7 @@ export async function POST(req: Request) {
     if (order.status !== "pickedUp") {
       return NextResponse.json(
         { error: "Pickup must be completed before handoff" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -86,12 +83,8 @@ export async function POST(req: Request) {
       message: `Handoff completed successfully from ${order.pickupPartner}`,
       order: updatedOrder,
     });
-
   } catch (err: any) {
     console.error("Handoff Error:", err);
-    return NextResponse.json(
-      { error: err.message },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }
