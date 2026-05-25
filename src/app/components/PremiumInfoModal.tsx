@@ -5,8 +5,8 @@ import Image, { StaticImageData } from "next/image";
 import { X } from "lucide-react";
 import Step1 from "@/app/assests/premium/step1.png";
 import Step2 from "@/app/assests/premium/step2.png";
-import Step3 from "@/app/assests/premium/step3.png";
-import Step4 from "@/app/assests/premium/step4.png";
+import Step3 from "@/app/assests/gpt/sealed_flat_box.png";
+import Step4 from "@/app/assests/gpt/package_handover.png";
 
 type PremiumStep = {
   title: string;

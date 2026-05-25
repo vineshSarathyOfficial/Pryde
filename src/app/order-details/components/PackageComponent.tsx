@@ -6,8 +6,10 @@ import Box from "../../assests/package-type/box.png";
 // import Baggage from '../../assests/package-type/baggage.svg';
 // import Backpack from '../../assests/package-type/backpack.svg';
 import PaperBag from "../../assests/package-type/paperBag.png";
-import Others from "../../assests/package-type/others.png";
-import Restricted from "../../assests/package-type/restricted.png";
+// import Others from "../../assests/package-type/others.png";
+// import Restricted from "../../assests/package-type/restricted.png";
+import Others from "../../assests/gpt/open_box.png";
+import Restricted from "../../assests/gpt/damaged_box.png";
 
 import { PackageImageComponent } from "../../components/PackageImageComponent";
 
@@ -89,7 +91,7 @@ export default function PackageComponent({
           text={item.text}
           selectedPackage={selectedPackage}
           onClick={() => setSelectedPackage(item)}
-          width="95"
+          width="100"
         />
       ))}
     </div>

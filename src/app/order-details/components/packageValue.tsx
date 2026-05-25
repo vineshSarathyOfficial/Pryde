@@ -29,7 +29,7 @@ export default function PackageValueComponent({
       <div className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden bg-[#F6F7F9] p-4">
         {/* ONLY THIS SCROLLS */}
         <div className="flex-1 overflow-x-hidden overflow-y-auto">
-          <h2 className="mb-6 text-2xl font-bold">Your Package Content</h2>
+          <h1 className="mb-6 text-2xl font-bold">Your Package Content</h1>
 
           <div className="flex flex-wrap gap-4">
             <PackageImageComponent
@@ -44,7 +44,7 @@ export default function PackageValueComponent({
             />
           </div>
 
-          <h2 className="mt-8 mb-4 text-2xl font-bold">Package Value</h2>
+          <h1 className="mt-8 mb-4 text-2xl font-bold">Package Value</h1>
 
           {/* INPUT */}
           <div className="relative mb-8">

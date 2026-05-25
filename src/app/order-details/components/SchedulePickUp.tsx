@@ -24,6 +24,18 @@ export default function SchedulePickUpComponent({
   setSelectedDate: (value: Date) => void;
 }) {
   const { coverOptions, setCoverOptions } = useOrderDetailsStore();
+  const selectedCoverLabel = coverOptions.find((i) => i.selected)?.label ?? "";
+  const coverPrice =
+    selectedCoverLabel === "Office Envelope"
+      ? 9
+      : selectedCoverLabel === "A4 Envelop" ||
+          selectedCoverLabel === "A4 Envelope"
+        ? 12
+        : selectedCoverLabel === "A5 Envelope" ||
+            selectedCoverLabel === "A5 Envelop" ||
+            selectedCoverLabel === "Paper Bag"
+          ? 15
+          : 9;
   // useEffect(() => {
   //     setNeedCover(false)
   // }, []);
@@ -54,9 +66,9 @@ export default function SchedulePickUpComponent({
 
         {/* SECTION */}
         <div className="mt-4">
-          <h2 className="mt-1 text-[20px] font-bold text-black">
+          <h1 className="mt-1 text-[20px] font-bold text-black">
             Additional Option
-          </h2>
+          </h1>
         </div>
 
         {/* COVER CARD */}
@@ -88,7 +100,8 @@ export default function SchedulePickUpComponent({
             </h3>
 
             <p className="mt-1 text-[12px] leading-4 text-gray-500">
-              Protective cover at <strong className="text-black">₹9</strong>
+              Protective cover at{" "}
+              <strong className="text-black">₹{coverPrice}</strong>
             </p>
           </div>
         </button>
@@ -186,7 +199,7 @@ export default function SchedulePickUpComponent({
       </div>
 
       {/* ADDITIONAL OPTION */}
-      <h2 className="mt-8 mb-4 text-xl font-semibold">Additional option</h2>
+      <h1 className="mt-8 mb-4 text-xl font-semibold">Additional option</h1>
 
       {/* COVER TOP SECTION */}
       <div className="mb-6 flex items-stretch gap-4">
@@ -221,7 +234,7 @@ export default function SchedulePickUpComponent({
 
             <span className="mt-1 text-[13px] leading-5 text-gray-500">
               Get protective envelope cover at just{" "}
-              <strong className="text-black">₹9</strong> only
+              <strong className="text-black">₹{coverPrice}</strong> only
             </span>
           </span>
         </button>

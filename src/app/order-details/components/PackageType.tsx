@@ -6,7 +6,7 @@ import { PackageImageComponent } from "../../components/PackageImageComponent";
 import { useMobileCheck } from "../../hooks/useMobileCheck";
 import { useOrderDetailsStore } from "../../store/useOrderDetailsStore";
 import RestrictedItem from "./RestrictedItem";
-import PackageDimesionNew from "../../assests/package-type/dimenstionNew.png";
+import PackageDimesionNew from "../../assests/gpt/box_dimensions.png";
 import { showNotification } from "@/app/components/NotificationAlert";
 
 interface PackageType {
@@ -52,7 +52,7 @@ export default function PackageTypeComponent({
   }, [selectedPackage]);
 
   const renderWeightOptions = () => (
-    <div className="mb-8 flex flex-wrap gap-4 rounded-[24px] bg-white p-3 text-center shadow-sm">
+    <div className="mb-4 flex w-fit flex-wrap gap-4 rounded-[24px] bg-white p-3 text-center shadow-sm">
       {optionAvailable.map((key) => {
         const { heading, content } =
           packageTypeContent[key as keyof typeof packageTypeContent];
@@ -136,11 +136,11 @@ export default function PackageTypeComponent({
           />
         </div>
 
-        <h2
+        <h1
           className={`${isMobile ? "text-2xl" : "text-xl"} mt-4 mb-4 font-bold`}
         >
           Choose Package Weight
-        </h2>
+        </h1>
         {renderWeightOptions()}
         <div className="flex justify-center">
           {selectedPackageWeightOption && (

@@ -34,7 +34,7 @@ export default function OtherPackageContent({
       <div className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden p-4">
         {/* ONLY THIS SCROLLS */}
         <div className="flex-1 overflow-x-hidden overflow-y-auto">
-          <h2 className="mb-6 text-2xl font-bold">Choose Package Content</h2>
+          <h1 className="mb-6 text-2xl font-bold">Choose Package Content</h1>
 
           <div className="flex flex-wrap gap-4">
             <PackageImageComponent

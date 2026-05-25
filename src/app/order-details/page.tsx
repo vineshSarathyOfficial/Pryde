@@ -230,7 +230,7 @@ export default function OrderDetails() {
       amount: promoPrice > 0 ? promoPrice : selectedOption?.price || 0,
       otp: otpNeeded,
       need_cover: needCover,
-      cover_options: coverOptions[0]?.label || null,
+      cover_options: coverOptions.find((i) => i.selected)?.label || null,
       isSecured,
     };
     // console.log(orderPayload)

@@ -176,7 +176,7 @@ export default function DeliveryDetails() {
       <div className="grid grid-cols-2 gap-6">
         {/* PICKUP */}
         <div className="rounded-3xl border border-gray-200 bg-white p-6">
-          <h2 className="mb-6 text-2xl font-bold">Enter Sender's Details</h2>
+          <h1 className="mb-6 text-2xl font-bold">Enter Sender's Details</h1>
 
           <div className="space-y-4">
             <InputBlock
@@ -319,7 +319,7 @@ export default function DeliveryDetails() {
 
         {/* DROP */}
         <div className="rounded-3xl border border-gray-200 bg-white p-6">
-          <h2 className="mb-6 text-2xl font-bold">Enter Receiver's Details</h2>
+          <h1 className="mb-6 text-2xl font-bold">Enter Receiver's Details</h1>
 
           <div className="space-y-4">
             <InputBlock

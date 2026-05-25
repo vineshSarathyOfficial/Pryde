@@ -22,7 +22,7 @@ import SmallInfo from "@/app/assests/smallinfo.svg";
 import Cash from "@/app/assests/cash.png";
 import RestrictedItem from "./RestrictedItem";
 import PackageDimesion from "../../assests/package-type/dimension.png";
-import PackageDimesionNew from "../../assests/package-type/dimenstionNew.png";
+import PackageDimesionNew from "../../assests/gpt/box_dimensions.png";
 import { useRouter } from "next/navigation";
 import PremiumInfoModal from "@/app/components/PremiumInfoModal";
 
@@ -67,6 +67,7 @@ export default function PaymentOptionComponent({
     isSecured,
     setIsSecured,
     pickupSchedule,
+    coverOptions,
   } = useOrderDetailsStore();
   const { authenticated } = useProfileStore();
   // const [promoPrice, setPromoPrice] = useState(0);
@@ -78,6 +79,18 @@ export default function PaymentOptionComponent({
   const { setOrder, order } = useOrderStore();
   const isPremium = packageContent?.[0]?.alt === "Premium";
   const [showPremiumInfo, setShowPremiumInfo] = useState(false);
+  const selectedCoverLabel = coverOptions.find((i) => i.selected)?.label ?? "";
+  const coverPrice =
+    selectedCoverLabel === "Office Envelope"
+      ? 9
+      : selectedCoverLabel === "A4 Envelop" ||
+          selectedCoverLabel === "A4 Envelope"
+        ? 12
+        : selectedCoverLabel === "A5 Envelope" ||
+            selectedCoverLabel === "A5 Envelop" ||
+            selectedCoverLabel === "Paper Bag"
+          ? 15
+          : 9;
 
   // State for payment method selection
   // const [paymentMethod, setPaymentMethod] = useState('online'); // 'online' or 'cash'
@@ -137,7 +150,7 @@ export default function PaymentOptionComponent({
       finalPrice += 49;
     }
     if (needCover) {
-      finalPrice += 9;
+      finalPrice += coverPrice;
     }
     if (isPremium) {
       finalPrice += 49;
@@ -603,7 +616,7 @@ export default function PaymentOptionComponent({
                     <div className="flex items-center justify-between text-lg font-medium text-gray-900">
                       <span>Added cover</span>
 
-                      <span>+ ₹9</span>
+                      <span>+ ₹{coverPrice}</span>
                     </div>
                   )}
 
@@ -945,7 +958,7 @@ export default function PaymentOptionComponent({
             </button>
 
             {/* TITLE */}
-            <h2 className="mb-6 text-2xl font-bold">Price Breakdown</h2>
+            <h1 className="mb-6 text-2xl font-bold">Price Breakdown</h1>
 
             {/* BREAKDOWN */}
             <div className="space-y-4">
@@ -967,7 +980,7 @@ export default function PaymentOptionComponent({
                 <div className="flex justify-between">
                   <span className="text-gray-600">Added Cover</span>
 
-                  <span className="font-semibold">+ ₹9</span>
+                  <span className="font-semibold">+ ₹{coverPrice}</span>
                 </div>
               )}
 

@@ -71,7 +71,7 @@ export default function PackageContentComponent({
     {
       value: "Watches",
       label: "Watches",
-      description: "Smart / Analog",
+      description: "Watches / Earphones",
       Icon: Watch,
     },
   ];
@@ -238,13 +238,13 @@ export default function PackageContentComponent({
       } flex flex-col overflow-hidden`}
     >
       {/* TITLE */}
-      <h2
+      <h1
         className={`${
           isMobile ? "mb-5 text-2xl" : "mb-6 text-xl"
         } shrink-0 font-bold`}
       >
         Select Package Content
-      </h2>
+      </h1>
 
       {/* ONLY THIS SCROLLS */}
       <div className="mb-4 flex-1 overflow-x-hidden overflow-y-auto rounded-[24px] bg-white p-3 pt-4 shadow-sm">
