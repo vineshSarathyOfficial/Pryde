@@ -52,9 +52,9 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
     router.push("/delivery-details");
   };
   return (
-    <div className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden px-4 pt-4">
+    <div className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden bg-white px-4 pt-4">
       {/* HERO */}
-      {/* <div className="rounded-[28px] px-2 py-2 text-white"> */}
+      {/* <div className="rounded-[28px] px-2 py-2 text-white"> */}¯
       <div className="mb-4">
         <div className="mb-4 inline-flex rounded-full bg-[#F5F5F5] px-4 py-2 text-sm font-semibold text-black">
           SAME-DAY INTRA-CITY
@@ -67,7 +67,6 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
         </h1>
       </div>
       {/* </div> */}
-
       {/* TABS */}
       <div className="rounded-2xl bg-white p-2 shadow-sm">
         <div className="flex gap-2">
@@ -106,7 +105,6 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
           </button>
         </div>
       </div>
-
       {/* MAIN CARD */}
       <div className="mt-4 flex-1 p-2">
         {activeTab === "send" ? (
@@ -180,7 +178,6 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
           </div>
         )}
       </div>
-
       {/* CTA */}
       <div className="pt-4 pb-4">
         {activeTab === "send" ? (

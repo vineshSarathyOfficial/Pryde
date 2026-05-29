@@ -10,6 +10,7 @@ import {
 } from "../services";
 import { sendOtp, verifyOtp } from "@/app/services/otpService";
 import { showNotification } from "@/app/components/NotificationAlert";
+import { orderPickedUpMessage } from "@/app/services/messageServices";
 
 // const COVER_OPTIONS = ["No", "Office Envelope", "A4 Bag", "Paper Bag"] as const;
 // const COVER_PRICE = 9;
@@ -123,6 +124,12 @@ const MobileView = ({
     setOrderCollectLoading(true);
     const res = await completePickup(order.id, order.pickupPartnerID);
     if (res?.success) {
+      await orderPickedUpMessage({
+        name: order.sender_name,
+        orderId: order.id,
+        phone: order.sender_phone,
+        deliveryLocation: order.delivery_location,
+      });
       refetch();
       showNotification({ message: "Order Collected!", type: "success" });
       setOrderCollectLoading(false);
@@ -311,7 +318,7 @@ const MobileView = ({
           </div>
           <div className="border-t border-r p-2">
             <p className="font-bold">Weight</p>
-            <p className="text-sm">{order.package_weight_category}</p>
+            <p className="text-sm">{order.package_weight_category} Kg</p>
           </div>
           <div className="border-t p-2">
             <p className="font-bold">Amount</p>
@@ -378,7 +385,7 @@ const MobileView = ({
           ((type === "pickup" && order.otp?.pickup) ||
             (type === "delivery" && order.otp?.delivery)) && (
             <button
-              className="w-full rounded-2xl bg-zinc-900 py-3 text-base font-semibold text-white transition active:scale-[0.98]"
+              className="w-full rounded-2xl bg-black py-3 text-base font-semibold text-white shadow-sm transition active:scale-[0.98]"
               onClick={() => {
                 setShowOtpInput(true);
 

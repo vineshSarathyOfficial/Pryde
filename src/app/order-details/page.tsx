@@ -172,7 +172,6 @@ export default function OrderDetails() {
     return currentHour < 14 ? "by today" : "tomorrow between 12pm";
   };
   // console.log(order)
-
   // important note
   //  for now we are not accepting online payment method, so in this below payload im setting default cash methods
   const handleProceedToPay = async (type: "pickup" | "delivery") => {
@@ -236,6 +235,7 @@ export default function OrderDetails() {
     // console.log(orderPayload)
     // if(!orderPayload.transaction_id && paymentMethod === 'online') return;
     const response = await saveOrderDeatils(orderPayload);
+
     if (response.success) {
       await orderPlacedMessage({
         name: pickUpDetails.name,
@@ -245,7 +245,9 @@ export default function OrderDetails() {
         estimatedPickupTime: pickupSchedule.date,
         deliveryLocation: dropDetails.address,
         estimatedDeliveryTime: getEstimatedDeliveryTime(),
-        pickupOtp: "will receive shortly",
+        pickupOtp: pickUpDetails.otp
+          ? "will receive shortly "
+          : "Not applicable",
       });
       setPaymentProgress(false);
       setProceedToPay(true);
