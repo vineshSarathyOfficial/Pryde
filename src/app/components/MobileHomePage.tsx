@@ -12,7 +12,7 @@ import { GoogleMapAutoSuggestion } from "./GoogleMapAutoSuggestion";
 import { MapLocationDetails } from "../store/useMapLocationStore";
 import { useProfileStore } from "../store/useProfileStore";
 import { showNotification } from "./NotificationAlert";
-import PackageDimesionNew from "../assests/gpt/box_dimensions.png";
+// import PackageDimesionNew from "../assests/gpt/box_dimensions.png";
 import RestrictedItem from "../order-details/components/RestrictedItem";
 
 interface MobileHomePageProps {
