@@ -12,6 +12,8 @@ import { GoogleMapAutoSuggestion } from "./GoogleMapAutoSuggestion";
 import { MapLocationDetails } from "../store/useMapLocationStore";
 import { useProfileStore } from "../store/useProfileStore";
 import { showNotification } from "./NotificationAlert";
+import PackageDimesionNew from "../assests/gpt/box_dimensions.png";
+import RestrictedItem from "../order-details/components/RestrictedItem";
 
 interface MobileHomePageProps {
   pickUpDetails: MapLocationDetails;
@@ -36,6 +38,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
   const router = useRouter();
   const [orderId, setOrderId] = useState("");
   const { authenticated } = useProfileStore();
+  const [clickedInfo, setClickedInfo] = useState(false);
 
   const handleNextClick = () => {
     if (!pickUpDetails.value || !dropDetails.value) {
@@ -54,7 +57,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
   return (
     <div className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden bg-white px-4 pt-4">
       {/* HERO */}
-      {/* <div className="rounded-[28px] px-2 py-2 text-white"> */}¯
+      {/* <div className="rounded-[28px] px-2 py-2 text-white"> */}
       <div className="mb-4">
         <div className="mb-4 inline-flex rounded-full bg-[#F5F5F5] px-4 py-2 text-sm font-semibold text-black">
           SAME-DAY INTRA-CITY
@@ -180,6 +183,31 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
       </div>
       {/* CTA */}
       <div className="pt-4 pb-4">
+        {/* TERMS & CONDITIONS */}
+        <div className="mt-auto pt-6 pb-4 text-center">
+          <p className="text-xs leading-5 text-gray-500">
+            Read about{" "}
+            <a
+              // href="/prohibited-items"
+              onClick={() => setClickedInfo(true)}
+              className="font-medium text-black underline underline-offset-2"
+            >
+              prohibited items
+            </a>
+          </p>
+
+          <p className="mt-1 text-xs leading-5 text-gray-500">
+            By continuing, you agree to our{" "}
+            <a
+              onClick={() => {
+                router.push("/terms-and-conditions");
+              }}
+              className="font-medium text-black underline underline-offset-2"
+            >
+              T&Cs
+            </a>
+          </p>
+        </div>
         {activeTab === "send" ? (
           <button
             onClick={() => handleNextClick()}
@@ -205,6 +233,57 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
           </button>
         )}
       </div>
+
+      {clickedInfo && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+          onClick={() => setClickedInfo(false)}
+        >
+          <div
+            className="relative w-full max-w-[650px] rounded-3xl bg-white p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* CLOSE */}
+            <button
+              onClick={() => setClickedInfo(false)}
+              className="absolute top-5 right-5 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl font-bold transition-all hover:bg-gray-200"
+            >
+              ×
+            </button>
+
+            {/* TITLE */}
+            {/* <h2 className="mb-5 text-2xl font-bold">Package Information</h2> */}
+
+            {/* CONTENT */}
+            <div className="max-h-[70vh] overflow-y-auto pr-2">
+              {/* <div className="flex flex-col items-center">
+                <Image
+                  src={PackageDimesionNew}
+                  className={`w-[80%]`}
+                  alt={"dimenstion"}
+                />
+                <span className="text-center text-[15px] text-[#808080]">
+                  Package should not exceed selected <br />
+                  weight, Maximum package dimensions allowed <br />L 40 x W 40 x
+                  H 40 cm only.
+                </span>
+              </div> */}
+
+              <RestrictedItem />
+            </div>
+
+            {/* FOOTER */}
+            <div className="mt-6 flex justify-end">
+              <button
+                onClick={() => setClickedInfo(false)}
+                className="rounded-2xl bg-black px-8 py-3 font-semibold text-white transition-all hover:bg-gray-800"
+              >
+                Okay
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
