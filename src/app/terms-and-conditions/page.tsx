@@ -178,7 +178,7 @@ export default function TermsPage() {
           <div className="flex-1 overflow-x-hidden overflow-y-auto px-4 pt-4">
             <div className="mb-8">
               <div className="mb-4 inline-flex rounded-full bg-[#F5F5F5] px-4 py-2 text-sm font-semibold text-black">
-                Terms & Conditions
+                Terms & Conditions for Users
               </div>
 
               <h1 className="text-3xl leading-tight font-bold text-black">
@@ -188,8 +188,14 @@ export default function TermsPage() {
               </h1>
 
               <p className="mt-4 text-base leading-7 text-[#6F6F6F]">
-                Last Updated: June 2026. By accessing or using Pryde Delivery,
-                you agree to comply with these Terms and Conditions.
+                Last Updated: June 2026.
+              </p>
+              <p className="mt-4 text-justify text-base leading-7 text-[#6F6F6F]">
+                Welcome to Pryde Delivery (F2L Logistics Pvt Ltd). These Terms
+                and Conditions govern your access to and use of the Pryde
+                Delivery website, mobile applications, and services. By
+                accessing or using our Services, you agree to comply with and be
+                bound by these Terms.
               </p>
             </div>
 
