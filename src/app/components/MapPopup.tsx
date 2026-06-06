@@ -174,7 +174,7 @@ const MapPopup: React.FC<MapPopupProps> = ({
   }
 
   return (
-    <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black bg-opacity-50">
       <div className="flex max-h-[80vh] w-full max-w-3xl flex-col rounded-xl bg-white p-4">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-xl font-semibold">Select Location</h2>

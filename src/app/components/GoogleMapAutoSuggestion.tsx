@@ -13,7 +13,9 @@ interface Props {
   onPinClick: () => void;
   value: MapLocationDetails;
   isMobile?: boolean;
-  allowedPincodes?: string[]; // New prop for allowed pincodes
+  inSheet?: boolean;
+  allowedPincodes?: string[];
+  autoFocus?: boolean;
 }
 
 export const GoogleMapAutoSuggestion: React.FC<Props> = ({
@@ -24,7 +26,9 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
   onPinClick,
   value,
   isMobile = false,
-  allowedPincodes, // Destructure new prop
+  inSheet = false,
+  allowedPincodes,
+  autoFocus = false,
 }) => {
   const [input, setInput] = useState(value?.label || "");
   const [suggestions, setSuggestions] = useState<
@@ -32,12 +36,24 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
   >([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     if (value) {
       setInput(value.label);
-      setShowSuggestions(false); // Hide suggestions if a value is already set
+      setShowSuggestions(false);
     }
   }, [value]);
+
+  useEffect(() => {
+    if (autoFocus && inputRef.current) {
+      // Delay to ensure the sheet animation is complete
+      const timer = setTimeout(() => {
+        inputRef.current?.focus();
+      }, 300);
+      return () => clearTimeout(timer);
+    }
+  }, [autoFocus]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -68,7 +84,7 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
           input,
           locationBias: {
             radius: 50000,
-            center: { lat: 28.6139, lng: 77.209 }, // default to Delhi
+            center: { lat: 28.6139, lng: 77.209 },
           },
         };
         try {
@@ -99,7 +115,7 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
     const desc = placePrediction.text.text;
     setInput(desc);
     setSuggestions([]);
-    setShowSuggestions(false); // Hide suggestions after selection
+    setShowSuggestions(false);
 
     try {
       const service = new google.maps.places.PlacesService(
@@ -113,7 +129,7 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
             "formatted_address",
             "url",
             "address_components",
-          ], // Request address_components
+          ],
         },
         (place, status) => {
           if (status === google.maps.places.PlacesServiceStatus.OK && place) {
@@ -133,7 +149,6 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
                 console.warn(
                   `Selected pincode ${postalCode || "N/A"} is not in the allowed list.`,
                 );
-                // Do not call onChange if pincode is not allowed
                 return;
               }
             }
@@ -151,9 +166,10 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
                 longitude: longitude,
                 locationLink: locationLink,
                 value: desc,
-                pincode: postalCode, // Add pincode to the location details
+                pincode: postalCode,
               });
-              onPinClick(); // Call onPinClick after updating location details
+              // Trigger onPinClick to open map (sheet stays open)
+              onPinClick();
             } else {
               console.error("Missing place details:", {
                 latitude,
@@ -169,7 +185,7 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
                 longitude: 0,
                 locationLink: "",
                 pincode: postalCode || "",
-              }); // Fallback
+              });
             }
           } else {
             console.error("PlacesService failed due to: " + status);
@@ -181,7 +197,7 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
               longitude: 0,
               locationLink: "",
               pincode: "",
-            }); // Fallback
+            });
           }
         },
       );
@@ -194,13 +210,14 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
         latitude: 0,
         longitude: 0,
         locationLink: "",
-      }); // Fallback
+        pincode: "",
+      });
     }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInput(e.target.value);
-    setShowSuggestions(true); // Show suggestions when input changes
+    setShowSuggestions(true);
   };
 
   return (
@@ -222,6 +239,7 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
 
         {/* INPUT */}
         <input
+          ref={inputRef}
           type="text"
           placeholder={placeholder}
           value={input}
@@ -236,6 +254,16 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
             onClick={() => {
               setInput("");
               setSuggestions([]);
+              // Clear the store value as well
+              onChange({
+                label: "",
+                address: "",
+                latitude: 0,
+                longitude: 0,
+                locationLink: "",
+                value: "",
+                pincode: "",
+              });
             }}
             className="mr-4 text-sm font-semibold text-gray-400 transition-all active:scale-95"
           >
@@ -246,9 +274,17 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
 
       {/* SUGGESTIONS */}
       {showSuggestions && suggestions.length > 0 && (
-        <div className="absolute top-[calc(100%+10px)] right-0 left-0 z-50 overflow-hidden rounded-[28px] bg-white shadow-2xl">
+        <div
+          className={`${
+            inSheet
+              ? "absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-[28px] bg-white shadow-2xl"
+              : "absolute left-0 right-0 top-[calc(100%+10px)] z-50 overflow-hidden rounded-[28px] bg-white shadow-2xl"
+          }`}
+        >
           {/* SUGGESTION LIST */}
-          <div className="max-h-[260px] overflow-y-auto py-2">
+          <div
+            className={`${inSheet ? "max-h-[400px]" : "max-h-[260px]"} overflow-y-auto py-2`}
+          >
             {/* MAP OPTION */}
             <button
               onClick={onPinClick}
@@ -287,7 +323,7 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
 
                   {/* ADDRESS */}
                   <div className="min-w-0 flex-1">
-                    <p className="line-clamp-2 text-[14px] leading-5 font-medium text-black">
+                    <p className="line-clamp-2 text-[14px] font-medium leading-5 text-black">
                       {s.placePrediction!.text.text}
                     </p>
                   </div>
