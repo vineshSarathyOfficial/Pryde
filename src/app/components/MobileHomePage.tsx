@@ -71,8 +71,10 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
 
   return (
     <>
-      <div className="flex h-[calc(100dvh-80px)] flex-col overflow-hidden bg-white px-4 pt-4">
-        {/* HERO SECTION */}
+      <div className="flex h-[calc(100dvh-80px)] flex-col bg-white">
+        {/* SCROLLABLE CONTENT */}
+        <div className="flex-1 overflow-y-auto px-4 pt-4">
+          {/* HERO SECTION */}
         {useNewUI ? (
           /* NEW HERO - Green accent, Save 40% card */
           <div className="-mx-4 -mt-4 mb-4 bg-[#F4FBF6] px-4 py-4">
@@ -165,7 +167,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
         </div>
 
         {/* PICKUP & DROP CARDS */}
-        <div className="mt-4 flex-1 p-2">
+        <div className="mt-4 p-2">
           {activeTab === "send" ? (
             <div className="space-y-4">
               {useNewUI ? (
@@ -275,9 +277,11 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
             </div>
           )}
         </div>
+        {/* END SCROLLABLE CONTENT */}
+        </div>
 
-        {/* TERMS & CTA BUTTON */}
-        <div className="pb-4 pt-4">
+        {/* FIXED CTA BUTTON AT BOTTOM */}
+        <div className="flex-shrink-0 border-t border-gray-100 bg-white px-4 pb-4 pt-2">
           {/* TERMS & CONDITIONS */}
           <div className="mt-auto pb-4 pt-6 text-center">
             <p className="text-xs leading-5 text-gray-500">
