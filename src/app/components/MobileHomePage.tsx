@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Package, MapPin, ArrowLeft } from "lucide-react";
@@ -45,6 +45,8 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
   const [orderId, setOrderId] = useState("");
   const { authenticated } = useProfileStore();
   const [clickedInfo, setClickedInfo] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [isHeroCollapsed, setIsHeroCollapsed] = useState(false);
 
   const handleNextClick = () => {
     if (!pickUpDetails.value || !dropDetails.value) {
@@ -62,22 +64,66 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
   };
 
   const handlePickupCardClick = () => {
-    setShowLocationSheet(true);
+    if (useNewUI) {
+      // Collapse hero with smooth animation
+      setIsHeroCollapsed(true);
+    } else {
+      setShowLocationSheet(true);
+    }
   };
 
   const handleDropCardClick = () => {
-    setShowLocationSheet(true);
+    if (useNewUI) {
+      // Collapse hero with smooth animation
+      setIsHeroCollapsed(true);
+    } else {
+      setShowLocationSheet(true);
+    }
   };
 
   return (
     <>
       <div className="flex h-[calc(100dvh-80px)] flex-col bg-white">
         {/* SCROLLABLE CONTENT */}
-        <div className="flex-1 overflow-y-auto px-4 pt-4">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto">
+          {/* HERO EXPAND INDICATOR (shown when collapsed) */}
+          {useNewUI && isHeroCollapsed && (
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setIsHeroCollapsed(false);
+              }}
+              className="sticky top-0 z-10 flex w-full items-center justify-center bg-[#F4FBF6] py-3 shadow-sm transition-all active:bg-[#E8F5EC]"
+            >
+              <div className="flex items-center gap-2 text-[#16A34A]">
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+                <span className="text-xs font-semibold">Show Details</span>
+              </div>
+            </button>
+          )}
+
+          <div className="px-4 pt-4">
           {/* HERO SECTION */}
         {useNewUI ? (
           /* NEW HERO - Green accent, Save 40% card */
-          <div className="-mx-4 -mt-4 mb-4 bg-[#F4FBF6] px-4 py-4">
+          <div 
+            className={`-mx-4 -mt-4 mb-4 overflow-hidden bg-[#F4FBF6] px-4 py-4 transition-all duration-700 ease-out ${
+              isHeroCollapsed ? 'max-h-0 opacity-0 -translate-y-8' : 'max-h-[500px] opacity-100 translate-y-0'
+            }`}
+          >
             <div className="mb-4 inline-flex rounded-full border border-[#16A34A] px-4 py-2 text-[10px] font-semibold text-[#16A34A]">
               CHENNAI&apos;s MOST AFFORDABLE
             </div>
@@ -94,7 +140,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
             </p>
 
             {/* SAVE 40% CARD */}
-            <div className="mt-5 rounded-2xl border border-[#16A34A] p-4">
+            {/* <div className="mt-5 rounded-2xl border border-[#16A34A] p-4">
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#DCFCE7]">
                   💸
@@ -110,7 +156,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
                   </p>
                 </div>
               </div>
-            </div>
+            </div> */}
           </div>
         ) : (
           /* OLD HERO - Simple version */
@@ -172,53 +218,29 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
             <div className="space-y-4">
               {useNewUI ? (
                 <>
-                  {/* NEW UI: PICKUP CARD */}
-                  <button
-                    onClick={handlePickupCardClick}
-                    className="flex w-full items-center rounded-[22px] bg-white shadow-sm transition-all active:scale-[0.98]"
-                  >
-                    <div className="flex h-[62px] w-full items-center pl-4">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-green-100">
-                        <MapPin className="h-4 w-4 text-green-500" />
-                      </div>
+                  <div onClick={handlePickupCardClick}>
+                    <GoogleMapAutoSuggestion
+                      apiKey={apiKey}
+                      placeholder="Enter Pickup Location"
+                      value={pickUpDetails}
+                      onChange={setPickUpDetails}
+                      onPinClick={() => setIsPickupMapOpen(true)}
+                      iconColor="text-green-500"
+                      isMobile={true}
+                    />
+                  </div>
 
-                      <div className="ml-3 flex-1 text-left">
-                        {pickUpDetails.value ? (
-                          <p className="line-clamp-1 text-[16px] font-medium text-black">
-                            {pickUpDetails.label}
-                          </p>
-                        ) : (
-                          <p className="text-[14px] font-semibold text-gray-500">
-                            Enter Pickup Location
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  </button>
-
-                  {/* NEW UI: DROP CARD */}
-                  <button
-                    onClick={handleDropCardClick}
-                    className="flex w-full items-center rounded-[22px] bg-white shadow-sm transition-all active:scale-[0.98]"
-                  >
-                    <div className="flex h-[62px] w-full items-center pl-4">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-red-100">
-                        <MapPin className="h-4 w-4 text-red-500" />
-                      </div>
-
-                      <div className="ml-3 flex-1 text-left">
-                        {dropDetails.value ? (
-                          <p className="line-clamp-1 text-[16px] font-medium text-black">
-                            {dropDetails.label}
-                          </p>
-                        ) : (
-                          <p className="text-[14px] font-semibold text-gray-500">
-                            Enter Delivery Location
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  </button>
+                  <div onClick={handleDropCardClick}>
+                    <GoogleMapAutoSuggestion
+                      apiKey={apiKey}
+                      placeholder="Enter Delivery Location"
+                      value={dropDetails}
+                      onChange={setDropDetails}
+                      onPinClick={() => setIsDropMapOpen(true)}
+                      iconColor="text-red-500"
+                      isMobile={true}
+                    />
+                  </div>
                 </>
               ) : (
                 <>
@@ -276,6 +298,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
               </div>
             </div>
           )}
+        </div>
         </div>
         {/* END SCROLLABLE CONTENT */}
         </div>
