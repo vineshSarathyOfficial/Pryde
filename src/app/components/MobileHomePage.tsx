@@ -3,7 +3,7 @@
 import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Package, MapPin, ArrowLeft } from "lucide-react";
+import { Package, ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Scoot from "../assests/scoot.png";
 import Pack from "../assests/packl.png";
