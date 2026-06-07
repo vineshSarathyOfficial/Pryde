@@ -14,7 +14,6 @@ import MapPopup from "./components/MapPopup";
 import { GoogleMapAutoSuggestion } from "./components/GoogleMapAutoSuggestion";
 import { useMobileCheck } from "./hooks/useMobileCheck";
 import { MobileHomePage } from "./components/MobileHomePage";
-import { useFeatureFlag } from "./hooks/useFeatureFlag";
 import { useRouter } from "next/navigation";
 import { useMapLocationStore } from "./store/useMapLocationStore";
 import { MapLocationDetails } from "./store/useMapLocationStore";
@@ -37,7 +36,6 @@ export default function Home() {
   const [isPickupMapOpen, setIsPickupMapOpen] = useState(false);
   const [isDropMapOpen, setIsDropMapOpen] = useState(false);
   const [showLocationSheet, setShowLocationSheet] = useState(false);
-  const featureUiUpgrade = useFeatureFlag("featureUiUpgrade");
   const GOOGLE_MAPS_API_KEY = process.env
     .NEXT_PUBLIC_GOOGLE_MAP_API_KEY as string;
   const {
@@ -127,7 +125,6 @@ export default function Home() {
           apiKey={GOOGLE_MAPS_API_KEY}
           showLocationSheet={showLocationSheet}
           setShowLocationSheet={setShowLocationSheet}
-          useNewUI={featureUiUpgrade}
         />
       ) : (
         <>

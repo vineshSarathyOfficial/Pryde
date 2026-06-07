@@ -3,8 +3,7 @@
 import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Package, ArrowLeft } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Package } from "lucide-react";
 import Scoot from "../assests/scoot.png";
 import Pack from "../assests/packl.png";
 import ScootSelected from "../assests/scoot-selected.png";
@@ -25,7 +24,6 @@ interface MobileHomePageProps {
   apiKey: string;
   showLocationSheet: boolean;
   setShowLocationSheet: (isOpen: boolean) => void;
-  useNewUI?: boolean;
 }
 
 export const MobileHomePage: React.FC<MobileHomePageProps> = ({
@@ -38,7 +36,6 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
   apiKey,
   showLocationSheet,
   setShowLocationSheet,
-  useNewUI = false,
 }) => {
   const [activeTab, setActiveTab] = useState("send");
   const router = useRouter();
@@ -64,21 +61,13 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
   };
 
   const handlePickupCardClick = () => {
-    if (useNewUI) {
-      // Collapse hero with smooth animation
-      setIsHeroCollapsed(true);
-    } else {
-      setShowLocationSheet(true);
-    }
+    // Collapse hero with smooth animation
+    setIsHeroCollapsed(true);
   };
 
   const handleDropCardClick = () => {
-    if (useNewUI) {
-      // Collapse hero with smooth animation
-      setIsHeroCollapsed(true);
-    } else {
-      setShowLocationSheet(true);
-    }
+    // Collapse hero with smooth animation
+    setIsHeroCollapsed(true);
   };
 
   return (
@@ -87,7 +76,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
         {/* SCROLLABLE CONTENT */}
         <div ref={scrollRef} className="flex-1 overflow-y-auto">
           {/* HERO EXPAND INDICATOR (shown when collapsed) */}
-          {useNewUI && isHeroCollapsed && (
+          {isHeroCollapsed && (
             <button
               onClick={(e) => {
                 e.preventDefault();
@@ -117,8 +106,6 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
 
           <div className="px-4 pt-4">
           {/* HERO SECTION */}
-        {useNewUI ? (
-          /* NEW HERO - Green accent, Save 40% card */
           <div 
             className={`-mx-4 -mt-4 mb-4 overflow-hidden bg-[#F4FBF6] px-4 py-4 transition-all duration-700 ease-out ${
               isHeroCollapsed ? 'max-h-0 opacity-0 -translate-y-8' : 'max-h-[500px] opacity-100 translate-y-0'
@@ -131,7 +118,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
             <h1 className="text-[38px] font-bold leading-[1.05] tracking-[-1px] text-black">
               Door to Door
               <br />
-              <span className="text-[#16A34A]">courier Delivery.</span>
+              <span className="text-[#16A34A]">Courier Delivery.</span>
             </h1>
 
             <p className="mt-4 max-w-[330px] text-[15px] leading-6 text-[#6B7280]">
@@ -139,39 +126,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
               Delivery.
             </p>
 
-            {/* SAVE 40% CARD */}
-            {/* <div className="mt-5 rounded-2xl border border-[#16A34A] p-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#DCFCE7]">
-                  💸
-                </div>
-
-                <div>
-                  <p className="text-[18px] font-bold text-[#15803D]">
-                    Save up to 40%
-                  </p>
-
-                  <p className="text-sm text-[#4B5563]">
-                    Compared to other traditional couriers
-                  </p>
-                </div>
-              </div>
-            </div> */}
           </div>
-        ) : (
-          /* OLD HERO - Simple version */
-          <div className="mb-4 p-2">
-            <div className="mb-4 inline-flex rounded-full bg-[#F5F5F5] px-4 py-2 text-sm font-semibold text-black">
-              SAME-DAY INTRA-CITY
-            </div>
-
-            <h1 className="text-[35px] font-bold leading-tight text-black">
-              Door to Door
-              <br />
-              Courier Delivery
-            </h1>
-          </div>
-        )}
 
         {/* SEND / TRACK TABS */}
         <div className="rounded-2xl bg-white p-2 shadow-sm">
@@ -216,60 +171,29 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
         <div className="mt-4 p-2">
           {activeTab === "send" ? (
             <div className="space-y-4">
-              {useNewUI ? (
-                <>
-                  <div onClick={handlePickupCardClick}>
-                    <GoogleMapAutoSuggestion
-                      apiKey={apiKey}
-                      placeholder="Enter Pickup Location"
-                      value={pickUpDetails}
-                      onChange={setPickUpDetails}
-                      onPinClick={() => setIsPickupMapOpen(true)}
-                      iconColor="text-green-500"
-                      isMobile={true}
-                    />
-                  </div>
+              <div onClick={handlePickupCardClick}>
+                <GoogleMapAutoSuggestion
+                  apiKey={apiKey}
+                  placeholder="Enter Pickup Location"
+                  value={pickUpDetails}
+                  onChange={setPickUpDetails}
+                  onPinClick={() => setIsPickupMapOpen(true)}
+                  iconColor="text-green-500"
+                  isMobile={true}
+                />
+              </div>
 
-                  <div onClick={handleDropCardClick}>
-                    <GoogleMapAutoSuggestion
-                      apiKey={apiKey}
-                      placeholder="Enter Delivery Location"
-                      value={dropDetails}
-                      onChange={setDropDetails}
-                      onPinClick={() => setIsDropMapOpen(true)}
-                      iconColor="text-red-500"
-                      isMobile={true}
-                    />
-                  </div>
-                </>
-              ) : (
-                <>
-                  {/* OLD UI: INLINE AUTOCOMPLETE */}
-                  <div>
-                    <GoogleMapAutoSuggestion
-                      apiKey={apiKey}
-                      placeholder="Enter Pickup Location"
-                      value={pickUpDetails}
-                      onChange={setPickUpDetails}
-                      onPinClick={() => setIsPickupMapOpen(true)}
-                      iconColor="text-green-500"
-                      isMobile={true}
-                    />
-                  </div>
-
-                  <div>
-                    <GoogleMapAutoSuggestion
-                      apiKey={apiKey}
-                      placeholder="Enter Delivery Location"
-                      value={dropDetails}
-                      onChange={setDropDetails}
-                      onPinClick={() => setIsDropMapOpen(true)}
-                      iconColor="text-red-500"
-                      isMobile={true}
-                    />
-                  </div>
-                </>
-              )}
+              <div onClick={handleDropCardClick}>
+                <GoogleMapAutoSuggestion
+                  apiKey={apiKey}
+                  placeholder="Enter Delivery Location"
+                  value={dropDetails}
+                  onChange={setDropDetails}
+                  onPinClick={() => setIsDropMapOpen(true)}
+                  iconColor="text-red-500"
+                  isMobile={true}
+                />
+              </div>
             </div>
           ) : (
             <div className="space-y-4">
@@ -393,115 +317,6 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
           </div>
         )}
       </div>
-
-      {/* LOCATION SELECTION BOTTOM SHEET (NEW UI ONLY) */}
-      {useNewUI && (
-        <AnimatePresence>
-          {showLocationSheet && (
-            <>
-              {/* BACKDROP */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="fixed inset-0 z-50 bg-black/40"
-                onClick={() => setShowLocationSheet(false)}
-              />
-
-            {/* BOTTOM SHEET */}
-            <motion.div
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed inset-x-0 bottom-0 z-50 flex h-[100dvh] flex-col bg-white"
-            >
-              {/* HEADER */}
-              <div className="flex items-center border-b border-gray-200 px-4 py-4">
-                <button
-                  onClick={() => setShowLocationSheet(false)}
-                  className="flex h-10 w-10 items-center justify-center rounded-full transition-all active:bg-gray-100"
-                >
-                  <ArrowLeft className="h-5 w-5 text-black" />
-                </button>
-
-                <h2 className="ml-3 text-lg font-semibold text-black">
-                  Where are you sending?
-                </h2>
-              </div>
-
-              {/* LOCATION SEARCH FIELDS */}
-              <div className="flex-1 overflow-y-auto px-4 py-6">
-                <div className="space-y-4">
-                  {/* PICKUP LOCATION SEARCH */}
-                  <div className="relative z-20">
-                    <p className="mb-2 px-1 text-xs font-semibold text-gray-500">
-                      Pickup Location
-                    </p>
-                    <GoogleMapAutoSuggestion
-                      apiKey={apiKey}
-                      placeholder="Search pickup location"
-                      value={pickUpDetails}
-                      onChange={setPickUpDetails}
-                      onPinClick={() => {
-                        setIsPickupMapOpen(true);
-                      }}
-                      iconColor="text-green-500"
-                      isMobile={true}
-                      inSheet={true}
-                      autoFocus={true}
-                    />
-                  </div>
-
-                  {/* DELIVERY LOCATION SEARCH */}
-                  <div className="relative z-10">
-                    <p className="mb-2 px-1 text-xs font-semibold text-gray-500">
-                      Delivery Location
-                    </p>
-                    <GoogleMapAutoSuggestion
-                      apiKey={apiKey}
-                      placeholder="Search delivery location"
-                      value={dropDetails}
-                      onChange={setDropDetails}
-                      onPinClick={() => {
-                        setIsDropMapOpen(true);
-                      }}
-                      iconColor="text-red-500"
-                      isMobile={true}
-                      inSheet={true}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* NEXT BUTTON */}
-              <div className="border-t border-gray-200 px-4 py-4">
-                <button
-                  onClick={() => {
-                    if (!pickUpDetails.value || !dropDetails.value) {
-                      showNotification({
-                        message: "Please select pickup and drop locations",
-                        type: "error",
-                      });
-                      return;
-                    }
-                    if (!authenticated) {
-                      router.push("/user-login?home=true");
-                      return;
-                    }
-                    setShowLocationSheet(false);
-                    router.push("/delivery-details");
-                  }}
-                  className="w-full rounded-2xl bg-black py-4 text-base font-semibold text-white shadow-lg transition-all active:scale-[0.98]"
-                >
-                  Next
-                </button>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-      )}
     </>
   );
 };
