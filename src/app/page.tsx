@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Package } from "lucide-react";
 import Rider from "./assests/left-rider.svg";
 import Lady from "./assests/right-lady.svg";
@@ -20,7 +20,6 @@ import { MapLocationDetails } from "./store/useMapLocationStore";
 import { useProfileStore } from "./store/useProfileStore";
 import { checkPincode, extractPostcodeFromString } from "./utils/utils";
 import { showNotification } from "./components/NotificationAlert";
-import { chennaiCoords } from "./constant";
 // import { getSupabaseClient } from '../../lib/supabase';
 
 // Approx polygon for Trichy
