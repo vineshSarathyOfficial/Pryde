@@ -11,8 +11,11 @@ import { showNotification } from "../components/NotificationAlert";
 import { useProfileStore } from "../store/useProfileStore";
 
 import { useRouter, useSearchParams } from "next/navigation";
+import { useMobileCheck } from "../hooks/useMobileCheck";
 
 export default function UserLogin() {
+  const isMobile = useMobileCheck();
+
   const [name, setName] = useState("");
 
   const [mobileNumber, setMobileNumber] = useState<any>("");
@@ -223,180 +226,340 @@ export default function UserLogin() {
     },
   };
 
-  return (
-    <div className="relative overflow-hidden bg-white">
-      {/* BACKGROUND */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-[-120px] left-[-120px] h-[220px] w-[220px] rounded-full bg-gray-100 blur-3xl" />
+  if (isMobile) {
+    return (
+      <div className="relative overflow-hidden bg-white">
+        {/* BACKGROUND */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-[-120px] left-[-120px] h-[220px] w-[220px] rounded-full bg-gray-100 blur-3xl" />
 
-        <div className="absolute right-[-120px] bottom-[-120px] h-[220px] w-[220px] rounded-full bg-gray-200/70 blur-3xl" />
-      </div>
+          <div className="absolute right-[-120px] bottom-[-120px] h-[220px] w-[220px] rounded-full bg-gray-200/70 blur-3xl" />
+        </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key="sender"
-          initial="hidden"
-          animate="visible"
-          exit="exit"
-          variants={slideVariants}
-          transition={{ duration: 0.25 }}
-          className="relative z-10 flex min-h-[calc(100dvh-80px)] flex-col"
-        >
-          {/* CONTENT */}
-          <div className="flex flex-1 flex-col px-5 pt-3">
-            {/* TOP */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key="sender"
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            variants={slideVariants}
+            transition={{ duration: 0.25 }}
+            className={`relative z-10 flex min-h-[calc(100dvh-80px)] flex-col ${
+              !isMobile ? "mx-auto w-full max-w-7xl" : ""
+            }`}
+          >
+            {/* CONTENT */}
+            <div
+              className={`flex flex-1 px-5 pt-3 ${
+                isMobile ? "flex-col" : "items-center justify-center py-10"
+              }`}
+            >
+              {/* LOGIN CARD */}
+              <div
+                className={`rounded-[28px] border border-gray-100 bg-white shadow-[0_10px_40px_rgba(0,0,0,0.06)] ${
+                  isMobile ? "mt-4 p-4" : "w-full max-w-md p-6"
+                } `}
+              >
+                {/* TITLE */}
+                <div>
+                  <h2 className="text-lg font-bold text-black">
+                    Login / Signup
+                  </h2>
 
-            {/* LOGIN CARD */}
-            <div className="mt-4 rounded-[28px] border border-gray-100 bg-white p-4 shadow-[0_10px_40px_rgba(0,0,0,0.06)]">
-              {/* TITLE */}
-              <div>
-                <h2 className="text-lg font-bold text-black">Login / Signup</h2>
-
-                <p className="mt-1 text-sm text-gray-500">
-                  Continue with mobile number
-                </p>
-              </div>
-
-              {/* NAME */}
-              <div className="mt-5">
-                <label className="mb-2 block text-sm font-semibold text-gray-700">
-                  Full Name
-                </label>
-
-                <div className="flex h-[56px] items-center rounded-2xl border border-gray-200 bg-gray-50 px-4 transition focus-within:border-black focus-within:bg-white focus-within:shadow-md">
-                  <User size={18} className="text-gray-400" />
-
-                  <input
-                    type="text"
-                    placeholder="Enter your full name"
-                    value={name}
-                    disabled={otpSent}
-                    readOnly={otpSent}
-                    onChange={(e) => setName(e.target.value)}
-                    className="ml-3 h-full w-full bg-transparent text-[16px] font-medium text-black outline-none placeholder:text-gray-400"
-                  />
+                  <p className="mt-1 text-sm text-gray-500">
+                    Continue with mobile number
+                  </p>
                 </div>
-              </div>
 
-              {/* MOBILE */}
-              <div className="mt-4">
-                <label className="mb-2 block text-sm font-semibold text-gray-700">
-                  Mobile Number
-                </label>
+                {/* NAME */}
+                <div className="mt-5">
+                  <label className="mb-2 block text-sm font-semibold text-gray-700">
+                    Full Name
+                  </label>
 
-                <div className="relative flex h-[56px] items-center rounded-2xl border border-gray-200 bg-gray-50 px-4 transition focus-within:border-black focus-within:bg-white focus-within:shadow-md">
-                  <Phone size={18} className="text-gray-400" />
+                  <div className="flex h-[56px] items-center rounded-2xl border border-gray-200 bg-gray-50 px-4 transition focus-within:border-black focus-within:bg-white focus-within:shadow-md">
+                    <User size={18} className="text-gray-400" />
 
-                  <span className="ml-3 text-sm font-semibold text-black">
-                    +91
-                  </span>
-
-                  <input
-                    type="tel"
-                    placeholder="9876543210"
-                    value={mobileNumber}
-                    disabled={otpSent}
-                    readOnly={otpSent}
-                    onChange={(e) => setMobileNumber(e.target.value)}
-                    maxLength={10}
-                    className="ml-2 h-full w-full bg-transparent text-[16px] font-semibold tracking-wide text-black outline-none placeholder:text-gray-400"
-                  />
-
-                  {otpSent && (
-                    <button
-                      type="button"
-                      onClick={() => setOtpSent(false)}
-                      className="rounded-full p-2 transition hover:bg-gray-100"
-                    >
-                      <Edit size={18} />
-                    </button>
-                  )}
+                    <input
+                      type="text"
+                      placeholder="Enter your full name"
+                      value={name}
+                      disabled={otpSent}
+                      readOnly={otpSent}
+                      onChange={(e) => setName(e.target.value)}
+                      className="ml-3 h-full w-full bg-transparent text-[16px] font-medium text-black outline-none placeholder:text-gray-400"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              {/* OTP */}
-              {otpSent && (
-                <div
-                  ref={otpSectionRef}
-                  className="mt-5 rounded-[24px] bg-gray-50 p-4"
-                >
-                  {/* OTP HEADER */}
-                  <div className="text-center">
-                    <h3 className="mt-3 text-base font-bold text-black">
-                      Verify OTP
-                    </h3>
+                {/* MOBILE */}
+                <div className="mt-4">
+                  <label className="mb-2 block text-sm font-semibold text-gray-700">
+                    Mobile Number
+                  </label>
 
-                    <p className="mt-1 text-xs text-gray-500">Code sent to</p>
+                  <div className="relative flex h-[56px] items-center rounded-2xl border border-gray-200 bg-gray-50 px-4 transition focus-within:border-black focus-within:bg-white focus-within:shadow-md">
+                    <Phone size={18} className="text-gray-400" />
 
-                    <p className="mt-1 text-sm font-semibold text-black">
-                      +91 {mobileNumber}
-                    </p>
-                  </div>
+                    <span className="ml-3 text-sm font-semibold text-black">
+                      +91
+                    </span>
 
-                  {/* OTP BOXES */}
-                  <div className="mt-5 flex items-center justify-center gap-2">
-                    {otp.map((digit, index) => (
-                      <input
-                        key={index}
-                        type="text"
-                        inputMode="numeric"
-                        pattern="[0-9]*"
-                        maxLength={1}
-                        autoComplete={index === 0 ? "one-time-code" : "off"}
-                        className="h-12 w-10 rounded-2xl border-2 border-gray-200 bg-white text-center text-xl font-bold text-black shadow-sm transition-all duration-200 outline-none focus:-translate-y-1 focus:border-black focus:shadow-lg"
-                        value={digit === 0 ? "" : digit}
-                        onChange={(e) => handleChange(e, index)}
-                        onKeyDown={(e) => handleKeyDown(e, index)}
-                        ref={(el) => {
-                          inputRefs.current[index] = el;
-                        }}
-                      />
-                    ))}
-                  </div>
+                    <input
+                      type="tel"
+                      placeholder="9876543210"
+                      value={mobileNumber}
+                      disabled={otpSent}
+                      readOnly={otpSent}
+                      onChange={(e) => setMobileNumber(e.target.value)}
+                      maxLength={10}
+                      className="ml-2 h-full w-full bg-transparent text-[16px] font-semibold tracking-wide text-black outline-none placeholder:text-gray-400"
+                    />
 
-                  {/* RESEND */}
-                  <div className="mt-4 text-center">
-                    {canResend ? (
+                    {otpSent && (
                       <button
-                        onClick={handleRequestOtp}
-                        className="text-sm font-semibold text-black underline underline-offset-4"
+                        type="button"
+                        onClick={() => setOtpSent(false)}
+                        className="rounded-full p-2 transition hover:bg-gray-100"
                       >
-                        Resend OTP
+                        <Edit size={18} />
                       </button>
-                    ) : (
-                      <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm">
-                        <div className="h-2 w-2 animate-pulse rounded-full bg-black" />
-
-                        <p className="text-xs text-gray-500">
-                          Resend in{" "}
-                          <span className="font-semibold text-black">
-                            {resendTimer}s
-                          </span>
-                        </p>
-                      </div>
                     )}
                   </div>
                 </div>
+
+                {/* OTP */}
+                {otpSent && (
+                  <div
+                    ref={otpSectionRef}
+                    className="mt-5 rounded-[24px] bg-gray-50 p-4"
+                  >
+                    <div className="text-center">
+                      <h3 className="mt-3 text-base font-bold text-black">
+                        Verify OTP
+                      </h3>
+
+                      <p className="mt-1 text-xs text-gray-500">Code sent to</p>
+
+                      <p className="mt-1 text-sm font-semibold text-black">
+                        +91 {mobileNumber}
+                      </p>
+                    </div>
+
+                    {/* OTP BOXES */}
+                    <div className="mt-5 flex items-center justify-center gap-2">
+                      {otp.map((digit, index) => (
+                        <input
+                          key={index}
+                          type="text"
+                          inputMode="numeric"
+                          pattern="[0-9]*"
+                          maxLength={1}
+                          autoComplete={index === 0 ? "one-time-code" : "off"}
+                          value={digit === 0 ? "" : digit}
+                          onChange={(e) => handleChange(e, index)}
+                          onKeyDown={(e) => handleKeyDown(e, index)}
+                          ref={(el) => {
+                            inputRefs.current[index] = el;
+                          }}
+                          className={`rounded-2xl border-2 border-gray-200 bg-white text-center font-bold text-black shadow-sm transition-all duration-200 outline-none focus:-translate-y-1 focus:border-black focus:shadow-lg ${
+                            isMobile
+                              ? "h-12 w-10 text-xl"
+                              : "h-14 w-12 text-2xl"
+                          } `}
+                        />
+                      ))}
+                    </div>
+
+                    {/* RESEND */}
+                    <div className="mt-4 text-center">
+                      {canResend ? (
+                        <button
+                          onClick={handleRequestOtp}
+                          className="text-sm font-semibold text-black underline underline-offset-4"
+                        >
+                          Resend OTP
+                        </button>
+                      ) : (
+                        <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm">
+                          <div className="h-2 w-2 animate-pulse rounded-full bg-black" />
+
+                          <p className="text-xs text-gray-500">
+                            Resend in{" "}
+                            <span className="font-semibold text-black">
+                              {resendTimer}s
+                            </span>
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* ACTION BUTTON */}
+            <div
+              className={
+                isMobile
+                  ? "sticky bottom-0 border-t border-gray-100 bg-white/95 px-5 pt-3 pb-3 backdrop-blur"
+                  : "flex justify-center pb-8"
+              }
+            >
+              <button
+                disabled={disabledOtp}
+                onClick={() =>
+                  !otpSent ? handleRequestOtp() : handleVerifyOtp()
+                }
+                className={`flex h-[56px] items-center justify-center rounded-2xl text-base font-semibold text-white shadow-lg transition active:scale-[0.98] ${
+                  isMobile ? "w-full" : "w-[420px]"
+                } ${
+                  disabledOtp ? "cursor-not-allowed bg-gray-400" : "bg-black"
+                }`}
+              >
+                {!otpSent ? "Continue" : "Verify OTP"}
+              </button>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-[calc(100dvh-80px)] bg-gray-50">
+      {/* LEFT SIDE */}
+      <div className="relative hidden w-[45%] overflow-hidden bg-[#F4FBF6] lg:flex">
+        <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[#16A34A]/10 blur-3xl" />
+
+        <div className="absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-[#16A34A]/10 blur-3xl" />
+
+        <div className="relative z-10 flex h-full flex-col justify-center px-16">
+          <div className="inline-flex w-fit rounded-full border border-[#16A34A] px-5 py-2 text-xs font-semibold tracking-wide text-[#16A34A]">
+            CHENNAI&apos;S MOST AFFORDABLE
+          </div>
+
+          <h1 className="mt-8 text-[72px] leading-[0.95] font-bold tracking-[-3px] text-black">
+            Door to Door
+            <br />
+            <span className="text-[#16A34A]">Courier Delivery.</span>
+          </h1>
+
+          <p className="mt-6 max-w-[520px] text-xl leading-9 text-[#6B7280]">
+            Doorstep Pickup, Same-Day Delivery, Safe Secured & On Time Delivery.
+          </p>
+        </div>
+      </div>
+
+      {/* RIGHT SIDE */}
+      <div className="flex flex-1 items-center justify-center p-8">
+        <div className="w-full max-w-md rounded-3xl border border-gray-100 bg-white p-8 shadow-xl">
+          <h2 className="text-3xl font-bold">Login / Signup</h2>
+
+          <p className="mt-2 text-gray-500">Continue with your mobile number</p>
+
+          {/* Name */}
+          <div className="mt-8">
+            <label className="mb-2 block text-sm font-medium">Full Name</label>
+
+            <div className="flex h-14 items-center rounded-xl border px-4">
+              <User size={18} />
+
+              <input
+                value={name}
+                disabled={otpSent}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Enter your full name"
+                className="ml-3 flex-1 outline-none"
+              />
+            </div>
+          </div>
+
+          {/* Mobile */}
+          <div className="mt-5">
+            <label className="mb-2 block text-sm font-medium">
+              Mobile Number
+            </label>
+
+            <div className="flex h-14 items-center rounded-xl border px-4">
+              <Phone size={18} />
+
+              <span className="ml-3 font-medium">+91</span>
+
+              <input
+                value={mobileNumber}
+                disabled={otpSent}
+                maxLength={10}
+                onChange={(e) => setMobileNumber(e.target.value)}
+                placeholder="9876543210"
+                className="ml-3 flex-1 outline-none"
+              />
+
+              {otpSent && (
+                <button onClick={() => setOtpSent(false)}>
+                  <Edit size={18} />
+                </button>
               )}
             </div>
           </div>
 
-          {/* FIXED BUTTON */}
-          <div className="sticky bottom-0 border-t border-gray-100 bg-white/95 px-5 pt-3 pb-3 backdrop-blur">
-            <button
-              disabled={disabledOtp}
-              onClick={() =>
-                !otpSent ? handleRequestOtp() : handleVerifyOtp()
-              }
-              className={`flex h-[56px] w-full items-center justify-center rounded-2xl text-base font-semibold text-white shadow-lg transition active:scale-[0.98] ${
-                disabledOtp ? "cursor-not-allowed bg-gray-400" : "bg-black"
-              }`}
-            >
-              {!otpSent ? "Continue" : "Verify OTP"}
-            </button>
-          </div>
-        </motion.div>
-      </AnimatePresence>
+          {/* OTP */}
+          {otpSent && (
+            <>
+              <div className="mt-8 text-center">
+                <p className="font-semibold">Enter OTP sent to</p>
+
+                <p className="text-gray-500">+91 {mobileNumber}</p>
+              </div>
+
+              <div className="mt-6 flex justify-center gap-3">
+                {otp.map((digit, index) => (
+                  <input
+                    key={index}
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={1}
+                    autoComplete={index === 0 ? "one-time-code" : "off"}
+                    value={digit === 0 ? "" : digit}
+                    onChange={(e) => handleChange(e, index)}
+                    onKeyDown={(e) => handleKeyDown(e, index)}
+                    ref={(el) => {
+                      inputRefs.current[index] = el;
+                    }}
+                    className={`rounded-2xl border-2 border-gray-200 bg-white text-center font-bold text-black shadow-sm transition-all duration-200 outline-none focus:-translate-y-1 focus:border-black focus:shadow-lg ${
+                      isMobile ? "h-12 w-10 text-xl" : "h-14 w-12 text-2xl"
+                    } `}
+                  />
+                ))}
+              </div>
+
+              <div className="mt-5 text-center">
+                {canResend ? (
+                  <button
+                    onClick={handleRequestOtp}
+                    className="font-semibold underline"
+                  >
+                    Resend OTP
+                  </button>
+                ) : (
+                  <p className="text-sm text-gray-500">
+                    Resend in {resendTimer}s
+                  </p>
+                )}
+              </div>
+            </>
+          )}
+
+          <button
+            disabled={disabledOtp}
+            onClick={() => (!otpSent ? handleRequestOtp() : handleVerifyOtp())}
+            className="mt-8 h-14 w-full rounded-xl bg-black font-semibold text-white"
+          >
+            {otpSent ? "Verify OTP" : "Continue"}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

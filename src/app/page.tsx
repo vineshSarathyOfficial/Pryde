@@ -60,10 +60,7 @@ export default function Home() {
   // console.log(data)
   // }
 
-  useEffect(() => {
-    // fetchUserData();
-  }, []);
-
+  const { authenticated } = useProfileStore();
   // console.log(pickUpDetails)
 
   const isMobile = useMobileCheck();
@@ -256,8 +253,21 @@ export default function Home() {
                         </p>
                       )}
                       <button
-                        disabled={!pickUpDetails.value || !dropDetails.value}
-                        onClick={() => router.push("/delivery-details")}
+                        onClick={() => {
+                          if (!pickUpDetails.value || !dropDetails.value) {
+                            showNotification({
+                              message:
+                                "Please select pickup and drop locations",
+                              type: "error",
+                            });
+                            return;
+                          }
+                          if (!authenticated) {
+                            router.push("/user-login?home=true");
+                            return;
+                          }
+                          router.push("/delivery-details");
+                        }}
                         className="booking-btn disabled:pointer-events-none disabled:opacity-50"
                       >
                         Confirm
@@ -303,7 +313,7 @@ export default function Home() {
             apiKey={GOOGLE_MAPS_API_KEY}
             lat={pickUpDetails.latitude}
             lng={pickUpDetails.longitude}
-            polygons={[chennaiCoords]} // Pass Chennai coordinates for pickup
+            // polygons={[chennaiCoords]}
           />
           <MapPopup
             isOpen={isDropMapOpen}

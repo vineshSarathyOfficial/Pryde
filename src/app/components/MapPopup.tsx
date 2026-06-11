@@ -173,76 +173,224 @@ const MapPopup: React.FC<MapPopupProps> = ({
     );
   }
 
-  return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black bg-opacity-50">
-      <div className="flex max-h-[80vh] w-full max-w-3xl flex-col rounded-xl bg-white p-4">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-semibold">Select Location</h2>
+return (
+  <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm">
+    <div className="flex h-full items-center justify-center p-6">
+      <div
+        className="
+          flex
+          h-[85vh]
+          w-full
+          max-w-6xl
+          overflow-hidden
+          rounded-[32px]
+          bg-white
+          shadow-[0_25px_80px_rgba(0,0,0,0.25)]
+        "
+      >
+        {/* MAP */}
+        <div className="relative flex-1">
+          <div
+            ref={mapRef}
+            className="h-full w-full"
+          />
+
+          {/* CLOSE */}
           <button
             onClick={onClose}
-            className="rounded-full p-2 transition-colors hover:bg-gray-100"
+            className="
+              absolute
+              right-5
+              top-5
+              z-10
+
+              flex
+              h-12
+              w-12
+              items-center
+              justify-center
+
+              rounded-2xl
+
+              bg-white
+
+              shadow-lg
+
+              transition
+
+              hover:scale-105
+            "
           >
-            <X className="h-6 w-6" />
+            <X className="h-5 w-5" />
           </button>
-        </div>
-        <div ref={mapRef} className="mb-4 h-[400px] w-full rounded-lg"></div>
-        <div className="mb-4">
-          <p className="font-semibold text-gray-700">Selected Address:</p>
-          <p className="text-gray-600">
-            {selectedAddress || "Move the marker to select an address..."}
-          </p>
-        </div>
-        <div className="mb-4 flex items-center justify-between">
+
+          {/* LOCATE */}
           <button
             onClick={() => {
               if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
-                  async (position) => {
-                    const { latitude, longitude } = position.coords;
-                    const newLatLng = new google.maps.LatLng(
+                  (position) => {
+                    const {
                       latitude,
                       longitude,
-                    );
+                    } = position.coords;
+
+                    const newLatLng =
+                      new google.maps.LatLng(
+                        latitude,
+                        longitude
+                      );
+
                     if (map) {
-                      map.setCenter(newLatLng);
-                      map.setZoom(15); // Zoom in to the user's location
+                      map.setCenter(
+                        newLatLng
+                      );
+                      map.setZoom(16);
                     }
+
                     if (marker) {
-                      marker.position = newLatLng;
-                      setSelectedPosition(newLatLng);
+                      marker.position =
+                        newLatLng;
+
+                      setSelectedPosition(
+                        newLatLng
+                      );
                     }
-                  },
-                  (error) => {
-                    console.error("Error getting current location:", error);
-                  },
+                  }
                 );
-              } else {
-                console.error("Geolocation is not supported by this browser.");
               }
             }}
-            className="flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 transition-colors hover:bg-gray-100"
+            className="
+              absolute
+              bottom-5
+              right-5
+
+              z-10
+
+              flex
+              h-14
+              w-14
+              items-center
+              justify-center
+
+              rounded-2xl
+
+              bg-black
+
+              text-white
+
+              shadow-xl
+
+              transition
+
+              hover:scale-105
+            "
           >
             <Locate className="h-5 w-5" />
-            Locate Me
           </button>
-          <div className="flex gap-4">
-            <button
-              onClick={onClose}
-              className="rounded-lg border border-gray-300 px-6 py-2 transition-colors hover:bg-gray-100"
+        </div>
+
+        {/* SIDEBAR */}
+        <div
+          className="
+            flex
+            w-[380px]
+            flex-col
+
+            border-l
+
+            bg-[#FAFAFA]
+          "
+        >
+          {/* HEADER */}
+          <div className="border-b p-6">
+            <p className="text-xs font-semibold tracking-[2px] text-gray-400 uppercase">
+              Location Picker
+            </p>
+
+            <h2 className="mt-2 text-2xl font-bold text-black">
+              Select Location
+            </h2>
+          </div>
+
+          {/* ADDRESS */}
+          <div className="flex-1 p-6">
+            <div
+              className="
+                rounded-3xl
+                border
+
+                bg-white
+
+                p-5
+              "
             >
-              Cancel
-            </button>
-            <button
-              onClick={handleConfirm}
-              className="rounded-lg bg-orange-500 px-6 py-2 text-white transition-colors hover:bg-orange-600"
-            >
-              Confirm Location
-            </button>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-black-400">
+                Selected Address
+              </p>
+
+              <p className="text-sm leading-7 text-gray-700">
+                {selectedAddress ||
+                  "Move the marker to select a location"}
+              </p>
+            </div>
+
+          </div>
+
+          {/* FOOTER */}
+          <div className="border-t p-6">
+            <div className="flex gap-3">
+              <button
+                onClick={onClose}
+                className="
+                  flex-1
+
+                  rounded-2xl
+
+                  border
+
+                  py-4
+
+                  font-semibold
+
+                  transition
+
+                  hover:bg-gray-100
+                "
+              >
+                Cancel
+              </button>
+
+              <button
+                onClick={handleConfirm}
+                className="
+                  flex-1
+
+                  rounded-2xl
+
+                  bg-black
+
+                  py-4
+
+                  font-semibold
+                  text-white
+
+                  shadow-lg
+
+                  transition
+
+                  hover:opacity-90
+                "
+              >
+                Confirm
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  );
+  </div>
+);
 };
 
 export default MapPopup;

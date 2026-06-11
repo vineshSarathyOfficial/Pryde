@@ -72,6 +72,17 @@ export default function OrderSuccessComponent() {
           your registered mobile number. Our delivery partner will contact you
           shortly to arrange parcel pickup.
         </p>
+        <div className="flex justify-center pt-8 text-center">
+          <button
+            onClick={() => {
+              router.push("/");
+              resetAllStores();
+            }}
+            className={`pryde-next-btn rounded-lg bg-black px-6 py-2 text-white hover:bg-gray-800`}
+          >
+            Back to Home
+          </button>
+        </div>
       </div>
     </div>
   );

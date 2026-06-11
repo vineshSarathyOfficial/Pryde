@@ -172,7 +172,7 @@ export default function PackageContentComponent({
   const renderContentGrid = () => (
     <div
       className={`${
-        isMobile ? "grid grid-cols-3 gap-2" : "flex flex-wrap gap-4"
+        isMobile ? "grid grid-cols-3 gap-2" : "grid grid-cols-5 gap-3"
       }`}
     >
       {packageContent.map((item) => (
@@ -221,8 +221,8 @@ export default function PackageContentComponent({
             ? `w-full rounded-2xl py-4 text-lg font-semibold text-white shadow-lg transition active:scale-[0.98] ${
                 selectedContent.alt === "Premium" ? "bg-[#F8A023]" : "bg-black"
               } `
-            : `pryde-next-btn rounded-lg bg-black px-6 py-2 text-white hover:bg-gray-800 ${
-                selectedContent ? "" : "hidden"
+            : `pryde-next-btn rounded-lg px-6 py-2 text-white transition active:scale-[0.98] ${
+                selectedContent.alt === "Premium" ? "bg-[#F8A023]" : "bg-black"
               } `
         }`}
       >
@@ -247,36 +247,38 @@ export default function PackageContentComponent({
       </h1>
 
       {/* ONLY THIS SCROLLS */}
-      <div className="mb-4 flex-1 overflow-x-hidden overflow-y-auto rounded-[24px] bg-white p-3 pt-4 shadow-sm">
+      <div
+        className={`mb-4 flex-1 overflow-x-hidden overflow-y-auto rounded-[24px] bg-white p-3 pt-4 ${isMobile ? "shadow-sm" : ""} `}
+      >
         {renderContentGrid()}
       </div>
 
       {premiumOption && (
         <div
-          className="fixed inset-0 z-50 flex items-end bg-black/40 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-end bg-black/40 backdrop-blur-[2px] lg:items-center lg:justify-center"
           onClick={() => {
             setPremiumOption(false);
             setSelectedPremiumOption(null);
           }}
         >
           <div
-            className="fixed right-0 bottom-0 left-0 z-[60] flex max-h-[82dvh] flex-col overflow-hidden rounded-t-[32px] bg-[#FAFAFA] shadow-2xl"
+            className="flex max-h-[82dvh] w-full flex-col overflow-hidden rounded-t-[32px] bg-[#FAFAFA] shadow-2xl lg:max-h-[85vh] lg:max-w-[720px] lg:rounded-[28px]"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* HANDLE */}
-            <div className="flex justify-center pt-3 pb-2">
+            {/* HANDLE (mobile only) */}
+            <div className="flex justify-center pt-3 pb-2 lg:hidden">
               <div className="h-1.5 w-14 rounded-full bg-gray-300" />
             </div>
 
             {/* HEADER */}
-            <div className="px-5 pt-2 pb-4">
+            <div className="px-5 pt-2 pb-4 lg:px-8 lg:pt-6 lg:pb-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-[11px] font-semibold tracking-[1.5px] text-gray-400 uppercase">
                     Premium Delivery
                   </p>
 
-                  <h2 className="mt-1 text-[28px] leading-8 font-bold text-black">
+                  <h2 className="mt-1 text-[28px] leading-8 font-bold text-black lg:text-[30px]">
                     Select Premium Item
                   </h2>
 
@@ -301,11 +303,10 @@ export default function PackageContentComponent({
             </div>
 
             {/* OPTIONS */}
-            <div className="flex-1 overflow-y-auto px-5 pb-4">
-              <div className="grid grid-cols-2 gap-3">
+            <div className="flex-1 overflow-y-auto px-5 pb-4 lg:px-8">
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
                 {premiumOptions.map((option) => {
                   const isSelected = selectedPremiumOption === option.value;
-
                   const Icon = option.Icon;
 
                   return (
@@ -316,15 +317,15 @@ export default function PackageContentComponent({
                       onClick={() => setSelectedPremiumOption(option.value)}
                       className={`relative overflow-hidden rounded-[24px] border p-4 text-left transition-all duration-200 ${
                         isSelected
-                          ? `border-[#B7D4FF] bg-[#EEF4FF]`
-                          : `border-transparent bg-white`
-                      } `}
+                          ? "border-[#B7D4FF] bg-[#EEF4FF]"
+                          : "border-transparent bg-white"
+                      }`}
                     >
                       {/* ICON */}
                       <div
                         className={`flex h-11 w-11 items-center justify-center rounded-2xl ${
-                          isSelected ? `bg-white` : `bg-[#F5F5F5]`
-                        } `}
+                          isSelected ? "bg-white" : "bg-[#F5F5F5]"
+                        }`}
                       >
                         <Icon size={20} className="text-black" />
                       </div>
@@ -337,8 +338,8 @@ export default function PackageContentComponent({
 
                         <div
                           className={`mt-1 text-[12px] leading-5 ${
-                            isSelected ? `text-[#4B6B9A]` : `text-gray-500`
-                          } `}
+                            isSelected ? "text-[#4B6B9A]" : "text-gray-500"
+                          }`}
                         >
                           {option.description}
                         </div>
@@ -357,7 +358,7 @@ export default function PackageContentComponent({
             </div>
 
             {/* CTA */}
-            <div className="bg-[#FAFAFA] px-5 pt-2 pb-5">
+            <div className="bg-[#FAFAFA] px-5 pt-2 pb-5 lg:px-8 lg:pb-6">
               <button
                 type="button"
                 onClick={() => {
@@ -366,7 +367,6 @@ export default function PackageContentComponent({
                       message: "Please select a premium option",
                       type: "error",
                     });
-
                     return;
                   }
 
@@ -376,10 +376,9 @@ export default function PackageContentComponent({
                   });
 
                   setPremiumOption(false);
-
                   onNext();
                 }}
-                className={`w-full rounded-2xl bg-[#F8A023] py-4 text-lg font-semibold text-white shadow-lg transition active:scale-[0.98]`}
+                className="w-full rounded-2xl bg-[#F8A023] py-4 text-lg font-semibold text-white shadow-lg transition active:scale-[0.98]"
               >
                 Next
               </button>
