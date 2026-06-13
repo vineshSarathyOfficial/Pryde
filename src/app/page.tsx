@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { Package } from "lucide-react";
 import Rider from "./assests/gpt/ryder.png";
 import Lady from "./assests/gpt/delivery-perosn.png";
-import Tick from "./assests/tick.svg";
 import Image from "next/image";
 import Pack from "./assests/packl.svg";
 import PackSelected from "./assests/pack-selected.svg";
