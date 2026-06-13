@@ -20,6 +20,7 @@ import { MapLocationDetails } from "./store/useMapLocationStore";
 import { useProfileStore } from "./store/useProfileStore";
 import { checkPincode, extractPostcodeFromString } from "./utils/utils";
 import { showNotification } from "./components/NotificationAlert";
+import RestrictedItem from "./order-details/components/RestrictedItem";
 // import { getSupabaseClient } from '../../lib/supabase';
 
 // Approx polygon for Trichy
@@ -35,6 +36,9 @@ export default function Home() {
   const [isPickupMapOpen, setIsPickupMapOpen] = useState(false);
   const [isDropMapOpen, setIsDropMapOpen] = useState(false);
   const [showLocationSheet, setShowLocationSheet] = useState(false);
+  const [clickedInfo, setClickedInfo] = useState(false);
+  const [orderId, setOrderId] = useState("");
+
   const GOOGLE_MAPS_API_KEY = process.env
     .NEXT_PUBLIC_GOOGLE_MAP_API_KEY as string;
   const {
@@ -136,7 +140,7 @@ export default function Home() {
                   className="h-auto w-[350px] animate-fade-in opacity-80"
                 />
               </div>
-              
+
               {/* Right Lady - Top Right */}
               <div className="absolute top-[-5%] right-8 hidden lg:block">
                 <Image
@@ -213,11 +217,10 @@ export default function Home() {
                   {/* Tab Navigation */}
                   <div className="mb-6 inline-flex w-full gap-3 rounded-2xl bg-gray-50 p-2">
                     <button
-                      className={`flex flex-1 items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-sm font-semibold transition-all ${
-                        activeTab === "send"
-                          ? "bg-black text-white shadow-lg"
-                          : "text-gray-500 hover:bg-gray-100"
-                      }`}
+                      className={`flex flex-1 items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-sm font-semibold transition-all ${activeTab === "send"
+                        ? "bg-black text-white shadow-lg"
+                        : "text-gray-500 hover:bg-gray-100"
+                        }`}
                       onClick={() => setActiveTab("send")}
                     >
                       <Image
@@ -229,11 +232,10 @@ export default function Home() {
                       <span>Send Parcel</span>
                     </button>
                     <button
-                      className={`flex flex-1 items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-sm font-semibold transition-all ${
-                        activeTab === "track"
-                          ? "bg-black text-white shadow-lg"
-                          : "text-gray-500 hover:bg-gray-100"
-                      }`}
+                      className={`flex flex-1 items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-sm font-semibold transition-all ${activeTab === "track"
+                        ? "bg-black text-white shadow-lg"
+                        : "text-gray-500 hover:bg-gray-100"
+                        }`}
                       onClick={() => setActiveTab("track")}
                     >
                       <Image
@@ -317,6 +319,8 @@ export default function Home() {
                           <input
                             type="text"
                             placeholder="Enter Tracking ID"
+                            value={orderId}
+                            onChange={(e) => setOrderId(e.target.value)}
                             className="h-14 w-full rounded-2xl border-2 border-gray-200 bg-gray-50 py-3 pl-12 pr-4 text-base text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-black focus:bg-white"
                           />
                         </div>
@@ -326,14 +330,48 @@ export default function Home() {
                           </p>
                         </div>
                       </div>
-                      <div className="flex justify-center pt-2">
-                        <button className="min-w-[280px] rounded-2xl bg-black px-12 py-3.5 text-base font-semibold text-white shadow-lg transition-all hover:bg-gray-800 hover:shadow-xl active:scale-[0.98]">
+                      <div className="flex justify-center pt-2" >
+                        <button onClick={() => {
+                          if (orderId.length !== 7) {
+                            showNotification({
+                              message: "Please enter a valid tracking ID",
+                              type: "error",
+                            });
+                            return;
+                          }
+                          router.push("/track-order?orderId=" + orderId);
+                        }} className="min-w-[280px] rounded-2xl bg-black px-12 py-3.5 text-base font-semibold text-white shadow-lg transition-all hover:bg-gray-800 hover:shadow-xl active:scale-[0.98]">
                           Track Order
                         </button>
                       </div>
                     </div>
                   )}
                 </div>
+              </div>
+
+              {/* TERMS & CONDITIONS */}
+              <div className="mt-auto pb-4 pt-6 text-center">
+                <p className="text-xs leading-5 text-gray-500">
+                  Read about{" "}
+                  <a
+                    onClick={() => setClickedInfo(true)}
+                    className="font-medium text-black underline underline-offset-2 cursor-pointer"
+                  >
+                    prohibited items
+                  </a>
+                </p>
+
+                <p className="mt-1 text-xs leading-5 text-gray-500">
+                  By continuing, you agree to our{" "}
+                  <a
+                    onClick={() => {
+                      router.push("/terms-and-conditions");
+                    }}
+                    className="font-medium text-black underline underline-offset-2 cursor-pointer"
+                  >
+                    T&Cs
+                  </a>
+                </p>
               </div>
             </div>
           </div>
@@ -359,7 +397,7 @@ export default function Home() {
             apiKey={GOOGLE_MAPS_API_KEY}
             lat={pickUpDetails.latitude}
             lng={pickUpDetails.longitude}
-            // polygons={[chennaiCoords]}
+          // polygons={[chennaiCoords]}
           />
           <MapPopup
             isOpen={isDropMapOpen}
@@ -375,6 +413,41 @@ export default function Home() {
             lng={dropDetails.longitude}
           />
         </>
+      )}
+      {/* PROHIBITED ITEMS MODAL */}
+      {clickedInfo && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+          onClick={() => setClickedInfo(false)}
+        >
+          <div
+            className="relative w-full max-w-[650px] rounded-3xl bg-white p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* CLOSE */}
+            <button
+              onClick={() => setClickedInfo(false)}
+              className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl font-bold transition-all hover:bg-gray-200"
+            >
+              ×
+            </button>
+
+            {/* CONTENT */}
+            <div className="max-h-[80vh] overflow-y-auto pr-2">
+              <RestrictedItem />
+            </div>
+
+            {/* FOOTER */}
+            <div className="mt-6 flex justify-end">
+              <button
+                onClick={() => setClickedInfo(false)}
+                className="rounded-2xl bg-black px-8 py-3 font-semibold text-white transition-all hover:bg-gray-800"
+              >
+                Okay
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

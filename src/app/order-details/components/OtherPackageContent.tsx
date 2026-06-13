@@ -80,33 +80,38 @@ export default function OtherPackageContent({
   }
 
   return (
-    <div className="flex h-full flex-col">
-      <h2 className="mb-4 text-xl font-semibold">Choose Package Content</h2>
-      <div className="flex flex-wrap gap-4">
-        <PackageImageComponent
-          key={selectedContent?.alt}
-          src={selectedContent?.src}
-          alt={selectedContent?.alt}
-          text={selectedContent?.text}
-          selectedPackage={selectedContent}
-          onClick={() => setSelectedContent(selectedContent)}
-        />
-      </div>
-      <h2 className="mt-4 mb-4 text-xl font-semibold">
-        Other (Please Specify)
-      </h2>
-      <div className="relative mb-8 flex flex-wrap gap-4">
-        {/* <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">₹</span> */}
-        <input
-          type="text"
-          onChange={(e) => setOtherPackage(e.target.value)}
-          value={otherPackage}
-          placeholder="Specify package Content"
-          className="pryde-other-input"
-        />
+    <div className="flex h-full flex-col overflow-hidden px-6 py-6">
+      <div className={`flex-1 overflow-hidden pb-4 ${isMobile ? "overflow-y-auto" : ""}`}>
+        <div className="mb-6">
+          <h2 className="text-xl font-bold text-black">Choose Package Content</h2>
+          <p className="mt-1.5 text-sm text-gray-500">Specify what you are shipping</p>
+        </div>
+        <div className="flex flex-wrap gap-4">
+          <PackageImageComponent
+            key={selectedContent?.alt}
+            src={selectedContent?.src}
+            alt={selectedContent?.alt}
+            text={selectedContent?.text}
+            selectedPackage={selectedContent}
+            onClick={() => setSelectedContent(selectedContent)}
+          />
+        </div>
+        <h2 className="mt-4 mb-4 text-xl font-bold text-black">
+          Other (Please Specify)
+        </h2>
+        <div className="relative mb-8 flex flex-wrap gap-4">
+          {/* <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">₹</span> */}
+          <input
+            type="text"
+            onChange={(e) => setOtherPackage(e.target.value)}
+            value={otherPackage}
+            placeholder="Specify package Content"
+            className="pryde-other-input"
+          />
+        </div>
       </div>
 
-      <div className="mt-auto flex justify-end pt-8">
+      <div className="mt-auto flex justify-end pt-4">
         <button
           onClick={handleNext}
           className={`pryde-next-btn rounded-lg bg-black px-6 py-2 text-white hover:bg-gray-800 ${otherPackage ? "" : "hidden"}`}

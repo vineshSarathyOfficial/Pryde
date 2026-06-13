@@ -30,10 +30,10 @@ const RestrictedItem = ({
   const isMobile = useMobileCheck();
   return (
     <div className={`${isMobile ? "h-full p-4" : "h-full"} flex flex-col`}>
-      <h2 className={`${isMobile ? "text-2xl" : "text-xl"} mb-4 font-bold`}>
+      <h2 className={`${isMobile ? "text-2xl" : "text-xl"} mb-4 font-bold text-black`}>
         Restricted Items
       </h2>
-      <div className="grid grid-cols-2 gap-4">
+      <div className={isMobile ? "grid grid-cols-2 gap-2" : "grid grid-cols-3 gap-4"}>
         {RESTRICTED_ITEMS_TEXT.map((item, index) => (
           <div
             key={index}

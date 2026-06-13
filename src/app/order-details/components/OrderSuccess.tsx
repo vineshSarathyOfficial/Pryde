@@ -62,7 +62,7 @@ export default function OrderSuccessComponent() {
 
   return (
     <div className="flex h-full flex-col text-center">
-      <h2 className="mb-4 text-xl font-semibold">Booked Successfully</h2>
+      <h2 className="mb-4 text-xl font-bold text-black">Booked Successfully</h2>
       <div className="mb-4 flex flex-wrap justify-center gap-4">
         <Image src={Success} alt="Success" />
       </div>

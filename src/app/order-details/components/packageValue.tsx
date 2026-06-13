@@ -88,8 +88,8 @@ export default function PackageValueComponent({
 
   // DESKTOP
   return (
-    <div className="flex h-full flex-col">
-      <h2 className="mb-4 text-xl font-semibold">Your Package Content</h2>
+    <div className="flex h-full flex-col overflow-hidden px-6 py-4">
+      <h1 className="mb-3 text-xl font-bold text-black">Your Package Content</h1>
 
       <div className="flex flex-wrap gap-4">
         <PackageImageComponent
@@ -104,10 +104,10 @@ export default function PackageValueComponent({
         />
       </div>
 
-      <h2 className="mt-4 mb-4 text-xl font-semibold">Package Value</h2>
+      <h1 className="mt-4 mb-3 text-xl font-bold text-black">Package Value</h1>
 
       {/* INPUT */}
-      <div className="relative mb-8 max-w-md">
+      <div className="relative mb-4 max-w-md">
         {/* RUPEE */}
         <div className="absolute top-1/2 left-4 z-10 -translate-y-1/2 text-lg font-semibold text-gray-500">
           ₹
@@ -123,7 +123,7 @@ export default function PackageValueComponent({
         />
       </div>
 
-      <div className="mt-auto flex justify-end pt-8">
+      <div className="mt-auto flex justify-end pt-3">
         <button
           onClick={onNext}
           className={`pryde-next-btn rounded-lg bg-black px-6 py-2 text-white hover:bg-gray-800 ${

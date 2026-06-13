@@ -190,7 +190,7 @@ export default function PackageDimensionComponent({
       className={`flex flex-col ${isMobile ? "h-[calc(100vh-180px)] p-4" : "h-full"}`}
     >
       <div className="overflow-y-auto">
-        <h2 className={`${isMobile ? "text-2xl" : "text-xl"} mb-1 font-bold`}>
+        <h2 className={`${isMobile ? "text-2xl" : "text-xl"} mb-1 font-bold text-black`}>
           Package Dimensions
         </h2>
 
@@ -208,7 +208,7 @@ export default function PackageDimensionComponent({
           <span className="text-sm text-red-500">{errors.ftInch}</span>
         )}
 
-        <h2 className={`${isMobile ? "text-2xl" : "text-xl"} mb-1 font-bold`}>
+        <h2 className={`${isMobile ? "text-2xl" : "text-xl"} mb-1 font-bold text-black`}>
           Enter Package Weight
         </h2>
         {renderWeightInput()}

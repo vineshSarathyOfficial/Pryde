@@ -34,20 +34,20 @@ export default function PromoCode({
       className={`${
         isMobile
           ? "flex h-[calc(100dvh-80px)] flex-col overflow-hidden bg-white"
-          : "flex h-full flex-col overflow-hidden bg-white"
+          : "flex h-full flex-col overflow-hidden bg-white px-6 py-6"
       }`}
     >
       {/* SCROLLABLE CONTENT */}
       <div
-        className={`flex-1 overflow-x-hidden overflow-y-auto ${
-          isMobile ? "p-4" : ""
+        className={`flex-1 overflow-hidden ${
+          isMobile ? "overflow-y-auto p-4" : ""
         }`}
       >
         {/* TITLE */}
         <h2
           className={`${
-            isMobile ? "mb-6 text-2xl" : "mb-6 text-3xl"
-          } font-bold`}
+            isMobile ? "mb-6 text-2xl" : "mb-3 text-xl"
+          } font-bold text-black`}
         >
           Select Promo Code
         </h2>
@@ -55,7 +55,7 @@ export default function PromoCode({
         {/* SUBTITLE */}
         <p
           className={`${
-            isMobile ? "mb-6 text-sm" : "mb-8 text-base"
+            isMobile ? "mb-6 text-sm" : "mb-4 text-sm"
           } text-gray-500`}
         >
           Choose one of the available offers below to save more on your
@@ -161,7 +161,7 @@ export default function PromoCode({
         className={`shrink-0 ${
           isMobile
             ? `border-t border-gray-100 bg-white p-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]`
-            : `mt-6 flex justify-end border-t border-gray-100 pt-5`
+            : `mt-4 flex justify-end border-t border-gray-100 pt-4`
         }`}
       >
         <button

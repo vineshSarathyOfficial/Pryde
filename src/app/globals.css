@@ -443,6 +443,27 @@ h3 {
   font-weight: 600;
 }
 
+/* Desktop PackageContent grid — shrink all child elements proportionally */
+.desktop-content-grid .package-image {
+  height: 90px;
+  width: 90px;
+}
+
+.desktop-content-grid .pryde-product-image {
+  max-height: 70px !important;
+  max-width: 70px !important;
+}
+
+.desktop-content-grid .package-title-text {
+  font-size: 12px;
+  width: 90px;
+  margin-top: 4px;
+}
+
+.desktop-content-grid > div > div {
+  max-width: 110px; 
+}
+
 .package-text {
   font-size: 18px;
   font-weight: 500;

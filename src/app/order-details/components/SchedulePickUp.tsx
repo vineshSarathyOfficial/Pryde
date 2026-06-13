@@ -189,20 +189,20 @@ export default function SchedulePickUpComponent({
   }
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col overflow-hidden px-6 py-4">
       {/* TITLE */}
-      <h2 className="mb-2 text-xl font-semibold">Schedule your Pickup</h2>
+      <h1  className="mb-2 text-xl font-bold text-black">Schedule your Pickup</h1>
 
       {/* CALENDAR */}
-      <div className="mb-8 flex flex-wrap gap-4">
+      <div className="mb-4 flex flex-wrap gap-4">
         <Calendar selectedDate={selectedDate} onDateChange={setSelectedDate} />
       </div>
 
       {/* ADDITIONAL OPTION */}
-      <h1 className="mt-8 mb-4 text-xl font-semibold">Additional option</h1>
+      <h1 className="mb-3 text-base font-semibold">Additional option</h1>
 
       {/* COVER TOP SECTION */}
-      <div className="mb-6 flex items-stretch gap-4">
+      <div className="mb-3 flex items-stretch gap-4">
         {/* MAIN COVER BUTTON */}
         <button
           className={`flex flex-1 items-center gap-2 rounded-2xl border text-left transition-all ${
@@ -213,11 +213,11 @@ export default function SchedulePickUpComponent({
           onClick={() => setNeedCover(!needCover)}
         >
           {/* IMAGE FIX */}
-          <div className="flex h-[72px] w-[72px] min-w-[72px] items-center justify-center rounded-xl">
+          <div className="flex h-[52px] w-[52px] min-w-[52px] items-center justify-center rounded-xl">
             <Image
               src={Cover}
               alt="cover"
-              className="h-[54px] w-[54px] object-contain"
+              className="h-[38px] w-[38px] object-contain"
               unoptimized
             />
           </div>
@@ -228,26 +228,26 @@ export default function SchedulePickUpComponent({
               needCover ? "text-black" : "text-gray-800"
             }`}
           >
-            <span className="text-[16px] leading-5 font-bold">
+            <span className="text-[14px] leading-5 font-bold">
               Add Envelope Cover
             </span>
 
-            <span className="mt-1 text-[13px] leading-5 text-gray-500">
-              Get protective envelope cover at just{" "}
-              <strong className="text-black">₹{coverPrice}</strong> only
+            <span className="mt-0.5 text-[12px] leading-4 text-gray-500">
+              Protective cover at just{" "}
+              <strong className="text-black">₹{coverPrice}</strong>
             </span>
           </span>
         </button>
 
         {/* SELECTED COVER IMAGE */}
         {needCover && (
-          <div className="flex h-[96px] w-[96px] min-w-[96px] items-center justify-center rounded-2xl border border-blue-300 bg-blue-50">
+          <div className="flex h-[72px] w-[72px] min-w-[72px] items-center justify-center rounded-2xl border border-blue-300 bg-blue-50">
             {coverOptions.map(
               (item) =>
                 item.selected && (
                   <Image
                     key={item.label}
-                    className="h-[68px] w-[68px] object-contain"
+                    className="h-[50px] w-[50px] object-contain"
                     src={
                       item.label === "Office Envelope"
                         ? OfficeEnvelope
@@ -265,11 +265,11 @@ export default function SchedulePickUpComponent({
 
       {/* COVER OPTIONS */}
       {needCover && (
-        <div className="mb-8 flex flex-wrap gap-3">
+        <div className="mb-3 flex flex-wrap gap-2">
           {coverOptions.map((item) => (
             <button
               key={item.label}
-              className={`rounded-xl border px-4 py-3 text-left transition-all ${
+              className={`rounded-xl border px-3 py-2 text-left transition-all ${
                 item.selected
                   ? `border-blue-300 bg-blue-50`
                   : `border-gray-200 bg-[#F8F8F8]`
@@ -284,11 +284,11 @@ export default function SchedulePickUpComponent({
               }}
             >
               <span className="flex flex-col">
-                <span className="text-[14px] font-bold text-black">
+                <span className="text-[13px] font-bold text-black">
                   {item.label}
                 </span>
 
-                <span className="mt-1 text-[12px] text-gray-500">
+                <span className="mt-0.5 text-[11px] text-gray-500">
                   {item.subLabel}
                 </span>
               </span>
@@ -298,7 +298,7 @@ export default function SchedulePickUpComponent({
       )}
 
       {/* FOOTER */}
-      <div className="mt-auto flex justify-end pt-8">
+      <div className="mt-auto flex justify-end pt-3">
         <button
           onClick={onNext}
           className={`pryde-next-btn rounded-lg bg-black px-6 py-2 text-white hover:bg-gray-800 ${

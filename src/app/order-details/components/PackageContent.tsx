@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { PackageImageComponent } from "../../components/PackageImageComponent";
 
 import Books from "../../assests/package-contnet/books.png";
@@ -168,11 +169,11 @@ export default function PackageContentComponent({
     },
   ];
 
-  // GRID
+  // GRID — same PackageImageComponent for both mobile and desktop
   const renderContentGrid = () => (
     <div
       className={`${
-        isMobile ? "grid grid-cols-3 gap-2" : "grid grid-cols-5 gap-3"
+        isMobile ? "grid grid-cols-3 gap-2" : "grid grid-cols-5 gap-2"
       }`}
     >
       {packageContent.map((item) => (
@@ -195,7 +196,7 @@ export default function PackageContentComponent({
       className={`${
         isMobile
           ? "border-t border-gray-100 bg-[#F6F7F9] pt-3 pb-2"
-          : "mt-auto flex justify-end pt-8"
+          : "mt-auto flex justify-end pt-3"
       }`}
     >
       <button
@@ -234,21 +235,27 @@ export default function PackageContentComponent({
   return (
     <div
       className={`${
-        isMobile ? "h-[calc(100dvh-80px)] bg-[#F6F7F9] p-4" : "h-full"
+        isMobile ? "h-[calc(100dvh-80px)] bg-[#F6F7F9] p-4" : "h-full px-6 py-4"
       } flex flex-col overflow-hidden`}
     >
       {/* TITLE */}
-      <h1
-        className={`${
-          isMobile ? "mb-5 text-2xl" : "mb-6 text-xl"
-        } shrink-0 font-bold`}
-      >
-        Select Package Content
-      </h1>
+      <div className={`${isMobile ? "mb-5" : "mb-3"} shrink-0`}>
+        <h1
+          className={`${
+            isMobile ? "text-2xl" : "text-xl"
+          } font-bold text-black`}
+        >
+          Select Package Content
+        </h1>
+      </div>
 
-      {/* ONLY THIS SCROLLS */}
+      {/* GRID */}
       <div
-        className={`mb-4 flex-1 overflow-x-hidden overflow-y-auto rounded-[24px] bg-white p-3 pt-4 ${isMobile ? "shadow-sm" : ""} `}
+        className={`mb-3 flex-1 overflow-hidden ${
+          isMobile
+            ? "overflow-y-auto rounded-[24px] bg-white p-3 pt-4 shadow-sm"
+            : "desktop-content-grid p-4"
+        }`}
       >
         {renderContentGrid()}
       </div>

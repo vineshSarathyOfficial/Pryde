@@ -223,7 +223,7 @@ export default function Navbar() {
                   </>
                 ) : (
                   <button
-                    onClick={() => setIsLoginPopupOpen(true)}
+                    onClick={() => router.push('/user-login')}
                     className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold text-black transition-all duration-200 hover:bg-[#F7F7F7]"
                   >
                     Login

@@ -410,22 +410,30 @@ export default function OrderDetails() {
         </>
       )}
       <div
-        className={`${proceedToPay || restrictedItem ? "" : "m-h-[550px] grid grid-cols-1 md:grid-cols-5"} ${!isMobile ? "overflow-hidden" : ""}`}
+        className={`${
+          isMobile
+            ? proceedToPay || restrictedItem
+              ? ""
+              : "grid grid-cols-1"
+            : restrictedItem || proceedToPay
+            ? "grid grid-cols-1 min-h-[600px] h-[600px]  overflow-hidden "
+            : "grid grid-cols-1 md:grid-cols-5 min-h-[600px] h-[600px]  overflow-hidden "
+        }`}
       >
         {proceedToPay || restrictedItem ? null : (
-          <div className="col-span-2 hidden items-center justify-center bg-white md:flex lg:flex">
-            <Image src={Rider} alt="Rider" className="max-h-[80%]" />
+          <div className={`col-span-2 hidden items-center justify-center bg-white md:flex lg:flex ${isMobile ? "" : "h-full"}`}>
+            <Image src={Rider} alt="Rider" className={`${isMobile ? "max-h-[80%]" : "h-full max-h-none object-contain"}`} />
           </div>
         )}
-        <div className="relative col-span-3 overflow-hidden p-1">
+        <div className={`relative ${isMobile ? "overflow-hidden p-1" : restrictedItem || proceedToPay ? "col-span-1 h-full overflow-hidden bg-white" : "col-span-3 h-full overflow-hidden bg-white"}`}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={step}
               initial={{ x: direction > 0 ? 300 : -300, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: direction > 0 ? -300 : 300, opacity: 0 }}
-              transition={{ duration: 0.4 }}
-              className="relative"
+              transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+              className={`relative ${isMobile ? "" : "h-full"}`}
             >
               {proceedToPay ? <OrderSuccessComponent /> : steps[step]}
             </motion.div>

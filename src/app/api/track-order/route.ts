@@ -83,7 +83,17 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       success: true,
-      data: { steps: trackingSteps },
+      data: {
+        steps: trackingSteps,
+        orderInfo: {
+          id: order.id,
+          package_type: order.package_type,
+          sender_address: order.sender_address,
+          receiver_address: order.receiver_address,
+          created_at: formatDate(order.created_at),
+          status: order.status,
+        },
+      },
     });
   } catch (err: any) {
     console.error("Track steps error:", err);

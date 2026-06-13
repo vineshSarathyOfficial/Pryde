@@ -80,7 +80,7 @@ export default function PackageComponent({
       className={`${
         isMobile
           ? "grid grid-cols-3 gap-2 rounded-[24px] bg-white p-3 shadow-sm"
-          : "grid max-w-5xl grid-cols-4 gap-2 p-4"
+          : "grid max-w-5xl grid-cols-4 gap-2 p-2"
       }`}
     >
       {packageType.map((item) => (
@@ -101,7 +101,7 @@ export default function PackageComponent({
   const renderNextButton = () => (
     <div
       className={`${
-        isMobile ? "sticky bottom-0 pt-3 pb-2" : "mt-auto flex justify-end pt-8"
+        isMobile ? "sticky bottom-0 pt-3 pb-2" : "mt-auto flex justify-end pt-3"
       }`}
     >
       <button
@@ -136,30 +136,24 @@ export default function PackageComponent({
       className={`${
         isMobile
           ? "min-h-[calc(100dvh-80px)] bg-[#F6F7F9] p-4"
-          : "h-full px-6 py-5"
+          : "h-full px-6 py-4"
       } flex flex-col overflow-hidden`}
     >
       {/* CONTENT */}
       <div
-        className={`flex-1 overflow-x-hidden overflow-y-auto ${
-          isMobile ? "pb-24" : "pb-6"
+        className={`flex-1 overflow-hidden ${
+          isMobile ? "overflow-y-auto pb-24" : "pb-2"
         }`}
       >
         {/* TITLE */}
-        <div className={`${isMobile ? "mb-4" : "mb-8"}`}>
+        <div className={`${isMobile ? "mb-4" : "mb-3"}`}>
           <h1
             className={`${
-              isMobile ? "text-2xl" : "text-3xl"
+              isMobile ? "text-2xl" : "text-xl"
             } font-bold text-black`}
           >
             Select Packaging Type
           </h1>
-
-          {!isMobile && (
-            <p className="mt-2 text-sm text-gray-500">
-              Choose the package category that best matches your item
-            </p>
-          )}
         </div>
 
         {/* GRID */}
