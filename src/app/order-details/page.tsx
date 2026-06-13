@@ -416,8 +416,8 @@ export default function OrderDetails() {
               ? ""
               : "grid grid-cols-1"
             : restrictedItem || proceedToPay
-            ? "grid grid-cols-1 min-h-[600px] h-[600px]  overflow-hidden "
-            : "grid grid-cols-1 md:grid-cols-5 min-h-[600px] h-[600px]  overflow-hidden "
+            ? "grid h-[600px] min-h-[600px] grid-cols-1  overflow-hidden "
+            : "grid h-[600px] min-h-[600px] grid-cols-1 overflow-hidden  md:grid-cols-5 "
         }`}
       >
         {proceedToPay || restrictedItem ? null : (

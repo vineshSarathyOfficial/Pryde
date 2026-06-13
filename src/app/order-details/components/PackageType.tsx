@@ -115,7 +115,7 @@ export default function PackageTypeComponent({
   // ─── MOBILE ──────────────────────────────────────────
   if (isMobile) {
     return (
-      <div className="min-h-[calc(100dvh-80px)] bg-[#F7F7F7] p-4 flex flex-col overflow-hidden">
+      <div className="flex min-h-[calc(100dvh-80px)] flex-col overflow-hidden bg-[#F7F7F7] p-4">
         <div className="flex-1 overflow-y-auto">
           <div className="mb-4">
             <h1 className="text-2xl font-bold">Packaging Type</h1>
@@ -132,7 +132,7 @@ export default function PackageTypeComponent({
             />
           </div>
 
-          <h1 className="text-2xl mt-4 mb-4 font-bold">Choose Package Weight</h1>
+          <h1 className="mt-4 mb-4 text-2xl font-bold">Choose Package Weight</h1>
           <div className="mb-4 flex w-fit flex-wrap gap-4 rounded-[24px] bg-white p-3 text-center shadow-sm">
             {optionAvailable.map((key) => {
               const { heading, content } =
@@ -219,7 +219,7 @@ export default function PackageTypeComponent({
         </div>
 
         {/* WEIGHT HEADING */}
-        <p className="mb-3 text-sm font-semibold text-gray-500 uppercase tracking-wide">
+        <p className="mb-3 text-sm font-semibold tracking-wide text-gray-500 uppercase">
           Choose Package Weight
         </p>
 
@@ -259,7 +259,7 @@ export default function PackageTypeComponent({
                   </div>
 
                   <div className="text-left">
-                    <p className="text-base font-bold leading-none">{content} kg</p>
+                    <p className="text-base leading-none font-bold">{content} kg</p>
                     <p className={`mt-1 text-[11px] font-medium ${isSelected ? "text-white/60" : "text-gray-400"}`}>
                       Weight range
                     </p>

@@ -116,7 +116,7 @@ export default function BusinessDelivery() {
 
   // DESKTOP VIEW
   return (
-    <div className="min-h-screen bg-[#F9FAFB] text-gray-900 selection:bg-black selection:text-white flex flex-col justify-center">
+    <div className="flex min-h-screen flex-col justify-center bg-[#F9FAFB] text-gray-900 selection:bg-black selection:text-white">
       {/* Top Navbar */}
       <header className="w-full border-b border-gray-200 bg-white">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
@@ -147,10 +147,10 @@ export default function BusinessDelivery() {
       </header>
 
       {/* Main Container */}
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-16 lg:px-8 flex items-center">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-5 w-full">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 items-center px-6 py-16 lg:px-8">
+        <div className="grid w-full grid-cols-1 gap-12 lg:grid-cols-5">
           {/* Left Column: Hero/Info */}
-          <div className="lg:col-span-2 flex flex-col justify-between h-full py-2">
+          <div className="flex h-full flex-col justify-between py-2 lg:col-span-2">
             <div>
               <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-black shadow-lg">
                 <Building2 className="text-white" size={38} />
@@ -160,21 +160,21 @@ export default function BusinessDelivery() {
                 Enterprise Solutions
               </span>
               
-              <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-black leading-tight">
+              <h1 className="mt-4 text-4xl leading-tight font-extrabold tracking-tight text-black">
                 Business
                 <br />
                 Delivery Solutions
               </h1>
               
-              <p className="mt-4 text-base leading-7 text-gray-500 text-justify">
+              <p className="mt-4 text-justify text-base leading-7 text-gray-500">
                 Reliable and scalable delivery solutions for businesses, retailers, and enterprises across the city. Partner with Pryde for bulk parcel services, dedicated support, and automated tracking.
               </p>
             </div>
 
-            <div className="hidden lg:block mt-8">
+            <div className="mt-8 hidden lg:block">
               <button
                 onClick={() => router.back()}
-                className="w-full rounded-2xl bg-black py-4 px-6 text-sm font-bold text-white shadow-lg shadow-black/10 transition-all hover:bg-gray-800 hover:shadow-black/20 active:scale-[0.98]"
+                className="w-full rounded-2xl bg-black px-6 py-4 text-sm font-bold text-white shadow-lg shadow-black/10 transition-all hover:bg-gray-800 hover:shadow-black/20 active:scale-[0.98]"
               >
                 Go Back
               </button>
@@ -182,9 +182,9 @@ export default function BusinessDelivery() {
           </div>
 
           {/* Right Column: Contact Cards */}
-          <div className="lg:col-span-3 flex flex-col justify-center space-y-6">
+          <div className="flex flex-col justify-center space-y-6 lg:col-span-3">
             <div className="rounded-3xl border border-gray-100 bg-white p-8 shadow-sm">
-              <h2 className="text-lg font-bold text-black mb-2">Get in touch</h2>
+              <h2 className="mb-2 text-lg font-bold text-black">Get in touch</h2>
               <p className="text-sm text-gray-500">Reach out to our corporate business team through the channels below to discuss custom delivery partnerships.</p>
             </div>
 
@@ -192,14 +192,14 @@ export default function BusinessDelivery() {
               {/* CALL */}
               <a
                 href="tel:+919000090000"
-                className="group flex items-center gap-5 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md hover:border-black/10"
+                className="group flex items-center gap-5 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:border-black/10 hover:shadow-md"
               >
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-black text-white group-hover:scale-105 transition-transform duration-300">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-black text-white transition-transform duration-300 group-hover:scale-105">
                   <Phone size={28} />
                 </div>
 
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">Call Us</p>
+                  <p className="text-xs font-semibold tracking-wider text-gray-400 uppercase">Call Us</p>
                   <h3 className="mt-1 text-xl font-extrabold text-black group-hover:text-neutral-800">
                     +91 90000 90000
                   </h3>
@@ -209,15 +209,15 @@ export default function BusinessDelivery() {
               {/* EMAIL */}
               <a
                 href="mailto:business@pryde.co.in"
-                className="group flex items-center gap-5 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md hover:border-black/10"
+                className="group flex items-center gap-5 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:border-black/10 hover:shadow-md"
               >
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-black text-white group-hover:scale-105 transition-transform duration-300">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-black text-white transition-transform duration-300 group-hover:scale-105">
                   <Mail size={28} />
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">Mail Us</p>
-                  <h3 className="mt-1 text-xl font-extrabold text-black group-hover:text-neutral-800 truncate">
+                  <p className="text-xs font-semibold tracking-wider text-gray-400 uppercase">Mail Us</p>
+                  <h3 className="mt-1 truncate text-xl font-extrabold text-black group-hover:text-neutral-800">
                     business@pryde.co.in
                   </h3>
                 </div>
@@ -225,7 +225,7 @@ export default function BusinessDelivery() {
             </div>
 
             {/* Mobile/Tablet Back Button */}
-            <div className="lg:hidden mt-4">
+            <div className="mt-4 lg:hidden">
               <button
                 onClick={() => router.back()}
                 className="w-full rounded-2xl bg-black py-4 text-center text-sm font-bold text-white"

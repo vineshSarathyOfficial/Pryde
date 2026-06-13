@@ -11,7 +11,6 @@ import {
   Truck,
   CheckCircle,
   XCircle,
-  ArrowLeft,
 } from "lucide-react";
 import { useProfileStore } from "../store/useProfileStore";
 import { getOrderList } from "../services/orderService";
@@ -163,7 +162,7 @@ export default function YourOrdersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] text-gray-900 selection:bg-black selection:text-white pb-12">
+    <div className="min-h-screen bg-[#F9FAFB] pb-12 text-gray-900 selection:bg-black selection:text-white">
       {/* Top Navbar
       // <header className="sticky top-0 z-40 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md">
       //   <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
@@ -185,14 +184,14 @@ export default function YourOrdersPage() {
       <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
 
         {/* Page Header */}
-        <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-3xl font-extrabold text-black tracking-tight">Your Deliveries</h1>
-            <p className="text-sm text-gray-500 mt-1">Manage and track your active and past city shipments</p>
+            <h1 className="text-3xl font-extrabold tracking-tight text-black">Your Deliveries</h1>
+            <p className="mt-1 text-sm text-gray-500">Manage and track your active and past city shipments</p>
           </div>
 
           {/* Premium Pill Tabs */}
-          <div className="inline-flex rounded-2xl bg-gray-200/60 p-1.5 self-start md:self-auto">
+          <div className="inline-flex self-start rounded-2xl bg-gray-200/60 p-1.5 md:self-auto">
             <button
               onClick={() => setActiveTab("current")}
               className={`rounded-xl px-5 py-2 text-sm font-bold transition-all ${activeTab === "current"
@@ -216,17 +215,17 @@ export default function YourOrdersPage() {
 
         {/* Orders List / Empty State */}
         {filteredOrders.length === 0 ? (
-          <div className="rounded-3xl border border-gray-100 bg-white p-12 text-center shadow-sm flex flex-col items-center max-w-lg mx-auto mt-8">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-50 mb-4 text-gray-400">
+          <div className="mx-auto mt-8 flex max-w-lg flex-col items-center rounded-3xl border border-gray-100 bg-white p-12 text-center shadow-sm">
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-50 text-gray-400">
               <Package size={32} />
             </div>
             <h3 className="text-lg font-bold text-black">No deliveries found</h3>
-            <p className="text-sm text-gray-500 mt-1.5 max-w-xs">
+            <p className="mt-1.5 max-w-xs text-sm text-gray-500">
               You do not have any {activeTab === "current" ? "active" : "past"} shipments booked.
             </p>
             <Link
               href="/"
-              className="mt-6 rounded-2xl bg-black px-6 py-3 text-sm font-bold text-white transition-all hover:bg-gray-800 shadow-md active:scale-[0.98]"
+              className="mt-6 rounded-2xl bg-black px-6 py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-gray-800 active:scale-[0.98]"
             >
               Book a Shipment
             </Link>
@@ -251,14 +250,14 @@ export default function YourOrdersPage() {
               return (
                 <div
                   key={order.id}
-                  className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md hover:border-black/5"
+                  className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:border-black/5 hover:shadow-md"
                 >
                   {/* Card Header Row */}
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-gray-100 pb-4 mb-4">
+                  <div className="mb-4 flex flex-col justify-between gap-3 border-b border-gray-100 pb-4 md:flex-row md:items-center">
                     <div className="flex items-center gap-3">
                       <span className="text-base font-extrabold text-black">#{order.id}</span>
                       <span className="text-xs text-gray-400">•</span>
-                      <span className="text-xs font-semibold text-gray-500 flex items-center gap-1">
+                      <span className="flex items-center gap-1 text-xs font-semibold text-gray-500">
                         <Calendar size={13} /> {pickupDate} at {creationTime}
                       </span>
                     </div>
@@ -272,51 +271,51 @@ export default function YourOrdersPage() {
                   </div>
 
                   {/* Card Body Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-5">
                     {/* Route Details (Cols 1 to 3) */}
-                    <div className="md:col-span-3 pl-6 relative border-l-2 border-dashed border-gray-100 ml-3 space-y-5">
+                    <div className="relative ml-3 space-y-5 border-l-2 border-dashed border-gray-100 pl-6 md:col-span-3">
                       {/* Pickup */}
                       <div className="relative">
-                        <span className="absolute -left-[31px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-green-500 ring-4 ring-green-50" />
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1">
+                        <span className="absolute top-0.5 -left-[31px] flex h-4 w-4 items-center justify-center rounded-full bg-green-500 ring-4 ring-green-50" />
+                        <div className="flex items-center gap-1 text-[10px] font-bold tracking-wider text-gray-400 uppercase">
                           Pickup From
                           <span className="text-gray-500">({order.sender_name})</span>
                         </div>
-                        <p className="text-black text-xs font-semibold mt-1 leading-5 text-justify">
+                        <p className="mt-1 text-justify text-xs leading-5 font-semibold text-black">
                           {order.sender_address}
                         </p>
                       </div>
 
                       {/* Delivery */}
                       <div className="relative">
-                        <span className="absolute -left-[31px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 ring-4 ring-red-50" />
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1">
+                        <span className="absolute top-0.5 -left-[31px] flex h-4 w-4 items-center justify-center rounded-full bg-red-500 ring-4 ring-red-50" />
+                        <div className="flex items-center gap-1 text-[10px] font-bold tracking-wider text-gray-400 uppercase">
                           Deliver To
                           <span className="text-gray-500">({order.receiver_name})</span>
                         </div>
-                        <p className="text-black text-xs font-semibold mt-1 leading-5 text-justify">
+                        <p className="mt-1 text-justify text-xs leading-5 font-semibold text-black">
                           {order.receiver_address}
                         </p>
                       </div>
                     </div>
 
                     {/* Package Information (Cols 4 and 5) */}
-                    <div className="md:col-span-2 bg-gray-50/50 rounded-2xl p-4 flex flex-col justify-center space-y-3.5 border border-gray-100/50">
-                      <div className="flex justify-between items-center text-xs font-semibold text-gray-500">
+                    <div className="flex flex-col justify-center space-y-3.5 rounded-2xl border border-gray-100/50 bg-gray-50/50 p-4 md:col-span-2">
+                      <div className="flex items-center justify-between text-xs font-semibold text-gray-500">
                         <span>Package Type</span>
-                        <span className="text-black font-bold bg-white px-2.5 py-1 rounded-lg border border-gray-100">
+                        <span className="rounded-lg border border-gray-100 bg-white px-2.5 py-1 font-bold text-black">
                           {order.package_type}
                         </span>
                       </div>
-                      <div className="flex justify-between items-center text-xs font-semibold text-gray-500">
+                      <div className="flex items-center justify-between text-xs font-semibold text-gray-500">
                         <span>Declared Value</span>
-                        <span className="text-black font-bold">
+                        <span className="font-bold text-black">
                           ₹{order.package_value || 0}
                         </span>
                       </div>
-                      <div className="flex justify-between items-center text-xs font-semibold text-gray-500">
+                      <div className="flex items-center justify-between text-xs font-semibold text-gray-500">
                         <span>Weight Range</span>
-                        <span className="text-black font-bold">
+                        <span className="font-bold text-black">
                           {order.package_weight_category || "N/A"} kg
                         </span>
                       </div>
@@ -325,17 +324,17 @@ export default function YourOrdersPage() {
 
                   {/* Card Actions Footer */}
                   {order.status !== "cancelled" && order.status !== "delivered" && (
-                    <div className="mt-6 border-t border-gray-100 pt-4 flex flex-col sm:flex-row justify-end gap-3">
+                    <div className="mt-6 flex flex-col justify-end gap-3 border-t border-gray-100 pt-4 sm:flex-row">
                       <Link
                         href={`/track-order?orderId=${order.id}`}
-                        className="w-full sm:w-auto rounded-xl bg-black px-6 py-2.5 text-center text-xs font-bold text-white shadow-md shadow-black/5 hover:bg-gray-800 hover:shadow-lg transition-all active:scale-[0.98]"
+                        className="w-full rounded-xl bg-black px-6 py-2.5 text-center text-xs font-bold text-white shadow-md shadow-black/5 transition-all hover:bg-gray-800 hover:shadow-lg active:scale-[0.98] sm:w-auto"
                       >
                         Track Shipment
                       </Link>
                       {order.status === "yetToPickUp" && (
                         <button
                           onClick={() => handleCancelOrder(order.id)}
-                          className="w-full sm:w-auto rounded-xl border border-gray-200 bg-white px-6 py-2.5 text-xs font-bold text-gray-700 hover:bg-red-50 hover:text-red-700 hover:border-red-100 transition-all active:scale-[0.98]"
+                          className="w-full rounded-xl border border-gray-200 bg-white px-6 py-2.5 text-xs font-bold text-gray-700 transition-all hover:border-red-100 hover:bg-red-50 hover:text-red-700 active:scale-[0.98] sm:w-auto"
                         >
                           Cancel Booking
                         </button>

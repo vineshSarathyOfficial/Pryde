@@ -277,8 +277,8 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
         <div
           className={`${
             inSheet
-              ? "absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-[28px] bg-white shadow-2xl"
-              : "absolute left-0 right-0 top-[calc(100%+10px)] z-50 overflow-hidden rounded-[28px] bg-white shadow-2xl"
+              ? "absolute top-[calc(100%+8px)] right-0 left-0 z-50 rounded-[28px] bg-white shadow-2xl"
+              : "absolute top-[calc(100%+10px)] right-0 left-0 z-50 overflow-hidden rounded-[28px] bg-white shadow-2xl"
           }`}
         >
           {/* SUGGESTION LIST */}
@@ -323,7 +323,7 @@ export const GoogleMapAutoSuggestion: React.FC<Props> = ({
 
                   {/* ADDRESS */}
                   <div className="min-w-0 flex-1">
-                    <p className="line-clamp-2 text-[14px] font-medium leading-5 text-black">
+                    <p className="line-clamp-2 text-[14px] leading-5 font-medium text-black">
                       {s.placePrediction!.text.text}
                     </p>
                   </div>

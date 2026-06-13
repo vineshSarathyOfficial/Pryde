@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { PackageImageComponent } from "../../components/PackageImageComponent";
 
 import Books from "../../assests/package-contnet/books.png";

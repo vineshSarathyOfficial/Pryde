@@ -136,7 +136,7 @@ export default function Home() {
                 <Image
                   src={Rider}
                   alt="Rider"
-                  className="h-auto w-[350px] animate-fade-in opacity-80"
+                  className="animate-fade-in h-auto w-[350px] opacity-80"
                 />
               </div>
 
@@ -145,7 +145,7 @@ export default function Home() {
                 <Image
                   src={Lady}
                   alt="Lady"
-                  className="h-auto w-[350px] animate-fade-in opacity-80"
+                  className="animate-fade-in h-auto w-[350px] opacity-80"
                   priority
                   sizes="(max-width: 1200px) 35vw, 430px"
                 />
@@ -162,14 +162,14 @@ export default function Home() {
                 </div>
 
                 {/* Main Heading */}
-                <h1 className="text-5xl font-bold leading-[1.1] tracking-tight text-black lg:text-6xl">
+                <h1 className="text-5xl leading-[1.1] font-bold tracking-tight text-black lg:text-6xl">
                   Door to Door
                   <br />
                   <span className="text-[#16A34A]">Courier Delivery.</span>
                 </h1>
 
                 {/* Subheading */}
-                <p className="mx-auto text-lg leading-relaxed text-black pb-2">
+                <p className="mx-auto pb-2 text-lg leading-relaxed text-black">
                   Doorstep Pickup, Same-Day Delivery, Safe Secured & On Time Delivery.
                 </p>
 
@@ -314,13 +314,13 @@ export default function Home() {
                           Tracking ID
                         </label>
                         <div className="relative">
-                          <Package className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-orange-500" />
+                          <Package className="absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-orange-500" />
                           <input
                             type="text"
                             placeholder="Enter Tracking ID"
                             value={orderId}
                             onChange={(e) => setOrderId(e.target.value)}
-                            className="h-14 w-full rounded-2xl border-2 border-gray-200 bg-gray-50 py-3 pl-12 pr-4 text-base text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-black focus:bg-white"
+                            className="h-14 w-full rounded-2xl border-2 border-gray-200 bg-gray-50 py-3 pr-4 pl-12 text-base text-gray-900 transition-all outline-none placeholder:text-gray-400 focus:border-black focus:bg-white"
                           />
                         </div>
                         <div className="rounded-xl bg-gray-50 p-3.5">
@@ -349,12 +349,12 @@ export default function Home() {
               </div>
 
               {/* TERMS & CONDITIONS */}
-              <div className="mt-auto pb-4 pt-6 text-center">
+              <div className="mt-auto pt-6 pb-4 text-center">
                 <p className="text-xs leading-5 text-gray-500">
                   Read about{" "}
                   <a
                     onClick={() => setClickedInfo(true)}
-                    className="font-medium text-black underline underline-offset-2 cursor-pointer"
+                    className="cursor-pointer font-medium text-black underline underline-offset-2"
                   >
                     prohibited items
                   </a>
@@ -366,7 +366,7 @@ export default function Home() {
                     onClick={() => {
                       router.push("/terms-and-conditions");
                     }}
-                    className="font-medium text-black underline underline-offset-2 cursor-pointer"
+                    className="cursor-pointer font-medium text-black underline underline-offset-2"
                   >
                     T&Cs
                   </a>
@@ -426,7 +426,7 @@ export default function Home() {
             {/* CLOSE */}
             <button
               onClick={() => setClickedInfo(false)}
-              className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl font-bold transition-all hover:bg-gray-200"
+              className="absolute top-5 right-5 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl font-bold transition-all hover:bg-gray-200"
             >
               ×
             </button>

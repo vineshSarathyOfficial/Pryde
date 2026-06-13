@@ -200,8 +200,8 @@ return (
             onClick={onClose}
             className="
               absolute
-              right-5
               top-5
+              right-5
               z-10
 
               flex
@@ -262,8 +262,8 @@ return (
             }}
             className="
               absolute
-              bottom-5
               right-5
+              bottom-5
 
               z-10
 
@@ -325,7 +325,7 @@ return (
                 p-5
               "
             >
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-black-400">
+              <p className="text-black-400 mb-2 text-xs font-semibold tracking-wide uppercase">
                 Selected Address
               </p>
 

@@ -108,14 +108,14 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
           {/* HERO SECTION */}
           <div 
             className={`-mx-4 -mt-4 mb-4 overflow-hidden bg-[#F4FBF6] px-4 py-4 transition-all duration-700 ease-out ${
-              isHeroCollapsed ? 'max-h-0 opacity-0 -translate-y-8' : 'max-h-[500px] opacity-100 translate-y-0'
+              isHeroCollapsed ? 'max-h-0 -translate-y-8 opacity-0' : 'max-h-[500px] translate-y-0 opacity-100'
             }`}
           >
             <div className="mb-4 inline-flex rounded-full border border-[#16A34A] px-4 py-2 text-[10px] font-semibold text-[#16A34A]">
               CHENNAI&apos;s MOST AFFORDABLE
             </div>
 
-            <h1 className="text-[38px] font-bold leading-[1.05] tracking-[-1px] text-black">
+            <h1 className="text-[38px] leading-[1.05] font-bold tracking-[-1px] text-black">
               Door to Door
               <br />
               <span className="text-[#16A34A]">Courier Delivery.</span>
@@ -203,12 +203,12 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
                 </p>
 
                 <div className="relative">
-                  <Package className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-orange-500" />
+                  <Package className="absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-orange-500" />
 
                   <input
                     type="text"
                     placeholder="Enter Tracking ID"
-                    className="h-[56px] w-full rounded-2xl border border-gray-200 bg-[#F7F7F7] py-3 pl-12 pr-4 text-gray-900 outline-none placeholder:text-gray-400 focus:border-black focus:bg-white"
+                    className="h-[56px] w-full rounded-2xl border border-gray-200 bg-[#F7F7F7] py-3 pr-4 pl-12 text-gray-900 outline-none placeholder:text-gray-400 focus:border-black focus:bg-white"
                     onChange={(e) => setOrderId(e.target.value)}
                     value={orderId}
                   />
@@ -228,9 +228,9 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
         </div>
 
         {/* FIXED CTA BUTTON AT BOTTOM */}
-        <div className="flex-shrink-0 border-t border-gray-100 bg-white px-4 pb-4 pt-2">
+        <div className="flex-shrink-0 border-t border-gray-100 bg-white px-4 pt-2 pb-4">
           {/* TERMS & CONDITIONS */}
-          <div className="mt-auto pb-4 pt-6 text-center">
+          <div className="mt-auto pt-6 pb-4 text-center">
             <p className="text-xs leading-5 text-gray-500">
               Read about{" "}
               <a
@@ -294,7 +294,7 @@ export const MobileHomePage: React.FC<MobileHomePageProps> = ({
               {/* CLOSE */}
               <button
                 onClick={() => setClickedInfo(false)}
-                className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl font-bold transition-all hover:bg-gray-200"
+                className="absolute top-5 right-5 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl font-bold transition-all hover:bg-gray-200"
               >
                 ×
               </button>

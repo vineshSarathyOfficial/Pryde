@@ -298,10 +298,10 @@ export default function TermsPage() {
 
               {/* Table of Contents */}
               <div className="hidden lg:block">
-                <p className="mb-3 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                <p className="mb-3 text-[11px] font-bold tracking-wider text-gray-400 uppercase">
                   Table of Contents
                 </p>
-                <nav className="flex max-h-[40vh] flex-col gap-1 overflow-y-auto pr-2 scrollbar-thin">
+                <nav className="flex max-h-[40vh] scrollbar-thin flex-col gap-1 overflow-y-auto pr-2">
                   {sections.map((sec) => (
                     <button
                       key={sec.title}
@@ -311,7 +311,7 @@ export default function TermsPage() {
                           el.scrollIntoView({ behavior: "smooth", block: "center" });
                         }
                       }}
-                      className="block w-full truncate text-left text-xs font-semibold text-gray-500 transition-colors hover:text-black hover:bg-gray-100/50 py-1.5 px-2 rounded-lg"
+                      className="block w-full truncate rounded-lg px-2 py-1.5 text-left text-xs font-semibold text-gray-500 transition-colors hover:bg-gray-100/50 hover:text-black"
                     >
                       {sec.title}
                     </button>
@@ -323,7 +323,7 @@ export default function TermsPage() {
               <div className="hidden lg:block">
                 <button
                   onClick={() => router.back()}
-                  className="w-full rounded-2xl bg-black py-4 px-6 text-sm font-bold text-white shadow-lg shadow-black/10 transition-all hover:bg-gray-800 hover:shadow-black/20 active:scale-[0.98]"
+                  className="w-full rounded-2xl bg-black px-6 py-4 text-sm font-bold text-white shadow-lg shadow-black/10 transition-all hover:bg-gray-800 hover:shadow-black/20 active:scale-[0.98]"
                 >
                   I Understand & Accept
                 </button>
@@ -356,8 +356,8 @@ export default function TermsPage() {
                     key={section.title}
                     className={`rounded-3xl p-8 transition-all duration-300 hover:shadow-md ${
                       isBlack
-                        ? "bg-black text-white border border-neutral-800 shadow-xl"
-                        : "bg-white border border-gray-100 shadow-sm"
+                        ? "border border-neutral-800 bg-black text-white shadow-xl"
+                        : "border border-gray-100 bg-white shadow-sm"
                     }`}
                   >
                     <h2 className={`mb-4 text-xl font-bold ${isBlack ? "text-white" : "text-black"}`}>
@@ -367,14 +367,14 @@ export default function TermsPage() {
                     {Array.isArray(section.content) ? (
                       <div className={`space-y-3 text-[15px] leading-7 ${isBlack ? "text-neutral-300" : "text-gray-600"}`}>
                         {section.content.map((item) => (
-                          <div key={item} className="flex gap-3 items-start">
-                            <span className={isBlack ? "text-yellow-500 font-bold" : "text-black font-bold"}>•</span>
+                          <div key={item} className="flex items-start gap-3">
+                            <span className={isBlack ? "font-bold text-yellow-500" : "font-bold text-black"}>•</span>
                             <p className="text-justify">{item}</p>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <p className={`text-[15px] leading-7 text-justify ${isBlack ? "text-neutral-300" : "text-gray-600"}`}>
+                      <p className={`text-justify text-[15px] leading-7 ${isBlack ? "text-neutral-300" : "text-gray-600"}`}>
                         {section.content}
                       </p>
                     )}
@@ -384,7 +384,7 @@ export default function TermsPage() {
             </div>
 
             {/* Sticky Accept bar for Mobile/Tablet but shown on desktop footer just in case */}
-            <div className="lg:hidden mt-8 rounded-2xl bg-white p-4 border border-gray-100 shadow-sm">
+            <div className="mt-8 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm lg:hidden">
               <button
                 onClick={() => router.back()}
                 className="w-full rounded-xl bg-black py-4 text-center text-sm font-bold text-white"
