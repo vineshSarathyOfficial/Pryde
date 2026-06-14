@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import WrapperComponent from "../components/WrapperComponent";
 import Image from "next/image";
-import Rider from "../assests/rider.svg";
 import RightArrow from "../assests/right.svg";
 import LeftArrow from "../assests/left.svg";
 import LOGO from "../assests/newLogo.png";
