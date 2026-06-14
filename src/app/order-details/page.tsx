@@ -7,6 +7,8 @@ import Image from "next/image";
 import Rider from "../assests/rider.svg";
 import RightArrow from "../assests/right.svg";
 import LeftArrow from "../assests/left.svg";
+import LOGO from "../assests/newLogo.png";
+import { Check } from "lucide-react";
 import { generatePrydeID } from "../utils/utils";
 import PackageComponent from "./components/PackageComponent";
 import PackageTypeComponent from "./components/PackageType";
@@ -374,15 +376,73 @@ export default function OrderDetails() {
     // <RestrictedItem key={otherPackage ? (isEnvelope ? "step-7" : "step-8") : (isEnvelope ? "step-6" : "step-7")} />,
   ];
 
+  const stepperMilestones = [
+    {
+      label: "Packaging Type",
+      value: packageType?.text || "",
+      isActive: !proceedToPay && (step === 0 || (otherPackage && step === 1)),
+      isCompleted:
+        proceedToPay ||
+        (step > (otherPackage ? 1 : 0) && Boolean(packageType?.alt)),
+    },
+    {
+      label: "Weight Class",
+      value: selectedPackageWeightOption
+        ? `${packageTypeContent[selectedPackageWeightOption as keyof typeof packageTypeContent]?.content || selectedPackageWeightOption} kg`
+        : "",
+      isActive: !proceedToPay && step === (otherPackage ? 2 : 1),
+      isCompleted:
+        proceedToPay ||
+        (step > (otherPackage ? 2 : 1) && Boolean(selectedPackageWeightOption)),
+    },
+    {
+      label: "Package Contents",
+      value: packageContent?.[0]?.text || "",
+      isActive: !proceedToPay && step === (otherPackage ? 3 : 2),
+      isCompleted:
+        proceedToPay ||
+        (step > (otherPackage ? 3 : 2) && Boolean(packageContent?.[0]?.text)),
+    },
+    {
+      label: "Declared Value",
+      value: packageValue > 0 ? `₹${packageValue}` : "",
+      isActive: !proceedToPay && step === (otherPackage ? 4 : 3),
+      isCompleted:
+        proceedToPay || (step > (otherPackage ? 4 : 3) && packageValue > 0),
+    },
+    {
+      label: "Pickup Schedule",
+      value:
+        pickupSchedule?.date && !isNaN(new Date(pickupSchedule.date).getTime())
+          ? new Date(pickupSchedule.date).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+            })
+          : "",
+      isActive: !proceedToPay && step === (otherPackage ? 5 : 4),
+      isCompleted:
+        proceedToPay ||
+        (step > (otherPackage ? 5 : 4) && Boolean(pickupSchedule?.date)),
+    },
+    {
+      label: "Payment & Checkout",
+      value: selectedOption?.title || "",
+      isActive:
+        !proceedToPay &&
+        (step === (otherPackage ? 6 : 5) || step === (otherPackage ? 7 : 6)),
+      isCompleted: proceedToPay,
+    },
+  ];
+
   return (
     <WrapperComponent>
-      {/* cursor logics */}
-      {/* <button disabled={step === 0} onClick={handleBack} className={`${step === 0 ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'} mb-4 text-gray-600 hover:text-black px-2 py-2`}>
-        <Image src={LeftArrow} alt="Left Arrow" />
-        </button>
-        <button disabled={step === steps.length - 1} onClick={handleNext} className={`${step === steps.length - 1 ? 'opacity-50 cursor-not-allowed' : ''} mb-4 text-gray-600 hover:text-black px-2 py-2`}>
-          <Image src={RightArrow} alt="Right Arrow" />
-        </button> */}
+      {/* Background Glowing Orbs */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute top-[20%] left-[10%] h-[350px] w-[350px] animate-pulse rounded-full bg-gradient-to-tr from-emerald-100/30 to-teal-100/20 opacity-70 blur-[80px]" />
+        <div className="absolute right-[10%] bottom-[20%] h-[300px] w-[300px] rounded-full bg-gradient-to-br from-emerald-100/20 to-teal-50/10 opacity-60 blur-[70px]" />
+      </div>
+
       {!isMobile && (
         <>
           <button
@@ -416,16 +476,92 @@ export default function OrderDetails() {
               ? ""
               : "grid grid-cols-1"
             : restrictedItem || proceedToPay
-            ? "grid h-[600px] min-h-[600px] grid-cols-1  overflow-hidden "
-            : "grid h-[600px] min-h-[600px] grid-cols-1 overflow-hidden  md:grid-cols-5 "
+              ? "grid h-[600px] min-h-[600px] grid-cols-1 overflow-hidden"
+              : "m-2 grid h-[600px] min-h-[600px] grid-cols-1 gap-6 overflow-hidden md:grid-cols-5"
         }`}
       >
         {proceedToPay || restrictedItem ? null : (
-          <div className={`col-span-2 hidden items-center justify-center bg-white md:flex lg:flex ${isMobile ? "" : "h-full"}`}>
-            <Image src={Rider} alt="Rider" className={`${isMobile ? "max-h-[80%]" : "h-full max-h-none object-contain"}`} />
+          <div className="col-span-2 mb-1 hidden h-full flex-col justify-between rounded-[32px] border border-neutral-100 bg-[#FAFDFB]/75 p-4 shadow-lg backdrop-blur-sm select-none md:flex">
+            {/* Top Logo and Header */}
+            <div>
+              <div className="mb-8 flex items-center gap-3">
+                <Image
+                  src={LOGO}
+                  alt="Pryde Logo"
+                  className="h-8 w-auto object-contain"
+                  priority
+                />
+                <div className="h-5 w-[1px] bg-neutral-200" />
+                <span className="text-xs font-bold tracking-wider text-neutral-400 uppercase">
+                  Booking Summary
+                </span>
+              </div>
+
+              {/* Stepper Milestones */}
+              <div className="relative pl-2">
+                {/* Stepper Vertical Line */}
+                <div className="absolute top-2.5 bottom-8 left-4.5 w-[2px] bg-neutral-100/80" />
+
+                <div className="space-y-6">
+                  {stepperMilestones.map((milestone, idx) => {
+                    return (
+                      <div key={idx} className="relative flex gap-4">
+                        {/* Status Icon Indicator */}
+                        <div className="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center">
+                          {milestone.isCompleted ? (
+                            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-white shadow-md shadow-emerald-500/20">
+                              <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                            </div>
+                          ) : milestone.isActive ? (
+                            <div className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-emerald-500 bg-white shadow-md shadow-emerald-500/10">
+                              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+                            </div>
+                          ) : (
+                            <div className="flex h-5 w-5 items-center justify-center rounded-full border border-neutral-300 bg-neutral-50" />
+                          )}
+                        </div>
+
+                        {/* Title and Summary */}
+                        <div className="flex flex-col text-left">
+                          <span
+                            className={`text-sm font-bold transition-all duration-200 ${
+                              milestone.isActive
+                                ? "scale-[1.01] text-neutral-800"
+                                : milestone.isCompleted
+                                  ? "text-neutral-600"
+                                  : "text-neutral-400"
+                            }`}
+                          >
+                            {milestone.label}
+                          </span>
+                          {milestone.value && (
+                            <span className="mt-0.5 text-xs leading-tight font-bold text-emerald-600 transition-all duration-200">
+                              {milestone.value}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Support/Branding footer */}
+            <div className="border-t border-neutral-100 pt-4">
+              <p className="text-[11px] font-bold tracking-wider text-neutral-400 uppercase">
+                Pryde Courier Service
+              </p>
+              <p className="mt-1 text-[10px] leading-relaxed text-neutral-400">
+                Need assistance? Feel free to contact our support at
+                support@pryde.in
+              </p>
+            </div>
           </div>
         )}
-        <div className={`relative ${isMobile ? "overflow-hidden p-1" : restrictedItem || proceedToPay ? "col-span-1 h-full overflow-hidden bg-white" : "col-span-3 h-full overflow-hidden bg-white"}`}>
+        <div
+          className={`relative ${isMobile ? "overflow-hidden p-1" : restrictedItem || proceedToPay ? "col-span-1 h-full overflow-hidden bg-white" : "col-span-3 h-full overflow-hidden rounded-[32px] border border-neutral-100 bg-white/95 p-1 shadow-md"}`}
+        >
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={step}

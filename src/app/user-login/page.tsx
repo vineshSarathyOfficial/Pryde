@@ -1,8 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Phone, User, Edit } from "lucide-react";
+import { Phone, User, Edit, Zap, ShieldCheck } from "lucide-react";
 import React, { useState, useRef, ChangeEvent } from "react";
+import Image from "next/image";
+import LOGO from "../assests/newLogo.png";
 
 import { sendOtp, verifyOtp } from "../services/otpService";
 
@@ -427,77 +429,136 @@ export default function UserLogin() {
   }
 
   return (
-    <div className="flex h-[calc(100dvh-80px)] bg-gray-50">
-      {/* LEFT SIDE */}
-      <div className="relative hidden w-[45%] overflow-hidden bg-[#F4FBF6] lg:flex">
-        <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[#16A34A]/10 blur-3xl" />
+    <div className="flex h-[calc(100vh-80px)] bg-neutral-50 overflow-hidden">
+      {/* LEFT SIDE (Desktop only) */}
+      <div className="relative hidden w-[45%] overflow-hidden bg-gradient-to-br from-[#F4FBF6] via-white to-[#F0FAF4] lg:flex border-r border-gray-100">
+        {/* Glowing Background Shapes */}
+        <div className="pointer-events-none absolute -top-24 -left-24 h-[400px] w-[400px] animate-pulse rounded-full bg-green-200/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 -bottom-24 h-[400px] w-[400px] rounded-full bg-emerald-100/35 blur-3xl" />
+        <div className="pointer-events-none absolute top-1/2 left-[10%] h-[300px] w-[300px] rounded-full bg-amber-100/10 blur-3xl" />
 
-        <div className="absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-[#16A34A]/10 blur-3xl" />
-
-        <div className="relative z-10 flex h-full flex-col justify-center px-16">
-          <div className="inline-flex w-fit rounded-full border border-[#16A34A] px-5 py-2 text-xs font-semibold tracking-wide text-[#16A34A]">
-            CHENNAI&apos;S MOST AFFORDABLE
+        <div className="relative z-10 flex h-full flex-col justify-center px-16 xl:px-24">
+          {/* Logo at the top */}
+          <div className="mb-10 animate-fade-in">
+            <Image
+              src={LOGO}
+              alt="Pryde Logo"
+              width={180}
+              height={50}
+              className="h-auto w-[150px] xl:w-[175px] object-contain"
+              priority
+            />
           </div>
 
-          <h1 className="mt-8 text-[72px] leading-[0.95] font-bold tracking-[-3px] text-black">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-4.5 py-1.5 text-[11px] font-bold tracking-wider text-emerald-800 uppercase shadow-xs w-fit">
+            <span className="flex h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+            Chennai&apos;s Most Affordable
+          </div>
+
+          <h1 className="mt-6 text-4xl xl:text-5xl font-extrabold tracking-tight text-neutral-900 leading-[1.1]">
             Door to Door
-            <br />
-            <span className="text-[#16A34A]">Courier Delivery.</span>
+            <span className="block text-emerald-600 mt-2">Courier Delivery.</span>
           </h1>
 
-          <p className="mt-6 max-w-[520px] text-xl leading-9 text-[#6B7280]">
-            Doorstep Pickup, Same-Day Delivery, Safe Secured & On Time Delivery.
+          <p className="mt-4 max-w-[460px] text-[15px] text-neutral-500 font-semibold leading-relaxed">
+            Register or log in to manage and track your courier orders.
           </p>
+
+          {/* Clean Features Grid */}
+          <div className="mt-10 space-y-4.5 max-w-[480px]">
+            <div className="group flex items-start gap-4 rounded-2xl border border-neutral-100 bg-white/60 p-4 shadow-xs backdrop-blur-xs transition-all duration-300 hover:border-emerald-200 hover:bg-white hover:shadow-md">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 shadow-inner">
+                <Zap className="h-5 w-5 fill-emerald-600/10 animate-pulse" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-neutral-850">Same-Day Delivery</h3>
+                <p className="mt-1 text-xs font-semibold text-neutral-450 leading-relaxed">
+                  Send parcels anywhere in Chennai and get them delivered in hours.
+                </p>
+              </div>
+            </div>
+
+            <div className="group flex items-start gap-4 rounded-2xl border border-neutral-100 bg-white/60 p-4 shadow-xs backdrop-blur-xs transition-all duration-300 hover:border-emerald-200 hover:bg-white hover:shadow-md">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 shadow-inner">
+                <ShieldCheck className="h-5 w-5 fill-emerald-600/10" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-neutral-850">Secure Handling</h3>
+                <p className="mt-1 text-xs font-semibold text-neutral-450 leading-relaxed">
+                  OTP-verified pickups and drop-offs to guarantee parcel safety.
+                </p>
+              </div>
+            </div>
+
+            <div className="group flex items-start gap-4 rounded-2xl border border-neutral-100 bg-white/60 p-4 shadow-xs backdrop-blur-xs transition-all duration-300 hover:border-emerald-200 hover:bg-white hover:shadow-md">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 shadow-inner">
+                <span className="text-md font-extrabold text-amber-700">₹</span>
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-neutral-850">Best Rates</h3>
+                <p className="mt-1 text-xs font-semibold text-neutral-450 leading-relaxed">
+                  Most affordable intra-city parcel logistics built to save you costs.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* RIGHT SIDE */}
-      <div className="flex flex-1 items-center justify-center p-8">
-        <div className="w-full max-w-md rounded-3xl border border-gray-100 bg-white p-8 shadow-xl">
-          <h2 className="text-3xl font-bold">Login / Signup</h2>
+      <div className="flex flex-1 items-center justify-center p-6 sm:p-8 bg-white relative overflow-hidden">
+        {/* Ambient background blur circles */}
+        <div className="pointer-events-none absolute top-[-10%] right-[-10%] h-[350px] w-[350px] rounded-full bg-green-50/80 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-[-10%] left-[-10%] h-[350px] w-[350px] rounded-full bg-emerald-50/50 blur-3xl" />
 
-          <p className="mt-2 text-gray-500">Continue with your mobile number</p>
+        <div className="w-full max-w-md rounded-[32px] border border-neutral-100 bg-white/95 p-6 sm:p-8 shadow-2xl backdrop-blur-sm z-10 transition-all hover:shadow-3xl">
+          {/* Brand Icon Header */}
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 mb-6 shadow-inner animate-pulse">
+            <ShieldCheck className="h-6 w-6 fill-emerald-600/10" />
+          </div>
+
+          <h2 className="text-3xl font-extrabold text-neutral-900 tracking-tight">Login / Signup</h2>
+          <p className="mt-2 text-sm font-semibold text-neutral-400">Continue with your mobile number</p>
 
           {/* Name */}
           <div className="mt-8">
-            <label className="mb-2 block text-sm font-medium">Full Name</label>
-
-            <div className="flex h-14 items-center rounded-xl border px-4">
-              <User size={18} />
-
+            <label className="mb-2 block text-xs font-bold text-neutral-500 uppercase tracking-wider">
+              Full Name
+            </label>
+            <div className="flex h-14 items-center rounded-2xl border border-neutral-200 bg-neutral-50/50 px-4 transition-all duration-200 focus-within:border-black focus-within:bg-white focus-within:ring-3 focus-within:ring-black/5 shadow-xs">
+              <User size={18} className="text-neutral-400" />
               <input
                 value={name}
                 disabled={otpSent}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your full name"
-                className="ml-3 flex-1 outline-none"
+                className="ml-3 h-full flex-1 bg-transparent text-[15px] font-semibold text-neutral-800 outline-none placeholder:text-[14px] placeholder:font-medium placeholder:text-neutral-400"
               />
             </div>
           </div>
 
           {/* Mobile */}
           <div className="mt-5">
-            <label className="mb-2 block text-sm font-medium">
+            <label className="mb-2 block text-xs font-bold text-neutral-500 uppercase tracking-wider">
               Mobile Number
             </label>
-
-            <div className="flex h-14 items-center rounded-xl border px-4">
-              <Phone size={18} />
-
-              <span className="ml-3 font-medium">+91</span>
-
+            <div className="flex h-14 items-center rounded-2xl border border-neutral-200 bg-neutral-50/50 px-4 transition-all duration-200 focus-within:border-black focus-within:bg-white focus-within:ring-3 focus-within:ring-black/5 shadow-xs">
+              <Phone size={18} className="text-neutral-400" />
+              <span className="ml-3 text-[15px] font-bold text-neutral-800">+91</span>
               <input
                 value={mobileNumber}
                 disabled={otpSent}
                 maxLength={10}
                 onChange={(e) => setMobileNumber(e.target.value)}
                 placeholder="9876543210"
-                className="ml-3 flex-1 outline-none"
+                className="ml-2.5 h-full flex-1 bg-transparent text-[15px] font-bold text-neutral-800 outline-none placeholder:text-[14px] placeholder:font-medium placeholder:text-neutral-400 tracking-wide"
               />
-
               {otpSent && (
-                <button onClick={() => setOtpSent(false)}>
-                  <Edit size={18} />
+                <button
+                  onClick={() => setOtpSent(false)}
+                  className="rounded-full p-2 transition hover:bg-neutral-100"
+                >
+                  <Edit size={16} className="text-neutral-500" />
                 </button>
               )}
             </div>
@@ -505,14 +566,13 @@ export default function UserLogin() {
 
           {/* OTP */}
           {otpSent && (
-            <>
-              <div className="mt-8 text-center">
-                <p className="font-semibold">Enter OTP sent to</p>
-
-                <p className="text-gray-500">+91 {mobileNumber}</p>
+            <div className="mt-6 rounded-2xl bg-neutral-50/70 p-5 border border-neutral-100/50 animate-fade-in">
+              <div className="text-center">
+                <p className="text-sm font-bold text-neutral-800">Enter OTP sent to</p>
+                <p className="text-xs font-semibold text-neutral-400 mt-1">+91 {mobileNumber}</p>
               </div>
 
-              <div className="mt-6 flex justify-center gap-3">
+              <div className="mt-5 flex justify-center gap-2.5">
                 {otp.map((digit, index) => (
                   <input
                     key={index}
@@ -527,34 +587,39 @@ export default function UserLogin() {
                     ref={(el) => {
                       inputRefs.current[index] = el;
                     }}
-                    className={`rounded-2xl border-2 border-gray-200 bg-white text-center font-bold text-black shadow-sm transition-all duration-200 outline-none focus:-translate-y-1 focus:border-black focus:shadow-lg ${
-                      isMobile ? "h-12 w-10 text-xl" : "h-14 w-12 text-2xl"
-                    } `}
+                    className="rounded-xl border border-neutral-200 bg-white text-center font-bold text-neutral-800 shadow-xs transition-all duration-200 outline-none focus:border-black focus:ring-3 focus:ring-black/5 focus:-translate-y-0.5 h-12 w-10 text-xl"
                   />
                 ))}
               </div>
 
-              <div className="mt-5 text-center">
+              <div className="mt-4 text-center">
                 {canResend ? (
                   <button
                     onClick={handleRequestOtp}
-                    className="font-semibold underline"
+                    className="text-xs font-bold text-neutral-900 underline underline-offset-4 hover:text-emerald-600 transition-colors"
                   >
                     Resend OTP
                   </button>
                 ) : (
-                  <p className="text-sm text-gray-500">
-                    Resend in {resendTimer}s
-                  </p>
+                  <div className="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full border border-neutral-100 shadow-xs">
+                    <span className="flex h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <p className="text-[11px] font-semibold text-neutral-400">
+                      Resend in <span className="font-bold text-neutral-800">{resendTimer}s</span>
+                    </p>
+                  </div>
                 )}
               </div>
-            </>
+            </div>
           )}
 
           <button
             disabled={disabledOtp}
             onClick={() => (!otpSent ? handleRequestOtp() : handleVerifyOtp())}
-            className="mt-8 h-14 w-full rounded-xl bg-black font-semibold text-white"
+            className={`mt-6 h-14 w-full rounded-2xl font-bold text-white shadow-md transition-all active:scale-[0.98] ${
+              disabledOtp
+                ? "cursor-not-allowed bg-neutral-300 shadow-none text-neutral-400"
+                : "bg-neutral-900 hover:bg-black hover:shadow-lg"
+            }`}
           >
             {otpSent ? "Verify OTP" : "Continue"}
           </button>

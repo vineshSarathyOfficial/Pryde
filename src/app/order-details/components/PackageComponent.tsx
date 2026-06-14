@@ -109,7 +109,6 @@ export default function PackageComponent({
           if (!Boolean(selectedPackage.alt)) {
             showNotification({
               message: "Please select a package type",
-
               type: "error",
             });
 
@@ -121,8 +120,8 @@ export default function PackageComponent({
         className={`${
           isMobile
             ? "w-full rounded-2xl bg-black py-4 text-lg font-semibold text-white shadow-lg transition active:scale-[0.98]"
-            : `pryde-next-btn rounded-xl bg-black px-8 py-3 text-sm font-semibold text-white transition hover:bg-gray-800 active:scale-[0.98] ${
-                selectedPackage ? "" : "hidden"
+            : `rounded-2xl bg-neutral-900 hover:bg-black px-10 py-3.5 text-sm font-bold text-white shadow-md hover:shadow-lg active:scale-[0.98] transition-all duration-200 ${
+                selectedPackage.alt ? "" : "hidden"
               }`
         }`}
       >

@@ -74,22 +74,22 @@ export default function PromoCode({
                 onClick={() => setPromoCode(isSelected ? "" : coupon.name)}
                 className={`relative flex w-full items-center gap-4 overflow-hidden rounded-2xl border text-left transition-all duration-200 ${
                   isSelected
-                    ? `border-black bg-gray-50`
-                    : `border-gray-200 bg-white`
-                } ${isMobile ? "p-4" : "p-5 hover:shadow-sm"} `}
+                    ? "border-emerald-600 bg-[#EEFAF4]/60 ring-2 ring-emerald-500/10"
+                    : "border-neutral-200 bg-white hover:border-emerald-250 hover:bg-[#F9FAFB]/80"
+                } ${isMobile ? "p-4" : "p-5 hover:shadow-md"}`}
               >
                 {/* LEFT BAR */}
                 <div
                   className={`absolute top-0 left-0 h-full w-1 ${
-                    isSelected ? "bg-black" : "bg-transparent"
-                  } `}
+                    isSelected ? "bg-emerald-600" : "bg-transparent"
+                  }`}
                 />
 
                 {/* ICON */}
                 <div
-                  className={`flex shrink-0 items-center justify-center rounded-2xl bg-[#F7F7F7] ${
-                    isMobile ? "h-12 w-12" : "h-14 w-14"
-                  } `}
+                  className={`flex shrink-0 items-center justify-center rounded-2xl transition-colors ${
+                    isSelected ? "bg-white" : "bg-neutral-50"
+                  } ${isMobile ? "h-12 w-12" : "h-14 w-14"}`}
                 >
                   <Image
                     src={Coupon}
@@ -106,21 +106,21 @@ export default function PromoCode({
                     <h3
                       className={`truncate font-bold text-black ${
                         isMobile ? "text-base" : "text-lg"
-                      } `}
+                      }`}
                     >
                       {coupon.name}
                     </h3>
 
-                    <span className="rounded-full bg-green-100 px-2 py-1 text-[10px] font-bold text-green-700">
+                    <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-bold text-emerald-800">
                       {coupon.discount}% OFF
                     </span>
                   </div>
 
                   {/* DESCRIPTION */}
                   <p
-                    className={`mt-1 text-gray-500 ${
+                    className={`mt-1 text-gray-500 font-semibold ${
                       isMobile ? "text-sm" : "text-[15px]"
-                    } `}
+                    }`}
                   >
                     {coupon.description}
                   </p>
@@ -128,11 +128,11 @@ export default function PromoCode({
 
                 {/* CHECK */}
                 <div
-                  className={`flex shrink-0 items-center justify-center rounded-full transition-all ${
+                  className={`flex shrink-0 items-center justify-center rounded-full transition-all border ${
                     isSelected
-                      ? `bg-black text-white`
-                      : `border border-gray-300 bg-white`
-                  } ${isMobile ? "h-6 w-6" : "h-7 w-7"} `}
+                      ? "border-emerald-600 bg-emerald-600 text-white"
+                      : "border-gray-300 bg-white"
+                  } ${isMobile ? "h-6 w-6" : "h-7 w-7"}`}
                 >
                   {isSelected && (
                     <svg
@@ -140,11 +140,11 @@ export default function PromoCode({
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
+                      strokeWidth="3"
                     >
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        strokeWidth="3"
                         d="M5 13l4 4L19 7"
                       />
                     </svg>
@@ -160,17 +160,17 @@ export default function PromoCode({
       <div
         className={`shrink-0 ${
           isMobile
-            ? `border-t border-gray-100 bg-white p-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]`
-            : `mt-4 flex justify-end border-t border-gray-100 pt-4`
+            ? "border-t border-gray-100 bg-white p-4 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]"
+            : "mt-4 flex justify-end border-t border-neutral-100 pt-4"
         }`}
       >
         <button
           onClick={handleNext}
-          className={`bg-black font-semibold text-white transition-all duration-200 hover:bg-gray-800 ${
+          className={`font-bold text-white transition-all duration-200 ${
             isMobile
-              ? `w-full rounded-2xl py-4 text-lg active:scale-[0.98]`
-              : `rounded-2xl px-10 py-4 text-lg`
-          } ${promoCode ? "" : "cursor-not-allowed opacity-50"} `}
+              ? "w-full bg-black rounded-2xl py-4 text-lg active:scale-[0.98]"
+              : "rounded-2xl bg-neutral-900 hover:bg-black hover:shadow-md px-10 py-3.5 text-base active:scale-[0.98]"
+          } ${promoCode ? "" : "cursor-not-allowed opacity-50"}`}
           disabled={!promoCode}
         >
           Continue

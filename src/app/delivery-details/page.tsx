@@ -1,6 +1,13 @@
 "use client";
 
-import { User, MapPin, Phone, Landmark, ClipboardList } from "lucide-react";
+import {
+  User,
+  MapPin,
+  Phone,
+  Landmark,
+  ClipboardList,
+  ArrowRight,
+} from "lucide-react";
 import WrapperComponent from "../components/WrapperComponent";
 import InputBlock from "../components/InputBlock";
 import { useMobileCheck } from "../hooks/useMobileCheck";
@@ -166,21 +173,39 @@ export default function DeliveryDetails() {
 
   return (
     <WrapperComponent>
+      {/* BACK BUTTON */}
       <button
         onClick={() => router.push("/")}
-        className="mb-4 text-gray-600 hover:text-black"
+        className="mb-6 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-neutral-100 bg-neutral-50 transition-all duration-200 hover:border-neutral-200 hover:bg-neutral-100 active:scale-95"
       >
-        <Image src={LeftArrow} alt="Left Arrow" />
+        <Image
+          src={LeftArrow}
+          alt="Left Arrow"
+          className="h-5 w-5 object-contain"
+        />
       </button>
 
-      <div className="grid grid-cols-2 gap-6">
-        {/* PICKUP */}
-        <div className="rounded-3xl border border-gray-200 bg-white p-6">
-          <h1 className="mb-6 text-2xl font-bold">Enter Sender's Details</h1>
+      <div className="grid grid-cols-2 gap-6 lg:gap-8">
+        {/* PICKUP (SENDER) */}
+        <div className="rounded-[32px] border border-neutral-100 bg-white/95 p-6 shadow-md transition-all duration-300 hover:border-emerald-100 hover:shadow-xl sm:p-8">
+          {/* Header */}
+          <div className="mb-6 flex items-center gap-3.5 border-b border-neutral-100 pb-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 shadow-inner">
+              <MapPin className="h-5 w-5 fill-emerald-600/10" />
+            </div>
+            <div>
+              <h2 className="text-lg leading-none font-bold text-neutral-900">
+                Sender&apos;s Details
+              </h2>
+              <p className="mt-1.5 text-xs font-medium text-neutral-400">
+                Where should we pick up the parcel?
+              </p>
+            </div>
+          </div>
 
           <div className="space-y-4">
             <InputBlock
-              icon={<User size={20} />}
+              icon={<User size={18} />}
               placeholder="Enter your name"
               required
               value={pickUpDetails.name}
@@ -192,7 +217,7 @@ export default function DeliveryDetails() {
             />
 
             <InputBlock
-              icon={<MapPin size={20} />}
+              icon={<MapPin size={18} />}
               isInput={false}
               placeholder="Pickup Address"
               required
@@ -206,7 +231,7 @@ export default function DeliveryDetails() {
             />
 
             <InputBlock
-              icon={<Phone size={20} />}
+              icon={<Phone size={18} />}
               type="number"
               placeholder="90000 00000"
               required
@@ -224,9 +249,9 @@ export default function DeliveryDetails() {
               pattern="[0-9]{10}"
             />
 
-            <div className="grid grid-cols-[3fr_1fr] gap-3">
+            <div className="grid grid-cols-[3fr_1.5fr] gap-3">
               <InputBlock
-                icon={<Landmark size={20} />}
+                icon={<Landmark size={18} />}
                 placeholder="Door No"
                 required
                 value={pickUpDetails.doorNumber}
@@ -238,8 +263,8 @@ export default function DeliveryDetails() {
               />
 
               {/* OTP */}
-              <div className="input-class-pryde flex items-center justify-center rounded-2xl border border-gray-200 bg-white px-4">
-                <label className="relative flex cursor-pointer items-center">
+              <div className="flex cursor-pointer items-center justify-center rounded-2xl border border-neutral-200 bg-neutral-50/30 px-3 transition-all duration-200 focus-within:border-black">
+                <label className="relative flex w-full cursor-pointer items-center justify-center">
                   <input
                     type="checkbox"
                     className="peer sr-only"
@@ -247,31 +272,33 @@ export default function DeliveryDetails() {
                     onChange={() => setSenderEnableOTP(!senderEnableOTP)}
                   />
 
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-300 transition-all peer-checked:bg-black">
+                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-neutral-300 bg-white transition-all duration-200 peer-checked:border-black peer-checked:bg-black">
                     {senderEnableOTP && (
                       <svg
-                        className="h-4 w-4 text-white"
+                        className="h-3 w-3 text-white"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
+                        strokeWidth="3"
                       >
                         <path
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          strokeWidth="2"
                           d="M5 13l4 4L19 7"
                         />
                       </svg>
                     )}
                   </div>
 
-                  <span className="ml-2 text-sm font-semibold">OTP</span>
+                  <span className="ml-2.5 shrink-0 text-[10px] font-bold tracking-wider text-neutral-500 uppercase select-none sm:text-xs">
+                    OTP
+                  </span>
                 </label>
               </div>
             </div>
 
             <InputBlock
-              icon={<ClipboardList size={20} />}
+              icon={<ClipboardList size={18} />}
               placeholder="Additional Instructions"
               value={pickUpDetails.instruction}
               onChange={(e) =>
@@ -282,8 +309,8 @@ export default function DeliveryDetails() {
             />
 
             {/* USE MY CONTACT */}
-            <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4">
-              <label className="flex cursor-pointer items-center">
+            <div className="flex cursor-pointer items-center rounded-2xl border border-neutral-200/80 bg-neutral-50/50 p-4 shadow-xs transition-all duration-200 focus-within:ring-2 focus-within:ring-black/5 hover:border-neutral-300 hover:bg-neutral-100/50">
+              <label className="flex w-full cursor-pointer items-center select-none">
                 <input
                   type="checkbox"
                   className="peer sr-only"
@@ -291,25 +318,25 @@ export default function DeliveryDetails() {
                   onChange={() => handleUseYourSenderDetails()}
                 />
 
-                <div className="flex h-6 w-6 items-center justify-center rounded-md bg-gray-300 transition-all peer-checked:bg-black">
+                <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-neutral-300 bg-white transition-all duration-200 peer-checked:border-black peer-checked:bg-black">
                   {useYourSenderDetails && (
                     <svg
-                      className="h-4 w-4 text-white"
+                      className="h-3 w-3 text-white"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
+                      strokeWidth="3"
                     >
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        strokeWidth="2"
                         d="M5 13l4 4L19 7"
                       />
                     </svg>
                   )}
                 </div>
 
-                <span className="ml-3 text-sm font-semibold text-black">
+                <span className="ml-3 text-xs font-bold tracking-wider text-neutral-500 uppercase">
                   Use My Contact
                 </span>
               </label>
@@ -317,14 +344,27 @@ export default function DeliveryDetails() {
           </div>
         </div>
 
-        {/* DROP */}
-        <div className="rounded-3xl border border-gray-200 bg-white p-6">
-          <h1 className="mb-6 text-2xl font-bold">Enter Receiver's Details</h1>
+        {/* DROP (RECEIVER) */}
+        <div className="rounded-[32px] border border-neutral-100 bg-white/95 p-6 shadow-md transition-all duration-300 hover:border-red-100 hover:shadow-xl sm:p-8">
+          {/* Header */}
+          <div className="mb-6 flex items-center gap-3.5 border-b border-neutral-100 pb-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 shadow-inner">
+              <MapPin className="h-5 w-5 fill-red-600/10" />
+            </div>
+            <div>
+              <h2 className="text-lg leading-none font-bold text-neutral-900">
+                Receiver&apos;s Details
+              </h2>
+              <p className="mt-1.5 text-xs font-medium text-neutral-400">
+                Where should we deliver the parcel?
+              </p>
+            </div>
+          </div>
 
           <div className="space-y-4">
             <InputBlock
-              icon={<User size={20} />}
-              placeholder="Enter your name"
+              icon={<User size={18} />}
+              placeholder="Enter receiver's name"
               required
               value={dropDetails.name}
               onChange={(e) =>
@@ -335,7 +375,7 @@ export default function DeliveryDetails() {
             />
 
             <InputBlock
-              icon={<MapPin size={20} />}
+              icon={<MapPin size={18} />}
               isInput={false}
               placeholder="Drop Address"
               required
@@ -349,7 +389,7 @@ export default function DeliveryDetails() {
             />
 
             <InputBlock
-              icon={<Phone size={20} />}
+              icon={<Phone size={18} />}
               type="number"
               placeholder="90000 00000"
               required
@@ -367,9 +407,9 @@ export default function DeliveryDetails() {
               pattern="[0-9]{10}"
             />
 
-            <div className="grid grid-cols-[3fr_1fr] gap-3">
+            <div className="grid grid-cols-[3fr_1.5fr] gap-3">
               <InputBlock
-                icon={<Landmark size={20} />}
+                icon={<Landmark size={18} />}
                 placeholder="Door No"
                 required
                 value={dropDetails.doorNumber}
@@ -381,8 +421,8 @@ export default function DeliveryDetails() {
               />
 
               {/* OTP */}
-              <div className="input-class-pryde flex items-center justify-center rounded-2xl border border-gray-200 bg-white px-4">
-                <label className="relative flex cursor-pointer items-center">
+              <div className="flex cursor-pointer items-center justify-center rounded-2xl border border-neutral-200 bg-neutral-50/30 px-3 transition-all duration-200 focus-within:border-black">
+                <label className="relative flex w-full cursor-pointer items-center justify-center">
                   <input
                     type="checkbox"
                     className="peer sr-only"
@@ -390,31 +430,33 @@ export default function DeliveryDetails() {
                     onChange={() => setReceiverEnableOTP(!receiverEnableOTP)}
                   />
 
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-300 transition-all peer-checked:bg-black">
+                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-neutral-300 bg-white transition-all duration-200 peer-checked:border-black peer-checked:bg-black">
                     {receiverEnableOTP && (
                       <svg
-                        className="h-4 w-4 text-white"
+                        className="h-3 w-3 text-white"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
+                        strokeWidth="3"
                       >
                         <path
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          strokeWidth="2"
                           d="M5 13l4 4L19 7"
                         />
                       </svg>
                     )}
                   </div>
 
-                  <span className="ml-2 text-sm font-semibold">OTP</span>
+                  <span className="ml-2.5 shrink-0 text-[10px] font-bold tracking-wider text-neutral-500 uppercase select-none sm:text-xs">
+                    OTP
+                  </span>
                 </label>
               </div>
             </div>
 
             <InputBlock
-              icon={<ClipboardList size={20} />}
+              icon={<ClipboardList size={18} />}
               placeholder="Additional Instructions"
               value={dropDetails.instruction}
               onChange={(e) =>
@@ -425,8 +467,8 @@ export default function DeliveryDetails() {
             />
 
             {/* USE MY CONTACT */}
-            <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4">
-              <label className="flex cursor-pointer items-center">
+            <div className="flex cursor-pointer items-center rounded-2xl border border-neutral-200/80 bg-neutral-50/50 p-4 shadow-xs transition-all duration-200 focus-within:ring-2 focus-within:ring-black/5 hover:border-neutral-300 hover:bg-neutral-100/50">
+              <label className="flex w-full cursor-pointer items-center select-none">
                 <input
                   type="checkbox"
                   className="peer sr-only"
@@ -434,25 +476,25 @@ export default function DeliveryDetails() {
                   onChange={() => handleUseYourReceiverDetails()}
                 />
 
-                <div className="flex h-6 w-6 items-center justify-center rounded-md bg-gray-300 transition-all peer-checked:bg-black">
+                <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-neutral-300 bg-white transition-all duration-200 peer-checked:border-black peer-checked:bg-black">
                   {useYourReceiverDetails && (
                     <svg
-                      className="h-4 w-4 text-white"
+                      className="h-3 w-3 text-white"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
+                      strokeWidth="3"
                     >
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        strokeWidth="2"
                         d="M5 13l4 4L19 7"
                       />
                     </svg>
                   )}
                 </div>
 
-                <span className="ml-3 text-sm font-semibold text-black">
+                <span className="ml-3 text-xs font-bold tracking-wider text-neutral-500 uppercase">
                   Use My Contact
                 </span>
               </label>
@@ -464,10 +506,11 @@ export default function DeliveryDetails() {
       {/* FOOTER */}
       <div className="mt-8 flex justify-center">
         <button
-          onClick={() => handleNextRoute()}
-          className="rounded-2xl bg-black px-10 py-4 text-lg font-semibold text-white transition-all hover:bg-gray-800"
+          onClick={handleNextRoute}
+          className="group flex cursor-pointer items-center justify-center gap-2 rounded-2xl bg-neutral-900 px-12 py-4 text-base font-bold text-white shadow-md transition-all hover:bg-black hover:shadow-lg active:scale-[0.98]"
         >
-          Select Package
+          <span>Select Package</span>
+          <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-1" />
         </button>
       </div>
     </WrapperComponent>

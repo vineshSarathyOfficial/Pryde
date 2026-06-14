@@ -114,7 +114,9 @@ export default function OtherPackageContent({
       <div className="mt-auto flex justify-end pt-4">
         <button
           onClick={handleNext}
-          className={`pryde-next-btn rounded-lg bg-black px-6 py-2 text-white hover:bg-gray-800 ${otherPackage ? "" : "hidden"}`}
+          className={`rounded-2xl bg-neutral-900 px-10 py-3.5 text-sm font-bold text-white shadow-md hover:bg-black hover:shadow-lg active:scale-[0.98] transition-all duration-200 ${
+            otherPackage ? "" : "hidden"
+          }`}
         >
           Next
         </button>

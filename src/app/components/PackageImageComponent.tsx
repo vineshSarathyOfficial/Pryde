@@ -62,7 +62,7 @@ export const PackageImageComponent = ({
 
       {/* CARD */}
       <div
-        className={` ${infoIcon ? "premium-border" : ""} package-image flex cursor-pointer items-center justify-center rounded border-transparent bg-[#F5F5F5] transition-all duration-200 select-none hover:scale-[1.03] hover:shadow-md active:scale-[0.96] ${
+        className={` ${infoIcon ? "premium-border" : ""} package-image flex cursor-pointer items-center justify-center rounded-[20px] transition-all duration-200 select-none hover:scale-[1.03] hover:shadow-md active:scale-[0.96] ${
           alt === selectedPackage?.alt || selectedDefault
             ? `selected shadow-lg`
             : `not-selected`
