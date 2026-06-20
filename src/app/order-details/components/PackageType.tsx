@@ -224,7 +224,7 @@ export default function PackageTypeComponent({
         </p>
 
         {/* WEIGHT CARDS — pile/stack design */}
-        <div className="flex gap-3">
+        <div className="flex gap-4">
           {optionAvailable.map((key, index) => {
             const { heading, content } =
               packageTypeContent[key as keyof typeof packageTypeContent];
@@ -238,19 +238,18 @@ export default function PackageTypeComponent({
                     packageTypeContent[key as keyof typeof packageTypeContent];
                   setSelectedPackageWeightOption(option.heading);
                 }}
-                style={{ marginTop: index === 0 ? 0 : "-1px" }}
-                className={`relative flex w-[200px] items-center justify-between rounded-2xl border-2 px-5 py-4 transition-all duration-200 ${
+                className={`relative flex w-[220px] items-center justify-between rounded-[22px] border-2 px-5 py-4 transition-all duration-200 ${
                   isSelected
-                    ? "z-10 border-black bg-black text-white shadow-xl"
-                    : "z-0 border-gray-200 bg-white text-black shadow-[0_4px_12px_rgba(0,0,0,0.06)] hover:z-10 hover:border-gray-300 hover:shadow-md"
-                } ${index === 0 ? "" : "mt-3"}`}
+                    ? "z-10 border-emerald-600 bg-[#EEFAF4] text-neutral-900 shadow-md ring-2 ring-emerald-500/10"
+                    : "z-0 border-neutral-200 bg-white text-neutral-800 shadow-[0_4px_12px_rgba(0,0,0,0.04)] hover:border-emerald-200 hover:shadow-md"
+                }`}
               >
                 {/* LEFT — icon + label */}
                 <div className="flex items-center gap-3">
                   {/* WEIGHT ICON */}
-                  <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${isSelected ? "bg-white/15" : "bg-gray-100"}`}>
+                  <div className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${isSelected ? "bg-emerald-600 text-white" : "bg-neutral-100 text-neutral-500"}`}>
                     <svg
-                      className={`h-5 w-5 ${isSelected ? "text-white" : "text-gray-500"}`}
+                      className="h-5 w-5"
                       fill="none" stroke="currentColor" viewBox="0 0 24 24"
                     >
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"
@@ -260,7 +259,7 @@ export default function PackageTypeComponent({
 
                   <div className="text-left">
                     <p className="text-base leading-none font-bold">{content} kg</p>
-                    <p className={`mt-1 text-[11px] font-medium ${isSelected ? "text-white/60" : "text-gray-400"}`}>
+                    <p className={`mt-1 text-[11px] font-semibold transition-colors ${isSelected ? "text-emerald-700" : "text-gray-400"}`}>
                       Weight range
                     </p>
                   </div>
@@ -269,11 +268,11 @@ export default function PackageTypeComponent({
                 {/* RIGHT — radio indicator */}
                 <div className={`flex h-5 w-5 items-center justify-center rounded-full border-2 transition-all duration-200 ${
                   isSelected
-                    ? "border-white bg-transparent"
+                    ? "border-emerald-600 bg-transparent"
                     : "border-gray-300 bg-transparent"
                 }`}>
                   {isSelected && (
-                    <div className="h-2.5 w-2.5 rounded-full bg-white" />
+                    <div className="h-2.5 w-2.5 rounded-full bg-emerald-600" />
                   )}
                 </div>
               </button>
@@ -283,21 +282,21 @@ export default function PackageTypeComponent({
 
         {/* DIMENSION INFO — only when weight is selected */}
         {selectedPackageWeightOption && (
-          <div className="mt-5 flex items-center gap-4 rounded-2xl border border-gray-100 bg-gray-50 p-4">
+          <div className="mt-6 flex items-center gap-5 rounded-2xl border border-neutral-100 bg-[#FAFDFB]/75 p-5 shadow-xs backdrop-blur-xs max-w-lg">
             <Image
               src={PackageDimesionNew}
-              className="w-[150px] shrink-0 object-contain"
+              className="w-[120px] shrink-0 object-contain"
               alt="dimension"
             />
-            <div>
-              <p className="mb-1 text-[13px] font-semibold text-gray-800">
+            <div className="text-left">
+              <p className="mb-1 text-sm font-bold text-neutral-800">
                 Package Size Limit
               </p>
-              <p className="text-[12px] leading-5 text-gray-500">
-                Should not exceed selected weight.{" "}
-                Max dimensions:{" "}
+              <p className="text-[12px] leading-5 font-semibold text-neutral-500">
+                Should not exceed selected weight limit.{" "}
                 <br />
-                <strong className="text-gray-700">L 40 × W 40 × H 40 cm</strong>
+                Max allowed dimensions:{" "}
+                <strong className="text-neutral-800 font-bold">L 40 × W 40 × H 40 cm</strong>
               </p>
             </div>
           </div>
@@ -316,7 +315,7 @@ export default function PackageTypeComponent({
                 });
               }
             }}
-            className={`pryde-next-btn rounded-xl bg-black px-8 py-3 text-sm font-semibold text-white transition hover:bg-gray-800 active:scale-[0.98] ${
+            className={`rounded-2xl bg-neutral-900 px-10 py-3.5 text-sm font-bold text-white shadow-md hover:bg-black hover:shadow-lg active:scale-[0.98] transition-all duration-200 ${
               selectedPackageWeightOption ? "" : "hidden"
             }`}
           >

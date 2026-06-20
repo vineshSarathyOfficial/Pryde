@@ -18,7 +18,7 @@ export default function WrapperComponent({
         className={`w-full bg-white ${
           isMobile
             ? "pryde-mobile-screen min-h-fit"
-            : "min-h-[550px] max-w-6xl rounded-xl p-6 shadow-lg"
+            : "min-h-[610px] max-w-6xl rounded-xl p-6 shadow-lg"
         }`}
       >
         {children}

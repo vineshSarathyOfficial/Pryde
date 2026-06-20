@@ -132,7 +132,7 @@ export default function Home() {
             {/* Background Images - Absolute Positioned */}
             <div className="pointer-events-none absolute inset-0">
               {/* Left Rider - Bottom Left */}
-              <div className="absolute bottom-0 left-8 hidden lg:block">
+              <div className="absolute top-[3%] left-8 hidden lg:block">
                 <Image
                   src={Rider}
                   alt="Rider"
@@ -170,7 +170,8 @@ export default function Home() {
 
                 {/* Subheading */}
                 <p className="mx-auto pb-2 text-lg leading-relaxed text-black">
-                  Doorstep Pickup, Same-Day Delivery, Safe Secured & On Time Delivery.
+                  Doorstep Pickup, Same-Day Delivery, Safe Secured & On Time
+                  Delivery.
                 </p>
 
                 {/* Features Grid */}
@@ -216,10 +217,11 @@ export default function Home() {
                   {/* Tab Navigation */}
                   <div className="mb-6 inline-flex w-full gap-3 rounded-2xl bg-gray-50 p-2">
                     <button
-                      className={`flex flex-1 items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-sm font-semibold transition-all ${activeTab === "send"
-                        ? "bg-black text-white shadow-lg"
-                        : "text-gray-500 hover:bg-gray-100"
-                        }`}
+                      className={`flex flex-1 items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-sm font-semibold transition-all ${
+                        activeTab === "send"
+                          ? "bg-black text-white shadow-lg"
+                          : "text-gray-500 hover:bg-gray-100"
+                      }`}
                       onClick={() => setActiveTab("send")}
                     >
                       <Image
@@ -231,10 +233,11 @@ export default function Home() {
                       <span>Send Parcel</span>
                     </button>
                     <button
-                      className={`flex flex-1 items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-sm font-semibold transition-all ${activeTab === "track"
-                        ? "bg-black text-white shadow-lg"
-                        : "text-gray-500 hover:bg-gray-100"
-                        }`}
+                      className={`flex flex-1 items-center justify-center gap-2.5 rounded-xl px-6 py-3 text-sm font-semibold transition-all ${
+                        activeTab === "track"
+                          ? "bg-black text-white shadow-lg"
+                          : "text-gray-500 hover:bg-gray-100"
+                      }`}
                       onClick={() => setActiveTab("track")}
                     >
                       <Image
@@ -278,7 +281,10 @@ export default function Home() {
                           <div className="flex justify-center pt-2">
                             <button
                               onClick={() => {
-                                if (!pickUpDetails.value || !dropDetails.value) {
+                                if (
+                                  !pickUpDetails.value ||
+                                  !dropDetails.value
+                                ) {
                                   showNotification({
                                     message:
                                       "Please select pickup and drop locations",
@@ -301,8 +307,8 @@ export default function Home() {
                       ) : (
                         <div className="rounded-2xl bg-red-50 p-4">
                           <p className="text-center text-sm text-red-600">
-                            Google Maps API key is not configured. Please set
-                            it up to use the location features.
+                            Google Maps API key is not configured. Please set it
+                            up to use the location features.
                           </p>
                         </div>
                       )}
@@ -329,17 +335,20 @@ export default function Home() {
                           </p>
                         </div>
                       </div>
-                      <div className="flex justify-center pt-2" >
-                        <button onClick={() => {
-                          if (orderId.length !== 7) {
-                            showNotification({
-                              message: "Please enter a valid tracking ID",
-                              type: "error",
-                            });
-                            return;
-                          }
-                          router.push("/track-order?orderId=" + orderId);
-                        }} className="min-w-[280px] rounded-2xl bg-black px-12 py-3.5 text-base font-semibold text-white shadow-lg transition-all hover:bg-gray-800 hover:shadow-xl active:scale-[0.98]">
+                      <div className="flex justify-center pt-2">
+                        <button
+                          onClick={() => {
+                            if (orderId.length !== 7) {
+                              showNotification({
+                                message: "Please enter a valid tracking ID",
+                                type: "error",
+                              });
+                              return;
+                            }
+                            router.push("/track-order?orderId=" + orderId);
+                          }}
+                          className="min-w-[280px] rounded-2xl bg-black px-12 py-3.5 text-base font-semibold text-white shadow-lg transition-all hover:bg-gray-800 hover:shadow-xl active:scale-[0.98]"
+                        >
                           Track Order
                         </button>
                       </div>
@@ -396,7 +405,7 @@ export default function Home() {
             apiKey={GOOGLE_MAPS_API_KEY}
             lat={pickUpDetails.latitude}
             lng={pickUpDetails.longitude}
-          // polygons={[chennaiCoords]}
+            // polygons={[chennaiCoords]}
           />
           <MapPopup
             isOpen={isDropMapOpen}

@@ -221,9 +221,11 @@ export default function PackageContentComponent({
             ? `w-full rounded-2xl py-4 text-lg font-semibold text-white shadow-lg transition active:scale-[0.98] ${
                 selectedContent.alt === "Premium" ? "bg-[#F8A023]" : "bg-black"
               } `
-            : `pryde-next-btn rounded-lg px-6 py-2 text-white transition active:scale-[0.98] ${
-                selectedContent.alt === "Premium" ? "bg-[#F8A023]" : "bg-black"
-              } `
+            : `rounded-2xl px-10 py-3.5 text-sm font-bold text-white shadow-md transition-all duration-200 active:scale-[0.98] ${
+                selectedContent.alt === "Premium"
+                  ? "bg-amber-500 hover:bg-amber-600 hover:shadow-lg"
+                  : "bg-neutral-900 hover:bg-black hover:shadow-lg"
+              } ${selectedContent.alt ? "" : "hidden"}`
         }`}
       >
         Next

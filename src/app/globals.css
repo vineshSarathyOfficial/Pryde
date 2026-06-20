@@ -385,7 +385,8 @@ h3 {
   height: 100px;
   width: 120px;
   cursor: pointer;
-  border-radius: 10px;
+  border-radius: 20px;
+  border: 1.5px solid transparent;
 
   /* Premium package (infoIcon=true): rounded gradient border */
   &.premium-border {
@@ -393,7 +394,7 @@ h3 {
        guaranteed to apply across browsers. */
     position: relative;
     border: none;
-    border-radius: 10px;
+    border-radius: 20px;
     background: transparent;
     overflow: hidden; /* also clips inner image to rounded corners */
   }
@@ -403,7 +404,7 @@ h3 {
     position: absolute;
     inset: 0;
     padding: 2px; /* border thickness */
-    border-radius: 10px;
+    border-radius: 20px;
     background: linear-gradient(135deg, #b4957a, #fcca9e);
 
     /* Punch the center out so only the border remains */
@@ -428,13 +429,15 @@ h3 {
 
   /* Non-premium selected state */
   &.selected:not(.premium-border) {
-    background: #eef4ff;
-    border: 2px solid #b7d4ff;
+    background: #eefaed;
+    border: 1.5px solid #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
   }
 
   /* Non-premium not-selected state */
   &:not(.selected):not(.premium-border) {
-    /* border: 1px solid #C5C3C3; */
+    background: #fafafa;
+    border: 1.5px solid #f0f0f0;
   }
 }
 
@@ -548,22 +551,25 @@ h3 {
 }
 
 .pryde-other-input {
-  background-color: #f3f3f3;
-  border-radius: 10px;
-  border: 1px solid #c5c3c3;
-  font-size: 26px;
-  height: 72px;
-  padding-left: 10px;
-  padding-right: 10px;
+  background-color: #fafafa;
+  border-radius: 16px;
+  border: 1.5px solid #e5e5e5;
+  font-size: 16px;
+  height: 54px;
+  padding-left: 16px;
+  padding-right: 16px;
   font-weight: 600;
-  width: 80%;
+  width: 100%;
+  max-width: 440px;
+  transition: all 0.2s ease-in-out;
 }
 
 .pryde-other-input:focus,
 .pryde-other-input:active {
-  border: 2px solid #0d75eb80;
+  border: 1.5px solid #16a34a;
+  background-color: #ffffff;
   outline: none;
-  /* Remove default outline */
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.12);
 }
 
 .pryde-weight-btn {

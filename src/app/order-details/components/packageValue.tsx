@@ -104,14 +104,12 @@ export default function PackageValueComponent({
         />
       </div>
 
-      <h1 className="mt-4 mb-3 text-xl font-bold text-black">Package Value</h1>
+      <h1 className="mt-4 mb-3 text-xl font-bold text-black">Package Declared Value</h1>
 
       {/* INPUT */}
-      <div className="relative mb-4 max-w-md">
+      <div className="relative mb-6 max-w-md flex items-center rounded-2xl border border-neutral-200 bg-neutral-50 px-4 transition-all duration-200 focus-within:border-emerald-600 focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-500/20">
         {/* RUPEE */}
-        <div className="absolute top-1/2 left-4 z-10 -translate-y-1/2 text-lg font-semibold text-gray-500">
-          ₹
-        </div>
+        <span className="text-lg font-bold text-neutral-400 select-none mr-2.5">₹</span>
 
         <input
           type="number"
@@ -119,14 +117,14 @@ export default function PackageValueComponent({
           value={packageValue || ""}
           onChange={(e) => setPackageValue(parseFloat(e.target.value) || 0)}
           placeholder="1000"
-          className="h-[56px] w-full [appearance:textfield] rounded-2xl border border-gray-200 bg-[#F7F7F7] pr-4 pl-11 text-lg font-semibold text-black transition-all duration-200 outline-none placeholder:text-gray-400 focus:border-black focus:bg-white focus:shadow-lg [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="h-[54px] w-full bg-transparent font-bold text-neutral-800 outline-none text-lg placeholder:text-neutral-300 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
       </div>
 
       <div className="mt-auto flex justify-end pt-3">
         <button
           onClick={onNext}
-          className={`pryde-next-btn rounded-lg bg-black px-6 py-2 text-white hover:bg-gray-800 ${
+          className={`rounded-2xl bg-neutral-900 px-10 py-3.5 text-sm font-bold text-white shadow-md hover:bg-black hover:shadow-lg active:scale-[0.98] transition-all duration-200 ${
             packageValue > 0 ? "" : "hidden"
           }`}
         >

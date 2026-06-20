@@ -665,7 +665,7 @@ export default function PaymentOptionComponent({
   }
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-3xl bg-white">
+    <div className="flex h-full flex-col overflow-hidden rounded-[32px] bg-white">
       {/* CONTENT */}
       <div className="flex-1 overflow-hidden px-4 pt-4">
         {/* HEADER */}
@@ -689,71 +689,73 @@ export default function PaymentOptionComponent({
                 description: string;
                 price: number;
                 pickup: string;
-              }) => (
-                <div
-                  key={option.id}
-                  className={`flex cursor-pointer items-center rounded-2xl border p-3 transition-all duration-200 hover:shadow-md ${
-                    selectedOption && selectedOption.id === option.id
-                      ? `border-black bg-gray-50`
-                      : `border-gray-200 bg-white`
-                  } `}
-                  onClick={() => setSelectedOption(option)}
-                >
-                  {/* ICON */}
-                  <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl bg-[#F7F7F7]">
-                    <Image
-                      src={option.icon}
-                      alt={option.title}
-                      width={40}
-                      height={40}
-                    />
-                  </div>
-
-                  {/* CONTENT */}
-                  <div className="ml-3 flex-1">
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-base font-bold">{option.title}</h2>
-
+              }) => {
+                const isSelected = selectedOption && selectedOption.id === option.id;
+                return (
+                  <div
+                    key={option.id}
+                    className={`flex cursor-pointer items-center rounded-2xl border p-3.5 transition-all duration-200 hover:shadow-sm ${
+                      isSelected
+                        ? "border-emerald-600 bg-[#EEFAF4]/60 ring-2 ring-emerald-500/10"
+                        : "border-neutral-200 bg-white hover:border-emerald-250 hover:bg-neutral-50/20"
+                    }`}
+                    onClick={() => setSelectedOption(option)}
+                  >
+                    {/* ICON */}
+                    <div className={`flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl transition-colors ${isSelected ? "bg-white" : "bg-neutral-50"}`}>
                       <Image
-                        src={SmallInfo}
-                        alt="info"
-                        width={12}
-                        height={12}
-                        className="cursor-pointer"
-                        onClick={(e) => {
-                          e.stopPropagation();
-
-                          setClickedInfo(true);
-                        }}
+                        src={option.icon}
+                        alt={option.title}
+                        width={40}
+                        height={40}
                       />
                     </div>
 
-                    <p className="text-xs text-gray-500">
-                      {option.description}
-                    </p>
-                  </div>
+                    {/* CONTENT */}
+                    <div className="ml-3.5 flex-1">
+                      <div className="flex items-center gap-2">
+                        <h2 className={`text-base font-bold ${isSelected ? "text-emerald-900" : "text-neutral-800"}`}>{option.title}</h2>
 
-                  {/* PRICE */}
-                  <div className="text-right">
-                    <p className="text-xl font-bold">₹{option.price}</p>
+                        <Image
+                          src={SmallInfo}
+                          alt="info"
+                          width={12}
+                          height={12}
+                          className="cursor-pointer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setClickedInfo(true);
+                          }}
+                        />
+                      </div>
+
+                      <p className={`text-xs font-semibold ${isSelected ? "text-emerald-700/80" : "text-gray-500"}`}>
+                        {option.description}
+                      </p>
+                    </div>
+
+                    {/* PRICE */}
+                    <div className="text-right">
+                      <p className={`text-xl font-bold ${isSelected ? "text-emerald-900" : "text-neutral-800"}`}>₹{option.price}</p>
+                    </div>
                   </div>
-                </div>
-              ),
+                );
+              }
             )}
         </div>
 
         {/* NOTE */}
-        <div className="mt-3 flex items-center gap-2 rounded-2xl bg-[#F8F8F8] px-3 py-2">
+        <div className="mt-3 flex items-center gap-2 rounded-2xl bg-[#F9FAFB] px-3.5 py-2.5">
           <Image src={InfoIcon} alt="info" width={12} height={12} />
 
-          <p className="text-xs text-gray-500">
+          <p className="text-xs font-semibold text-neutral-500">
             Book before 3pm for same day pickup and delivery.
           </p>
         </div>
 
         {/* PREMIUM */}
         {!isPremium && (
-          <div className="mt-3 rounded-2xl border border-gray-200 bg-white p-3">
+          <div className="mt-3 rounded-2xl border border-neutral-200 bg-neutral-50/50 hover:bg-neutral-100/30 hover:border-neutral-300 p-3.5 transition-all duration-200 select-none">
             <div className="flex items-start gap-3">
               {/* CHECKBOX */}
               <label className="relative mt-0.5 flex cursor-pointer items-center">
@@ -764,18 +766,18 @@ export default function PaymentOptionComponent({
                   onChange={() => setIsSecured(!isSecured)}
                 />
 
-                <div className="flex h-5 w-5 items-center justify-center rounded-md bg-gray-300 transition-all peer-checked:bg-black">
+                <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-neutral-300 bg-white transition-all duration-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-600">
                   {isSecured && (
                     <svg
                       className="h-3 w-3 text-white"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
+                      strokeWidth="3"
                     >
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        strokeWidth="2"
                         d="M5 13l4 4L19 7"
                       />
                     </svg>
@@ -784,9 +786,9 @@ export default function PaymentOptionComponent({
               </label>
 
               {/* CONTENT */}
-              <div className="flex-1">
+              <div className="flex-1 text-left">
                 <div className="flex items-center gap-2">
-                  <p className="text-sm font-bold">
+                  <p className="text-sm font-bold text-neutral-800">
                     Add Premium Packaging at just ₹49
                   </p>
 
@@ -799,8 +801,7 @@ export default function PaymentOptionComponent({
                     className="cursor-pointer"
                   />
                 </div>
-
-                <p className="mt-0.5 text-xs text-gray-500">
+                <p className="mt-0.5 text-xs font-semibold text-neutral-500">
                   Extra protection for fragile packages
                 </p>
               </div>
@@ -810,12 +811,16 @@ export default function PaymentOptionComponent({
 
         {/* COUPON */}
         <button
-          className="mt-3 flex w-full items-center gap-3 rounded-2xl bg-[#F7F7F7] p-3 font-semibold transition-all hover:bg-[#EFEFEF]"
+          className={`mt-3 flex w-full items-center gap-3 rounded-2xl border p-3.5 font-semibold transition-all ${
+            promoCode
+              ? "border-emerald-300 bg-emerald-50/30 text-emerald-800 hover:bg-emerald-50/50"
+              : "border-neutral-200 bg-[#F9FAFB]/50 hover:bg-neutral-50 hover:border-neutral-300"
+          }`}
           onClick={() => gotoPromo()}
         >
           <Image src={CouponIcon} alt="coupon" width={20} height={20} />
 
-          <span className="text-sm">
+          <span className="text-sm font-bold">
             {promoCode ? "Coupon Code Applied" : "Apply Coupon Code"}
           </span>
 
@@ -824,11 +829,11 @@ export default function PaymentOptionComponent({
       </div>
 
       {/* FOOTER */}
-      <div className="mt-3 shrink-0 rounded-3xl border border-gray-200 bg-white p-3">
+      <div className="mt-4 shrink-0 rounded-[24px] border border-neutral-100 bg-[#FAFDFB]/75 p-5 shadow-xs">
         {/* TOTAL */}
-        <div className="mb-3 flex items-center justify-between">
+        <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <h2 className="text-xl font-bold">Total</h2>
+            <h2 className="text-xl font-bold text-neutral-800">Total</h2>
 
             <Image
               src={SmallInfo}
@@ -842,12 +847,12 @@ export default function PaymentOptionComponent({
 
           <div className="flex items-end gap-2">
             {promoCode && promoPrice > 0 && (
-              <div className="text-xl font-bold">₹{promoPrice}</div>
+              <div className="text-xl font-extrabold text-emerald-600">₹{promoPrice}</div>
             )}
 
             <div
               className={`text-xl font-bold ${
-                promoCode ? "text-gray-400 line-through" : ""
+                promoCode ? "text-neutral-400 line-through" : "text-neutral-800"
               }`}
             >
               ₹{unDiscountedPrice}
@@ -861,28 +866,26 @@ export default function PaymentOptionComponent({
           <button
             onClick={() => {
               setCashPaymentType("COP");
-
               handlePayment("cash", "pickup");
             }}
             disabled={paymentProgress}
-            className="flex items-center justify-center gap-2 rounded-2xl bg-black py-3 text-base font-bold text-white transition-all hover:bg-gray-800 disabled:opacity-60"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-neutral-900 py-3.5 text-base font-bold text-white shadow-md transition-all hover:bg-black hover:shadow-lg active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {renderCashIcon()}
-            Pickup
+            Pay at Pickup
           </button>
 
           {/* DELIVERY */}
           <button
             onClick={() => {
               setCashPaymentType("COD");
-
               handlePayment("cash", "delivery");
             }}
             disabled={paymentProgress}
-            className="flex items-center justify-center gap-2 rounded-2xl bg-black py-3 text-base font-bold text-white transition-all hover:bg-gray-800 disabled:opacity-60"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-neutral-900 py-3.5 text-base font-bold text-white shadow-md transition-all hover:bg-black hover:shadow-lg active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {renderCashIcon()}
-            Delivery
+            Pay at Delivery
           </button>
         </div>
       </div>
