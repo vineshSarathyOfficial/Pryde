@@ -7,10 +7,11 @@ import { updateOrderSetails } from "@/app/services/orderService";
 interface OrderActionModalProps {
   isOpen: boolean;
   onClose: () => void;
-  order: any; // Replace 'any' with a proper Order type later
+  order: any;
   actionType: "assign" | "status";
   onConfirm: (orderId: string, value: string) => void;
   users: UserProfile[];
+  isDark?: boolean;
 }
 
 const OrderActionModal: React.FC<OrderActionModalProps> = ({
@@ -20,6 +21,7 @@ const OrderActionModal: React.FC<OrderActionModalProps> = ({
   actionType,
   onConfirm,
   users,
+  isDark = false,
 }) => {
   const [selectedValue, setSelectedValue] = useState("");
 
@@ -32,7 +34,6 @@ const OrderActionModal: React.FC<OrderActionModalProps> = ({
       onClose();
     }
     const selectedDeliveryPartner = users.find((i) => i.id === selectedValue);
-    // console.log(order.id, selectedValue)
     await updateOrderSetails({
       orderId: order.id,
       deliveryPartner: selectedDeliveryPartner?.full_name,
@@ -43,21 +44,27 @@ const OrderActionModal: React.FC<OrderActionModalProps> = ({
   const renderContent = () => {
     if (actionType === "assign") {
       const deliveryPartners = users.filter(
-        (user) => user.role === "deliveryPartner",
+        (user) => user.role === "delivery_partner" || user.role === "deliveryPartner",
       );
       return (
         <div>
           <label
             htmlFor="worker-select"
-            className="mb-2 block text-sm font-medium text-gray-700"
+            className={`mb-2.5 block text-xs font-bold uppercase tracking-wider ${
+              isDark ? "text-slate-400" : "text-slate-500"
+            }`}
           >
-            Assign Worker to Order {order?.id} (Customer: {order?.customer})
+            Assign worker to Order {order?.id}
           </label>
           <select
             id="worker-select"
             value={selectedValue}
             onChange={(e) => setSelectedValue(e.target.value)}
-            className="mt-1 block w-full rounded-md border border-gray-300 p-2 shadow-sm"
+            className={`mt-1.5 block w-full rounded-2xl border px-4 py-3 text-xs font-semibold outline-none transition cursor-pointer ${
+              isDark
+                ? "bg-slate-950 border-slate-800 text-slate-205 text-slate-200 focus:border-emerald-500/50"
+                : "bg-slate-50 border-slate-202 text-slate-705 focus:border-black border-slate-200 text-slate-700"
+            }`}
           >
             <option value="">Select a worker</option>
             {deliveryPartners.map((worker) => (
@@ -80,15 +87,21 @@ const OrderActionModal: React.FC<OrderActionModalProps> = ({
         <div>
           <label
             htmlFor="status-select"
-            className="mb-2 block text-sm font-medium text-gray-700"
+            className={`mb-2.5 block text-xs font-bold uppercase tracking-wider ${
+              isDark ? "text-slate-400" : "text-slate-500"
+            }`}
           >
-            Change Status for Order {order?.id} (Customer: {order?.customer})
+            Change status for Order {order?.id}
           </label>
           <select
             id="status-select"
             value={selectedValue}
             onChange={(e) => setSelectedValue(e.target.value)}
-            className="mt-1 block w-full rounded-md border border-gray-300 p-2 shadow-sm"
+            className={`mt-1.5 block w-full rounded-2xl border px-4 py-3 text-xs font-semibold outline-none transition cursor-pointer ${
+              isDark
+                ? "bg-slate-950 border-slate-800 text-slate-200 focus:border-emerald-500/50"
+                : "bg-slate-50 border-slate-200 text-slate-700 focus:border-black"
+            }`}
           >
             <option value="">Select a status</option>
             {statuses.map((status) => (
@@ -104,22 +117,28 @@ const OrderActionModal: React.FC<OrderActionModalProps> = ({
   };
 
   return (
-    <div className="bg-opacity-50 fixed inset-0 flex h-full w-full items-center justify-center overflow-y-auto bg-gray-600">
-      <div className="w-full max-w-sm rounded-lg bg-white p-8 shadow-xl">
-        <h3 className="mb-4 text-lg font-semibold text-gray-900">
+    <div className="fixed inset-0 z-50 flex h-full w-full items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
+      <div className={`w-full max-w-sm rounded-[28px] border p-6 shadow-2xl transition-all duration-300 ${
+        isDark ? "bg-slate-950 border-slate-900 text-white" : "bg-white border-slate-200 text-slate-900"
+      }`}>
+        <h3 className="mb-4 text-base font-extrabold tracking-tight">
           {actionType === "assign" ? "Assign Worker" : "Change Order Status"}
         </h3>
         {renderContent()}
         <div className="mt-6 flex justify-end space-x-3">
           <button
             onClick={onClose}
-            className="rounded-md border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50"
+            className={`rounded-2xl border px-5 py-2.5 text-xs font-bold transition active:scale-95 ${
+              isDark
+                ? "border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800"
+                : "border-slate-200 bg-white text-slate-705 hover:bg-slate-50 text-slate-700"
+            }`}
           >
             Cancel
           </button>
           <button
             onClick={handleConfirm}
-            className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+            className="rounded-2xl bg-emerald-600 hover:bg-emerald-500 px-5 py-2.5 text-xs font-bold text-white transition active:scale-95 disabled:opacity-40"
             disabled={!selectedValue}
           >
             Confirm
