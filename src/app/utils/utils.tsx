@@ -1,3 +1,5 @@
+import { zones } from "../constants";
+
 const generatedNumbers: Set<number> = new Set();
 
 export function generatePrydeID(): number {

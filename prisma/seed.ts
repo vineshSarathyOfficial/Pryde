@@ -44,10 +44,10 @@ async function main() {
 //     { name: "zone1", partner: "amz" },
 //     { name: "zone2", partner: "amz" },
 //     { name: "zone3", partner: "amz" },
-//     { name: "zone4", partner: "amz" },
+//     { name: "zone4", partner: "ups" },
 //     { name: "zone5", partner: "ups" },
-//     { name: "zone6", partner: "ups" },
-//     { name: "zone7", partner: "ups" },
+//     { name: "zone6", partner: "dhl" },
+//     { name: "zone7", partner: "dhl" },
 //   ];
 
 //   const zones: Record<string, any> = {};
@@ -133,6 +133,21 @@ async function main() {
   //     phone: "9000000002",
   //     role: "delivery_partner",
   //     password: "ups1234",
+  //   },
+  // });
+  // 
+  // await prisma.profiles.upsert({
+  //   where: { phone: "9000000004" },
+  //   update: {
+  //     full_name: "dhl",
+  //     role: "delivery_partner",
+  //     password: "dhl1234",
+  //   },
+  //   create: {
+  //     full_name: "dhl",
+  //     phone: "9000000004",
+  //     role: "delivery_partner",
+  //     password: "dhl1234",
   //   },
   // });
 

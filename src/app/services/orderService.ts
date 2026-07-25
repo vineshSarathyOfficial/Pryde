@@ -47,6 +47,7 @@ export interface OrderData {
   pickupZoneId?: string;
   orderstatus?: any;
   pickupPartner?: string;
+  pickupPartnerID?: string;
 }
 
 // export async function getOrderStatus(orderId: string) {

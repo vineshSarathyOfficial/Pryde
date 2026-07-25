@@ -73,8 +73,9 @@ interface ZoneSection {
 }
 
 const MANAGED_ZONES_BY_USER: Record<string, string[]> = {
-  "9000000001": ["1", "2", "3", "4"],
-  "9000000002": ["5", "6", "7"],
+  "9000000001": ["1", "2", "3"],
+  "9000000002": ["4", "5"],
+  "9000000004": ["6", "7"],
 };
 
 const getManagedZoneIdsForUser = (

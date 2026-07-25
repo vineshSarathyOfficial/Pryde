@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useState, useMemo, useEffect } from "react";
 import { UserProfile } from "../../services/userService";
 
@@ -7,6 +8,7 @@ interface UserListProps {
   loading: boolean;
   error: string | null;
   searchQuery?: string;
+  isDark?: boolean;
 }
 
 const UserList: React.FC<UserListProps> = ({
@@ -14,12 +16,12 @@ const UserList: React.FC<UserListProps> = ({
   loading,
   error,
   searchQuery,
+  isDark = false,
 }) => {
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [filterRole, setFilterRole] = useState("");
-  const [sortKey, setSortKey] = useState<string>("id");
-  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
-
+  const [sortKey, setSortKey] = useState<string>("created_at");
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
   const [currentPage, setPage] = useState(1);
   const rowsPerPage = 10;
 
@@ -28,6 +30,7 @@ const UserList: React.FC<UserListProps> = ({
   }, [initialUsers]);
 
   const handleSortChange = (key: string) => {
+    setPage(1);
     if (sortKey === key) {
       setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
     } else {
@@ -36,12 +39,9 @@ const UserList: React.FC<UserListProps> = ({
     }
   };
 
-  const filteredUsers = useMemo(() => {
+  // Base list filtered ONLY by search (to count roles correctly)
+  const baseFilteredUsers = useMemo(() => {
     let result = users;
-
-    if (filterRole) {
-      result = result.filter((u) => u.role === filterRole);
-    }
 
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
@@ -49,18 +49,45 @@ const UserList: React.FC<UserListProps> = ({
         return (
           (u.full_name || "").toLowerCase().includes(q) ||
           (u.phone || "").toLowerCase().includes(q) ||
+          (u.mobile ? String(u.mobile) : "").includes(q) ||
           (u.role || "").toLowerCase().includes(q)
         );
       });
     }
 
     return result;
-  }, [users, filterRole, searchQuery]);
+  }, [users, searchQuery]);
+
+  // Dynamic counts for each role tab
+  const roleCounts = useMemo(() => {
+    return {
+      all: baseFilteredUsers.length,
+      admin: baseFilteredUsers.filter((u) => u.role === "admin").length,
+      user: baseFilteredUsers.filter((u) => u.role === "user").length,
+      delivery_partner: baseFilteredUsers.filter((u) => u.role === "delivery_partner").length,
+    };
+  }, [baseFilteredUsers]);
+
+  // Apply final role filter
+  const filteredUsers = useMemo(() => {
+    if (!filterRole) {
+      return baseFilteredUsers;
+    }
+    return baseFilteredUsers.filter((u) => u.role === filterRole);
+  }, [baseFilteredUsers, filterRole]);
 
   const sortedUsers = useMemo(() => {
     return [...filteredUsers].sort((a, b) => {
-      const valA = (a as any)[sortKey] || "";
-      const valB = (b as any)[sortKey] || "";
+      let valA = (a as any)[sortKey] ?? "";
+      let valB = (b as any)[sortKey] ?? "";
+
+      if (sortKey === "created_at") {
+        valA = valA ? new Date(valA).getTime() : 0;
+        valB = valB ? new Date(valB).getTime() : 0;
+      } else {
+        valA = valA.toString().toLowerCase();
+        valB = valB.toString().toLowerCase();
+      }
 
       if (valA < valB) return sortDirection === "asc" ? -1 : 1;
       if (valA > valB) return sortDirection === "asc" ? 1 : -1;
@@ -68,182 +95,188 @@ const UserList: React.FC<UserListProps> = ({
     });
   }, [filteredUsers, sortKey, sortDirection]);
 
-  const totalPages = Math.ceil(sortedUsers.length / rowsPerPage);
+  const totalPages = Math.max(1, Math.ceil(sortedUsers.length / rowsPerPage));
+  const pageCurrent = Math.min(currentPage, totalPages);
 
   const paginatedUsers = useMemo(() => {
-    const start = (currentPage - 1) * rowsPerPage;
+    const start = (pageCurrent - 1) * rowsPerPage;
     return sortedUsers.slice(start, start + rowsPerPage);
-  }, [sortedUsers, currentPage]);
+  }, [sortedUsers, pageCurrent]);
 
   if (loading) return <div className="py-8 text-center">Loading users...</div>;
-  if (error)
-    return <div className="py-8 text-center text-red-500">{error}</div>;
+  if (error) return <div className="py-8 text-center text-red-500">{error}</div>;
+
+  const getRoleBadge = (role?: string) => {
+    switch (role) {
+      case "admin":
+        return "bg-rose-500/10 text-rose-400 border border-rose-500/20";
+      case "delivery_partner":
+        return "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+      case "user":
+        return "bg-indigo-500/10 text-indigo-400 border border-indigo-500/20";
+      default:
+        return "bg-slate-500/10 text-slate-400 border border-slate-500/20";
+    }
+  };
+
+  const getRoleLabel = (role?: string) => {
+    switch (role) {
+      case "admin":
+        return "Admin";
+      case "delivery_partner":
+        return "Delivery Partner";
+      case "user":
+        return "Customer";
+      default:
+        return "N/A";
+    }
+  };
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
-      {/* TOP BAR */}
-      <div className="border-b border-gray-100 p-4">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          {/* LEFT */}
-          <div>
-            <h2 className="text-xl font-bold text-black">Users</h2>
-
-            <p className="mt-1 text-sm text-gray-500">Manage platform users</p>
+    <div className={`overflow-hidden rounded-3xl border shadow-lg ${
+      isDark ? "bg-slate-900/50 border-slate-800 text-white" : "bg-white border-slate-200 text-slate-800"
+    }`}>
+      
+      {/* 1. FILTER TABS */}
+      <div className={`p-5 border-b ${isDark ? "border-slate-800/80 bg-slate-900/40" : "border-slate-100 bg-slate-50/50"}`}>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-slate-400 mr-2">Roles:</span>
+            {[
+              { key: "", label: "All Roles", count: roleCounts.all },
+              { key: "admin", label: "Admins", count: roleCounts.admin },
+              { key: "user", label: "Customers", count: roleCounts.user },
+              { key: "delivery_partner", label: "Partners", count: roleCounts.delivery_partner },
+            ].map((tab) => {
+              const active = filterRole === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => {
+                    setFilterRole(tab.key);
+                    setPage(1);
+                  }}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 border transition-all ${
+                    active
+                      ? "bg-slate-950 border-slate-800 text-white dark:bg-white dark:text-slate-950 dark:border-white shadow-md"
+                      : isDark
+                        ? "bg-slate-900 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700"
+                        : "bg-white border-gray-200 text-slate-600 hover:bg-gray-50"
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span className={`px-1.5 py-0.5 rounded text-[9px] ${
+                    active
+                      ? isDark
+                        ? "bg-slate-800 text-white"
+                        : "bg-gray-100 text-slate-900"
+                      : isDark
+                        ? "bg-slate-950 text-slate-500"
+                        : "bg-gray-100 text-slate-400"
+                  }`}>
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          {/* RIGHT */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            {/* FILTER */}
-            <select
-              className="rounded-2xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm font-medium text-gray-700 transition outline-none focus:border-black"
-              value={filterRole}
-              onChange={(e) => setFilterRole(e.target.value)}
-            >
-              <option value="">All Roles</option>
-
-              <option value="admin">Admin</option>
-
-              <option value="user">User</option>
-
-              <option value="delivery_partner">Delivery Partner</option>
-            </select>
-
-            {/* COUNT */}
-            <div className="rounded-2xl bg-black px-4 py-2.5 text-sm font-semibold text-white">
-              {filteredUsers.length} Users
-            </div>
+          <div className="text-xs text-slate-400 font-medium">
+            {filteredUsers.length} user{filteredUsers.length === 1 ? "" : "s"} listed
           </div>
         </div>
       </div>
 
-      {/* TABLE */}
+      {/* 2. TABLE VIEW */}
       <div className="overflow-x-auto">
-        <table className="min-w-full">
-          {/* HEAD */}
-          <thead className="sticky top-0 z-10 border-b border-gray-100 bg-gray-50">
-            <tr>
+        <table className="min-w-full border-collapse">
+          <thead>
+            <tr className={`border-b text-left text-[10px] font-bold tracking-wider text-slate-400 uppercase ${
+              isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-100 bg-slate-50"
+            }`}>
               {[
-                {
-                  key: "full_name",
-                  label: "User",
-                },
-                {
-                  key: "phone",
-                  label: "Phone",
-                },
-                {
-                  key: "role",
-                  label: "Role",
-                },
-                {
-                  key: "created_at",
-                  label: "Created",
-                },
+                { key: "full_name", label: "User" },
+                { key: "phone", label: "Phone" },
+                { key: "role", label: "Role" },
+                { key: "created_at", label: "Registration Date" },
               ].map((col) => (
                 <th
                   key={col.key}
                   onClick={() => handleSortChange(col.key)}
-                  className="cursor-pointer px-6 py-4 text-left text-xs font-semibold tracking-wide text-gray-500 uppercase"
+                  className="cursor-pointer px-6 py-4 font-semibold select-none"
                 >
-                  <span className="inline-flex items-center gap-1">
+                  <span className="flex items-center gap-1.5">
                     {col.label}
-
-                    {sortKey === col.key &&
-                      (sortDirection === "asc" ? "▲" : "▼")}
+                    {sortKey === col.key && (sortDirection === "asc" ? "▲" : "▼")}
                   </span>
                 </th>
               ))}
             </tr>
           </thead>
 
-          {/* BODY */}
-          <tbody className="divide-y divide-gray-100">
-            {paginatedUsers.map((user, index) => (
+          <tbody className={`divide-y text-xs ${isDark ? "divide-slate-850" : "divide-gray-100"}`}>
+            {paginatedUsers.map((user) => (
               <tr
                 key={user.id}
-                className={`transition hover:bg-gray-50 ${
-                  index % 2 === 0 ? "bg-white" : "bg-gray-50/30"
+                className={`transition-colors duration-150 ${
+                  isDark ? "hover:bg-slate-800/30" : "hover:bg-slate-50/50"
                 }`}
               >
-                {/* USER */}
+                {/* User avatar & info */}
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
-                    {/* AVATAR */}
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-black text-sm font-bold text-white">
-                      {(user.full_name || "U").charAt(0).toUpperCase()}
+                    <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-500 to-sky-400 text-sm font-bold text-white uppercase shadow-sm">
+                      {(user.full_name || "U").charAt(0)}
                     </div>
-
-                    {/* INFO */}
                     <div>
-                      <p className="font-semibold text-black">
-                        {user.full_name || "N/A"}
-                      </p>
-
-                      <p className="mt-1 text-xs text-gray-500">
-                        ID: {user.id}
-                      </p>
+                      <p className="font-bold text-sm leading-snug">{user.full_name || "N/A"}</p>
+                      <p className="text-[10px] text-slate-500 mt-0.5">ID: {user.id}</p>
                     </div>
                   </div>
                 </td>
 
-                {/* PHONE */}
-                <td className="px-6 py-4">
-                  <span className="font-medium text-gray-700">
-                    {user.phone || "N/A"}
+                {/* Phone */}
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <span className="font-semibold text-slate-300">{user.phone || user.mobile || "N/A"}</span>
+                </td>
+
+                {/* Role */}
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${getRoleBadge(user.role)}`}>
+                    {getRoleLabel(user.role)}
                   </span>
                 </td>
 
-                {/* ROLE */}
-                <td className="px-6 py-4">
-                  <span
-                    className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
-                      user.role === "admin"
-                        ? "bg-red-50 text-red-700"
-                        : user.role === "delivery_partner"
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-blue-50 text-blue-700"
-                    }`}
-                  >
-                    {user.role === "admin"
-                      ? "Admin"
-                      : user.role === "user"
-                        ? "User"
-                        : "Delivery Partner"}
-                  </span>
-                </td>
-
-                {/* CREATED */}
-                <td className="px-6 py-4">
-                  <div>
-                    <p className="font-medium text-black">
-                      {user.created_at
-                        ? new Date(user.created_at).toLocaleDateString()
-                        : "N/A"}
-                    </p>
-
-                    <p className="mt-1 text-xs text-gray-500">
-                      {user.created_at
-                        ? new Date(user.created_at).toLocaleTimeString()
-                        : ""}
-                    </p>
-                  </div>
+                {/* Registration Date */}
+                <td className="px-6 py-4 whitespace-nowrap">
+                  {user.created_at ? (
+                    <div>
+                      <p className="font-semibold">
+                        {new Date(user.created_at).toLocaleDateString("en-IN", {
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                        })}
+                      </p>
+                      <p className="text-[10px] text-slate-500 mt-0.5">
+                        {new Date(user.created_at).toLocaleTimeString("en-IN", {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                      </p>
+                    </div>
+                  ) : (
+                    <span className="text-slate-500 italic">N/A</span>
+                  )}
                 </td>
               </tr>
             ))}
 
-            {/* EMPTY */}
-            {!paginatedUsers.length && (
+            {paginatedUsers.length === 0 && (
               <tr>
-                <td colSpan={4} className="px-6 py-16 text-center">
-                  <div className="flex flex-col items-center">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gray-100">
-                      👥
-                    </div>
-
-                    <p className="mt-4 text-sm font-medium text-gray-500">
-                      No users found
-                    </p>
-                  </div>
+                <td colSpan={4} className="px-6 py-16 text-center text-slate-500 italic">
+                  No users found matching filters.
                 </td>
               </tr>
             )}
@@ -251,30 +284,36 @@ const UserList: React.FC<UserListProps> = ({
         </table>
       </div>
 
-      {/* FOOTER */}
-      <div className="border-t border-gray-100 px-6 py-4">
+      {/* 3. PAGINATION FOOTER */}
+      <div className={`p-4 border-t ${isDark ? "border-slate-800/80 bg-slate-900/20" : "border-slate-100 bg-slate-50/20"}`}>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          {/* LEFT */}
-          <p className="text-sm text-gray-500">
-            Showing page{" "}
-            <span className="font-semibold text-black">{currentPage}</span> of{" "}
-            <span className="font-semibold text-black">{totalPages}</span>
+          <p className="text-xs text-slate-400 font-semibold">
+            Showing Page {pageCurrent} of {totalPages}
           </p>
 
-          {/* PAGINATION */}
           <div className="flex items-center gap-2">
             <button
-              className="rounded-2xl border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 active:scale-[0.98] disabled:opacity-40"
+              type="button"
+              className={`px-4 py-2 rounded-xl text-xs font-bold border transition-all active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none ${
+                isDark
+                  ? "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700"
+                  : "bg-white border-gray-250 text-slate-700 hover:bg-slate-50"
+              }`}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={currentPage === 1}
+              disabled={pageCurrent === 1}
             >
               Prev
             </button>
 
             <button
-              className="rounded-2xl bg-black px-4 py-2 text-sm font-semibold text-white transition active:scale-[0.98] disabled:opacity-40"
+              type="button"
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none ${
+                isDark
+                  ? "bg-slate-100 text-slate-950 hover:bg-white"
+                  : "bg-black text-white hover:opacity-95"
+              }`}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={currentPage === totalPages}
+              disabled={pageCurrent === totalPages}
             >
               Next
             </button>

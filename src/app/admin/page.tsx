@@ -5,12 +5,14 @@ import Link from "next/link";
 import OrderList from "./components/OrderList";
 import UserList from "./components/UserList";
 import EarningsPanel from "./components/EarningsPanel";
+import { OverviewChart } from "./components/OverviewChart";
 import { useProfileStore } from "../store/useProfileStore";
 import { useRouter } from "next/navigation";
 import { getUsers, UserProfile } from "../services/userService";
 import { getOrderList, OrderData } from "../services/orderService";
+import { ZonesPanel } from "./components/ZonesPanel";
 
-type AdminTab = "overview" | "orders" | "users" | "partners" | "earnings";
+type AdminTab = "overview" | "orders" | "users" | "partners" | "earnings" | "zones";
 type ThemeMode = "light" | "dark";
 
 const AdminDashboardPage = () => {
@@ -105,6 +107,28 @@ const AdminDashboardPage = () => {
     [orders],
   );
   const pendingOrders = totalOrders - completedOrders;
+
+  const totalEarnings = useMemo(
+    () =>
+      orders.reduce(
+        (sum, order) => sum + (order.amount ? Number(order.amount) : 0),
+        0,
+      ),
+    [orders],
+  );
+
+  const completedEarnings = useMemo(
+    () =>
+      orders
+        .filter((order) => order.status === "delivered")
+        .reduce(
+          (sum, order) => sum + (order.amount ? Number(order.amount) : 0),
+          0,
+        ),
+    [orders],
+  );
+
+  const pendingEarnings = totalEarnings - completedEarnings;
 
   const deliveryPartners = useMemo(
     () => users.filter((user) => user.role === "delivery_partner"),
@@ -230,6 +254,17 @@ const AdminDashboardPage = () => {
                 >
                   <span>Earnings</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab("zones")}
+                  className={
+                    activeTab === "zones"
+                      ? "flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white"
+                      : "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40"
+                  }
+                >
+                  <span>Zones</span>
+                </button>
               </nav>
               <div className="mt-6 space-y-2 text-xs text-slate-400">
                 <p>Logged in as</p>
@@ -316,6 +351,17 @@ const AdminDashboardPage = () => {
             >
               <span>Earnings</span>
             </button>
+            <button
+              type="button"
+              onClick={() => handleSelectTab("zones")}
+              className={
+                activeTab === "zones"
+                  ? "flex w-full items-center justify-between rounded-xl bg-indigo-500/90 px-3 py-2 text-xs font-semibold text-white"
+                  : "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/40"
+              }
+            >
+              <span>Zones</span>
+            </button>
           </nav>
           <div className="mt-auto space-y-2 text-xs text-slate-400">
             <p>Logged in as</p>
@@ -351,6 +397,7 @@ const AdminDashboardPage = () => {
                   {activeTab === "users" && "Users Management"}
                   {activeTab === "partners" && "Delivery Partners"}
                   {activeTab === "earnings" && "Earnings & Collections"}
+                  {activeTab === "zones" && "Zones & Partner Coverage"}
                 </h1>
               </div>
             </div>
@@ -452,6 +499,32 @@ const AdminDashboardPage = () => {
                     }
                   >
                     <p className="text-xs tracking-wide text-slate-400 uppercase">
+                      Total Earnings
+                    </p>
+                    <p className="mt-2 text-3xl font-bold">
+                      ₹
+                      {completedEarnings.toLocaleString("en-IN", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-400">
+                      Pending ₹
+                      {pendingEarnings.toLocaleString("en-IN", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
+                    </p>
+                  </div>
+
+                  {/* <div
+                    className={
+                      isDark
+                        ? "rounded-2xl bg-slate-900 p-4 shadow-lg"
+                        : "rounded-2xl bg-white p-4 shadow-lg"
+                    }
+                  >
+                    <p className="text-xs tracking-wide text-slate-400 uppercase">
                       Quick Actions
                     </p>
                     <div className="mt-2 flex flex-wrap gap-2">
@@ -466,8 +539,10 @@ const AdminDashboardPage = () => {
                         </button>
                       </Link>
                     </div>
-                  </div>
+                  </div> */}
                 </div>
+                
+                <OverviewChart orders={orders} isDark={isDark} />
               </div>
             )}
 
@@ -478,6 +553,7 @@ const AdminDashboardPage = () => {
                 error={ordersError}
                 users={users}
                 searchQuery={searchQuery}
+                isDark={isDark}
               />
             )}
 
@@ -487,6 +563,7 @@ const AdminDashboardPage = () => {
                 loading={usersLoading}
                 error={usersError}
                 searchQuery={searchQuery}
+                isDark={isDark}
               />
             )}
 
@@ -496,11 +573,16 @@ const AdminDashboardPage = () => {
                 loading={usersLoading}
                 error={usersError}
                 searchQuery={searchQuery}
+                isDark={isDark}
               />
             )}
 
             {activeTab === "earnings" && (
-              <EarningsPanel partners={deliveryPartners} />
+              <EarningsPanel partners={deliveryPartners} orders={orders} isDark={isDark} />
+            )}
+
+            {activeTab === "zones" && (
+              <ZonesPanel partners={deliveryPartners} orders={orders} isDark={isDark} />
             )}
           </main>
         </div>

@@ -1,11 +1,9 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-
 import { UserProfile } from "../../services/userService";
-
+import { OrderData } from "../../services/orderService";
 import { transferCashTransaction } from "../services/cashPendingService";
-
 import {
   AdminCashReconciliationResponse,
   fetchAdminCashReconciliation,
@@ -13,40 +11,42 @@ import {
 
 interface EarningsPanelProps {
   partners: UserProfile[];
+  orders: OrderData[];
+  isDark?: boolean;
 }
 
-const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners }) => {
+const parseLocalDate = (dateStr: string) => {
+  const [year, month, day] = dateStr.split("-").map(Number);
+  return new Date(year, month - 1, day);
+};
+
+const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners, orders, isDark = false }) => {
   const [fromDate, setFromDate] = useState<string>("");
-
   const [toDate, setToDate] = useState<string>("");
-
+  const [inputFromDate, setInputFromDate] = useState<string>("");
+  const [inputToDate, setInputToDate] = useState<string>("");
   const [driverFilterId, setDriverFilterId] = useState<string>("");
-
-  const [data, setData] = useState<AdminCashReconciliationResponse | null>(
-    null,
-  );
-
+  const [data, setData] = useState<AdminCashReconciliationResponse | null>(null);
   const [loading, setLoading] = useState(false);
-
   const [bulkLoading, setBulkLoading] = useState(false);
-
   const [expandedPartner, setExpandedPartner] = useState<string | null>(null);
-
   const [error, setError] = useState<string | null>(null);
 
+  // Initialize dates and run initial load
   useEffect(() => {
     const today = new Date();
-
     const year = today.getFullYear();
-
     const month = String(today.getMonth() + 1).padStart(2, "0");
-
     const day = String(today.getDate()).padStart(2, "0");
-
     const todayString = `${year}-${month}-${day}`;
-
+    
+    setInputFromDate(todayString);
+    setInputToDate(todayString);
     setFromDate(todayString);
     setToDate(todayString);
+
+    // Trigger initial load immediately
+    void handleLoad(todayString, todayString, driverFilterId);
   }, []);
 
   const deliveryPartnerOptions = useMemo(
@@ -63,10 +63,8 @@ const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners }) => {
     nextTo?: string,
     nextDriverId?: string,
   ) => {
-    const effectiveFrom = nextFrom ?? fromDate;
-
-    const effectiveTo = nextTo ?? toDate;
-
+    const effectiveFrom = nextFrom ?? inputFromDate;
+    const effectiveTo = nextTo ?? inputToDate;
     const effectiveDriverId = nextDriverId ?? driverFilterId;
 
     if (!effectiveFrom || !effectiveTo) {
@@ -77,6 +75,10 @@ const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners }) => {
     setLoading(true);
     setError(null);
 
+    // Sync active filter boundaries
+    setFromDate(effectiveFrom);
+    setToDate(effectiveTo);
+
     try {
       const result = await fetchAdminCashReconciliation({
         from: effectiveFrom,
@@ -86,7 +88,6 @@ const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners }) => {
 
       if (!result.success || !result.data) {
         setError(result.error?.message || "Failed to fetch reconciliation");
-
         return;
       }
 
@@ -98,13 +99,7 @@ const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners }) => {
     }
   };
 
-  useEffect(() => {
-    if (fromDate && toDate) {
-      void handleLoad(fromDate, toDate, driverFilterId);
-    }
-  }, [fromDate, toDate]);
-
-  // GROUP PARTNERS
+  // Group partners using raw fetched data
   const groupedPartners = useMemo(() => {
     if (!data?.pending.rows) return [];
 
@@ -123,7 +118,6 @@ const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners }) => {
       }
 
       grouped[partnerId].totalAmount += row.amount;
-
       grouped[partnerId].rows.push(row);
     });
 
@@ -131,22 +125,29 @@ const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners }) => {
   }, [data]);
 
   const todayCollection = data?.summary.totalCollected || 0;
-
   const pendingCollection = data?.summary.pendingTotal || 0;
-
   const settledCollection = todayCollection - pendingCollection;
-
   const pendingPartnersCount = groupedPartners.length;
+
+  const completedEarnings = useMemo(() => {
+    return orders
+      .filter((order) => order.status === "delivered")
+      .reduce((acc, order) => acc + Number(order.amount || 0), 0);
+  }, [orders]);
+
+  const pendingEarnings = useMemo(() => {
+    return orders
+      .filter((order) => order.status !== "delivered" && order.status !== "cancelled")
+      .reduce((acc, order) => acc + Number(order.amount || 0), 0);
+  }, [orders]);
 
   const handleReceivePartnerCash = async (rows: any[]) => {
     try {
       setBulkLoading(true);
-
       await Promise.all(
         rows.map((row) => transferCashTransaction(row.transactionId)),
       );
-
-      await handleLoad();
+      await handleLoad(inputFromDate, inputToDate, driverFilterId);
     } catch (err) {
       console.error(err);
     } finally {
@@ -156,17 +157,14 @@ const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners }) => {
 
   const handleReceiveAll = async () => {
     if (!data?.pending.rows.length) return;
-
     try {
       setBulkLoading(true);
-
       await Promise.all(
         data.pending.rows.map((row) =>
           transferCashTransaction(row.transactionId),
         ),
       );
-
-      await handleLoad();
+      await handleLoad(inputFromDate, inputToDate, driverFilterId);
     } catch (err) {
       console.error(err);
     } finally {
@@ -174,54 +172,88 @@ const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners }) => {
     }
   };
 
+  const clearDateFilters = () => {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+    const todayString = `${year}-${month}-${day}`;
+
+    setInputFromDate(todayString);
+    setInputToDate(todayString);
+    setFromDate(todayString);
+    setToDate(todayString);
+    setDriverFilterId("");
+    void handleLoad(todayString, todayString, "");
+  };
+
   return (
     <div className="space-y-5">
-      {/* FILTERS */}
-      <div className="rounded-3xl border border-gray-200 bg-white p-4 shadow-sm">
-        <div className="flex flex-wrap items-end gap-3">
+      {/* 1. FILTERS BLOCK */}
+      <div className={`rounded-3xl border p-5 shadow-lg ${
+        isDark ? "border-slate-800 bg-slate-900/50 text-white" : "border-slate-200 bg-white text-slate-800"
+      }`}>
+        <div className="flex flex-wrap items-end gap-4">
           {/* FROM */}
           <div className="flex flex-col">
-            <span className="text-xs font-semibold text-gray-400">From</span>
-
+            <span className="text-xs font-semibold text-slate-400">From</span>
             <input
               type="date"
-              value={fromDate}
-              onChange={(e) => setFromDate(e.target.value)}
-              className="mt-1 rounded-xl border border-gray-200 px-3 py-2 text-sm text-gray-400 outline-none focus:border-black"
+              value={inputFromDate}
+              onClick={(e) => {
+                try {
+                  e.currentTarget.showPicker();
+                } catch (err) {
+                  console.error(err);
+                }
+              }}
+              onChange={(e) => setInputFromDate(e.target.value)}
+              className={`mt-1.5 rounded-xl border px-3 py-2 text-sm font-bold cursor-pointer outline-none ${
+                isDark
+                  ? "border-slate-800 bg-slate-950 text-white focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
+                  : "border-gray-250 bg-white text-slate-800 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
+              }`}
             />
           </div>
 
           {/* TO */}
           <div className="flex flex-col">
-            <span className="text-xs font-semibold text-gray-400">To</span>
-
+            <span className="text-xs font-semibold text-slate-400">To</span>
             <input
               type="date"
-              value={toDate}
-              onChange={(e) => setToDate(e.target.value)}
-              className="mt-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-400 outline-none focus:border-black"
+              value={inputToDate}
+              onClick={(e) => {
+                try {
+                  e.currentTarget.showPicker();
+                } catch (err) {
+                  console.error(err);
+                }
+              }}
+              onChange={(e) => setInputToDate(e.target.value)}
+              className={`mt-1.5 rounded-xl border px-3 py-2 text-sm font-bold cursor-pointer outline-none ${
+                isDark
+                  ? "border-slate-800 bg-slate-950 text-white focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
+                  : "border-gray-250 bg-white text-slate-800 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
+              }`}
             />
           </div>
 
-          {/* DRIVER */}
+          {/* DELIVERY PARTNER SELECT */}
           <div className="flex flex-col">
-            <span className="text-xs font-semibold text-gray-400">
-              Delivery Partner
-            </span>
-
+            <span className="text-xs font-semibold text-slate-400">Delivery Partner</span>
             <select
               value={driverFilterId}
               onChange={(e) => {
                 const next = e.target.value;
-
                 setDriverFilterId(next);
-
-                void handleLoad(fromDate, toDate, next);
               }}
-              className="mt-1 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-400 outline-none focus:border-black"
+              className={`mt-1.5 rounded-xl border px-3 py-2 text-sm font-bold cursor-pointer outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 ${
+                isDark
+                  ? "border-slate-800 bg-slate-950 text-white"
+                  : "border-gray-250 bg-white text-slate-800"
+              }`}
             >
-              <option value="">All</option>
-
+              <option value="">All Partners</option>
               {deliveryPartnerOptions.map((partner) => (
                 <option key={partner.id} value={partner.id}>
                   {partner.label}
@@ -230,135 +262,173 @@ const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners }) => {
             </select>
           </div>
 
-          {/* LOAD */}
+          {/* LOAD BUTTON */}
           <button
-            onClick={() => void handleLoad()}
+            type="button"
+            onClick={() => void handleLoad(inputFromDate, inputToDate, driverFilterId)}
             disabled={loading}
-            className="rounded-2xl bg-black px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98]"
+            className={`rounded-2xl px-5 py-2.5 text-sm font-bold shadow-sm transition active:scale-[0.98] disabled:opacity-50 ${
+              isDark
+                ? "bg-slate-100 text-slate-950 hover:bg-white"
+                : "bg-black text-white hover:opacity-90"
+            }`}
           >
             {loading ? "Loading..." : "Load Data"}
           </button>
+
+          {(fromDate || toDate || inputFromDate || inputToDate || driverFilterId) && (
+            <button
+              type="button"
+              onClick={clearDateFilters}
+              className="text-xs font-bold text-rose-500 hover:underline pb-2.5"
+            >
+              Reset
+            </button>
+          )}
         </div>
       </div>
 
       {/* ERROR */}
       {error && (
-        <div className="rounded-2xl border border-red-100 bg-red-50 p-4">
-          <p className="text-sm font-medium text-red-600">{error}</p>
+        <div className={`rounded-2xl border p-4 ${
+          isDark ? "border-rose-950 bg-rose-500/10 text-rose-400" : "border-red-100 bg-red-50 text-red-600"
+        }`}>
+          <p className="text-sm font-semibold">{error}</p>
         </div>
       )}
 
-      {/* SUMMARY */}
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {/* TODAY */}
-        <div className="rounded-3xl border border-gray-200 bg-white p-4 shadow-sm">
-          <p className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
-            Today Collection
+      {/* 2. STATS SUMMARY CARDS */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+        {/* TOTAL EARNINGS */}
+        <div className={`rounded-3xl border p-4 shadow-sm ${
+          isDark ? "border-slate-850 bg-slate-900/40 text-white" : "border-gray-200 bg-white text-slate-850"
+        }`}>
+          <p className="text-[10px] font-bold tracking-wide text-slate-400 uppercase">
+            Total Earnings (All Time)
           </p>
+          <p className="mt-2 text-xl font-extrabold text-indigo-400">
+            ₹{completedEarnings.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+          </p>
+          <p className="mt-1 text-[10px] text-slate-400 font-semibold">
+            Pending: ₹{pendingEarnings.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+          </p>
+        </div>
 
-          <p className="mt-2 text-2xl font-bold text-black">
+        {/* TODAY */}
+        <div className={`rounded-3xl border p-4 shadow-sm ${
+          isDark ? "border-slate-850 bg-slate-900/40 text-white" : "border-gray-200 bg-white text-slate-850"
+        }`}>
+          <p className="text-[10px] font-bold tracking-wide text-slate-400 uppercase">
+            Total Collection
+          </p>
+          <p className="mt-2 text-xl font-extrabold text-indigo-400">
             ₹{todayCollection.toFixed(2)}
           </p>
         </div>
 
         {/* PENDING */}
-        <div className="rounded-3xl border border-yellow-100 bg-yellow-50 p-4 shadow-sm">
-          <p className="text-xs font-semibold tracking-wide text-yellow-700 uppercase">
+        <div className={`rounded-3xl border p-4 shadow-sm ${
+          isDark ? "border-yellow-950 bg-yellow-500/5 text-white" : "border-yellow-100 bg-yellow-50 text-yellow-900"
+        }`}>
+          <p className="text-[10px] font-bold tracking-wide text-yellow-500 uppercase">
             Pending
           </p>
-
-          <p className="mt-2 text-2xl font-bold text-yellow-900">
+          <p className="mt-2 text-xl font-extrabold text-yellow-500">
             ₹{pendingCollection.toFixed(2)}
           </p>
         </div>
 
         {/* SETTLED */}
-        <div className="rounded-3xl border border-emerald-100 bg-emerald-50 p-4 shadow-sm">
-          <p className="text-xs font-semibold tracking-wide text-emerald-700 uppercase">
+        <div className={`rounded-3xl border p-4 shadow-sm ${
+          isDark ? "border-emerald-950 bg-emerald-500/5 text-white" : "border-emerald-100 bg-emerald-50 text-emerald-900"
+        }`}>
+          <p className="text-[10px] font-bold tracking-wide text-emerald-500 uppercase">
             Settled
           </p>
-
-          <p className="mt-2 text-2xl font-bold text-emerald-900">
+          <p className="mt-2 text-xl font-extrabold text-emerald-400">
             ₹{settledCollection.toFixed(2)}
           </p>
         </div>
 
         {/* PARTNERS */}
-        <div className="rounded-3xl border border-blue-100 bg-blue-50 p-4 shadow-sm">
-          <p className="text-xs font-semibold tracking-wide text-blue-700 uppercase">
+        <div className={`rounded-3xl border p-4 shadow-sm ${
+          isDark ? "border-blue-950 bg-blue-500/5 text-white" : "border-blue-100 bg-blue-50 text-blue-900"
+        }`}>
+          <p className="text-[10px] font-bold tracking-wide text-blue-500 uppercase">
             Pending Partners
           </p>
-
-          <p className="mt-2 text-2xl font-bold text-blue-900">
+          <p className="mt-2 text-xl font-extrabold text-blue-400">
             {pendingPartnersCount}
           </p>
         </div>
       </div>
 
-      {/* HEADER */}
-      <div className="flex items-center justify-between">
+      {/* 3. HEADLINE */}
+      <div className="flex items-center justify-between pt-2">
         <div>
-          <h3 className="text-xl font-bold text-black">Delivery Partners</h3>
-
-          <p className="text-sm text-gray-500">Pending cash collection</p>
+          <h3 className={`text-base font-bold ${isDark ? "text-slate-100" : "text-slate-900"}`}>Delivery Partners</h3>
+          <p className="text-xs text-slate-400 mt-0.5">Pending cash collection matching criteria</p>
         </div>
 
         {groupedPartners.length > 0 && (
           <button
+            type="button"
             onClick={handleReceiveAll}
             disabled={bulkLoading}
-            className="rounded-2xl bg-black px-5 py-3 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98]"
+            className={`rounded-2xl px-5 py-2.5 text-xs font-bold shadow-sm transition active:scale-[0.98] ${
+              isDark
+                ? "bg-emerald-500 text-slate-950 hover:bg-emerald-400"
+                : "bg-emerald-600 hover:bg-emerald-700 text-white"
+            }`}
           >
             {bulkLoading ? "Receiving..." : "Receive All"}
           </button>
         )}
       </div>
 
-      {/* EMPTY */}
+      {/* EMPTY PLACEHOLDER */}
       {!loading && groupedPartners.length === 0 && (
-        <div className="rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-sm">
-          <p className="text-gray-500">No pending cash for this range</p>
+        <div className={`rounded-3xl border p-10 text-center shadow-sm ${
+          isDark ? "border-slate-800 bg-slate-900/20 text-slate-400" : "border-gray-150 bg-white text-gray-500"
+        }`}>
+          <p className="text-sm italic">No pending cash for the selected scope</p>
         </div>
       )}
 
-      {/* PARTNERS */}
+      {/* 4. PARTNERS LIST */}
       <div className="space-y-4">
         {groupedPartners.map((partner: any) => (
           <div
             key={partner.partnerId}
-            className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm"
+            className={`overflow-hidden rounded-3xl border shadow-md transition-all ${
+              isDark ? "border-slate-800 bg-slate-900/30 text-white" : "border-gray-200 bg-white text-slate-800"
+            }`}
           >
-            {/* TOP */}
+            {/* TOP CARD DETAILS */}
             <div className="p-5">
               <div className="flex items-start justify-between gap-3">
                 {/* LEFT */}
                 <div>
-                  <p className="text-lg font-bold text-black">
-                    {partner.partnerName}
-                  </p>
-
-                  <p className="mt-1 text-sm text-gray-500">
-                    {partner.rows.length} Orders
-                  </p>
-
-                  <p className="mt-3 text-3xl font-bold text-black">
+                  <p className="text-base font-bold">{partner.partnerName}</p>
+                  <p className="mt-0.5 text-xs text-slate-400 font-semibold">{partner.rows.length} Order{partner.rows.length === 1 ? "" : "s"}</p>
+                  <p className="mt-3.5 text-2xl font-extrabold text-indigo-400">
                     ₹{partner.totalAmount.toFixed(2)}
                   </p>
                 </div>
 
-                {/* RIGHT */}
-                <div className="flex flex-col gap-2">
-                  {/* RECEIVE */}
+                {/* RIGHT ACTIONS */}
+                <div className="flex items-center gap-2">
                   <button
+                    type="button"
                     onClick={() => handleReceivePartnerCash(partner.rows)}
                     disabled={bulkLoading}
-                    className="rounded-2xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98]"
+                    className="rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition active:scale-[0.98]"
                   >
                     Receive Cash
                   </button>
 
-                  {/* VIEW */}
                   <button
+                    type="button"
                     onClick={() =>
                       setExpandedPartner(
                         expandedPartner === partner.partnerId
@@ -366,55 +436,54 @@ const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners }) => {
                           : partner.partnerId,
                       )
                     }
-                    className="rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700 transition active:scale-[0.98]"
+                    className={`rounded-xl border px-4 py-2 text-xs font-bold transition active:scale-[0.98] ${
+                      isDark
+                        ? "border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700"
+                        : "border-gray-250 bg-white text-slate-700 hover:bg-slate-50"
+                    }`}
                   >
-                    {expandedPartner === partner.partnerId
-                      ? "Hide Orders"
-                      : "View Orders"}
+                    {expandedPartner === partner.partnerId ? "Hide Orders" : "View Orders"}
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* ORDERS */}
+            {/* EXPANDED ORDERS DETAILS */}
             {expandedPartner === partner.partnerId && (
-              <div className="border-t border-gray-100 bg-gray-50 p-4">
-                <div className="space-y-3">
+              <div className={`border-t p-4 space-y-3 ${
+                isDark ? "border-slate-800/80 bg-slate-950/40" : "border-slate-100 bg-slate-50"
+              }`}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {partner.rows.map((row: any) => (
                     <div
                       key={row.transactionId}
-                      className="rounded-2xl border border-gray-200 bg-white p-4"
+                      className={`rounded-2xl border p-4 shadow-sm ${
+                        isDark ? "border-slate-800/80 bg-slate-900/40 text-white" : "border-gray-200 bg-white text-slate-800"
+                      }`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         {/* LEFT */}
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-black">
-                            #{row.orderId}
+                          <p className="font-mono text-xs font-bold">#{row.orderId}</p>
+                          <p className="mt-1.5 text-xs text-slate-400 truncate max-w-[200px]" title={row.order?.receiver_address}>
+                            {row.order?.receiver_address || "No address provided"}
                           </p>
-
-                          <p className="mt-1 text-xs text-gray-500">
-                            {row.order?.receiver_address || ""}
-                          </p>
-
-                          <p className="mt-2 text-[11px] text-gray-400">
+                          <p className="mt-2 text-[10px] text-slate-500 font-semibold">
                             {row.paymentTime
-                              ? new Date(row.paymentTime).toLocaleString(
-                                  "en-IN",
-                                  {
-                                    day: "2-digit",
-                                    month: "short",
-                                    year: "numeric",
-                                    hour: "2-digit",
-                                    minute: "2-digit",
-                                  },
-                                )
-                              : ""}
+                              ? new Date(row.paymentTime).toLocaleString("en-IN", {
+                                  day: "2-digit",
+                                  month: "short",
+                                  year: "numeric",
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                })
+                              : "-"}
                           </p>
                         </div>
 
                         {/* RIGHT */}
-                        <div className="flex flex-col items-end gap-2">
-                          <p className="text-lg font-bold text-black">
+                        <div className="flex flex-col items-end gap-2 whitespace-nowrap">
+                          <p className="text-base font-extrabold text-indigo-400">
                             ₹{row.amount.toFixed(2)}
                           </p>
 
@@ -422,10 +491,13 @@ const EarningsPanel: React.FC<EarningsPanelProps> = ({ partners }) => {
                             type="button"
                             onClick={async () => {
                               await transferCashTransaction(row.transactionId);
-
-                              await handleLoad();
+                              await handleLoad(inputFromDate, inputToDate, driverFilterId);
                             }}
-                            className="rounded-xl bg-black px-4 py-2 text-xs font-semibold text-white shadow-sm transition active:scale-[0.98]"
+                            className={`rounded-xl px-3 py-1.5 text-xs font-bold shadow-sm transition active:scale-[0.98] ${
+                              isDark
+                                ? "bg-slate-100 text-slate-950 hover:bg-white"
+                                : "bg-black text-white hover:opacity-90"
+                            }`}
                           >
                             Receive
                           </button>
