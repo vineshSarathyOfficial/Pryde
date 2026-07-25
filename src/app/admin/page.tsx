@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import OrderList from "./components/OrderList";
 import UserList from "./components/UserList";
 import EarningsPanel from "./components/EarningsPanel";
@@ -12,7 +11,13 @@ import { getUsers, UserProfile } from "../services/userService";
 import { getOrderList, OrderData } from "../services/orderService";
 import { ZonesPanel } from "./components/ZonesPanel";
 
-type AdminTab = "overview" | "orders" | "users" | "partners" | "earnings" | "zones";
+type AdminTab =
+  | "overview"
+  | "orders"
+  | "users"
+  | "partners"
+  | "earnings"
+  | "zones";
 type ThemeMode = "light" | "dark";
 
 const AdminDashboardPage = () => {
@@ -541,7 +546,7 @@ const AdminDashboardPage = () => {
                     </div>
                   </div> */}
                 </div>
-                
+
                 <OverviewChart orders={orders} isDark={isDark} />
               </div>
             )}
@@ -578,11 +583,19 @@ const AdminDashboardPage = () => {
             )}
 
             {activeTab === "earnings" && (
-              <EarningsPanel partners={deliveryPartners} orders={orders} isDark={isDark} />
+              <EarningsPanel
+                partners={deliveryPartners}
+                orders={orders}
+                isDark={isDark}
+              />
             )}
 
             {activeTab === "zones" && (
-              <ZonesPanel partners={deliveryPartners} orders={orders} isDark={isDark} />
+              <ZonesPanel
+                partners={deliveryPartners}
+                orders={orders}
+                isDark={isDark}
+              />
             )}
           </main>
         </div>
