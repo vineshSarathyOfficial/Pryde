@@ -137,7 +137,7 @@ async function main() {
   // });
   // 
   // await prisma.profiles.upsert({
-  //   where: { phone: "9000000004" },
+  //   where: { phone: "9000000003" },
   //   update: {
   //     full_name: "dhl",
   //     role: "delivery_partner",
@@ -145,14 +145,14 @@ async function main() {
   //   },
   //   create: {
   //     full_name: "dhl",
-  //     phone: "9000000004",
+  //     phone: "9000000003",
   //     role: "delivery_partner",
   //     password: "dhl1234",
   //   },
   // });
 
   // const dummyUser = await prisma.profiles.upsert({
-  //   where: { phone: "9000000003" },
+  //   where: { phone: "9000000004" },
   //   update: {
   //     full_name: "Dummy User",
   //     role: "user",
@@ -160,7 +160,7 @@ async function main() {
   //   },
   //   create: {
   //     full_name: "Dummy User",
-  //     phone: "9000000003",
+  //     phone: "9000000004",
   //     role: "user",
   //     password: "dummy1234",
   //   },

@@ -15,7 +15,7 @@ interface ZonesPanelProps {
 const MANAGED_ZONES_BY_USER: Record<string, string[]> = {
   "9000000001": ["1", "2", "3"],
   "9000000002": ["4", "5"],
-  "9000000004": ["6", "7"],
+  "9000000003": ["6", "7"],
 };
 
 const getManagedZoneIdsForUser = (phone?: string | null, mobile?: number | null) => {
