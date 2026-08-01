@@ -9,6 +9,7 @@ import { NavbarProvider } from "./context/NavbarContext";
 import { NotificationAlert } from "./components/NotificationAlert";
 import ApiLoaderProvider from "./components/ApiLoaderProvider";
 import ApiLoaderOverlay from "./components/ApiLoaderOverlay";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 // import './delivery-details/delivery-styles.css'
 
 /** Set `NEXT_PUBLIC_API_LOADER_ENABLED=false` (or `0`, `no`, `off`) to disable the global API overlay. */
@@ -102,6 +103,7 @@ export default function RootLayout({
           </NavbarProvider>
           {/* </DesktopGuard> */}
         </Suspense>
+        <SpeedInsights />
       </body>
     </html>
   );

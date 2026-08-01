@@ -23,6 +23,7 @@
     "@react-pdf/renderer": "^4.3.0",
     "@supabase/supabase-js": "^2.50.5",
     "@types/bcryptjs": "^3.0.0",
+    "@vercel/speed-insights": "^2.0.0",
     "axios": "^1.12.2",
     "bcryptjs": "^3.0.2",
     "dayjs": "^1.11.19",
