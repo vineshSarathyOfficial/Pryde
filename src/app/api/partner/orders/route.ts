@@ -79,10 +79,10 @@ export async function POST(req: Request) {
         status: {
           in: [
             "pickedUp", // waiting for handoff
+            "received-at-hub", // checked into hub, waiting for collection
             "handoffCompleted", // received parcel
             "inTransit", // delivery started
             "delivering", // going to receiver
-            // "delivered",         // completed (optional)
             "outForDelivery", // delivery partner has left
           ],
         },

@@ -21,11 +21,13 @@ const MobileView = ({
   onClose,
   refetch,
   type,
+  isEmbed = false,
 }: {
   order: order;
   onClose: () => void;
   refetch: () => void;
   type: "pickup" | "delivery";
+  isEmbed?: boolean;
 }) => {
   const [showOtpInput, setShowOtpInput] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -259,7 +261,7 @@ const MobileView = ({
   // const getNewTotal = () => (Number(order.amount) + getAdditionalAmount()).toFixed(2);
 
   return (
-    <div className="md:hidden">
+    <div className="w-full">
       <div className="rounded-lg border p-4" id="pdf-content">
         <div className="mb-4 flex items-start justify-between">
           <div>
@@ -329,7 +331,7 @@ const MobileView = ({
       <div className="mt-4 space-y-3">
         {/* Payment Button */}
         {/* Payment Section */}
-        {!hidePaymentSection && (
+        {!isEmbed && !hidePaymentSection && (
           <>
             {order?.cash_collected ? (
               <button
@@ -364,40 +366,43 @@ const MobileView = ({
         )}
 
         {/* OTP Section */}
-        {showOtpInput ? (
-          <OTPInput
-            onVerify={async (otp) => {
-              await handleOtpSubmit(otp);
-            }}
-            onResend={async () => {
-              const phone =
-                type === "pickup" ? order.sender_phone : order.receiver_phone;
-
-              await sendOtp(phone, { suppressAlert: true });
-
-              showNotification({
-                message: "A new OTP has been sent",
-                type: "success",
-              });
-            }}
-          />
-        ) : (
-          ((type === "pickup" && order.otp?.pickup) ||
-            (type === "delivery" && order.otp?.delivery)) && (
-            <button
-              className="w-full rounded-2xl bg-black py-3 text-base font-semibold text-white shadow-sm transition active:scale-[0.98]"
-              onClick={() => {
-                setShowOtpInput(true);
-
-                void sendOtp(
-                  type === "pickup" ? order.sender_phone : order.receiver_phone,
-                ).catch(() => {});
+        {!isEmbed &&
+          (showOtpInput ? (
+            <OTPInput
+              onVerify={async (otp) => {
+                await handleOtpSubmit(otp);
               }}
-            >
-              Enter OTP
-            </button>
-          )
-        )}
+              onResend={async () => {
+                const phone =
+                  type === "pickup" ? order.sender_phone : order.receiver_phone;
+
+                await sendOtp(phone, { suppressAlert: true });
+
+                showNotification({
+                  message: "A new OTP has been sent",
+                  type: "success",
+                });
+              }}
+            />
+          ) : (
+            ((type === "pickup" && order.otp?.pickup) ||
+              (type === "delivery" && order.otp?.delivery)) && (
+              <button
+                className="w-full rounded-2xl bg-black py-3 text-base font-semibold text-white shadow-sm transition active:scale-[0.98]"
+                onClick={() => {
+                  setShowOtpInput(true);
+
+                  void sendOtp(
+                    type === "pickup"
+                      ? order.sender_phone
+                      : order.receiver_phone,
+                  ).catch(() => {});
+                }}
+              >
+                Enter OTP
+              </button>
+            )
+          ))}
 
         {/* Add-on Card */}
         {/* Add Amount Card */}
@@ -466,7 +471,7 @@ const MobileView = ({
         )}
 
         {/* Pickup Buttons */}
-        {type === "pickup" && (
+        {!isEmbed && type === "pickup" && (
           <div className="flex items-center gap-2">
             <button
               disabled={orderCollectLoading}
@@ -488,7 +493,7 @@ const MobileView = ({
         )}
 
         {/* Delivery */}
-        {type === "delivery" && (
+        {!isEmbed && type === "delivery" && (
           <button
             disabled={orderCollectLoading}
             className="w-full rounded-2xl bg-black py-3 text-base font-semibold text-white shadow-sm transition active:scale-[0.98]"

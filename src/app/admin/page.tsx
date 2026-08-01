@@ -34,6 +34,7 @@ const AdminDashboardPage = () => {
   const [ordersError, setOrdersError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [showNotifications, setShowNotifications] = useState(false);
+  const [activeChartMetric, setActiveChartMetric] = useState<"orders" | "earnings" | "users">("orders");
 
   useEffect(() => {
     const storedTheme =
@@ -466,44 +467,38 @@ const AdminDashboardPage = () => {
             {activeTab === "overview" && (
               <div className="space-y-6">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  {/* 1. TOTAL ORDERS TILE */}
                   <div
-                    className={
-                      isDark
-                        ? "rounded-2xl bg-gradient-to-tr from-indigo-500 to-sky-500 p-4 text-white shadow-lg"
-                        : "rounded-2xl bg-gradient-to-tr from-indigo-500 to-sky-500 p-4 text-white shadow-lg"
-                    }
+                    onClick={() => setActiveChartMetric("orders")}
+                    className={`rounded-2xl border p-4 cursor-pointer transition-all duration-300 hover:scale-[1.01] ${
+                      activeChartMetric === "orders"
+                        ? "bg-gradient-to-tr from-indigo-500 to-sky-500 text-white shadow-lg border-transparent"
+                        : isDark
+                        ? "border-slate-800 bg-slate-900/40 text-slate-100 hover:border-slate-700"
+                        : "border-slate-200 bg-white text-slate-800 hover:border-slate-300 shadow-sm"
+                    }`}
                   >
-                    <p className="text-xs tracking-wide uppercase">
+                    <p className={`text-xs tracking-wide uppercase ${activeChartMetric === "orders" ? "text-indigo-100" : "text-slate-400"}`}>
                       Total Orders
                     </p>
                     <p className="mt-2 text-3xl font-bold">{totalOrders}</p>
-                    <p className="mt-1 text-xs text-indigo-100">
+                    <p className={`mt-1 text-xs ${activeChartMetric === "orders" ? "text-indigo-50" : "text-slate-400"}`}>
                       Completed {completedOrders} · Pending {pendingOrders}
                     </p>
                   </div>
+
+                  {/* 2. TOTAL EARNINGS TILE */}
                   <div
-                    className={
-                      isDark
-                        ? "rounded-2xl bg-slate-900 p-4 shadow-lg"
-                        : "rounded-2xl bg-white p-4 shadow-lg"
-                    }
+                    onClick={() => setActiveChartMetric("earnings")}
+                    className={`rounded-2xl border p-4 cursor-pointer transition-all duration-300 hover:scale-[1.01] ${
+                      activeChartMetric === "earnings"
+                        ? "bg-gradient-to-tr from-emerald-500 to-teal-500 text-white shadow-lg border-transparent"
+                        : isDark
+                        ? "border-slate-800 bg-slate-900/40 text-slate-100 hover:border-slate-700"
+                        : "border-slate-200 bg-white text-slate-800 hover:border-slate-300 shadow-sm"
+                    }`}
                   >
-                    <p className="text-xs tracking-wide text-slate-400 uppercase">
-                      Registered Users
-                    </p>
-                    <p className="mt-2 text-3xl font-bold">{users.length}</p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Delivery partners {deliveryPartners.length}
-                    </p>
-                  </div>
-                  <div
-                    className={
-                      isDark
-                        ? "rounded-2xl bg-slate-900 p-4 shadow-lg"
-                        : "rounded-2xl bg-white p-4 shadow-lg"
-                    }
-                  >
-                    <p className="text-xs tracking-wide text-slate-400 uppercase">
+                    <p className={`text-xs tracking-wide uppercase ${activeChartMetric === "earnings" ? "text-emerald-100" : "text-slate-400"}`}>
                       Total Earnings
                     </p>
                     <p className="mt-2 text-3xl font-bold">
@@ -513,7 +508,7 @@ const AdminDashboardPage = () => {
                         maximumFractionDigits: 2,
                       })}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className={`mt-1 text-xs ${activeChartMetric === "earnings" ? "text-emerald-50" : "text-slate-400"}`}>
                       Pending ₹
                       {pendingEarnings.toLocaleString("en-IN", {
                         minimumFractionDigits: 2,
@@ -522,32 +517,34 @@ const AdminDashboardPage = () => {
                     </p>
                   </div>
 
-                  {/* <div
-                    className={
-                      isDark
-                        ? "rounded-2xl bg-slate-900 p-4 shadow-lg"
-                        : "rounded-2xl bg-white p-4 shadow-lg"
-                    }
+                  {/* 3. REGISTERED USERS TILE */}
+                  <div
+                    onClick={() => setActiveChartMetric("users")}
+                    className={`rounded-2xl border p-4 cursor-pointer transition-all duration-300 hover:scale-[1.01] ${
+                      activeChartMetric === "users"
+                        ? "bg-gradient-to-tr from-purple-500 to-indigo-500 text-white shadow-lg border-transparent"
+                        : isDark
+                        ? "border-slate-800 bg-slate-900/40 text-slate-100 hover:border-slate-700"
+                        : "border-slate-200 bg-white text-slate-800 hover:border-slate-300 shadow-sm"
+                    }`}
                   >
-                    <p className="text-xs tracking-wide text-slate-400 uppercase">
-                      Quick Actions
+                    <p className={`text-xs tracking-wide uppercase ${activeChartMetric === "users" ? "text-purple-100" : "text-slate-400"}`}>
+                      Registered Users
                     </p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      <Link href="/admin/create-order">
-                        <button className="rounded-full bg-indigo-500 px-3 py-1 text-xs font-semibold text-white hover:bg-indigo-600">
-                          New Order
-                        </button>
-                      </Link>
-                      <Link href="/admin/create-user">
-                        <button className="rounded-full bg-sky-500 px-3 py-1 text-xs font-semibold text-white hover:bg-sky-600">
-                          New User
-                        </button>
-                      </Link>
-                    </div>
-                  </div> */}
+                    <p className="mt-2 text-3xl font-bold">{users.length}</p>
+                    <p className={`mt-1 text-xs ${activeChartMetric === "users" ? "text-purple-50" : "text-slate-400"}`}>
+                      Delivery partners {deliveryPartners.length}
+                    </p>
+                  </div>
                 </div>
 
-                <OverviewChart orders={orders} isDark={isDark} />
+                <OverviewChart
+                  orders={orders}
+                  users={users}
+                  activeMetric={activeChartMetric}
+                  setActiveMetric={setActiveChartMetric}
+                  isDark={isDark}
+                />
               </div>
             )}
 

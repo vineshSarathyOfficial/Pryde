@@ -168,12 +168,53 @@ const OrderDetailModal: React.FC<OrderDetailModalProps> = ({
                   </p>
                 </div>
 
+                <div className="rounded-2xl bg-gray-50 p-3">
+                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
+                    Weight
+                  </p>
+
+                  <p className="mt-1 text-sm font-semibold text-black">
+                    {order.package_weight_category} kg
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-gray-50 p-3">
+                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
+                    Secured
+                  </p>
+
+                  <p className="mt-1 text-sm font-semibold text-black">
+                    {order.isSecured ? "Yes" : "No"}
+                  </p>
+                </div>
+                <div className="rounded-2xl bg-gray-50 p-3">
+                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
+                    Premium opted
+                  </p>
+
+                  <p className="mt-1 text-sm font-semibold text-black">
+                    {order.package_contains.includes("Premium") ? "Yes" : "No"}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-gray-50 p-3">
+                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
+                    Cover Option
+                  </p>
+
+                  <p className="mt-1 text-sm font-semibold text-black">
+                    {order.need_cover
+                      ? order.cover_options || "Yes (Standard)"
+                      : "No"}
+                  </p>
+                </div>
+
                 <div className="col-span-2 rounded-2xl bg-gray-50 p-3">
                   <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
                     Package Content
                   </p>
 
-                  <p className="mt-1 text-sm text-gray-700">
+                  <p className="mt-1 text-sm font-semibold text-black">
                     {order.package_contains}
                   </p>
                 </div>

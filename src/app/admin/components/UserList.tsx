@@ -64,7 +64,9 @@ const UserList: React.FC<UserListProps> = ({
       all: baseFilteredUsers.length,
       admin: baseFilteredUsers.filter((u) => u.role === "admin").length,
       user: baseFilteredUsers.filter((u) => u.role === "user").length,
-      delivery_partner: baseFilteredUsers.filter((u) => u.role === "delivery_partner").length,
+      delivery_partner: baseFilteredUsers.filter(
+        (u) => u.role === "delivery_partner",
+      ).length,
     };
   }, [baseFilteredUsers]);
 
@@ -104,7 +106,8 @@ const UserList: React.FC<UserListProps> = ({
   }, [sortedUsers, pageCurrent]);
 
   if (loading) return <div className="py-8 text-center">Loading users...</div>;
-  if (error) return <div className="py-8 text-center text-red-500">{error}</div>;
+  if (error)
+    return <div className="py-8 text-center text-red-500">{error}</div>;
 
   const getRoleBadge = (role?: string) => {
     switch (role) {
@@ -133,20 +136,31 @@ const UserList: React.FC<UserListProps> = ({
   };
 
   return (
-    <div className={`overflow-hidden rounded-3xl border shadow-lg ${
-      isDark ? "bg-slate-900/50 border-slate-800 text-white" : "bg-white border-slate-200 text-slate-800"
-    }`}>
-      
+    <div
+      className={`overflow-hidden rounded-3xl border shadow-lg ${
+        isDark
+          ? "border-slate-800 bg-slate-900/50 text-white"
+          : "border-slate-200 bg-white text-slate-800"
+      }`}
+    >
       {/* 1. FILTER TABS */}
-      <div className={`p-5 border-b ${isDark ? "border-slate-800/80 bg-slate-900/40" : "border-slate-100 bg-slate-50/50"}`}>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div
+        className={`border-b p-5 ${isDark ? "border-slate-800/80 bg-slate-900/40" : "border-slate-100 bg-slate-50/50"}`}
+      >
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-slate-400 mr-2">Roles:</span>
+            <span className="mr-2 text-xs font-semibold text-slate-400">
+              Roles:
+            </span>
             {[
               { key: "", label: "All Roles", count: roleCounts.all },
               { key: "admin", label: "Admins", count: roleCounts.admin },
               { key: "user", label: "Customers", count: roleCounts.user },
-              { key: "delivery_partner", label: "Partners", count: roleCounts.delivery_partner },
+              {
+                key: "delivery_partner",
+                label: "Partners",
+                count: roleCounts.delivery_partner,
+              },
             ].map((tab) => {
               const active = filterRole === tab.key;
               return (
@@ -157,24 +171,26 @@ const UserList: React.FC<UserListProps> = ({
                     setFilterRole(tab.key);
                     setPage(1);
                   }}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 border transition-all ${
+                  className={`flex items-center gap-2 rounded-xl border px-3.5 py-1.5 text-xs font-bold transition-all ${
                     active
-                      ? "bg-slate-950 border-slate-800 text-white dark:bg-white dark:text-slate-950 dark:border-white shadow-md"
+                      ? "border-slate-800 bg-slate-950 text-white shadow-md dark:border-white dark:bg-white dark:text-slate-950"
                       : isDark
-                        ? "bg-slate-900 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700"
-                        : "bg-white border-gray-200 text-slate-600 hover:bg-gray-50"
+                        ? "border-slate-800/80 bg-slate-900 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                        : "border-gray-200 bg-white text-slate-600 hover:bg-gray-50"
                   }`}
                 >
                   <span>{tab.label}</span>
-                  <span className={`px-1.5 py-0.5 rounded text-[9px] ${
-                    active
-                      ? isDark
-                        ? "bg-slate-800 text-white"
-                        : "bg-gray-100 text-slate-900"
-                      : isDark
-                        ? "bg-slate-950 text-slate-500"
-                        : "bg-gray-100 text-slate-400"
-                  }`}>
+                  <span
+                    className={`rounded px-1.5 py-0.5 text-[9px] ${
+                      active
+                        ? isDark
+                          ? "bg-slate-800 text-white"
+                          : "bg-gray-100 text-slate-900"
+                        : isDark
+                          ? "bg-slate-950 text-slate-500"
+                          : "bg-gray-100 text-slate-400"
+                    }`}
+                  >
                     {tab.count}
                   </span>
                 </button>
@@ -182,8 +198,9 @@ const UserList: React.FC<UserListProps> = ({
             })}
           </div>
 
-          <div className="text-xs text-slate-400 font-medium">
-            {filteredUsers.length} user{filteredUsers.length === 1 ? "" : "s"} listed
+          <div className="text-xs font-medium text-slate-400">
+            {filteredUsers.length} user{filteredUsers.length === 1 ? "" : "s"}{" "}
+            listed
           </div>
         </div>
       </div>
@@ -192,9 +209,13 @@ const UserList: React.FC<UserListProps> = ({
       <div className="overflow-x-auto">
         <table className="min-w-full border-collapse">
           <thead>
-            <tr className={`border-b text-left text-[10px] font-bold tracking-wider text-slate-400 uppercase ${
-              isDark ? "border-slate-800 bg-slate-900/60" : "border-slate-100 bg-slate-50"
-            }`}>
+            <tr
+              className={`border-b text-left text-[10px] font-bold tracking-wider text-slate-400 uppercase ${
+                isDark
+                  ? "border-slate-800 bg-slate-900/60"
+                  : "border-slate-100 bg-slate-50"
+              }`}
+            >
               {[
                 { key: "full_name", label: "User" },
                 { key: "phone", label: "Phone" },
@@ -208,14 +229,17 @@ const UserList: React.FC<UserListProps> = ({
                 >
                   <span className="flex items-center gap-1.5">
                     {col.label}
-                    {sortKey === col.key && (sortDirection === "asc" ? "▲" : "▼")}
+                    {sortKey === col.key &&
+                      (sortDirection === "asc" ? "▲" : "▼")}
                   </span>
                 </th>
               ))}
             </tr>
           </thead>
 
-          <tbody className={`divide-y text-xs ${isDark ? "divide-slate-850" : "divide-gray-100"}`}>
+          <tbody
+            className={`divide-y text-xs ${isDark ? "divide-slate-850" : "divide-gray-100"}`}
+          >
             {paginatedUsers.map((user) => (
               <tr
                 key={user.id}
@@ -230,20 +254,28 @@ const UserList: React.FC<UserListProps> = ({
                       {(user.full_name || "U").charAt(0)}
                     </div>
                     <div>
-                      <p className="font-bold text-sm leading-snug">{user.full_name || "N/A"}</p>
-                      <p className="text-[10px] text-slate-500 mt-0.5">ID: {user.id}</p>
+                      <p className="text-sm leading-snug font-bold">
+                        {user.full_name || "N/A"}
+                      </p>
+                      <p className="mt-0.5 text-[10px] text-slate-500">
+                        ID: {user.id}
+                      </p>
                     </div>
                   </div>
                 </td>
 
                 {/* Phone */}
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="font-semibold text-slate-300">{user.phone || user.mobile || "N/A"}</span>
+                  <span className="font-semibold">
+                    {user.phone || user.mobile || "N/A"}
+                  </span>
                 </td>
 
                 {/* Role */}
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${getRoleBadge(user.role)}`}>
+                  <span
+                    className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase ${getRoleBadge(user.role)}`}
+                  >
                     {getRoleLabel(user.role)}
                   </span>
                 </td>
@@ -259,7 +291,7 @@ const UserList: React.FC<UserListProps> = ({
                           year: "numeric",
                         })}
                       </p>
-                      <p className="text-[10px] text-slate-500 mt-0.5">
+                      <p className="mt-0.5 text-[10px] text-slate-500">
                         {new Date(user.created_at).toLocaleTimeString("en-IN", {
                           hour: "2-digit",
                           minute: "2-digit",
@@ -275,7 +307,10 @@ const UserList: React.FC<UserListProps> = ({
 
             {paginatedUsers.length === 0 && (
               <tr>
-                <td colSpan={4} className="px-6 py-16 text-center text-slate-500 italic">
+                <td
+                  colSpan={4}
+                  className="px-6 py-16 text-center text-slate-500 italic"
+                >
                   No users found matching filters.
                 </td>
               </tr>
@@ -285,19 +320,21 @@ const UserList: React.FC<UserListProps> = ({
       </div>
 
       {/* 3. PAGINATION FOOTER */}
-      <div className={`p-4 border-t ${isDark ? "border-slate-800/80 bg-slate-900/20" : "border-slate-100 bg-slate-50/20"}`}>
+      <div
+        className={`border-t p-4 ${isDark ? "border-slate-800/80 bg-slate-900/20" : "border-slate-100 bg-slate-50/20"}`}
+      >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-slate-400 font-semibold">
+          <p className="text-xs font-semibold text-slate-400">
             Showing Page {pageCurrent} of {totalPages}
           </p>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
-              className={`px-4 py-2 rounded-xl text-xs font-bold border transition-all active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none ${
+              className={`rounded-xl border px-4 py-2 text-xs font-bold transition-all active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 ${
                 isDark
-                  ? "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700"
-                  : "bg-white border-gray-250 text-slate-700 hover:bg-slate-50"
+                  ? "border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700"
+                  : "border-gray-250 bg-white text-slate-700 hover:bg-slate-50"
               }`}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={pageCurrent === 1}
@@ -307,7 +344,7 @@ const UserList: React.FC<UserListProps> = ({
 
             <button
               type="button"
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none ${
+              className={`rounded-xl px-4 py-2 text-xs font-bold transition-all active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 ${
                 isDark
                   ? "bg-slate-100 text-slate-950 hover:bg-white"
                   : "bg-black text-white hover:opacity-95"

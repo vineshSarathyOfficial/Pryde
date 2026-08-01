@@ -441,10 +441,8 @@ const OrderList: React.FC<OrderListProps> = ({
                 : "border-gray-100 bg-slate-50"
             }`}
           >
-            <span className="text-[10px] font-bold text-slate-400 uppercase">
-              Total Revenue
-            </span>
-            <span className="mt-0.5 font-bold text-emerald-400">
+            <span className="text-sm font-bold uppercase">Total Revenue</span>
+            <span className="mt-0.5 text-[16px] font-bold text-emerald-400">
               ₹
               {filteredOrders
                 .reduce((acc, row) => acc + Number(row.amount || 0), 0)
@@ -615,7 +613,7 @@ const OrderList: React.FC<OrderListProps> = ({
               );
               const pickupTime = pickupStatus?.created_at;
               const deliveryTime = deliveryStatus?.created_at;
-
+              console.log(row);
               return (
                 <tr
                   key={row.id}
@@ -625,7 +623,7 @@ const OrderList: React.FC<OrderListProps> = ({
                 >
                   {/* Order ID */}
                   <td className="px-5 py-4 align-top font-mono font-bold">
-                    <span className="text-slate-300">#{row.id}</span>
+                    <span className="text-sm font-bold">#{row.id}</span>
                   </td>
 
                   {/* Date */}
@@ -722,8 +720,8 @@ const OrderList: React.FC<OrderListProps> = ({
                     <p className="text-sm font-extrabold text-indigo-400">
                       ₹{Number(row.amount || 0).toFixed(2)}
                     </p>
-                    <p className="mt-0.5 text-[9px] text-slate-500">
-                      {row.payment_method}
+                    <p className="mt-0.5 text-[9px] font-bold text-slate-500">
+                      {row.cash_payment_type}
                     </p>
                   </td>
 

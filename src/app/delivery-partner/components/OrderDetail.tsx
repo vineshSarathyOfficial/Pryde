@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import MobileView from "./MobileView";
+import DesktopView from "./DesktopView";
 import { order } from "../page";
 import { useLabelPdf } from "@/app/hooks/useHtmlToPdf";
 
@@ -8,6 +9,7 @@ interface OrderDetailProps {
   refetch: () => void;
   onClose: () => void;
   type: "pickup" | "delivery";
+  isEmbed?: boolean;
 }
 
 const OrderDetail: React.FC<OrderDetailProps> = ({
@@ -15,6 +17,7 @@ const OrderDetail: React.FC<OrderDetailProps> = ({
   refetch,
   onClose,
   type,
+  isEmbed = false,
 }) => {
   const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
   const [currentOrder, setCurrentOrder] = useState(order);
@@ -43,7 +46,7 @@ const OrderDetail: React.FC<OrderDetailProps> = ({
 
   return (
     <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black">
-      <div className="max-h-screen w-full max-w-lg overflow-y-auto rounded-lg bg-white p-4">
+      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl transition-all lg:max-w-4xl">
         <div className="mb-4 flex items-center justify-between border-b pt-8 pb-2">
           <h2 className="text-xl font-bold">Order Details</h2>
           <button
@@ -65,18 +68,17 @@ const OrderDetail: React.FC<OrderDetailProps> = ({
                 onClose={onClose}
                 refetch={refetch}
                 type={type}
+                isEmbed={isEmbed}
               />
             </div>
             <div className="hidden md:block">
-              {/* <DesktopView order={{
-                id: order.id,
-                customerName: order.sender_name,
-                phone: order.sender_phone,
-                payment: order.payment,
-                sender_address: order.sender_address,
-                receiver_address: order.receiver_address,
-                receiver_phone: order.receiver_phone,
-              }} /> */}
+              <DesktopView
+                order={currentOrder}
+                onClose={onClose}
+                refetch={refetch}
+                type={type}
+                isEmbed={isEmbed}
+              />
             </div>
             <div className="mt-4 mb-8">
               <button

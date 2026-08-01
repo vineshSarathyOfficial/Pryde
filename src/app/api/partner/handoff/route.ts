@@ -36,9 +36,9 @@ export async function POST(req: Request) {
     // ---------------------------------------------------
     // 3. VALIDATE ORDER STATUS
     // ---------------------------------------------------
-    if (order.status !== "pickedUp") {
+    if (order.status !== "pickedUp" && order.status !== "received-at-hub") {
       return NextResponse.json(
-        { error: "Pickup must be completed before handoff" },
+        { error: "Order must be picked up or received at hub before handoff" },
         { status: 400 },
       );
     }
@@ -74,7 +74,10 @@ export async function POST(req: Request) {
       data: {
         order_id: orderId,
         status: "inTransit",
-        description: `Package handed off to delivery partner :(${order.deliveryPartner}).`,
+        description:
+          order.status === "received-at-hub"
+            ? `Package collected from Hub by delivery partner (${order.deliveryPartner}).`
+            : `Package handed off to delivery partner (${order.deliveryPartner}).`,
       },
     });
 

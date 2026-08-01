@@ -27,6 +27,7 @@ interface OrderCardProps {
   distanceText?: string | null;
   durationText?: string | null;
   isRecommended?: boolean;
+  isEmbed?: boolean;
 }
 
 const getStartOfDay = (date: Date) => {
@@ -86,6 +87,9 @@ const formatStatus = (status?: string) => {
   if (!status) {
     return "Pending";
   }
+  if (status === "received-at-hub") {
+    return "Received at Hub";
+  }
 
   return status
     .replace(/([A-Z])/g, " $1")
@@ -126,6 +130,7 @@ const OrderCard: React.FC<
   distanceText,
   durationText,
   isRecommended = false,
+  isEmbed = false,
 }) => {
   const [loading, setLoading] = useState(false);
   const {
@@ -134,14 +139,10 @@ const OrderCard: React.FC<
     sender_address,
     receiver_address,
     phone,
-    payment,
-    paymentColor,
     isFirst = false,
     pickupZoneId,
     deliveryZoneId,
     schedule_pickup_date,
-    payment_method,
-    package_type,
   } = order;
 
   const isEnable = isButtonEnabled(schedule_pickup_date);
@@ -191,6 +192,42 @@ const OrderCard: React.FC<
         refetch();
         showNotification({ message: res.message, type: "success" });
       }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleHubReceive = async () => {
+    setLoading(true);
+    try {
+      const token =
+        typeof window !== "undefined" ? localStorage.getItem("token") : null;
+      const res = await fetch("/api/partner/hub-receive", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({ orderId }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        refetch();
+        showNotification({
+          message: "Successfully received at Hub!",
+          type: "success",
+        });
+      } else {
+        showNotification({
+          message: data.error || "Failed to receive at Hub",
+          type: "error",
+        });
+      }
+    } catch (err: any) {
+      showNotification({
+        message: err.message || "An error occurred",
+        type: "error",
+      });
     } finally {
       setLoading(false);
     }
@@ -334,12 +371,82 @@ const OrderCard: React.FC<
             <button className="w-full rounded-lg bg-green-600 py-3 text-lg font-bold text-white">
               Delivered
             </button>
+          ) : isEmbed ? (
+            <div className="flex flex-col gap-2">
+              {type === "pickup" && order.status === "pickedUp" && (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    void handleHubReceive();
+                  }}
+                  disabled={loading}
+                  className="w-full rounded-lg bg-emerald-600 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-500 disabled:opacity-50"
+                >
+                  {loading ? "Processing..." : "Receive at Hub"}
+                </button>
+              )}
+              {type === "delivery" && order.status === "received-at-hub" && (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    void handleCollectOrder();
+                  }}
+                  disabled={loading}
+                  className="w-full rounded-lg bg-indigo-600 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-500 disabled:opacity-50"
+                >
+                  {loading ? "Processing..." : "Hand Over to Driver"}
+                </button>
+              )}
+              {type === "delivery" && order.status === "pickedUp" && (
+                <div className="flex gap-2">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      void handleHubReceive();
+                    }}
+                    disabled={loading}
+                    className="flex-1 rounded-lg bg-emerald-600 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500 disabled:opacity-50"
+                  >
+                    Receive at Hub
+                  </button>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      void handleCollectOrder();
+                    }}
+                    disabled={loading}
+                    className="flex-1 rounded-lg bg-indigo-600 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-indigo-500 disabled:opacity-50"
+                  >
+                    Direct Handover
+                  </button>
+                </div>
+              )}
+              {((type === "pickup" && order.status !== "pickedUp") ||
+                (type === "delivery" &&
+                  order.status !== "pickedUp" &&
+                  order.status !== "received-at-hub")) && (
+                <div className="w-full rounded-lg bg-slate-100 py-2.5 text-center text-xs font-medium text-slate-500 dark:bg-slate-800/50">
+                  {order.status === "pickingUp"
+                    ? "Driver picking up parcel..."
+                    : order.status === "inTransit"
+                      ? "In transit to destination..."
+                      : order.status === "delivering" ||
+                          order.status === "outForDelivery"
+                        ? "Out for delivery..."
+                        : `Current Status: ${formatStatus(order.status)}`}
+                </div>
+              )}
+            </div>
           ) : (
             <button
               onClick={(e) => {
                 if (isEnable) {
                   e.stopPropagation();
-                  if (order.status === "pickedUp" && type === "delivery") {
+                  if (
+                    (order.status === "pickedUp" ||
+                      order.status === "received-at-hub") &&
+                    type === "delivery"
+                  ) {
                     handleCollectOrder();
                     return;
                   }
@@ -353,7 +460,8 @@ const OrderCard: React.FC<
                 ? "Loading..."
                 : type === "pickup"
                   ? "Start Pickup"
-                  : order.status === "pickedUp"
+                  : order.status === "pickedUp" ||
+                      order.status === "received-at-hub"
                     ? "Collect order"
                     : "Start Delivery"}
             </button>
